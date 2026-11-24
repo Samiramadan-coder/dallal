@@ -7,37 +7,13 @@ export type MetalRate = {
   label: string;
   /** Purity in percent, e.g. 99.9. */
   purity: number;
-  /** Price per gram in AED. */
+  /** Price per gram in the country's currency (from the prices API). */
   price: number;
   /** Change vs yesterday, in percent. */
   change: number;
 };
 
 export const metals: Metal[] = ["gold", "silver", "platinum"];
-
-export const metalRates: Record<Metal, MetalRate[]> = {
-  gold: [
-    { label: "24K", purity: 99.9, price: 539.25, change: 0.72 },
-    { label: "22K", purity: 91.6, price: 499.25, change: 0.72 },
-    { label: "21K", purity: 87.5, price: 478.75, change: 0.72 },
-    { label: "18K", purity: 75, price: 410.25, change: -0.26 },
-    { label: "14K", purity: 58.5, price: 315, change: -0.26 },
-  ],
-  silver: [
-    { label: "999", purity: 99.9, price: 6.2, change: 0.41 },
-    { label: "958", purity: 95.8, price: 5.95, change: 0.41 },
-    { label: "925", purity: 92.5, price: 5.74, change: 0.41 },
-    { label: "900", purity: 90, price: 5.58, change: -0.12 },
-    { label: "800", purity: 80, price: 4.96, change: -0.12 },
-  ],
-  platinum: [
-    { label: "999", purity: 99.9, price: 168, change: -0.18 },
-    { label: "950", purity: 95, price: 159.75, change: -0.18 },
-    { label: "900", purity: 90, price: 151.35, change: -0.18 },
-    { label: "850", purity: 85, price: 142.95, change: 0.11 },
-    { label: "585", purity: 58.5, price: 98.4, change: 0.11 },
-  ],
-};
 
 export const TOLA_GRAMS = 11.6638;
 export const TROY_OUNCE_GRAMS = 31.1035;

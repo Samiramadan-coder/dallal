@@ -3,10 +3,12 @@ import Price from "@/components/reusable/price";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getSelectedCountry } from "@/lib/api/selected-country";
+import { getMetalPrices } from "@/lib/api/prices";
+import { getCountryCode, getSelectedCountry } from "@/lib/api/selected-country";
 import { currencyLabel } from "@/lib/currency";
+import { toMetalRates } from "@/lib/metal-rates";
 import { ArrowRight, BadgeCheck, MapPin, Star } from "lucide-react";
-import { headingFont, metalRates, stores } from "@/constants/marketplace";
+import { headingFont, stores } from "@/constants/marketplace";
 
 // Mock: each store's distance and usual making charge (percent).
 const nearby = [
@@ -20,9 +22,16 @@ export default async function NearbyStores() {
   const locale = await getLocale();
   const t = await getTranslations("MetalPrices.stores");
   const tCities = await getTranslations("Cities");
-  const karats = metalRates.gold.slice(0, 3);
-  const country = await getSelectedCountry();
+  const [country, prices] = await Promise.all([
+    getSelectedCountry(),
+    // Same cached request as the country layout's
+    getCountryCode().then(getMetalPrices),
+  ]);
+  const karats = toMetalRates(prices).gold.slice(0, 3);
   const currency = currencyLabel(country?.currency ?? "AED", locale);
+
+  // No gold prices (API down): nothing to compare stores on
+  if (karats.length === 0) return null;
 
   return (
     <section className="pb-10">
@@ -110,7 +119,6 @@ export default async function NearbyStores() {
                       >
                         <Price
                           value={Number((k.price * (1 + making / 100)).toFixed(2))}
-                          mock
                         />
                       </td>
                     ))}

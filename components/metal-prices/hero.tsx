@@ -3,7 +3,9 @@
 import { cn } from "@/lib/utils";
 import { useMetal } from "./use-metal";
 import { Link } from "@/i18n/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { usePricesUpdatedAt } from "@/hook/use-metal-rates";
+import { useMetalPrices } from "@/providers/metal-prices";
 import { Clock, Radio } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useBrowseCountry, useCurrency, useVatRate } from "@/hook/use-currency";
@@ -15,16 +17,10 @@ import WaitlistDialog from "@/components/shared/header/waitlist-dialog";
 import type { Country } from "@/types/global";
 
 function LastUpdated() {
-  const locale = useLocale();
   const t = useTranslations("MetalPrices.hero");
-  const [now, setNow] = useState<Date | null>(null);
-
-  useEffect(() => {
-    const tick = () => setNow(new Date());
-    tick();
-    const id = setInterval(tick, 60_000);
-    return () => clearInterval(id);
-  }, []);
+  const prices = useMetalPrices();
+  const updatedAt = usePricesUpdatedAt();
+  const open = prices?.market_open ?? false;
 
   return (
     <div className="flex shrink-0 items-center gap-3 rounded-xl border border-primary/20 bg-background/50 px-5 py-4">
@@ -34,17 +30,24 @@ function LastUpdated() {
           {t("lastUpdated")}
         </p>
         <p className="mt-0.5 text-sm font-bold text-card-foreground">
-          {now
-            ? now.toLocaleTimeString(locale === "ar" ? "ar-AE" : "en-AE", {
-                hour: "2-digit",
-                minute: "2-digit",
-              })
-            : "–"}
+          {updatedAt ?? "–"}
         </p>
-        <p className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-[#3DAF77]">
-          <span className="size-1.5 animate-pulse rounded-full bg-[#3DAF77]" />
-          {t("marketOpen")}
-        </p>
+        {prices && (
+          <p
+            className={cn(
+              "mt-0.5 inline-flex items-center gap-1 text-[10px]",
+              open ? "text-[#3DAF77]" : "text-[#F87171]",
+            )}
+          >
+            <span
+              className={cn(
+                "size-1.5 rounded-full",
+                open ? "animate-pulse bg-[#3DAF77]" : "bg-[#F87171]",
+              )}
+            />
+            {t(open ? "marketOpen" : "marketClosed")}
+          </p>
+        )}
       </div>
     </div>
   );

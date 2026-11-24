@@ -1,25 +1,40 @@
 "use client";
 
-import { useMemo } from "react";
-import { metalRates, type Metal, type MetalRate } from "@/constants/marketplace";
-import { useCurrency } from "./use-currency";
+import { useMemo, useSyncExternalStore } from "react";
+import { useLocale } from "next-intl";
+import type { Metal, MetalRate } from "@/constants/marketplace";
+import { toMetalRates } from "@/lib/metal-rates";
+import { useMetalPrices } from "@/providers/metal-prices";
 
-// Live metal prices per gram in the browse country's currency, so a country
-// switch updates them everywhere.
-// TODO: fetch the country's prices from the API; the mock ones are in dirhams
+// Metal prices per gram in the browse country's currency, from the API
+// (via the country layout), so a country switch updates them everywhere.
+// A metal's list can be empty (API down, metal not priced there)
 export function useMetalRates(): Record<Metal, MetalRate[]> {
-  const { currency, fromMock } = useCurrency();
+  const prices = useMetalPrices();
+  return useMemo(() => toMetalRates(prices), [prices]);
+}
 
-  return useMemo(() => {
-    const out = {} as Record<Metal, MetalRate[]>;
-    for (const metal of Object.keys(metalRates) as Metal[]) {
-      out[metal] = metalRates[metal].map((rate) => ({
-        ...rate,
-        price: Number(fromMock(rate.price).toFixed(2)),
-      }));
-    }
-    return out;
-    // `fromMock` only depends on `currency`
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currency]);
+const noSubscribe = () => () => {};
+
+// When the API last updated the prices ("24 Nov, 11:59 PM"), in the viewer's
+// time zone. null on the server and while hydrating (the server's time zone
+// isn't the viewer's) and when there are no prices
+export function usePricesUpdatedAt(): string | null {
+  const prices = useMetalPrices();
+  const locale = useLocale();
+  const isClient = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  );
+
+  if (!isClient || !prices?.updated_at) return null;
+  const date = new Date(prices.updated_at);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleString(locale === "ar" ? "ar-AE" : "en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }

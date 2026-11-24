@@ -23,11 +23,14 @@ export default function PriceTicker() {
     ...metalRates.gold
       .slice(0, 4)
       .map((r) => ({ ...r, name: t("gold", { karat: r.label }) })),
-    { ...metalRates.silver[0], name: t("silver") },
-    { ...metalRates.platinum[0], name: t("platinum") },
+    ...metalRates.silver.slice(0, 1).map((r) => ({ ...r, name: t("silver") })),
+    ...metalRates.platinum
+      .slice(0, 1)
+      .map((r) => ({ ...r, name: t("platinum") })),
   ];
 
-  if (pathname.includes("auth")) {
+  // No prices (API down): no empty bar
+  if (pathname.includes("auth") || items.length === 0) {
     return null;
   }
 

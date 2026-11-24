@@ -400,7 +400,8 @@
       "sell": "Selling Estimate",
       "compare": "Listing Check",
       "converter": "Converter",
-      "liveRate": "DGCX Live Rate"
+      "liveRate": "DGCX Live Rate",
+      "unavailable": "{metal} prices aren't available right now. Please try again later."
     },
     "form": {
       "purity": {
@@ -1447,7 +1448,8 @@
       },
       "vat": "VAT {rate}% applies.",
       "lastUpdated": "Last Updated",
-      "marketOpen": "Market open"
+      "marketOpen": "Market open",
+      "marketClosed": "Market closed"
     },
     "cards": {
       "pure": "{value}% pure",
@@ -1515,8 +1517,8 @@
       "description": "Everything you need to know about gold prices in {country}.",
       "items": {
         "q1": {
-          "q": "What is the gold price in UAE today?",
-          "a": "Today 24K gold is AED 539.25 per gram in UAE. 22K is AED 499.25/g, 21K is AED 478.75/g, and 18K is AED 410.25/g. Rates are indicative and refresh in five-minute windows."
+          "q": "What is the gold price in {country} today?",
+          "a": "Today 24K gold is {k24} per gram in {country}. 22K is {k22}/g, 21K is {k21}/g, and 18K is {k18}/g. Rates are indicative and refresh in five-minute windows."
         },
         "q2": {
           "q": "Why are there different prices for 22K, 21K, and 24K gold?",

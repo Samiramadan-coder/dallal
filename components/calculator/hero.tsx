@@ -1,24 +1,36 @@
 import { cn } from "@/lib/utils";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { headingFont, metalRates } from "@/constants/marketplace";
-import { getSelectedCountry } from "@/lib/api/selected-country";
-import { MOCK_CURRENCY, convert, currencyLabel } from "@/lib/currency";
+import { headingFont } from "@/constants/marketplace";
+import { getMetalPrices } from "@/lib/api/prices";
+import { getCountryCode, getSelectedCountry } from "@/lib/api/selected-country";
+import { currencyLabel } from "@/lib/currency";
+import { toMetalRates } from "@/lib/metal-rates";
+import UpdatedAt from "./updated-at";
 
 export default async function Hero() {
   const locale = await getLocale();
   const t = await getTranslations("Calculator.hero");
-  const country = await getSelectedCountry();
-  const code = country?.currency ?? MOCK_CURRENCY;
-  const currency = currencyLabel(code, locale);
-  // TODO: the country's rates from the API; the mock ones are in dirhams
-  const local = (price: number) => convert(price, MOCK_CURRENCY, code) ?? price;
+  const [country, prices] = await Promise.all([
+    getSelectedCountry(),
+    // Same cached request as the country layout's
+    getCountryCode().then(getMetalPrices),
+  ]);
+  const currency = currencyLabel(
+    prices?.currency ?? country?.currency ?? "AED",
+    locale,
+  );
   const font = headingFont(locale);
+  const rates = toMetalRates(prices);
 
   const chips = [
-    ...metalRates.gold.slice(0, 4),
-    { ...metalRates.silver[0], label: `${t("silver")} ${metalRates.silver[0].label}` },
-    { ...metalRates.platinum[1], label: `${t("platinum")} ${metalRates.platinum[1].label}` },
+    ...rates.gold.slice(0, 4),
+    ...rates.silver
+      .slice(0, 1)
+      .map((r) => ({ ...r, label: `${t("silver")} ${r.label}` })),
+    ...rates.platinum
+      .slice(0, 1)
+      .map((r) => ({ ...r, label: `${t("platinum")} ${r.label}` })),
   ];
 
   return (
@@ -104,7 +116,7 @@ export default async function Hero() {
                     </span>
                   </div>
                   <div className={cn(font, "mt-1 text-xl font-bold text-card-foreground")}>
-                    {local(chip.price).toFixed(2)}
+                    {chip.price.toFixed(2)}
                   </div>
                   <div className="mt-0.5 text-[9px] text-[rgba(245,240,232,0.35)]">
                     {t("perGram", { currency })}
@@ -118,7 +130,7 @@ export default async function Hero() {
         <div className="mt-8 flex items-center gap-2">
           <div className="size-1.5 animate-pulse rounded-full bg-[#6DD98A]" />
           <span className="text-[10px] text-[rgba(245,240,232,0.35)]">
-            {t("updated", { time: "–" })}
+            <UpdatedAt />
           </span>
         </div>
       </div>

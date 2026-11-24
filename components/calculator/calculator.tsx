@@ -20,7 +20,14 @@ import {
 import { useBrowseCountry, useCurrency, useVatRate } from "@/hook/use-currency";
 import { useMetalRates } from "@/hook/use-metal-rates";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useId, useState } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -744,6 +751,7 @@ function ConverterMode({ metal }: { metal: Metal }) {
   const t = useTranslations("Calculator");
   const { num } = useFormat();
   const rates = useMetalRates()[metal];
+  const id = useId();
   const metalName = t(`metals.${metal}`);
 
   // Weight units: store grams, render every unit from it.
@@ -753,17 +761,19 @@ function ConverterMode({ metal }: { metal: Metal }) {
   );
 
   // Purity converter
+  // Only rendered when the metal has prices; a metal with a single rate
+  // (e.g. platinum) converts to itself
   const [from, setFrom] = useState(rates[0].label);
-  const [to, setTo] = useState(rates[1].label);
+  const [to, setTo] = useState((rates[1] ?? rates[0]).label);
   const [piece, setPiece] = useState("");
   const fromRate = rates.find((r) => r.label === from) ?? rates[0];
-  const toRate = rates.find((r) => r.label === to) ?? rates[1];
+  const toRate = rates.find((r) => r.label === to) ?? rates[1] ?? rates[0];
   const p = parse(piece);
   const pure = p != null ? (p * fromRate.purity) / 100 : null;
   const equivalent = pure != null ? (pure * 100) / toRate.purity : null;
 
   const selectClass =
-    "h-12 w-full rounded-xl border-2 border-[rgba(27,107,74,0.15)] bg-white px-3 text-sm font-bold text-foreground focus:border-[#1B6B4A] focus:outline-none";
+    "w-full rounded-xl border-2 border-[rgba(27,107,74,0.15)] bg-white px-3 text-sm font-bold text-foreground focus-visible:border-[#1B6B4A] data-[size=default]:h-12";
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
@@ -836,36 +846,46 @@ function ConverterMode({ metal }: { metal: Metal }) {
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <label className="block">
-            <span className={cn(labelClass, "mb-2")}>
+          <div>
+            <span id={`${id}-from`} className={cn(labelClass, "mb-2")}>
               {t("converter.from")}
             </span>
-            <select
-              value={from}
-              onChange={(e) => setFrom(e.target.value)}
-              className={selectClass}
-            >
-              {rates.map((r) => (
-                <option key={r.label} value={r.label}>
-                  {r.label} · {r.purity}%
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block">
-            <span className={cn(labelClass, "mb-2")}>{t("converter.to")}</span>
-            <select
-              value={to}
-              onChange={(e) => setTo(e.target.value)}
-              className={selectClass}
-            >
-              {rates.map((r) => (
-                <option key={r.label} value={r.label}>
-                  {r.label} · {r.purity}%
-                </option>
-              ))}
-            </select>
-          </label>
+            <Select value={from} onValueChange={setFrom}>
+              <SelectTrigger
+                aria-labelledby={`${id}-from`}
+                className={selectClass}
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent position="popper">
+                {rates.map((r) => (
+                  <SelectItem key={r.label} value={r.label}>
+                    {r.label} · {r.purity}%
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <span id={`${id}-to`} className={cn(labelClass, "mb-2")}>
+              {t("converter.to")}
+            </span>
+            <Select value={to} onValueChange={setTo}>
+              <SelectTrigger
+                aria-labelledby={`${id}-to`}
+                className={selectClass}
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent position="popper">
+                {rates.map((r) => (
+                  <SelectItem key={r.label} value={r.label}>
+                    {r.label} · {r.purity}%
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
           <label className="col-span-2 block">
             <span className={cn(labelClass, "mb-2")}>
               {t("converter.pieceWeight")}
@@ -921,14 +941,15 @@ export default function Calculator() {
   const [metal, setMetal] = useState<Metal>("gold");
   const [mode, setMode] = useState<Mode>("value");
   const metalRates = useMetalRates();
-  const [purity, setPurity] = useState(metalRates.gold[0].label);
+  const [purity, setPurity] = useState(metalRates.gold[0]?.label ?? "");
   const [unit, setUnit] = useState<Unit>("g");
   const [weight, setWeight] = useState("");
 
-  const rate =
+  // undefined when the API has no prices for this metal
+  const rate: MetalRate | undefined =
     metalRates[metal].find((r) => r.label === purity) ?? metalRates[metal][0];
 
-  const shared: Shared = {
+  const shared: Shared | null = rate && {
     metal,
     rate,
     purity: rate.label,
@@ -955,7 +976,7 @@ export default function Calculator() {
               aria-selected={metal === m}
               onClick={() => {
                 setMetal(m);
-                setPurity(metalRates[m][0].label);
+                setPurity(metalRates[m][0]?.label ?? "");
               }}
               className={cn(
                 "rounded-lg px-4 py-2 text-sm font-bold transition-colors",
@@ -1053,10 +1074,20 @@ export default function Calculator() {
           </span>
         </div>
         <div className="bg-[#FDFAF5] px-4 py-6 md:px-8 md:py-10">
-          {mode === "value" && <ValueMode {...shared} />}
-          {mode === "sell" && <SellMode {...shared} />}
-          {mode === "compare" && <CompareMode {...shared} />}
-          {mode === "converter" && <ConverterMode key={metal} metal={metal} />}
+          {!shared ? (
+            <p className="py-10 text-center text-sm text-muted-foreground">
+              {t("panel.unavailable", { metal: t(`metals.${metal}`) })}
+            </p>
+          ) : (
+            <>
+              {mode === "value" && <ValueMode {...shared} />}
+              {mode === "sell" && <SellMode {...shared} />}
+              {mode === "compare" && <CompareMode {...shared} />}
+              {mode === "converter" && (
+                <ConverterMode key={metal} metal={metal} />
+              )}
+            </>
+          )}
         </div>
       </div>
     </div>

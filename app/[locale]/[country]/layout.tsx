@@ -8,6 +8,8 @@ import { DEFAULT_COUNTRY } from "@/lib/country";
 import { localizePath, PATHNAME_HEADER, splitPath } from "@/lib/auth-routes";
 import CountrySuggestion from "@/components/shared/country-suggestion";
 import { CountriesProvider } from "@/providers/countries";
+import { getMetalPrices } from "@/lib/api/prices";
+import { MetalPricesProvider } from "@/providers/metal-prices";
 
 type Props = {
   children: React.ReactNode;
@@ -56,7 +58,10 @@ export async function generateMetadata({
 
 export default async function CountryLayout({ children, params }: Props) {
   const { country } = await params;
-  const countries = await getCountries();
+  const [countries, metalPrices] = await Promise.all([
+    getCountries(),
+    getMetalPrices(country),
+  ]);
 
   // Only live countries have pages. If the countries API is down
   // (empty list), keep the site up instead of answering 404 everywhere
@@ -67,8 +72,10 @@ export default async function CountryLayout({ children, params }: Props) {
 
   return (
     <CountriesProvider countries={countries}>
-      {children}
-      <CountrySuggestion code={country} countries={countries} />
+      <MetalPricesProvider prices={metalPrices}>
+        {children}
+        <CountrySuggestion code={country} countries={countries} />
+      </MetalPricesProvider>
     </CountriesProvider>
   );
 }

@@ -152,9 +152,10 @@ function PriceChart() {
   const metalRates = useMetalRates();
   const [range, setRange] = useState<ChartRange>("1m");
   const top = metalRates[metal][0];
+  const topPrice = top?.price ?? 0;
 
   const { path, area, min, max, change } = useMemo(() => {
-    const data = priceHistory(metal, range, top.price);
+    const data = priceHistory(metal, range, topPrice);
     const lo = Math.min(...data);
     const hi = Math.max(...data);
     const w = 600;
@@ -172,7 +173,10 @@ function PriceChart() {
       max: hi,
       change: ((data[data.length - 1] - data[0]) / data[0]) * 100,
     };
-  }, [metal, range, top.price]);
+  }, [metal, range, topPrice]);
+
+  // No prices for this metal (API down): nothing to chart
+  if (!top) return null;
 
   return (
     <div className="rounded-2xl border border-[rgba(27,107,74,0.1)] bg-white p-5 shadow-sm md:p-6">
