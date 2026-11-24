@@ -1,19 +1,19 @@
 "use client";
 
 import {
-  chartRanges,
   headingFont,
   metals,
-  priceHistory,
+  PRICE_RANGES,
   TOLA_GRAMS,
   TROY_OUNCE_GRAMS,
   weightUnits,
-  type ChartRange,
+  type PriceRange,
 } from "@/constants/marketplace";
 import { cn } from "@/lib/utils";
 import { useMetal } from "./use-metal";
 import { useCurrency } from "@/hook/use-currency";
 import { useMetalRates } from "@/hook/use-metal-rates";
+import { usePriceHistory } from "@/hook/use-price-history";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { TrendingDown, TrendingUp } from "lucide-react";
@@ -35,7 +35,11 @@ function Change({ value, className }: { value: number; className?: string }) {
         className,
       )}
     >
-      {up ? <TrendingUp className="size-3.5" /> : <TrendingDown className="size-3.5" />}
+      {up ? (
+        <TrendingUp className="size-3.5" />
+      ) : (
+        <TrendingDown className="size-3.5" />
+      )}
       {up ? "+" : ""}
       {value.toFixed(2)}%
     </span>
@@ -119,9 +123,13 @@ function RateCards() {
             >
               {money(rate.price)}
             </span>
-            <span className="ms-1 text-xs text-muted-foreground">{t("perGram")}</span>
+            <span className="ms-1 text-xs text-muted-foreground">
+              {t("perGram")}
+            </span>
           </p>
-          <p className="mt-1 text-[11px] text-muted-foreground">{t("vsYesterday")}</p>
+          <p className="mt-1 text-[11px] text-muted-foreground">
+            {t("vsYesterday")}
+          </p>
 
           <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[rgba(27,107,74,0.08)] pt-4 text-xs">
             <div>
@@ -150,12 +158,14 @@ function PriceChart() {
   const [metal] = useMetal();
   const money = useMoney();
   const metalRates = useMetalRates();
-  const [range, setRange] = useState<ChartRange>("1m");
+  const [range, setRange] = useState<PriceRange>("1m");
   const top = metalRates[metal][0];
-  const topPrice = top?.price ?? 0;
+  const { history, loading, error } = usePriceHistory(metal, top?.karat, range);
 
-  const { path, area, min, max, change } = useMemo(() => {
-    const data = priceHistory(metal, range, topPrice);
+  // A line needs two points; new countries/metals may have fewer
+  const chart = useMemo(() => {
+    const data = history?.points.map((p) => p.price) ?? [];
+    if (data.length < 2) return null;
     const lo = Math.min(...data);
     const hi = Math.max(...data);
     const w = 600;
@@ -165,15 +175,11 @@ function PriceChart() {
       (i / (data.length - 1)) * w,
       pad + (1 - (v - lo) / (hi - lo || 1)) * (h - pad * 2),
     ]);
-    const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
-    return {
-      path: d,
-      area: `${d} L${w},${h} L0,${h} Z`,
-      min: lo,
-      max: hi,
-      change: ((data[data.length - 1] - data[0]) / data[0]) * 100,
-    };
-  }, [metal, range, topPrice]);
+    const d = pts
+      .map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`)
+      .join(" ");
+    return { path: d, area: `${d} L${w},${h} L0,${h} Z` };
+  }, [history]);
 
   // No prices for this metal (API down): nothing to chart
   if (!top) return null;
@@ -191,7 +197,11 @@ function PriceChart() {
             {t("chart.title")}
           </h2>
           <p className="mt-1 text-xs text-muted-foreground">
-            {t("chart.subtitle", { metal: t(`metals.${metal}`), karat: top.label, currency })}
+            {t("chart.subtitle", {
+              metal: t(`metals.${metal}`),
+              karat: top.label,
+              currency,
+            })}
           </p>
         </div>
         <div
@@ -199,7 +209,7 @@ function PriceChart() {
           aria-label={t("chart.rangeLabel")}
           className="inline-flex self-start rounded-lg border border-[rgba(27,107,74,0.15)] p-0.5"
         >
-          {chartRanges.map((r) => (
+          {PRICE_RANGES.map((r) => (
             <button
               key={r}
               type="button"
@@ -218,40 +228,63 @@ function PriceChart() {
         </div>
       </div>
 
-      <svg
-        viewBox="0 0 600 200"
-        preserveAspectRatio="none"
-        className="h-56 w-full"
-        role="img"
-        aria-label={t("chart.title")}
+      <div
+        aria-busy={loading}
+        className={cn(
+          "relative h-56 transition-opacity",
+          loading && "opacity-50",
+        )}
       >
-        <defs>
-          <linearGradient id="mp-area" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" style={{ stopColor: "var(--primary)", stopOpacity: 0.28 }} />
-            <stop offset="100%" style={{ stopColor: "var(--primary)", stopOpacity: 0 }} />
-          </linearGradient>
-        </defs>
-        {[0.25, 0.5, 0.75].map((y) => (
-          <line
-            key={y}
-            x1="0"
-            x2="600"
-            y1={200 * y}
-            y2={200 * y}
-            stroke="rgba(27,107,74,0.08)"
-            strokeDasharray="4 4"
-          />
-        ))}
-        <path d={area} fill="url(#mp-area)" />
-        <path
-          d={path}
-          fill="none"
-          stroke="#1B6B4A"
-          strokeWidth="2"
-          vectorEffect="non-scaling-stroke"
-          strokeLinejoin="round"
-        />
-      </svg>
+        <svg
+          viewBox="0 0 600 200"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+          role="img"
+          aria-label={t("chart.title")}
+        >
+          <defs>
+            <linearGradient id="mp-area" x1="0" x2="0" y1="0" y2="1">
+              <stop
+                offset="0%"
+                style={{ stopColor: "var(--primary)", stopOpacity: 0.28 }}
+              />
+              <stop
+                offset="100%"
+                style={{ stopColor: "var(--primary)", stopOpacity: 0 }}
+              />
+            </linearGradient>
+          </defs>
+          {[0.25, 0.5, 0.75].map((y) => (
+            <line
+              key={y}
+              x1="0"
+              x2="600"
+              y1={200 * y}
+              y2={200 * y}
+              stroke="rgba(27,107,74,0.08)"
+              strokeDasharray="4 4"
+            />
+          ))}
+          {chart && (
+            <>
+              <path d={chart.area} fill="url(#mp-area)" />
+              <path
+                d={chart.path}
+                fill="none"
+                stroke="#1B6B4A"
+                strokeWidth="2"
+                vectorEffect="non-scaling-stroke"
+                strokeLinejoin="round"
+              />
+            </>
+          )}
+        </svg>
+        {!chart && !loading && (
+          <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-xs text-muted-foreground">
+            {t(error ? "chart.error" : "chart.empty")}
+          </p>
+        )}
+      </div>
 
       <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-[rgba(27,107,74,0.08)] pt-4 text-xs">
         <div>
@@ -259,16 +292,20 @@ function PriceChart() {
             {t("chart.change", { range: t(`chart.ranges.${range}`) })}
           </dt>
           <dd className="mt-0.5">
-            <Change value={change} />
+            {history ? <Change value={history.change_pct} /> : "–"}
           </dd>
         </div>
         <div>
           <dt className="text-muted-foreground">{t("chart.low")}</dt>
-          <dd className="mt-0.5 font-bold text-foreground">{money(min)}</dd>
+          <dd className="mt-0.5 font-bold text-foreground">
+            {history ? money(history.low.amount) : "–"}
+          </dd>
         </div>
         <div>
           <dt className="text-muted-foreground">{t("chart.high")}</dt>
-          <dd className="mt-0.5 font-bold text-foreground">{money(max)}</dd>
+          <dd className="mt-0.5 font-bold text-foreground">
+            {history ? money(history.high.amount) : "–"}
+          </dd>
         </div>
       </dl>
     </div>
@@ -306,7 +343,11 @@ function ConversionTable() {
                 {t("conversion.weight")}
               </th>
               {rates.map((r) => (
-                <th key={r.label} scope="col" className="py-2.5 text-end font-bold">
+                <th
+                  key={r.label}
+                  scope="col"
+                  className="py-2.5 text-end font-bold"
+                >
                   {r.label}
                 </th>
               ))}
@@ -318,7 +359,10 @@ function ConversionTable() {
                 key={unit.key}
                 className="border-b border-[rgba(27,107,74,0.06)] last:border-0"
               >
-                <th scope="row" className="py-3 text-start font-semibold text-foreground">
+                <th
+                  scope="row"
+                  className="py-3 text-start font-semibold text-foreground"
+                >
                   {t(`conversion.units.${unit.key}`)}
                 </th>
                 {rates.map((r) => (
@@ -331,7 +375,9 @@ function ConversionTable() {
           </tbody>
         </table>
       </div>
-      <p className="mt-4 text-[11px] text-muted-foreground">{t("conversion.note", { currency })}</p>
+      <p className="mt-4 text-[11px] text-muted-foreground">
+        {t("conversion.note", { currency })}
+      </p>
     </div>
   );
 }

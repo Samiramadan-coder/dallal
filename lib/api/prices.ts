@@ -1,7 +1,8 @@
 import { cache } from "react";
 import { unstable_rethrow } from "next/navigation";
 import { api } from "./client";
-import type { MetalPrices } from "@/types/prices";
+import type { Metal, PriceRange } from "@/constants/marketplace";
+import type { MetalPrices, PriceHistory } from "@/types/prices";
 
 // Metal prices of a country (e.g. "AE"). Public (no token) and cached across
 // all requests for 5 minutes, per country and language (labels are
@@ -22,3 +23,20 @@ export const getMetalPrices = cache(
     }
   },
 );
+
+// Price history of one metal/karat over a range (see PRICE_RANGES). Cached
+// like the prices. Throws on failure: its Route Handler turns that into JSON
+export async function getPriceHistory(params: {
+  country: string;
+  metal: Metal;
+  karat: string;
+  range: PriceRange;
+}): Promise<PriceHistory> {
+  const res = await api.get<{ data: PriceHistory }>("/v1/prices/history", {
+    auth: false,
+    skipAuthRedirect: true,
+    query: { ...params, country: params.country.toUpperCase() },
+    next: { revalidate: 300, tags: ["metal-prices"] },
+  });
+  return res.data;
+}

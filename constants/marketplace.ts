@@ -4,7 +4,10 @@
 export type Metal = "gold" | "silver" | "platinum";
 
 export type MetalRate = {
+  /** As shown: "24K" for gold, "999" for others */
   label: string;
+  /** As the API names it: "24", "999" */
+  karat: string;
   /** Purity in percent, e.g. 99.9. */
   purity: number;
   /** Price per gram in the country's currency (from the prices API). */
@@ -27,27 +30,9 @@ export const weightUnits = [
   { key: "kg", grams: 1000 },
 ] as const;
 
-export const chartRanges = ["7d", "1m", "3m", "1y"] as const;
-export type ChartRange = (typeof chartRanges)[number];
-
-const rangeDays: Record<ChartRange, number> = { "7d": 7, "1m": 30, "3m": 90, "1y": 365 };
-
-/** Deterministic mock price history ending at `current`. */
-export function priceHistory(metal: Metal, range: ChartRange, current: number) {
-  const days = rangeDays[range];
-  const points = Math.min(days, 60);
-  const seed = metal.length * 17 + days;
-  const drift = metal === "platinum" ? -0.06 : 0.08; // overall trend over the range
-  const out: number[] = [];
-  for (let i = 0; i < points; i++) {
-    const t = i / (points - 1);
-    const wave =
-      Math.sin((i + seed) * 0.9) * 0.012 + Math.sin((i + seed) * 0.23) * 0.02;
-    out.push(current * (1 - drift * (1 - t) * (days / 365 + 0.15) + wave * (1 - t)));
-  }
-  out[out.length - 1] = current;
-  return out;
-}
+// Ranges the prices history API accepts, as the chart offers them
+export const PRICE_RANGES = ["1w", "1m", "1y", "5y"] as const;
+export type PriceRange = (typeof PRICE_RANGES)[number];
 
 // Category of the mock listings (real categories come from GET /v1/catalog)
 export type CategorySlug =

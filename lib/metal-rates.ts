@@ -13,6 +13,7 @@ function toRate(metal: Metal, p: MetalPrice): MetalRate {
   const valid = Number.isFinite(karat) && karat > 0;
   return {
     label: metal === "gold" && valid && karat <= 24 ? `${p.karat}K` : p.karat,
+    karat: p.karat,
     purity: valid ? purity(karat) : 0,
     price: p.price_per_gram.amount,
     change: p.change_pct,

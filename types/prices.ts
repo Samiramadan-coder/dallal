@@ -25,3 +25,20 @@ export type MetalPrices = {
   // A metal can be missing for a country
   prices: Partial<Record<Metal, MetalPrice[]>>;
 };
+
+export type PriceAmount = MetalPrice["price_per_gram"];
+
+export type PriceHistory = {
+  country: string;
+  currency: string;
+  metal: Metal;
+  karat: string;
+  label: string;
+  range: string;
+  /** Change over the range, in percent */
+  change_pct: number;
+  high: PriceAmount;
+  low: PriceAmount;
+  /** Oldest first; can be one point or none for a new metal/country */
+  points: { at: string; price: number }[];
+};
