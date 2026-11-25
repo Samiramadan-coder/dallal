@@ -35,8 +35,8 @@ export type PriceHistory = {
   karat: string;
   label: string;
   range: string;
-  /** Change over the range, in percent */
-  change_pct: number;
+  /** Change over the range, in percent; null without enough history */
+  change_pct: number | null;
   high: PriceAmount;
   low: PriceAmount;
   /** Oldest first; can be one point or none for a new metal/country */

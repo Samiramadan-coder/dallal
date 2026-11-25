@@ -87,7 +87,7 @@ export default async function Hero() {
 
           <div className="flex flex-wrap gap-2 lg:max-w-xl lg:justify-end">
             {chips.map((chip) => {
-              const up = chip.change >= 0;
+              const up = (chip.change ?? 0) >= 0;
               return (
                 <div
                   key={chip.label}
@@ -97,23 +97,30 @@ export default async function Hero() {
                     <span className="text-[11px] font-black tracking-widest text-[#E8D5A0]">
                       {chip.label}
                     </span>
-                    <span
-                      dir="ltr"
-                      className={cn(
-                        "flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold",
-                        up
-                          ? "bg-[rgba(109,217,138,0.15)] text-[#6DD98A]"
-                          : "bg-[rgba(248,113,113,0.15)] text-[#F87171]",
-                      )}
-                    >
-                      {up ? (
-                        <TrendingUp className="size-2.5" />
-                      ) : (
-                        <TrendingDown className="size-2.5" />
-                      )}
-                      {up ? "+" : ""}
-                      {chip.change.toFixed(2)}%
-                    </span>
+                    {/* No previous close yet (e.g. launch day): no percentage */}
+                    {chip.change === null ? (
+                      <span className="text-[9px] font-bold text-[rgba(245,240,232,0.35)]">
+                        —
+                      </span>
+                    ) : (
+                      <span
+                        dir="ltr"
+                        className={cn(
+                          "flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold",
+                          up
+                            ? "bg-[rgba(109,217,138,0.15)] text-[#6DD98A]"
+                            : "bg-[rgba(248,113,113,0.15)] text-[#F87171]",
+                        )}
+                      >
+                        {up ? (
+                          <TrendingUp className="size-2.5" />
+                        ) : (
+                          <TrendingDown className="size-2.5" />
+                        )}
+                        {up ? "+" : ""}
+                        {chip.change.toFixed(2)}%
+                      </span>
+                    )}
                   </div>
                   <div className={cn(font, "mt-1 text-xl font-bold text-card-foreground")}>
                     {chip.price.toFixed(2)}

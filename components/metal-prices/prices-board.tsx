@@ -24,7 +24,21 @@ function useMoney() {
   return (value: number) => format(Number(value.toFixed(2)));
 }
 
-function Change({ value, className }: { value: number; className?: string }) {
+function Change({
+  value,
+  className,
+}: {
+  value: number | null;
+  className?: string;
+}) {
+  // No previous close / not enough history yet: no percentage
+  if (value === null) {
+    return (
+      <span className={cn("font-semibold text-muted-foreground", className)}>
+        —
+      </span>
+    );
+  }
   const up = value >= 0;
   return (
     <span

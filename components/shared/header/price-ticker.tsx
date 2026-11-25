@@ -56,7 +56,7 @@ export default function PriceTicker() {
             dir={locale === "ar" ? "rtl" : "ltr"}
           >
             {items.map((item) => {
-              const up = item.change >= 0;
+              const up = (item.change ?? 0) >= 0;
               return (
                 <span
                   key={item.name}
@@ -68,21 +68,26 @@ export default function PriceTicker() {
                   <span className="text-sm font-bold text-white">
                     {format(item.price)}
                   </span>
-                  <span
-                    dir="ltr"
-                    className={cn(
-                      "inline-flex items-center gap-0.5 text-xs",
-                      up ? "text-[#3DAF77]" : "text-[#F87171]",
-                    )}
-                  >
-                    {up ? (
-                      <TrendingUp className="size-3" />
-                    ) : (
-                      <TrendingDown className="size-3" />
-                    )}
-                    {up ? "+" : ""}
-                    {item.change.toFixed(2)}%
-                  </span>
+                  {/* No previous close yet (e.g. launch day): no percentage */}
+                  {item.change === null ? (
+                    <span className="text-xs text-[#B9B5A6]">—</span>
+                  ) : (
+                    <span
+                      dir="ltr"
+                      className={cn(
+                        "inline-flex items-center gap-0.5 text-xs",
+                        up ? "text-[#3DAF77]" : "text-[#F87171]",
+                      )}
+                    >
+                      {up ? (
+                        <TrendingUp className="size-3" />
+                      ) : (
+                        <TrendingDown className="size-3" />
+                      )}
+                      {up ? "+" : ""}
+                      {item.change.toFixed(2)}%
+                    </span>
+                  )}
                 </span>
               );
             })}

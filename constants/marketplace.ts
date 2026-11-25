@@ -12,8 +12,8 @@ export type MetalRate = {
   purity: number;
   /** Price per gram in the country's currency (from the prices API). */
   price: number;
-  /** Change vs yesterday, in percent. */
-  change: number;
+  /** Change vs yesterday, in percent; null with no previous close (show "—") */
+  change: number | null;
 };
 
 export const metals: Metal[] = ["gold", "silver", "platinum"];

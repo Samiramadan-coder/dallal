@@ -71,7 +71,7 @@ export default function MetalPrices() {
 
         <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
           {metalRates[metal].map((rate) => {
-            const up = rate.change >= 0;
+            const up = (rate.change ?? 0) >= 0;
             return (
               <li
                 key={rate.label}
@@ -81,21 +81,26 @@ export default function MetalPrices() {
                   <span className="font-semibold text-card-foreground">
                     {rate.label}
                   </span>
-                  <span
-                    dir="ltr"
-                    className={cn(
-                      "inline-flex items-center gap-1",
-                      up ? "text-[#4ADE80]" : "text-[#F87171]",
-                    )}
-                  >
-                    {up ? (
-                      <TrendingUp className="size-3" />
-                    ) : (
-                      <TrendingDown className="size-3" />
-                    )}
-                    {up ? "+" : ""}
-                    {rate.change.toFixed(2)}%
-                  </span>
+                  {/* No previous close yet (e.g. launch day): no percentage */}
+                  {rate.change === null ? (
+                    <span>—</span>
+                  ) : (
+                    <span
+                      dir="ltr"
+                      className={cn(
+                        "inline-flex items-center gap-1",
+                        up ? "text-[#4ADE80]" : "text-[#F87171]",
+                      )}
+                    >
+                      {up ? (
+                        <TrendingUp className="size-3" />
+                      ) : (
+                        <TrendingDown className="size-3" />
+                      )}
+                      {up ? "+" : ""}
+                      {rate.change.toFixed(2)}%
+                    </span>
+                  )}
                 </div>
                 <div
                   className={`mt-1 ${font} text-xl font-bold text-card-foreground`}
