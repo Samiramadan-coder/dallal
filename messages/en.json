@@ -68,10 +68,6 @@
         "verified": "Verified stores only",
         "prices": "Live market prices",
         "reviews": "Reviews after confirmed deals"
-      },
-      "testimonial": {
-        "text": "Finally a marketplace that understands the gold trade. The price transparency is unmatched.",
-        "author": "Fatima Al Rashidi, Dubai"
       }
     },
     "Forms": {
@@ -82,6 +78,7 @@
       "accessListening": "Access your listings, messages, and offers.",
       "or": "or",
       "continueWithGoogle": "Continue with Google",
+      "googleUnavailable": "Google sign-in isn't available yet.",
       "noAccount": "Don't have an account?",
       "createAccount": "Create account",
       "protectedBy": "Protected by 256-bit SSL encryption.",
@@ -1254,7 +1251,8 @@
       "nameRequired": "Enter your full name",
       "nameTooLong": "The name is too long",
       "changePhone": "Change",
-      "addPhone": "Add"
+      "addPhone": "Add",
+      "phoneVerified": "Phone verified"
     },
     "accountStatus": {
       "identity": "Identity",
@@ -1821,7 +1819,7 @@
     "overview": {
       "title": "My account",
       "description": "Everything you follow, save and track",
-      "welcome": "Welcome back, <b>{name}</b>. You follow {count, plural, one {# store} other {# stores}}.",
+      "welcome": "Welcome back, <b>{name}</b>.",
       "stats": {
         "saved": "Saved listings",
         "priceDrops": "Price drops",
@@ -1831,22 +1829,12 @@
       "priceDrops": {
         "title": "Latest price drops",
         "all": "All saved",
-        "down": "Down"
+        "empty": "No price drops on your saved listings yet."
       },
       "activity": {
         "title": "Recent activity",
         "all": "All notifications",
-        "types": {
-          "message": "New message from {name}",
-          "priceDrop": "Price drop on saved listing",
-          "offer": "New offer on your saved listing",
-          "verification": "Verification approved"
-        },
-        "ago": {
-          "minutes": "{count} min ago",
-          "hours": "{count, plural, one {# hour} other {# hours}} ago",
-          "days": "{count, plural, one {# day} other {# days}} ago"
-        }
+        "empty": "No activity yet."
       },
       "cta": {
         "text": "Track offers you have sent and requests to sell your gold.",
@@ -1893,8 +1881,26 @@
       },
       "settings": {
         "title": "Settings",
-        "description": "Password, language and notification preferences"
+        "description": "Language, browse country, password and your data"
       }
+    }
+  },
+  "Settings": {
+    "language": {
+      "title": "Language",
+      "description": "The language of the site and of the messages and notifications you receive.",
+      "saved": "Language saved."
+    },
+    "browseCountry": {
+      "title": "Browse country",
+      "description": "Listings and prices are shown for this country and in its currency.",
+      "comingSoon": "Coming soon"
+    },
+    "dataExport": {
+      "title": "Download my data",
+      "description": "We'll email a copy of your account data to {email}.",
+      "button": "Request a copy of my data",
+      "requested": "Copy requested. It will arrive in your email."
     }
   }
 }

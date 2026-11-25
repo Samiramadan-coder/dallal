@@ -17,12 +17,24 @@ import { getCountryCode } from "@/lib/api/selected-country";
 import { getCountries } from "@/lib/api/global";
 import { COUNTRY_COOKIE } from "@/lib/country";
 import type { ForgotPasswordFormData } from "@/types/forgot-password";
-import type { OTPVerifyFormData } from "@/types/otp-verify";
+import { parseOTPChannel } from "@/types/otp-verify";
+import type { OTPChannel, OTPVerifyFormData } from "@/types/otp-verify";
 import type { ResetPasswordFormData } from "@/types/reset-password";
 import type { SignInFormData } from "@/types/sign-in";
 import type { SignUpFormData } from "@/types/sign-up";
 
 type MessageResponse = { message: string };
+// Endpoints that send an OTP also say which channel they used
+type OTPSentResponse = {
+  message: string;
+  channel?: unknown;
+  data?: { channel?: unknown };
+};
+type OTPSent = { message: string; channel?: OTPChannel };
+
+function sentVia(res: OTPSentResponse): OTPChannel | undefined {
+  return parseOTPChannel(res.data?.channel ?? res.channel);
+}
 type TokenResponse = { message: string; data: { token: string } };
 
 // Guest endpoints: no token is sent, and a 401 (e.g. wrong credentials)
@@ -42,8 +54,7 @@ async function afterSignInUrl(
   );
 }
 
-type RegisterResponse = {
-  message: string;
+type RegisterResponse = OTPSentResponse & {
   data?: { phone?: unknown; user?: { phone?: unknown } };
 };
 
@@ -71,7 +82,7 @@ async function phoneCountry(phone: string): Promise<string | null> {
 // Sign Up. Returns the phone the OTP was sent to, for the verify page
 export async function signUp(
   values: SignUpFormData,
-): Promise<ActionResult<{ message: string; phone: string }>> {
+): Promise<ActionResult<OTPSent & { phone: string }>> {
   return runAction(async () => {
     const countryId = Number(values.country_id);
     const res = await api.post<RegisterResponse>(
@@ -84,6 +95,7 @@ export async function signUp(
     const stored = res.data?.phone ?? res.data?.user?.phone;
     return {
       message: res.message,
+      channel: sentVia(res),
       phone:
         typeof stored === "string"
           ? stored
@@ -92,18 +104,29 @@ export async function signUp(
   });
 }
 
-// Resend the phone verification OTP
+// Sends a new sign-up OTP. The API needs `purpose`. It ignores `channel`
+// for now (even "fax" passes) and doesn't report the channel it used, so
+// the requested one is never echoed back as if it were used
+async function sendSignUpOTP(
+  phone: string,
+  channel?: OTPChannel,
+): Promise<OTPSent> {
+  const res = await api.post<OTPSentResponse>(
+    "/v1/auth/otp/send",
+    { phone, purpose: "signup", ...(channel && { channel }) },
+    GUEST,
+  );
+  return { message: res.message, channel: sentVia(res) };
+}
+
+// Resend the phone verification OTP, optionally on another channel
 export async function resendOTP(
   phone: string,
-): Promise<ActionResult<{ message: string }>> {
-  return runAction(async () => {
-    const res = await api.post<MessageResponse>(
-      "/v1/auth/phone/resend",
-      { phone },
-      GUEST,
-    );
-    return { message: res.message };
-  });
+  channel?: OTPChannel,
+): Promise<ActionResult<OTPSent>> {
+  return runAction(() =>
+    sendSignUpOTP(phone, parseOTPChannel(channel)),
+  );
 }
 
 // Verify the sign-up phone OTP; signs the user in on success
@@ -153,7 +176,7 @@ export type SignInResult =
   | { status: "signed-in"; message: string; redirectTo: string }
   // The phone isn't verified yet (the API answers 403 with the phone)
   // `message` says a code was sent, like after sign-up
-  | { status: "unverified"; phone: string; message: string };
+  | ({ status: "unverified"; phone: string } & OTPSent);
 
 function unverifiedPhone(error: ForbiddenError): string | undefined {
   const body = error.body as { data?: { phone?: unknown } } | undefined;
@@ -170,17 +193,12 @@ function unverifiedPhone(error: ForbiddenError): string | undefined {
 async function sendVerificationCode(
   phone: string,
   fallbackMessage: string,
-): Promise<string> {
+): Promise<OTPSent> {
   try {
-    const res = await api.post<MessageResponse>(
-      "/v1/auth/phone/resend",
-      { phone },
-      GUEST,
-    );
-    return res.message;
+    return await sendSignUpOTP(phone);
   } catch (error) {
     console.error("[auth] sending the verification code failed", error);
-    return fallbackMessage;
+    return { message: fallbackMessage };
   }
 }
 
@@ -209,15 +227,37 @@ export async function signIn(
         return {
           status: "unverified",
           phone,
-          message: await sendVerificationCode(
+          ...(await sendVerificationCode(
             phone,
             (error as ForbiddenError).message,
-          ),
+          )),
         };
       }
       // runAction turns everything else into an ActionFailure
       throw error;
     }
+  });
+}
+
+// Sign in (or up) with Google. `idToken` is the credential Google Identity
+// Services returns. While the backend has Google turned off it answers 422
+// "Google sign-in isn't available yet", which the button shows as is
+// TODO: confirm the success response (assumed to match /login: data.token)
+export async function signInWithGoogle(
+  idToken: string,
+  callbackUrl?: string | null,
+): Promise<ActionResult<{ message: string; redirectTo: string }>> {
+  return runAction(async () => {
+    const res = await api.post<TokenResponse>(
+      "/v1/auth/social/google",
+      { id_token: String(idToken), device_name: "web" },
+      GUEST,
+    );
+    await setAuthToken(res.data.token);
+    return {
+      message: res.message,
+      redirectTo: await afterSignInUrl(callbackUrl),
+    };
   });
 }
 

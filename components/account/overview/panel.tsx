@@ -1,5 +1,23 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+
+// Shown in a panel while the user has nothing there yet
+export function PanelEmpty({
+  icon: Icon,
+  text,
+}: {
+  icon: LucideIcon;
+  text: string;
+}) {
+  return (
+    <div className="flex flex-col items-center gap-3 py-8 text-center">
+      <span className="flex size-10 items-center justify-center rounded-full bg-[#f4efe6] text-muted-foreground">
+        <Icon className="size-4.5" />
+      </span>
+      <p className="text-sm text-muted-foreground">{text}</p>
+    </div>
+  );
+}
 
 // White card with a title and a "see all" link, used by the overview
 export default function OverviewPanel({

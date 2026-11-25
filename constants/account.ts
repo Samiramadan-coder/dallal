@@ -1,5 +1,5 @@
-// Account area: sidebar sections and sample data for the overview.
-// Replace the mock data with API data once the endpoints are available.
+// Account area: sidebar sections. The overview never shows sample data:
+// a feature without an API shows 0 or an empty state
 
 export type AccountSection = {
   // Key under "Account.nav"
@@ -23,71 +23,3 @@ export const ACCOUNT_SECTIONS: readonly AccountSection[] = [
   { key: "settings", href: "/account/settings" },
 ];
 
-export const accountStats = {
-  saved: 8,
-  priceDrops: 3,
-  activeAlerts: 3,
-  unread: 3,
-  followedStores: 3,
-};
-
-export type PriceDrop = {
-  id: number;
-  title: string;
-  image: string;
-  // Prices in AED (mock), converted to the browse currency
-  price: number;
-  drop: number;
-};
-
-export const latestPriceDrops: PriceDrop[] = [
-  {
-    id: 1,
-    title: "22K Gold Pearl Drop Necklace — Bridal Set",
-    image: "/listing-necklace.webp",
-    price: 19580,
-    drop: 390,
-  },
-  {
-    id: 2,
-    title: "Rolex Datejust 41 — Yellow Gold Champagne Dial",
-    image: "/listing-watch.webp",
-    price: 95000,
-    drop: 2470,
-  },
-  {
-    id: 3,
-    title: "18K White Gold Diamond Tennis Bracelet",
-    image: "/listing-bracelet.webp",
-    price: 14800,
-    drop: 400,
-  },
-];
-
-export type ActivityItem = {
-  id: number;
-  // Key under "Account.overview.activity.types"
-  type: "message" | "priceDrop" | "offer" | "verification";
-  name?: string;
-  // How long ago, already split into a unit for translation
-  ago: { unit: "minutes" | "hours" | "days"; count: number };
-  unread: boolean;
-};
-
-export const recentActivity: ActivityItem[] = [
-  {
-    id: 1,
-    type: "message",
-    name: "Hassan Mohammed",
-    ago: { unit: "minutes", count: 10 },
-    unread: true,
-  },
-  { id: 2, type: "priceDrop", ago: { unit: "hours", count: 1 }, unread: true },
-  { id: 3, type: "offer", ago: { unit: "hours", count: 3 }, unread: true },
-  {
-    id: 4,
-    type: "verification",
-    ago: { unit: "hours", count: 6 },
-    unread: false,
-  },
-];

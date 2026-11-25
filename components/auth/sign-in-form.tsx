@@ -12,6 +12,7 @@ import { fieldA11yProps } from "../form/input";
 import AuthField from "./auth-field";
 import { signIn } from "@/lib/auth";
 import { otpVerifyHref } from "@/lib/auth-routes";
+import type { OTPChannel } from "@/types/otp-verify";
 import SubmitBtn from "./submit-btn";
 import { useTranslations } from "next-intl";
 import { useRouter as useNextRouter } from "next/navigation";
@@ -29,7 +30,7 @@ export default function SignIn({
   callbackUrl?: string | null;
   // Modal mode (see AuthGateDialog): called instead of navigating
   onSignedIn?: () => void;
-  onUnverified?: (phone: string) => void;
+  onUnverified?: (phone: string, channel?: OTPChannel) => void;
 }) {
   const router = useRouter();
   // `redirectTo` is already localized, so it skips next-intl's router
@@ -54,10 +55,12 @@ export default function SignIn({
       if (result.data.status === "unverified") {
         toast.info(result.data.message);
         if (onUnverified) {
-          onUnverified(result.data.phone);
+          onUnverified(result.data.phone, result.data.channel);
           return;
         }
-        router.push(otpVerifyHref(result.data.phone, callbackUrl));
+        router.push(
+          otpVerifyHref(result.data.phone, callbackUrl, result.data.channel),
+        );
         return;
       }
 

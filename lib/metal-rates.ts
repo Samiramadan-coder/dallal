@@ -16,7 +16,7 @@ function toRate(metal: Metal, p: MetalPrice): MetalRate {
     karat: p.karat,
     purity: valid ? purity(karat) : 0,
     price: p.price_per_gram.amount,
-    change: p.change_pct,
+    change: p.change_pct ?? 0,
   };
 }
 

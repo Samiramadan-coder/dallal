@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getCurrentUser } from "@/lib/session";
-import { accountStats } from "@/constants/account";
 import AccountPageHeader from "@/components/account/page-header";
 import OverviewStats from "@/components/account/overview/stats";
 import LatestPriceDrops from "@/components/account/overview/price-drops";
@@ -27,7 +26,6 @@ export default async function Page() {
       <p className="text-sm text-foreground/80 -mt-2 mb-6">
         {t.rich("welcome", {
           name: firstName,
-          count: accountStats.followedStores,
           b: (chunks) => (
             <b className="font-semibold text-foreground">{chunks}</b>
           ),
@@ -35,7 +33,7 @@ export default async function Page() {
       </p>
 
       <div className="space-y-5 md:space-y-6">
-        <OverviewStats />
+        <OverviewStats user={user} />
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 md:gap-6">
           <LatestPriceDrops />

@@ -5,7 +5,8 @@ import { updateAvatar } from "@/lib/profile";
 import { useUser } from "@/providers/user-data";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { Camera, ShieldCheck } from "lucide-react";
+import { Camera, Phone, ShieldCheck } from "lucide-react";
+import { kycState } from "@/lib/kyc";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -121,11 +122,20 @@ export default function ProfileAvatarCard() {
                 {t("memberSince", { date: memberSince })}
               </p>
             )}
-            {user.phone_verified_at && (
+            {/* "Verified" only after KYC; a verified phone alone is
+                "Phone verified", matching the identity row below */}
+            {kycState(user.kyc_status) === "verified" ? (
               <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#e8f2ec] px-2.5 py-1 text-xs font-semibold text-[#1B6B4A]">
                 <ShieldCheck className="size-3.5" />
                 {t("verified")}
               </span>
+            ) : (
+              user.phone_verified_at && (
+                <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#f3ede1] px-2.5 py-1 text-xs font-semibold text-[#6b6450]">
+                  <Phone className="size-3.5" />
+                  {t("phoneVerified")}
+                </span>
+              )
             )}
           </div>
         </div>

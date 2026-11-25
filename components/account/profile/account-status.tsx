@@ -6,6 +6,7 @@ import { ArrowRight, ShieldCheck, Store } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { useUser } from "@/providers/user-data";
+import { kycState, type KycState } from "@/lib/kyc";
 import { cardClass } from "./styles";
 
 // TODO: point at the KYC flow once it exists
@@ -19,27 +20,6 @@ const TONES: Record<Tone, string> = {
   warning: "bg-[#fbf1dc] text-[#9a6b12]",
   danger: "bg-[#fbefed] text-[#C0453B]",
 };
-
-type KycState = "verified" | "pending" | "rejected" | "notVerified";
-
-// The API's kyc_status (null = never submitted) → what the badge shows
-function kycState(status: string | null): KycState {
-  switch (status?.toLowerCase()) {
-    case "approved":
-    case "verified":
-      return "verified";
-    case "pending":
-    case "submitted":
-    case "in_review":
-    case "under_review":
-      return "pending";
-    case "rejected":
-    case "declined":
-      return "rejected";
-    default:
-      return "notVerified";
-  }
-}
 
 const KYC_TONES: Record<KycState, Tone> = {
   verified: "success",

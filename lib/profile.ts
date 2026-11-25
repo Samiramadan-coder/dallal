@@ -101,6 +101,28 @@ export async function updatePersonalDetails(values: {
   });
 }
 
+// Preferred language (emails, notifications). POST /me accepts it alone
+export async function updateLocale(
+  locale: "ar" | "en",
+): Promise<ActionResult<{ message: string | null }>> {
+  return runAction(async () => {
+    const res = await api.post<{ message?: string }>("/v1/me", { locale });
+    return { message: res?.message ?? null };
+  });
+}
+
+// Download my data: the API emails a copy of the account's data. Asking
+// again within a few minutes answers 429 with a "check your email" message.
+// Sent with a JSON body: an empty POST is refused with 405
+export async function requestDataExport(): Promise<
+  ActionResult<{ message: string | null }>
+> {
+  return runAction(async () => {
+    const res = await api.post<{ message?: string }>("/v1/me/data-export", {});
+    return { message: res?.message ?? null };
+  });
+}
+
 // Change Phone, step 1: sends an OTP to the new number. `phone` is the
 // number in international format ("+971559876543") for step 2, or null if
 // the API didn't return it

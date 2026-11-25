@@ -66,15 +66,6 @@ export default function AuthHeroContent() {
             </div>
           ))}
         </div>
-
-        <div className="mt-4 border-l-2 border-primary/40 pl-4">
-          <p className="text-xs italic text-[rgba(245,240,232,0.5)] leading-relaxed">
-            “{t("testimonial.text")}”
-          </p>
-          <p className="block mt-1.5 text-[11px] not-italic text-primary">
-            — {t("testimonial.author")}
-          </p>
-        </div>
       </div>
     </div>
   );

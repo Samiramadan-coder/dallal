@@ -1,15 +1,21 @@
 import { getTranslations } from "next-intl/server";
 import { Bell, BellRing, BookmarkCheck, TrendingDown } from "lucide-react";
-import { accountStats } from "@/constants/account";
+import type { User } from "@/types/global";
 
-export default async function OverviewStats() {
+export default async function OverviewStats({ user }: { user: User | null }) {
   const t = await getTranslations("Account.overview.stats");
 
+  // Only unread counts come from the API (/me). Saved listings, price drops
+  // and alerts aren't built yet, so the user has none: show 0, never samples
+  const unread = user
+    ? user.unread_counts.messages + user.unread_counts.notifications
+    : 0;
+
   const stats = [
-    { key: "saved", value: accountStats.saved, icon: BookmarkCheck },
-    { key: "priceDrops", value: accountStats.priceDrops, icon: TrendingDown },
-    { key: "activeAlerts", value: accountStats.activeAlerts, icon: BellRing },
-    { key: "unread", value: accountStats.unread, icon: Bell },
+    { key: "saved", value: 0, icon: BookmarkCheck },
+    { key: "priceDrops", value: 0, icon: TrendingDown },
+    { key: "activeAlerts", value: 0, icon: BellRing },
+    { key: "unread", value: unread, icon: Bell },
   ];
 
   return (

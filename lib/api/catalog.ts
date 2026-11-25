@@ -23,7 +23,11 @@ const EMPTY_CATALOG: Catalog = {
 // of Server Components can call it
 export const getCatalog = cache(async (): Promise<Catalog> => {
   try {
-    const res = await api.get<{ data: Catalog }>("/v1/catalog", CATALOG_REQUEST);
+    const res = await api.get<{ data: Catalog }>(
+      "/v1/catalog",
+      CATALOG_REQUEST,
+    );
+
     return res.data;
   } catch (error) {
     unstable_rethrow(error);
@@ -35,6 +39,7 @@ export const getCatalog = cache(async (): Promise<Catalog> => {
 // Categories of one market: "merchant" (browse) or "individual_market"
 export async function getCategories(audience?: CatalogAudience) {
   const { categories } = await getCatalog();
+
   return audience
     ? categories.filter((category) => category.audience === audience)
     : categories;

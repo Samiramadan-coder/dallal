@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 
 import { routing } from "@/i18n/routing";
 import { addCountry, isCountrySegment } from "@/lib/country";
+import type { OTPChannel } from "@/types/otp-verify";
 
 // Shared between the proxy and server code, so it must stay free of
 // `server-only` and request-time APIs. All paths are unprefixed
@@ -38,8 +39,11 @@ export const CALLBACK_URL_PARAM = "callbackUrl";
 export function otpVerifyHref(
   phone: string,
   callbackUrl?: string | null,
+  // How the code was sent, so the page says SMS or WhatsApp
+  channel?: OTPChannel,
 ): string {
   const params = new URLSearchParams({ phone });
+  if (channel) params.set("channel", channel);
   if (callbackUrl) params.set(CALLBACK_URL_PARAM, callbackUrl);
   return `${OTP_VERIFY_PATH}?${params}`;
 }
