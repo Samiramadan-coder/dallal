@@ -28,11 +28,59 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Link } from "@/i18n/navigation";
+import { Link, useCountryParam } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { useCalculation } from "@/hook/use-calculation";
+import type { CalculatorUnit, MakingType } from "@/types/calculator";
 
 type Mode = "value" | "sell" | "compare" | "converter";
 type Unit = "g" | "tola" | "oz" | "kg";
+
+// The calculator API only knows gram/tola/ounce: kilograms go as grams
+function apiWeight(
+  weight: number,
+  unit: Unit,
+): { weight: number; unit: CalculatorUnit } {
+  if (unit === "kg") return { weight: weight * 1000, unit: "gram" };
+  return { weight, unit: unit === "g" ? "gram" : unit === "oz" ? "ounce" : "tola" };
+}
+
+// Request base for the value/sell APIs, or null when there's nothing to ask:
+// no weight yet, or a metal the API doesn't price (it only does gold; silver
+// and platinum stay on the local estimate)
+function useQuoteBase(s: Shared) {
+  const country = useCountryParam();
+  const w = parse(s.weight);
+  if (s.metal !== "gold" || !country || w == null || w <= 0) return null;
+  return {
+    country: country.toUpperCase(),
+    karat: s.rate.karat,
+    ...apiWeight(w, s.unit),
+  };
+}
+
+// Under the result: whether the numbers are the API's or a local estimate
+function QuoteStatus({
+  loading,
+  error,
+}: {
+  loading: boolean;
+  error: boolean;
+}) {
+  const t = useTranslations("Calculator.result");
+  if (!loading && !error) return null;
+  return (
+    <p
+      role="status"
+      className={cn(
+        "mt-3 text-center text-[10px]",
+        error ? "text-[#B45309]" : "text-muted-foreground",
+      )}
+    >
+      {t(error ? "estimateOnly" : "calculating")}
+    </p>
+  );
+}
 
 const unitGrams: Record<Unit, number> = {
   g: 1,
@@ -224,6 +272,90 @@ function WeightInput({
   );
 }
 
+const makingTypes: MakingType[] = ["percent", "per_gram", "fixed"];
+
+// Making charge: a percent of the gold value (slider), an amount per gram or
+// a fixed amount (typed in the browse currency)
+function MakingInput({
+  type,
+  onType,
+  percent,
+  onPercent,
+  amount,
+  onAmount,
+}: {
+  type: MakingType;
+  onType: (v: MakingType) => void;
+  percent: number;
+  onPercent: (v: number) => void;
+  amount: string;
+  onAmount: (v: string) => void;
+}) {
+  const t = useTranslations("Calculator.form");
+  const { label: currency } = useCurrency();
+
+  return (
+    <div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <span id="calc-making-label" className={labelClass}>
+          {t("making")}
+        </span>
+        <div
+          role="group"
+          aria-labelledby="calc-making-label"
+          className="flex items-center rounded-full border border-[rgba(27,107,74,0.1)] bg-[#EDE9E0] p-1"
+        >
+          {makingTypes.map((m) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={type === m}
+              onClick={() => onType(m)}
+              className={cn(
+                "rounded-full px-3 py-1.5 text-[10px] font-black uppercase tracking-wider transition-all duration-200",
+                type === m
+                  ? "bg-[#1B6B4A] text-white shadow-sm"
+                  : "text-muted-foreground hover:text-[#1B6B4A]",
+              )}
+            >
+              {t(`makingTypes.${m}`)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {type === "percent" ? (
+        <MakingSlider value={percent} onChange={onPercent} />
+      ) : (
+        <div>
+          <div className="relative">
+            <input
+              id="calc-making"
+              type="number"
+              inputMode="decimal"
+              min={0}
+              step="any"
+              value={amount}
+              onChange={(e) => onAmount(e.target.value)}
+              placeholder="0"
+              aria-labelledby="calc-making-label"
+              className="w-full rounded-2xl border-2 border-[rgba(27,107,74,0.15)] bg-white px-5 py-3 pe-28 text-2xl font-bold text-foreground outline-none transition-all duration-200 placeholder:text-[#C4BFB6] focus:border-[#1B6B4A]"
+            />
+            <span className="absolute inset-e-5 top-1/2 -translate-y-1/2 text-xs font-black uppercase tracking-wider text-muted-foreground">
+              {type === "per_gram"
+                ? t("makingPerGramUnit", { currency })
+                : currency}
+            </span>
+          </div>
+          <p className="mt-2 text-center text-[10px] text-muted-foreground">
+            {t(type === "per_gram" ? "makingPerGramHint" : "makingFixedHint")}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function MakingSlider({
   value,
   onChange,
@@ -237,10 +369,7 @@ function MakingSlider({
 
   return (
     <div>
-      <div className="mb-3 flex items-center justify-between">
-        <label htmlFor="calc-making" className={labelClass}>
-          {t("making")}
-        </label>
+      <div className="mb-3 flex justify-end">
         <span
           className={cn(
             locale === "en" && "font-playfair",
@@ -251,6 +380,7 @@ function MakingSlider({
         </span>
       </div>
       <input
+        aria-labelledby="calc-making-label"
         id="calc-making"
         type="range"
         min={0}
@@ -333,12 +463,15 @@ function ResultCard({
   title,
   amount,
   dim,
+  pending = false,
   children,
   actions,
 }: {
   title: string;
   amount: string | null;
   dim: boolean;
+  // The API's numbers are on their way: fade the estimate meanwhile
+  pending?: boolean;
   children: React.ReactNode;
   actions?: React.ReactNode;
 }) {
@@ -375,7 +508,14 @@ function ResultCard({
           )}
         >
           {amount ? (
-            <span className="text-[#E8D5A0]">{amount}</span>
+            <span
+              className={cn(
+                "text-[#E8D5A0] transition-opacity",
+                pending && "opacity-50",
+              )}
+            >
+              {amount}
+            </span>
           ) : (
             <span className="text-[rgba(232,213,160,0.2)]">{placeholder}</span>
           )}
@@ -452,19 +592,49 @@ function RateFootnote({ metal, rate }: { metal: Metal; rate: MetalRate }) {
 function ValueMode(s: Shared) {
   const t = useTranslations("Calculator");
   const { money, num } = useFormat();
+  const [makingType, setMakingType] = useState<MakingType>("percent");
   const [making, setMaking] = useState(8);
+  const [makingAmount, setMakingAmount] = useState("");
   const [vat, setVat] = useState(false);
   const vatRate = useVatRate();
+  // The slider's percent, or the typed amount (per gram / fixed)
+  const makingInput =
+    makingType === "percent" ? making : (parse(makingAmount) ?? 0);
+
+  // Gold: the API's numbers (POST /v1/calculator/value). Until they arrive,
+  // if they fail, and for silver/platinum: the same formula, locally
+  const base = useQuoteBase(s);
+  const quote = useCalculation(
+    "value",
+    base && { ...base, making: { type: makingType, value: makingInput } },
+  );
 
   const w = parse(s.weight);
-  const grams = w != null ? w * unitGrams[s.unit] : null;
-  const metalValue = grams != null ? grams * s.rate.price : null;
-  const makingValue = metalValue != null ? (metalValue * making) / 100 : null;
+  const grams = quote.data?.weight_grams ?? (w != null ? w * unitGrams[s.unit] : null);
+  const localMetal = grams != null ? grams * s.rate.price : null;
+  const localMaking =
+    localMetal == null || grams == null
+      ? null
+      : makingType === "percent"
+        ? (localMetal * makingInput) / 100
+        : makingType === "per_gram"
+          ? grams * makingInput
+          : makingInput;
+  const metalValue = quote.data?.gold_value.amount ?? localMetal;
+  const makingValue = quote.data?.making.amount ?? localMaking;
   const subtotal =
-    metalValue != null && makingValue != null ? metalValue + makingValue : null;
+    quote.data?.with_making.amount ??
+    (metalValue != null && makingValue != null ? metalValue + makingValue : null);
+  // The API doesn't add VAT: it goes on top of its total, here
   const vatValue = subtotal != null && vat ? subtotal * vatRate : 0;
   const total = subtotal != null ? subtotal + vatValue : null;
   const metalName = t(`metals.${s.metal}`);
+  const makingHint =
+    makingType === "percent"
+      ? t("result.makingHint", { value: makingInput, metal: metalName })
+      : makingType === "per_gram"
+        ? t("result.makingPerGramHint", { value: money(makingInput) })
+        : t("result.makingFixedHint");
 
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_380px]">
@@ -477,7 +647,14 @@ function ValueMode(s: Shared) {
           value={s.weight}
           onChange={s.setWeight}
         />
-        <MakingSlider value={making} onChange={setMaking} />
+        <MakingInput
+          type={makingType}
+          onType={setMakingType}
+          percent={making}
+          onPercent={setMaking}
+          amount={makingAmount}
+          onAmount={setMakingAmount}
+        />
         <VatToggle value={vat} onChange={setVat} />
       </div>
 
@@ -486,6 +663,7 @@ function ValueMode(s: Shared) {
           title={t("result.estimated")}
           amount={total != null ? money(total) : null}
           dim={total == null}
+          pending={quote.loading}
           actions={
             <>
               <Link
@@ -512,7 +690,7 @@ function ValueMode(s: Shared) {
           />
           <Row
             label={t("result.making")}
-            hint={t("result.makingHint", { value: making, metal: metalName })}
+            hint={makingHint}
             value={makingValue != null ? money(makingValue) : "—"}
           />
           {vat && (
@@ -535,6 +713,7 @@ function ValueMode(s: Shared) {
             {t("result.disclaimer")}
           </p>
         </ResultCard>
+        <QuoteStatus loading={quote.loading} error={quote.error} />
         <RateFootnote metal={s.metal} rate={s.rate} />
       </div>
     </div>
@@ -544,9 +723,14 @@ function ValueMode(s: Shared) {
 function SellMode(s: Shared) {
   const t = useTranslations("Calculator");
   const { money, num } = useFormat();
+  // Gold: POST /v1/calculator/sell; silver/platinum or meanwhile: locally
+  const quote = useCalculation("sell", useQuoteBase(s));
   const w = parse(s.weight);
-  const grams = w != null ? w * unitGrams[s.unit] : null;
-  const value = grams != null ? grams * s.rate.price : null;
+  const grams =
+    quote.data?.weight_grams ?? (w != null ? w * unitGrams[s.unit] : null);
+  const value =
+    quote.data?.gold_value.amount ??
+    (grams != null ? grams * s.rate.price : null);
   const metalName = t(`metals.${s.metal}`);
 
   return (
@@ -562,7 +746,8 @@ function SellMode(s: Shared) {
         />
         <p className="flex items-start gap-2 rounded-2xl border border-primary/30 bg-[#FBF6E9] p-4 text-xs leading-relaxed text-[#6B5E3C]">
           <Info className="mt-0.5 size-4 shrink-0" />
-          {t("result.sellNote")}
+          {/* The API's note (localized) once there is one */}
+          {quote.data?.note || t("result.sellNote")}
         </p>
       </div>
 
@@ -571,6 +756,7 @@ function SellMode(s: Shared) {
           title={t("result.sellValue")}
           amount={value != null ? money(value) : null}
           dim={value == null}
+          pending={quote.loading}
           actions={
             <Link href="/sell" className={primaryBtn}>
               <Store className="size-4" />
@@ -595,6 +781,7 @@ function SellMode(s: Shared) {
             {t("result.disclaimer")}
           </p>
         </ResultCard>
+        <QuoteStatus loading={quote.loading} error={quote.error} />
         <RateFootnote metal={s.metal} rate={s.rate} />
       </div>
     </div>
@@ -605,10 +792,16 @@ function CompareMode(s: Shared) {
   const t = useTranslations("Calculator");
   const { money } = useFormat();
   const [asking, setAsking] = useState("");
+  // The market value is the gold value without making, the same request as
+  // "If I sell" (so switching between the two tabs reuses the result).
+  // There's no compare API: the verdict thresholds below stay local
+  const quote = useCalculation("sell", useQuoteBase(s));
 
   const w = parse(s.weight);
   const a = parse(asking);
-  const market = w != null ? w * unitGrams[s.unit] * s.rate.price : null;
+  const market =
+    quote.data?.gold_value.amount ??
+    (w != null ? w * unitGrams[s.unit] * s.rate.price : null);
   const { label: currency } = useCurrency();
   const diff = market && a != null ? ((a - market) / market) * 100 : null;
 
@@ -741,6 +934,7 @@ function CompareMode(s: Shared) {
             </Link>
           </div>
         </div>
+        <QuoteStatus loading={quote.loading} error={quote.error} />
         <RateFootnote metal={s.metal} rate={s.rate} />
       </div>
     </div>
@@ -769,8 +963,31 @@ function ConverterMode({ metal }: { metal: Metal }) {
   const fromRate = rates.find((r) => r.label === from) ?? rates[0];
   const toRate = rates.find((r) => r.label === to) ?? rates[1] ?? rates[0];
   const p = parse(piece);
-  const pure = p != null ? (p * fromRate.purity) / 100 : null;
-  const equivalent = pure != null ? (pure * 100) / toRate.purity : null;
+  // Gold: POST /v1/calculator/convert, once for the pure (24K) gold and once
+  // for the target karat. Silver/platinum (not in the API), meanwhile or on
+  // failure: the same purity ratio, locally
+  const pieceRequest =
+    metal === "gold" && p != null && p > 0
+      ? {
+          weight: p,
+          from: "gram" as const,
+          to: "gram" as const,
+          from_karat: fromRate.karat,
+        }
+      : null;
+  const pureQuote = useCalculation(
+    "convert",
+    pieceRequest && { ...pieceRequest, to_karat: "24" },
+  );
+  const equivalentQuote = useCalculation(
+    "convert",
+    pieceRequest && { ...pieceRequest, to_karat: toRate.karat },
+  );
+  const localPure = p != null ? (p * fromRate.purity) / 100 : null;
+  const pure = pureQuote.data?.result ?? localPure;
+  const equivalent =
+    equivalentQuote.data?.result ??
+    (localPure != null ? (localPure * 100) / toRate.purity : null);
 
   const selectClass =
     "w-full rounded-xl border-2 border-[rgba(27,107,74,0.15)] bg-white px-3 text-sm font-bold text-foreground focus-visible:border-[#1B6B4A] data-[size=default]:h-12";
@@ -929,6 +1146,10 @@ function ConverterMode({ metal }: { metal: Metal }) {
             </dd>
           </div>
         </dl>
+        <QuoteStatus
+          loading={pureQuote.loading || equivalentQuote.loading}
+          error={pureQuote.error || equivalentQuote.error}
+        />
       </div>
     </div>
   );

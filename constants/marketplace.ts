@@ -19,7 +19,8 @@ export type MetalRate = {
 export const metals: Metal[] = ["gold", "silver", "platinum"];
 
 export const TOLA_GRAMS = 11.6638;
-export const TROY_OUNCE_GRAMS = 31.1035;
+// Exact troy ounce, as the calculator API uses (10 oz = 311.0348 g)
+export const TROY_OUNCE_GRAMS = 31.1034768;
 
 export const weightUnits = [
   { key: "gram", grams: 1 },

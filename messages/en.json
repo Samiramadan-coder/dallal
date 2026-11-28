@@ -429,7 +429,15 @@
       "vat": "Include VAT ({rate}%)",
       "vatHint": "Applies to new purchases in {country}",
       "asking": "Seller's Asking Price",
-      "askingPlaceholder": "e.g. 4500"
+      "askingPlaceholder": "e.g. 4500",
+      "makingTypes": {
+        "percent": "%",
+        "per_gram": "Per gram",
+        "fixed": "Fixed"
+      },
+      "makingPerGramUnit": "{currency} / g",
+      "makingPerGramHint": "The shop's charge for each gram of the piece",
+      "makingFixedHint": "One amount for the whole piece"
     },
     "result": {
       "estimated": "Estimated Value",
@@ -461,7 +469,11 @@
       "slightlyAbove": "Slightly Above Market",
       "significantlyAbove": "Significantly Above Market",
       "fairNote": "A fair price includes making charges (5–15%) on top of raw {metal} value. A price 5–10% above the market rate is normal for quality jewelry.",
-      "viewSimilar": "View Similar Listings"
+      "viewSimilar": "View Similar Listings",
+      "makingPerGramHint": "{value} per gram",
+      "makingFixedHint": "Fixed amount",
+      "calculating": "Calculating at today's rate…",
+      "estimateOnly": "Couldn't reach the server: this is a local estimate"
     },
     "converter": {
       "weightTitle": "Weight units",
@@ -1872,7 +1884,7 @@
       },
       "portfolio": {
         "title": "Gold portfolio",
-        "description": "Track the value of the gold you own"
+        "description": "What your gold is worth at today’s rate"
       },
       "listings": {
         "title": "My listings",
@@ -1885,6 +1897,98 @@
       "settings": {
         "title": "Settings",
         "description": "Language, browse country, password and your data"
+      }
+    },
+    "portfolio": {
+      "liveValue": "Live value",
+      "vsCost": "{amount} vs cost",
+      "cost": "Cost",
+      "pieces": "Pieces",
+      "addPiece": "Add piece",
+      "columns": {
+        "piece": "Piece",
+        "karat": "Karat",
+        "weight": "Weight",
+        "cost": "Cost",
+        "liveValue": "Live value",
+        "gainLoss": "Gain / Loss",
+        "actions": "Actions"
+      },
+      "edit": "Edit {name}",
+      "remove": "Remove {name}",
+      "sell": "Sell",
+      "empty": {
+        "title": "No pieces in your portfolio yet",
+        "body": "Add the gold you own to see what it is worth at today’s rate, and your gain or loss."
+      },
+      "add": {
+        "title": "Add a piece",
+        "description": "Add a gold piece you own to track its value at today’s rate.",
+        "close": "Close",
+        "name": {
+          "label": "Item name",
+          "placeholder": "22K gold bangle set",
+          "tooLong": "Keep the name under 120 characters"
+        },
+        "karat": {
+          "label": "Karat",
+          "required": "Choose the karat"
+        },
+        "weight": {
+          "label": "Weight",
+          "required": "Enter the weight",
+          "invalid": "Enter a weight above 0"
+        },
+        "price": {
+          "label": "Purchase price",
+          "invalid": "Enter a price of 0 or more"
+        },
+        "date": {
+          "label": "Purchase date",
+          "invalid": "Enter a valid date",
+          "future": "The purchase date can’t be in the future"
+        },
+        "submit": "Add to portfolio",
+        "success": "Piece added to your portfolio",
+        "type": {
+          "label": "Type",
+          "required": "Choose the type",
+          "options": {
+            "jewellery": "Jewellery",
+            "coin": "Coin",
+            "bullion": "Bullion"
+          }
+        },
+        "unit": {
+          "label": "Unit",
+          "required": "Choose the unit",
+          "options": {
+            "gram": "Gram",
+            "tola": "Tola",
+            "ounce": "Ounce"
+          }
+        },
+        "optional": "Optional",
+        "editTitle": "Edit piece",
+        "save": "Save changes",
+        "saved": "Changes saved"
+      },
+      "units": {
+        "gram": "{value} g",
+        "tola": "{value} tola",
+        "ounce": "{value} oz"
+      },
+      "otherCurrency": "+ {value} ({count, plural, one {# piece} other {# pieces}})",
+      "error": {
+        "title": "Couldn’t load your portfolio",
+        "body": "Please refresh the page or try again in a few minutes."
+      },
+      "delete": {
+        "title": "Remove this piece?",
+        "body": "“{name}” will be removed from your portfolio. This can’t be undone.",
+        "cancel": "Cancel",
+        "confirm": "Remove",
+        "success": "Piece removed from your portfolio"
       }
     }
   },
