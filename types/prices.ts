@@ -37,8 +37,9 @@ export type PriceHistory = {
   range: string;
   /** Change over the range, in percent; null without enough history */
   change_pct: number | null;
-  high: PriceAmount;
-  low: PriceAmount;
+  /** null with no points in the range (e.g. 1d while the market is closed) */
+  high: PriceAmount | null;
+  low: PriceAmount | null;
   /** Oldest first; can be one point or none for a new metal/country */
   points: { at: string; price: number }[];
 };

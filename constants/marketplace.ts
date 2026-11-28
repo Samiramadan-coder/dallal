@@ -31,7 +31,7 @@ export const weightUnits = [
 ] as const;
 
 // Ranges the prices history API accepts, as the chart offers them
-export const PRICE_RANGES = ["1w", "1m", "1y", "5y"] as const;
+export const PRICE_RANGES = ["1d", "1w", "1m", "1y", "5y"] as const;
 export type PriceRange = (typeof PRICE_RANGES)[number];
 
 // Category of the mock listings (real categories come from GET /v1/catalog)

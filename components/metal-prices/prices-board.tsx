@@ -14,6 +14,7 @@ import { useMetal } from "./use-metal";
 import { useCurrency } from "@/hook/use-currency";
 import { useMetalRates } from "@/hook/use-metal-rates";
 import { usePriceHistory } from "@/hook/use-price-history";
+import { useMetalPrices } from "@/providers/metal-prices";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { TrendingDown, TrendingUp } from "lucide-react";
@@ -175,6 +176,7 @@ function PriceChart() {
   const [range, setRange] = useState<PriceRange>("1m");
   const top = metalRates[metal][0];
   const { history, loading, error } = usePriceHistory(metal, top?.karat, range);
+  const marketClosed = useMetalPrices()?.market_open === false;
 
   // A line needs two points; new countries/metals may have fewer
   const chart = useMemo(() => {
@@ -295,7 +297,13 @@ function PriceChart() {
         </svg>
         {!chart && !loading && (
           <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-xs text-muted-foreground">
-            {t(error ? "chart.error" : "chart.empty")}
+            {t(
+              error
+                ? "chart.error"
+                : range === "1d" && marketClosed
+                  ? "chart.closed"
+                  : "chart.empty",
+            )}
           </p>
         )}
       </div>
@@ -312,13 +320,13 @@ function PriceChart() {
         <div>
           <dt className="text-muted-foreground">{t("chart.low")}</dt>
           <dd className="mt-0.5 font-bold text-foreground">
-            {history ? money(history.low.amount) : "–"}
+            {history?.low ? money(history.low.amount) : "–"}
           </dd>
         </div>
         <div>
           <dt className="text-muted-foreground">{t("chart.high")}</dt>
           <dd className="mt-0.5 font-bold text-foreground">
-            {history ? money(history.high.amount) : "–"}
+            {history?.high ? money(history.high.amount) : "–"}
           </dd>
         </div>
       </dl>

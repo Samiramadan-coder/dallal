@@ -22,6 +22,7 @@
     "comingSoon": "Coming soon",
     "ticker": {
       "title": "Gold Today · {currency}",
+      "marketClosed": "Market closed",
       "gold": "Gold {karat}",
       "silver": "Silver",
       "platinum": "Platinum",
@@ -1461,6 +1462,7 @@
       "subtitle": "{metal} {karat} — {currency} per gram",
       "rangeLabel": "Chart range",
       "ranges": {
+        "1d": "1D",
         "1w": "1W",
         "1m": "1M",
         "1y": "1Y",
@@ -1470,6 +1472,7 @@
       "low": "Low",
       "high": "High",
       "empty": "Not enough price history for this period yet.",
+      "closed": "The market is closed, so there are no prices for today yet. Try 1W or 1M.",
       "error": "Couldn't load the price history. Please try again later."
     },
     "conversion": {

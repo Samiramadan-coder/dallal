@@ -7,6 +7,9 @@ import { TrendingDown, TrendingUp } from "lucide-react";
 import { useCurrency } from "@/hook/use-currency";
 import { useMetalRates } from "@/hook/use-metal-rates";
 import { usePathname } from "@/i18n/navigation";
+import { useMetalPrices } from "@/providers/metal-prices";
+
+const TICKER_KARATS = ["24", "22", "21"];
 
 export default function PriceTicker() {
   const locale = useLocale();
@@ -19,14 +22,18 @@ export default function PriceTicker() {
     { day: "2-digit", month: "short", year: "numeric" },
   );
 
+  const marketClosed = useMetalPrices()?.market_open === false;
+
+  // The karats people trade most, in the API's order. A country pricing none
+  // of them still gets its top karats instead of no gold at all
+  const tickerGold = metalRates.gold.filter((r) =>
+    TICKER_KARATS.includes(r.karat),
+  );
   const items = [
-    ...metalRates.gold
-      .slice(0, 4)
-      .map((r) => ({ ...r, name: t("gold", { karat: r.label }) })),
+    ...(tickerGold.length ? tickerGold : metalRates.gold.slice(0, 3)).map(
+      (r) => ({ ...r, name: t("gold", { karat: r.label }) }),
+    ),
     ...metalRates.silver.slice(0, 1).map((r) => ({ ...r, name: t("silver") })),
-    ...metalRates.platinum
-      .slice(0, 1)
-      .map((r) => ({ ...r, name: t("platinum") })),
   ];
 
   // No prices (API down): no empty bar
@@ -39,6 +46,14 @@ export default function PriceTicker() {
       <div className="flex shrink-0 items-center bg-[#caaa43] px-4 text-[11px] font-bold uppercase tracking-wider text-background sm:px-6">
         {t("title", { currency })}
       </div>
+
+      {/* Prices are the last close until the market reopens */}
+      {marketClosed && (
+        <div className="flex shrink-0 items-center gap-1.5 border-e border-[#caaa43]/20 px-3 text-[11px] font-semibold text-[#F87171] sm:px-4">
+          <span aria-hidden className="size-1.5 rounded-full bg-[#F87171]" />
+          {t("marketClosed")}
+        </div>
+      )}
 
       <div
         dir="ltr"
