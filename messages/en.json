@@ -1705,9 +1705,35 @@
     }
   },
   "Verify": {
+    "eyebrow": "Identity check",
     "title": "Verify your identity",
-    "description": "It takes about two minutes with your national ID",
-    "comingSoon": "Identity verification is coming soon."
+    "description": "We verify everyone who posts a listing or sells gold, so buyers and merchants can trade with confidence. It takes about two minutes.",
+    "steps": {
+      "scan": {
+        "title": "Scan your ID",
+        "body": "Both sides of your {idName}. We guide you with live tips."
+      },
+      "details": {
+        "title": "Check your details",
+        "body": "Confirm the name and dates we read from your ID."
+      },
+      "selfie": {
+        "title": "Take a selfie",
+        "body": "Follow the on-screen prompts so we can match you to your ID."
+      }
+    },
+    "privacy": "We only use your ID to confirm who you are. Photos are processed for the check and never shown to buyers.",
+    "nationalId": "national ID",
+    "start": "Start verification",
+    "attemptsLeft": "{count, plural, one {# attempt left} other {# attempts left}}",
+    "noAttempts": "You've used all your attempts.",
+    "noAttemptsUntil": "You've used all your attempts. Try again after {date}.",
+    "unavailable": "Identity verification isn't available in your country yet.",
+    "phone": {
+      "title": "Continue on your phone",
+      "body": "Scan this code with your phone camera. Phone cameras scan IDs much better than a laptop webcam.",
+      "useComputer": "Use this computer's camera"
+    }
   },
   "IdentityGate": {
     "title": "Verify your identity first",
