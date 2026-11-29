@@ -6,11 +6,13 @@ import { ArrowRight, ShieldCheck, Store } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { useUser } from "@/providers/user-data";
-import { isIdVerified, kycState, type KycState } from "@/lib/kyc";
+import {
+  VERIFY_IDENTITY_HREF,
+  isIdVerified,
+  kycState,
+  type KycState,
+} from "@/lib/kyc";
 import { cardClass } from "./styles";
-
-// TODO: point at the KYC flow once it exists
-const VERIFY_IDENTITY_HREF = "/verified";
 
 type Tone = "neutral" | "success" | "warning" | "danger";
 

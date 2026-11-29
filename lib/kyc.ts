@@ -1,5 +1,12 @@
 import type { User } from "@/types/global";
 
+// TODO: point at the KYC flow once it exists
+export const VERIFY_IDENTITY_HREF = "/verified";
+
+// What the user was trying to do; picks the verify-identity dialog's text
+// (IdentityGate.descriptions in messages)
+export type IdentityReason = "default" | "sell" | "post" | "save";
+
 export type KycState = "verified" | "pending" | "rejected" | "notVerified";
 
 // The API's kyc_status (null = never submitted) → what the profile shows.

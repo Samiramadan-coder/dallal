@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
 import { getLocale, getTranslations } from "next-intl/server";
+import { isIdVerified } from "@/lib/kyc";
+import { getCurrentUser } from "@/lib/session";
+import { redirect } from "@/i18n/server-navigation";
+
+const SELL_PATH = "/sell";
 
 // Private page: keep it out of search results
 export const metadata: Metadata = {
@@ -12,6 +17,13 @@ export const metadata: Metadata = {
 // (see PROTECTED_ROUTES in lib/auth-routes.ts)
 export default async function Page() {
   const locale = await getLocale();
+
+  // Selling needs a verified ID. The Start buttons ask for it first; this
+  // catches a typed URL or a stale link
+  if (!isIdVerified(await getCurrentUser())) {
+    return redirect({ href: SELL_PATH, locale });
+  }
+
   const t = await getTranslations("Sell.new");
 
   return (

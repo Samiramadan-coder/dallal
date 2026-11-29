@@ -1704,6 +1704,17 @@
       "browse": "Browse listings"
     }
   },
+  "IdentityGate": {
+    "title": "Verify your identity first",
+    "descriptions": {
+      "default": "To protect buyers and merchants, we verify everyone before they can do this. It takes about two minutes with your national ID.",
+      "sell": "To protect buyers and merchants, we verify everyone who sells gold. It takes about two minutes with your national ID.",
+      "post": "To protect buyers and merchants, we verify everyone who posts a listing. It takes about two minutes with your national ID.",
+      "save": "To protect buyers and merchants, we verify everyone before they can save listings. It takes about two minutes with your national ID."
+    },
+    "verifyNow": "Verify now",
+    "notNow": "Not now"
+  },
   "Sell": {
     "hero": {
       "eyebrow": "Sell your gold",

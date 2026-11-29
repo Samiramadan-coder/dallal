@@ -8,6 +8,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { UserProvider } from "@/providers/user-data";
+import { IdentityGateProvider } from "@/providers/identity-gate";
 import { notFound } from "next/navigation";
 import { DirectionProvider } from "@/components/ui/direction";
 import { Inter, Playfair_Display, Cairo } from "next/font/google";
@@ -68,7 +69,10 @@ export default async function LocaleLayout({ children, params }: Props) {
           <NuqsAdapter>
             <NextIntlClientProvider>
               <DirectionProvider dir={dir}>
-                <main>{children}</main>
+                {/* "Verify your identity first" for actions that need KYC */}
+                <IdentityGateProvider>
+                  <main>{children}</main>
+                </IdentityGateProvider>
                 <Toaster richColors position="top-center" />
               </DirectionProvider>
             </NextIntlClientProvider>

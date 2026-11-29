@@ -1,12 +1,23 @@
 // What a guest tried to do before being asked to sign in. Kept in
 // sessionStorage so it survives the sign-up / OTP steps and a reload, and
-// runs once the user is signed in and back on the same page
+// runs once the user is signed in and back on the same page.
+// Every gated action also needs a verified ID (see useAuthGate)
+
+import type { IdentityReason } from "@/lib/kyc";
 
 export type GatedAction =
   | { type: "save-listing"; listingId: string }
   // Opening a page that needs an account (Sell, Post listing)
   | { type: "navigate"; href: string };
 // TODO: add chat and make-offer once the listing page exists
+
+// Which "Verify your identity first" text the action shows
+export function identityReason(action: GatedAction): IdentityReason {
+  if (action.type === "save-listing") return "save";
+  if (action.href.startsWith("/sell")) return "sell";
+  if (action.href.startsWith("/market/new")) return "post";
+  return "default";
+}
 
 type PendingAction = {
   action: GatedAction;
