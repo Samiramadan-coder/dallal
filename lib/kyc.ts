@@ -1,3 +1,5 @@
+import type { User } from "@/types/global";
+
 export type KycState = "verified" | "pending" | "rejected" | "notVerified";
 
 // The API's kyc_status (null = never submitted) → what the profile shows.
@@ -18,4 +20,20 @@ export function kycState(status: string | null): KycState {
     default:
       return "notVerified";
   }
+}
+
+// Account checks, read from getCurrentUser() (server) or the UserProvider
+// (client), both fed by /v1/me — no extra request. /v1/kyc/status is only
+// for the ID verification page (reason, attempts_left, retry_at...)
+type VerifiableUser = Pick<User, "phone_verified_at" | "phones" | "kyc_status">;
+
+export function isPhoneVerified(user: VerifiableUser | null): boolean {
+  if (!user) return false;
+  return (
+    Boolean(user.phone_verified_at) || user.phones.some((p) => p.is_verified)
+  );
+}
+
+export function isIdVerified(user: VerifiableUser | null): boolean {
+  return user ? kycState(user.kyc_status) === "verified" : false;
 }
