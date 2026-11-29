@@ -1,7 +1,7 @@
 import type { User } from "@/types/global";
 
-// TODO: point at the KYC flow once it exists
-export const VERIFY_IDENTITY_HREF = "/verified";
+// The ID verification (KYC) page. Signed-in only (PROTECTED_ROUTES)
+export const VERIFY_IDENTITY_HREF = "/verify";
 
 // What the user was trying to do; picks the verify-identity dialog's text
 // (IdentityGate.descriptions in messages)

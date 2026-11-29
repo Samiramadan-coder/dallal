@@ -26,6 +26,7 @@ export const PROTECTED_ROUTES: readonly string[] = [
   "/post-listing",
   "/sell/new",
   "/market/new",
+  "/verify",
 ];
 
 // Pages a signed-in user is sent away from. "/auth" covers sign-in,

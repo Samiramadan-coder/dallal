@@ -1704,6 +1704,11 @@
       "browse": "Browse listings"
     }
   },
+  "Verify": {
+    "title": "Verify your identity",
+    "description": "It takes about two minutes with your national ID",
+    "comingSoon": "Identity verification is coming soon."
+  },
   "IdentityGate": {
     "title": "Verify your identity first",
     "descriptions": {
