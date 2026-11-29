@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { changeTrend, cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, TrendingDown, TrendingUp } from "lucide-react";
@@ -71,7 +71,8 @@ export default function MetalPrices() {
 
         <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
           {metalRates[metal].map((rate) => {
-            const up = (rate.change ?? 0) >= 0;
+            const trend =
+              rate.change === null ? "flat" : changeTrend(rate.change);
             return (
               <li
                 key={rate.label}
@@ -89,16 +90,20 @@ export default function MetalPrices() {
                       dir="ltr"
                       className={cn(
                         "inline-flex items-center gap-1",
-                        up ? "text-[#4ADE80]" : "text-[#F87171]",
+                        trend === "up"
+                          ? "text-[#4ADE80]"
+                          : trend === "down"
+                            ? "text-[#F87171]"
+                            : "text-[#B9B5A6]",
                       )}
                     >
-                      {up ? (
+                      {trend === "up" ? (
                         <TrendingUp className="size-3" />
-                      ) : (
+                      ) : trend === "down" ? (
                         <TrendingDown className="size-3" />
-                      )}
-                      {up ? "+" : ""}
-                      {rate.change.toFixed(2)}%
+                      ) : null}
+                      {trend === "up" ? "+" : ""}
+                      {trend === "flat" ? "0.00" : rate.change.toFixed(2)}%
                     </span>
                   )}
                 </div>

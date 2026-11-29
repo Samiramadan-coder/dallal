@@ -398,7 +398,7 @@
       "sell": "Selling Estimate",
       "compare": "Listing Check",
       "converter": "Converter",
-      "liveRate": "DGCX Live Rate",
+      "liveRate": "Live Rate",
       "unavailable": "{metal} prices aren't available right now. Please try again later."
     },
     "form": {
@@ -1453,9 +1453,9 @@
       "title": "{metal} Prices in {country}",
       "today": "Today",
       "description": {
-        "gold": "Live gold prices for 24K, 22K, 21K and 18K in {currency}, updated every minute.",
-        "silver": "Live silver prices for 999, 958, 925 and 900 in {currency}, updated every minute.",
-        "platinum": "Live platinum prices for 999, 950, 900 and 850 in {currency}, updated every minute."
+        "gold": "Live gold prices for 24K, 22K, 21K and 18K in {currency}, updated every 5 minutes.",
+        "silver": "Live silver prices for 999, 958, 925 and 900 in {currency}, updated every 5 minutes.",
+        "platinum": "Live platinum prices for 999, 950, 900 and 850 in {currency}, updated every 5 minutes."
       },
       "vat": "VAT {rate}% applies.",
       "lastUpdated": "Last Updated",

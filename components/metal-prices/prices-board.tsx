@@ -9,7 +9,7 @@ import {
   weightUnits,
   type PriceRange,
 } from "@/constants/marketplace";
-import { cn } from "@/lib/utils";
+import { changeTrend, cn } from "@/lib/utils";
 import { useMetal } from "./use-metal";
 import { useCurrency } from "@/hook/use-currency";
 import { useMetalRates } from "@/hook/use-metal-rates";
@@ -40,23 +40,27 @@ function Change({
       </span>
     );
   }
-  const up = value >= 0;
+  const trend = changeTrend(value);
   return (
     <span
       dir="ltr"
       className={cn(
         "inline-flex items-center gap-1 font-semibold",
-        up ? "text-[#15803D]" : "text-destructive",
+        trend === "up"
+          ? "text-[#15803D]"
+          : trend === "down"
+            ? "text-destructive"
+            : "text-muted-foreground",
         className,
       )}
     >
-      {up ? (
+      {trend === "up" ? (
         <TrendingUp className="size-3.5" />
-      ) : (
+      ) : trend === "down" ? (
         <TrendingDown className="size-3.5" />
-      )}
-      {up ? "+" : ""}
-      {value.toFixed(2)}%
+      ) : null}
+      {trend === "up" ? "+" : ""}
+      {trend === "flat" ? "0.00" : value.toFixed(2)}%
     </span>
   );
 }

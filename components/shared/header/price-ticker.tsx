@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import { changeTrend, cn } from "@/lib/utils";
 import Marquee from "react-fast-marquee";
 import { useLocale, useTranslations } from "next-intl";
 import { TrendingDown, TrendingUp } from "lucide-react";
@@ -71,7 +71,8 @@ export default function PriceTicker() {
             dir={locale === "ar" ? "rtl" : "ltr"}
           >
             {items.map((item) => {
-              const up = (item.change ?? 0) >= 0;
+              const trend =
+                item.change === null ? "flat" : changeTrend(item.change);
               return (
                 <span
                   key={item.name}
@@ -91,16 +92,20 @@ export default function PriceTicker() {
                       dir="ltr"
                       className={cn(
                         "inline-flex items-center gap-0.5 text-xs",
-                        up ? "text-[#3DAF77]" : "text-[#F87171]",
+                        trend === "up"
+                          ? "text-[#3DAF77]"
+                          : trend === "down"
+                            ? "text-[#F87171]"
+                            : "text-[#B9B5A6]",
                       )}
                     >
-                      {up ? (
+                      {trend === "up" ? (
                         <TrendingUp className="size-3" />
-                      ) : (
+                      ) : trend === "down" ? (
                         <TrendingDown className="size-3" />
-                      )}
-                      {up ? "+" : ""}
-                      {item.change.toFixed(2)}%
+                      ) : null}
+                      {trend === "up" ? "+" : ""}
+                      {trend === "flat" ? "0.00" : item.change.toFixed(2)}%
                     </span>
                   )}
                 </span>
