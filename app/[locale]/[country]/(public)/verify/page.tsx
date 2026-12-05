@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import { Camera, CircleCheck, ScanFace } from "lucide-react";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/lib/utils";
-import { isIdVerified } from "@/lib/kyc";
+import { isIdVerified, verifyPhase } from "@/lib/kyc";
 import { getCurrentUser } from "@/lib/session";
 import { getIdTypes, getKycStatus } from "@/lib/api/kyc";
 import { getCountryCode } from "@/lib/api/selected-country";
+import KycStatusWatcher from "@/components/verify/kyc-status-watcher";
+import VerifyDocumentUpload from "@/components/verify/verify-document-upload";
 import VerifyHandoff from "@/components/verify/verify-handoff";
 import { headingFont } from "@/constants/marketplace";
 import { redirect } from "@/i18n/server-navigation";
 
 const PROFILE_PATH = "/account/profile";
+
+// Verified before or turned down: the button says "Try again"
+const RETRY_STATUSES = new Set(["rejected", "expired", "revoked"]);
 
 const STEPS = [
   { key: "scan", icon: Camera },
@@ -36,12 +41,20 @@ export default async function Page() {
 
   // Verified in the country of the URL
   const countryCode = (await getCountryCode()).toUpperCase();
-  const [t, status, idTypes] = await Promise.all([
+  const [t, format, status, idTypes] = await Promise.all([
     getTranslations("Verify"),
+    getFormatter(),
     getKycStatus(),
     getIdTypes(countryCode),
   ]);
   const heading = headingFont(locale);
+
+  // Approved, but /v1/me's kyc_status hasn't caught up yet
+  if (status?.status === "approved") {
+    return redirect({ href: PROFILE_PATH, locale });
+  }
+
+  const phase = status ? verifyPhase(status) : "start";
 
   // The first ID the provider takes here (e.g. Emirates ID); none = not
   // offered in this country yet
@@ -91,32 +104,71 @@ export default async function Page() {
             {t("privacy")}
           </p>
 
-          {/* The API's own wording ("Waiting for your ID", ...), and why
-              it was rejected. TODO: a designed state per status */}
-          {status?.status_label && (
+          {/* The API's own wording ("Under review", "Rejected"...) and
+              what it means for the user. Not for "pending" (a session was
+              started, no ID yet) or never started: the steps say it all */}
+          {status?.status_label && status.status !== "pending" && (
             <div
               role="status"
-              className="mt-6 rounded-xl border border-[#e8e2d6] bg-[#f7f4ee] px-4 py-3 text-sm text-[#4A4840]"
+              className={cn(
+                "mt-6 rounded-xl border px-4 py-3 text-sm",
+                status.status === "rejected"
+                  ? "border-[#f0c9c4] bg-[#fdf1ef] text-[#8C1D18]"
+                  : "border-[#e8e2d6] bg-[#f7f4ee] text-[#4A4840]",
+              )}
             >
               <p className="font-semibold text-[#1A1A14]">
                 {status.status_label}
               </p>
               {status.reason && <p className="mt-1">{status.reason}</p>}
+              {phase !== "start" && (
+                <p className="mt-1">{t(`phases.${phase}`)}</p>
+              )}
+              {status.request?.note && (
+                <p className="mt-2 rounded-lg bg-white px-3 py-2 text-[#4A4840]">
+                  {status.request.note}
+                </p>
+              )}
+              {phase === "document" && status.request?.document_label && (
+                <p className="mt-2 font-semibold text-[#1A1A14]">
+                  {status.request.document_label}
+                </p>
+              )}
+              {phase === "videoCall" &&
+                Boolean(status.request?.proposed_times?.length) && (
+                  <ul className="mt-2 list-inside list-disc">
+                    {status.request?.proposed_times?.map((time) => (
+                      <li key={time}>
+                        {format.dateTime(new Date(time), {
+                          dateStyle: "full",
+                          timeStyle: "short",
+                        })}
+                      </li>
+                    ))}
+                  </ul>
+                )}
             </div>
           )}
 
-          {idType ? (
-            <VerifyHandoff
-              country={countryCode}
-              idType={idType.key}
-              attemptsLeft={status?.attempts_left ?? 0}
-              retryAt={status?.retry_at ?? null}
-            />
-          ) : (
-            <p className="mt-6 rounded-xl border border-[#ecdcae] bg-[#fbf5e6] p-5 text-center text-sm text-[#4A4840]">
-              {t("unavailable")}
-            </p>
-          )}
+          {phase === "start" &&
+            (idType ? (
+              <VerifyHandoff
+                country={countryCode}
+                idType={idType.key}
+                attemptsLeft={status?.attempts_left ?? 0}
+                retryAt={status?.retry_at ?? null}
+                retry={RETRY_STATUSES.has(status?.status ?? "")}
+              />
+            ) : (
+              <p className="mt-6 rounded-xl border border-[#ecdcae] bg-[#fbf5e6] p-5 text-center text-sm text-[#4A4840]">
+                {t("unavailable")}
+              </p>
+            ))}
+
+          {phase === "document" && <VerifyDocumentUpload />}
+
+          {/* In our team's hands: update as soon as they decide */}
+          {phase !== "start" && <KycStatusWatcher />}
         </section>
       </div>
     </div>

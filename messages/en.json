@@ -1733,6 +1733,26 @@
       "title": "Continue on your phone",
       "body": "Scan this code with your phone camera. Phone cameras scan IDs much better than a laptop webcam.",
       "useComputer": "Use this computer's camera"
+    },
+    "retry": "Try again",
+    "waiting": "Waiting for the check to finish. This page updates on its own.",
+    "phases": {
+      "review": "Our team is reviewing your ID, usually within 24 hours. This page updates on its own.",
+      "document": "Our team needs one more document to finish your check.",
+      "videoCall": "Our team would like a short video call to finish your check. We'll contact you at one of these times."
+    },
+    "document": {
+      "choose": "Choose a file",
+      "hint": "JPEG, PNG or PDF, up to 5 MB",
+      "send": "Send document",
+      "wrongType": "Choose a JPEG, PNG or PDF file.",
+      "tooBig": "The file is larger than 5 MB."
+    },
+    "demo": {
+      "title": "Demo provider: finish the check",
+      "approved": "Approve",
+      "review": "Send to review",
+      "declined": "Decline"
     }
   },
   "IdentityGate": {
