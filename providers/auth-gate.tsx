@@ -14,6 +14,7 @@ import {
   identityReason,
   savePendingAction,
   takePendingAction,
+  type GateLevel,
   type GatedAction,
 } from "@/lib/auth-gate";
 import { Country } from "@/types/global";
@@ -22,14 +23,30 @@ import { useUser } from "@/providers/user-data";
 import { useIdentityGate } from "@/providers/identity-gate";
 import AuthGateDialog from "@/components/auth/auth-gate-dialog";
 
+// Runs `run` for a signed-in user: straight away for "signIn", after the
+// ID check for "id"
+function runGated(
+  requireIdentity: ReturnType<typeof useIdentityGate>["requireIdentity"],
+  action: GatedAction,
+  requires: GateLevel,
+  run: () => void,
+) {
+  if (requires === "signIn") run();
+  else requireIdentity(run, identityReason(action));
+}
+
 type AuthGateContext = {
   // False outside the provider, where there's no modal to open
   enabled: boolean;
   // Runs `run` for a signed-in user with a verified ID; without one it
-  // opens the verify-identity dialog. For a guest, remembers `action` and
-  // opens the sign-up modal; the action resumes (ID check included) after
-  // sign-in
-  requireAuth: (action: GatedAction, run: () => void) => void;
+  // opens the verify-identity dialog. With `requires` "signIn", any
+  // signed-in user runs it. For a guest, remembers `action` and opens the
+  // sign-up modal; the action resumes (with the same check) after sign-in
+  requireAuth: (
+    action: GatedAction,
+    run: () => void,
+    requires?: GateLevel,
+  ) => void;
 };
 
 const AuthGateContext = createContext<AuthGateContext | null>(null);
@@ -51,12 +68,12 @@ export function AuthGateProvider({
   const [session, setSession] = useState(0);
 
   const requireAuth = useCallback(
-    (action: GatedAction, run: () => void) => {
+    (action: GatedAction, run: () => void, requires: GateLevel = "id") => {
       if (user) {
-        requireIdentity(run, identityReason(action));
+        runGated(requireIdentity, action, requires, run);
         return;
       }
-      savePendingAction(action);
+      savePendingAction(action, requires);
       setSession((s) => s + 1);
       setOpen(true);
     },
@@ -105,14 +122,16 @@ export function useAuthGate(): AuthGateContext {
   if (context) return context;
 
   // Outside the provider (e.g. the account and auth pages) there's no
-  // sign-up modal, but the ID is still checked
+  // sign-up modal, but the ID is still checked (unless "signIn")
   return {
     enabled: false,
-    requireAuth: (action, run) => requireIdentity(run, identityReason(action)),
+    requireAuth: (action, run, requires = "id") =>
+      runGated(requireIdentity, action, requires, run),
   };
 }
 
-// Runs `run` once the user is signed in (and their ID is verified), if the
+// Runs `run` once the user is signed in (and, unless the action was gated
+// with "signIn", their ID is verified), if the
 // pending action was started on this page and `matches` it. Each gated
 // component resumes its own action
 export function useResumeAction(
@@ -133,11 +152,11 @@ export function useResumeAction(
 
   useEffect(() => {
     if (!user) return;
-    const action = takePendingAction(matchesRef.current);
-    if (!action) return;
-    requireIdentityRef.current(
-      () => runRef.current(action),
-      identityReason(action),
+    const pending = takePendingAction(matchesRef.current);
+    if (!pending) return;
+    const { action, requires } = pending;
+    runGated(requireIdentityRef.current, action, requires, () =>
+      runRef.current(action),
     );
   }, [user]);
 }

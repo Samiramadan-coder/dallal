@@ -3,14 +3,18 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Heart } from "lucide-react";
+import type { GateLevel } from "@/lib/auth-gate";
 import { useAuthGate, useResumeAction } from "@/providers/auth-gate";
 
 export default function SaveButton({
   label,
   listingId,
+  requires = "id",
 }: {
   label: string;
   listingId: string;
+  // "id" (default): an account and a verified ID; "signIn": an account only
+  requires?: GateLevel;
 }) {
   const { requireAuth } = useAuthGate();
   // TODO: load and persist with the saved-listings API once it exists
@@ -29,8 +33,10 @@ export default function SaveButton({
       aria-label={label}
       aria-pressed={saved}
       onClick={() =>
-        requireAuth({ type: "save-listing", listingId }, () =>
-          setSaved((v) => !v),
+        requireAuth(
+          { type: "save-listing", listingId },
+          () => setSaved((v) => !v),
+          requires,
         )
       }
       className={cn(

@@ -1,7 +1,8 @@
 // What a guest tried to do before being asked to sign in. Kept in
 // sessionStorage so it survives the sign-up / OTP steps and a reload, and
 // runs once the user is signed in and back on the same page.
-// Every gated action also needs a verified ID (see useAuthGate)
+// By default a gated action also needs a verified ID; pass "signIn" to
+// only ask for an account (see useAuthGate)
 
 import type { IdentityReason } from "@/lib/kyc";
 
@@ -10,6 +11,10 @@ export type GatedAction =
   // Opening a page that needs an account (Sell, Post listing)
   | { type: "navigate"; href: string };
 // TODO: add chat and make-offer once the listing page exists
+
+// What a gated action asks for: an account and a verified ID (the
+// default), or just an account
+export type GateLevel = "id" | "signIn";
 
 // Which "Verify your identity first" text the action shows
 export function identityReason(action: GatedAction): IdentityReason {
@@ -21,6 +26,8 @@ export function identityReason(action: GatedAction): IdentityReason {
 
 type PendingAction = {
   action: GatedAction;
+  // Older entries have none: treated as "id"
+  requires?: GateLevel;
   // Pathname the action was started on
   pathname: string;
   savedAt: number;
@@ -48,9 +55,13 @@ function read(): PendingAction | null {
   }
 }
 
-export function savePendingAction(action: GatedAction): void {
+export function savePendingAction(
+  action: GatedAction,
+  requires: GateLevel = "id",
+): void {
   const value: PendingAction = {
     action,
+    requires,
     pathname: window.location.pathname,
     savedAt: Date.now(),
   };
@@ -73,7 +84,7 @@ export function clearPendingAction(): void {
 // this page and `matches` it; otherwise leaves it for another component
 export function takePendingAction(
   matches: (action: GatedAction) => boolean,
-): GatedAction | null {
+): { action: GatedAction; requires: GateLevel } | null {
   const pending = read();
   if (!pending) return null;
 
@@ -85,5 +96,5 @@ export function takePendingAction(
   if (!matches(pending.action)) return null;
 
   clearPendingAction();
-  return pending.action;
+  return { action: pending.action, requires: pending.requires ?? "id" };
 }
