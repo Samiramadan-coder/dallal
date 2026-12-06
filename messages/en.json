@@ -1761,7 +1761,8 @@
       "default": "To protect buyers and merchants, we verify everyone before they can do this. It takes about two minutes with your national ID.",
       "sell": "To protect buyers and merchants, we verify everyone who sells gold. It takes about two minutes with your national ID.",
       "post": "To protect buyers and merchants, we verify everyone who posts a listing. It takes about two minutes with your national ID.",
-      "save": "To protect buyers and merchants, we verify everyone before they can save listings. It takes about two minutes with your national ID."
+      "save": "To protect buyers and merchants, we verify everyone before they can save listings. It takes about two minutes with your national ID.",
+      "store": "To protect buyers, we verify everyone who opens a store. It takes about two minutes with your national ID."
     },
     "verifyNow": "Verify now",
     "notNow": "Not now"
@@ -2070,6 +2071,160 @@
       "description": "We'll email a copy of your account data to {email}.",
       "button": "Request a copy of my data",
       "requested": "Copy requested. It will arrive in your email."
+    }
+  },
+  "StoreOpen": {
+    "eyebrow": "For merchants",
+    "title": "Open your store",
+    "description": "A store gives your business its own page, bulk listing tools and a verified merchant badge. Have these ready before you start.",
+    "needs": {
+      "licence": {
+        "title": "Trade licence",
+        "body": "A valid commercial licence for jewellery, gold or watch trading."
+      },
+      "location": {
+        "title": "Shop location",
+        "body": "The address of your shop so buyers can find you on the map."
+      },
+      "storefront": {
+        "title": "Storefront photo",
+        "body": "A clear photo of your shop front with the sign visible."
+      }
+    },
+    "trial": "Every new store starts with a free 14-day Gold trial. No card needed.",
+    "start": "Start application",
+    "steps": {
+      "label": "Application steps",
+      "store": "Store",
+      "licence": "Licence",
+      "authorisation": "Authorisation",
+      "location": "Location",
+      "review": "Review"
+    },
+    "back": "Back",
+    "continue": "Continue",
+    "submit": "Submit application",
+    "store": {
+      "title": "Your store",
+      "description": "How buyers will see your business.",
+      "nameAr": "Store name in Arabic",
+      "nameEn": "Store name in English",
+      "country": "Country",
+      "city": "City",
+      "cityPlaceholder": "Choose a city",
+      "categories": "What you sell",
+      "vat": "VAT number (optional)",
+      "vatHint": "Leave it empty if you are not VAT registered. VAT is added to your prices only when you have a number."
+    },
+    "licence": {
+      "title": "Trade licence",
+      "description": "We check your licence before the store goes live.",
+      "file": "Trade licence",
+      "number": "Licence number",
+      "authority": "Issuing authority",
+      "expiry": "Expiry date",
+      "activities": "My licence covers",
+      "activity": {
+        "gold": "Gold",
+        "jewellery": "Jewellery",
+        "watches": "Watches"
+      }
+    },
+    "authorisation": {
+      "title": "Authorisation",
+      "description": "Tell us who is applying for the store.",
+      "owner": {
+        "title": "I am the owner",
+        "body": "My name is on the trade licence."
+      },
+      "authorised": {
+        "title": "I am authorised",
+        "body": "I act for the owner and have a signed letter."
+      },
+      "letter": "Authorisation letter"
+    },
+    "location": {
+      "title": "Shop location",
+      "description": "Place the pin on your shop and add a photo of the front.",
+      "mainShop": "Main shop",
+      "map": "Map of your shop location",
+      "mapHint": "Drag the map until the pin sits on your shop.",
+      "useMyLocation": "Use my location",
+      "locationFailed": "We couldn't get your location. Drag the map instead.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "address": "Address",
+      "addressHint": "The address buyers will see.",
+      "storefront": "Storefront photo",
+      "storefrontHint": "Take a photo of the front of your shop with the sign clearly visible."
+    },
+    "review": {
+      "title": "Review and submit",
+      "description": "Check everything once more before you send it.",
+      "storeName": "Store name",
+      "location": "Location",
+      "categories": "Categories",
+      "vat": "VAT number",
+      "notVatRegistered": "Not VAT registered",
+      "licence": "Trade licence",
+      "licenceExpiry": "Licence expiry",
+      "activities": "Licence covers",
+      "authorisation": "Authorisation",
+      "owner": "Owner",
+      "authorised": "Authorised, letter: {file}",
+      "address": "Address",
+      "storefront": "Storefront photo",
+      "edit": "Edit",
+      "notice": "Our team reviews applications within 24 to 48 hours. You will get a 14-day free Gold trial when your store is approved.",
+      "confirm": "I confirm that the information and documents are correct and belong to my business."
+    },
+    "picker": {
+      "empty": "Nothing added yet",
+      "takePhoto": "Take photo",
+      "uploadPdf": "Upload PDF",
+      "replace": "Replace",
+      "remove": "Remove",
+      "documentHint": "JPEG, PNG or PDF, up to 5 MB",
+      "photoHint": "JPEG or PNG, up to 5 MB",
+      "wrongType": "This file type isn't accepted here.",
+      "tooBig": "The file is larger than 5 MB."
+    },
+    "errors": {
+      "nameAr": "Enter the store name in Arabic.",
+      "nameEn": "Enter the store name in English.",
+      "city": "Choose a city.",
+      "categories": "Choose at least one category.",
+      "vat": "Enter 15 digits, or leave it empty.",
+      "licence": "Add your trade licence.",
+      "number": "Enter the licence number.",
+      "authority": "Enter the issuing authority.",
+      "expiry": "Enter an expiry date in the future.",
+      "activities": "Choose at least one.",
+      "letter": "Add the signed authorisation letter.",
+      "pin": "Place the pin on your shop.",
+      "address": "Enter the shop address.",
+      "storefront": "Add a photo of your shop front.",
+      "confirm": "Confirm the information to submit."
+    },
+    "status": {
+      "title": "Your store application",
+      "sentOn": "Sent on {date}",
+      "review": "Our team is reviewing your application, usually within 24 to 48 hours.",
+      "document": "Our team needs one more document to finish the review.",
+      "videoCall": "Our team would like a short video call to finish the review. We'll contact you at one of these times.",
+      "rejected": "Fix what our team pointed out and apply again.",
+      "approved": "Your store is ready. Your 14-day Gold trial has started.",
+      "goToStore": "Go to my store",
+      "applyAgain": "Apply again",
+      "documents": "Documents you sent"
+    },
+    "document": {
+      "files": "Documents",
+      "choose": "Choose files",
+      "hint": "Up to 5 files. JPEG, PNG or PDF, up to 5 MB each",
+      "note": "Note (optional)",
+      "send": "Send",
+      "tooMany": "Choose up to 5 files."
     }
   }
 }

@@ -21,6 +21,7 @@ export function identityReason(action: GatedAction): IdentityReason {
   if (action.type === "save-listing") return "save";
   if (action.href.startsWith("/sell")) return "sell";
   if (action.href.startsWith("/market/new")) return "post";
+  if (action.href.startsWith("/store/open")) return "store";
   return "default";
 }
 

@@ -5,9 +5,13 @@ import createNextIntlPlugin from "next-intl/plugin";
 const nextConfig: NextConfig = {
   experimental: {
     serverActions: {
-      // Avatar uploads (5 MB max on the client) + multipart overhead
-      bodySizeLimit: "6mb",
+      // The store application: up to three 5 MB files (licence,
+      // authorisation letter, storefront) + multipart overhead
+      bodySizeLimit: "16mb",
     },
+    // Server Action posts pass through the proxy, which only buffers this
+    // much of a request body (10 MB by default)
+    proxyClientMaxBodySize: "16mb",
   },
   images: {
     domains: ["api.dallalhoolee.com"],

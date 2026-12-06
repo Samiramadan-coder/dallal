@@ -6,6 +6,8 @@ import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { footerColumns } from "@/constants/shared";
 import { useCountries } from "@/providers/countries";
+import { OPEN_STORE_PATH } from "@/constants/account-menu";
+import GatedLink from "@/components/auth/gated-link";
 
 export default function Footer() {
   const t = useTranslations("Footer");
@@ -49,16 +51,21 @@ export default function Footer() {
                 {t(`${column.key}.title`)}
               </h3>
               <ul className="space-y-3">
-                {column.links.map((link) => (
-                  <li key={link.key}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-[#B9B5A6] transition-colors hover:text-card-foreground"
-                    >
-                      {t(`${column.key}.${link.key}`)}
-                    </Link>
-                  </li>
-                ))}
+                {column.links.map((link) => {
+                  // Opening a store needs an account and a verified ID
+                  const LinkComponent =
+                    link.href === OPEN_STORE_PATH ? GatedLink : Link;
+                  return (
+                    <li key={link.key}>
+                      <LinkComponent
+                        href={link.href}
+                        className="cursor-pointer text-sm text-[#B9B5A6] transition-colors hover:text-card-foreground"
+                      >
+                        {t(`${column.key}.${link.key}`)}
+                      </LinkComponent>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           ))}

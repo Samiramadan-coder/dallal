@@ -11,6 +11,7 @@ import { useTransition } from "react";
 import { signOut } from "@/lib/auth";
 import { ChevronDown } from "lucide-react";
 import AccountAvatar from "./account-avatar";
+import GatedLink from "@/components/auth/gated-link";
 import { useTranslations } from "next-intl";
 import { useUser } from "@/providers/user-data";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -80,8 +81,9 @@ export default function AccountMenu() {
             {mode === "store" ? t("switchToPersonal") : t("switchToStore")}
           </DropdownMenuItem>
         ) : (
+          // Needs a verified ID: without one it opens the verify dialog
           <DropdownMenuItem asChild className={itemClass}>
-            <Link href={OPEN_STORE_PATH}>{t("openStore")}</Link>
+            <GatedLink href={OPEN_STORE_PATH}>{t("openStore")}</GatedLink>
           </DropdownMenuItem>
         )}
 

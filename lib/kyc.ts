@@ -5,7 +5,7 @@ export const VERIFY_IDENTITY_HREF = "/verify";
 
 // What the user was trying to do; picks the verify-identity dialog's text
 // (IdentityGate.descriptions in messages)
-export type IdentityReason = "default" | "sell" | "post" | "save";
+export type IdentityReason = "default" | "sell" | "post" | "save" | "store";
 
 export type KycState = "verified" | "pending" | "rejected" | "notVerified";
 
