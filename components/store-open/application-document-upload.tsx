@@ -64,7 +64,8 @@ export default function ApplicationDocumentUpload({
         return;
       }
       if (result.data.message) toast.success(result.data.message);
-      // Back to under_review: the page says so
+      // Back to under_review: the page says so, at the top
+      window.scrollTo({ top: 0, behavior: "smooth" });
       router.refresh();
     });
   }

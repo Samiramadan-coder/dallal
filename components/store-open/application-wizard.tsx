@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
@@ -234,6 +234,11 @@ export default function ApplicationWizard({
   });
   const values = useValues(control);
 
+  // Start opens the wizard where the intro was, often scrolled down
+  useEffect(() => {
+    topRef.current?.scrollIntoView({ block: "start" });
+  }, []);
+
   const index = STEPS.indexOf(step);
   const city = cities.find((c) => String(c.id) === values.city_id);
   const activityOptions = LICENCE_ACTIVITIES.map((key) => ({
@@ -295,7 +300,8 @@ export default function ApplicationWizard({
       }
 
       if (result.data.message) toast.success(result.data.message);
-      // The page now shows the application's status
+      // The page now shows the application's status, at the top
+      window.scrollTo({ top: 0, behavior: "smooth" });
       router.refresh();
     });
   }
@@ -305,6 +311,18 @@ export default function ApplicationWizard({
       STEP_FIELDS[s].some((field) => formErrors[field]),
     );
     if (first && first !== step) goTo(first);
+  }
+
+  // Selects, chips and checkboxes never blur, so "onTouched" would leave
+  // an error from Continue on screen after the user fixes it
+  function changeAndRevalidate<T>(
+    name: StoreApplicationField,
+    onChange: (value: T) => void,
+  ) {
+    return (value: T) => {
+      onChange(value);
+      if (errors[name]) void trigger(name);
+    };
   }
 
   const fileError = (field: StoreApplicationField) =>
@@ -369,7 +387,8 @@ export default function ApplicationWizard({
                   control={control}
                   name="city_id"
                   render={({ field }) => (
-                    <Select name={field.name} value={field.value} onValueChange={field.onChange}>
+                    <Select name={field.name} value={field.value} onValueChange={changeAndRevalidate("city_id", field.onChange)}
+                    >
                       <SelectTrigger
                         {...fieldA11yProps("city_id", errors.city_id)}
                         ref={field.ref}
@@ -400,7 +419,7 @@ export default function ApplicationWizard({
                       label={t("store.categories")}
                       options={categories}
                       value={field.value}
-                      onChange={field.onChange}
+                      onChange={changeAndRevalidate("categories", field.onChange)}
                       error={errors.categories?.message}
                     />
                   )}
@@ -500,7 +519,7 @@ export default function ApplicationWizard({
                       label={t("licence.activities")}
                       options={activityOptions}
                       value={field.value}
-                      onChange={field.onChange}
+                      onChange={changeAndRevalidate("licence_activities", field.onChange)}
                       error={errors.licence_activities?.message}
                     />
                   )}
@@ -744,7 +763,9 @@ export default function ApplicationWizard({
                       id="confirm"
                       ref={field.ref}
                       checked={field.value}
-                      onCheckedChange={(checked) => field.onChange(checked === true)}
+                      onCheckedChange={(checked) =>
+                        changeAndRevalidate("confirm", field.onChange)(checked === true)
+                      }
                       aria-invalid={errors.confirm ? true : undefined}
                       aria-describedby={errors.confirm ? "confirm-error" : undefined}
                       className="mt-0.5 size-5"
