@@ -2263,5 +2263,45 @@
       "title": "Have a shop in a country that's coming soon?",
       "body": "Register your interest and our team will contact you to set up your store when it opens."
     }
+  },
+  "Dashboard": {
+    "nav": {
+      "overview": "Overview",
+      "listings": "Listings",
+      "offers": "Offers & reservations",
+      "sellRequests": "Sell requests",
+      "messages": "Store messages",
+      "billing": "Plan & billing"
+    },
+    "pages": {
+      "overview": {
+        "title": "Store dashboard",
+        "description": "Your store’s performance and activity at a glance"
+      },
+      "listings": {
+        "title": "Listings",
+        "description": "The pieces listed in your store"
+      },
+      "offers": {
+        "title": "Offers & reservations",
+        "description": "Offers and reservations on your store’s pieces"
+      },
+      "sellRequests": {
+        "title": "Sell requests",
+        "description": "Sell requests sent to your store"
+      },
+      "messages": {
+        "title": "Store messages",
+        "description": "Customer conversations with your store"
+      },
+      "billing": {
+        "title": "Plan & billing",
+        "description": "Your store’s plan and invoices"
+      }
+    }
+  },
+  "StorePage": {
+    "title": "Store page",
+    "description": "This store’s page is coming soon."
   }
 }

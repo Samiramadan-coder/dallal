@@ -22,6 +22,7 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
       store: data.stores[0] ?? null,
       unread_counts: data.unread_counts,
       kyc_status: data.kyc_status,
+      active_mode: data.active_mode,
     };
   } catch (error) {
     unstable_rethrow(error);

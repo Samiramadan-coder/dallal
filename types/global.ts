@@ -76,4 +76,7 @@ export type User = ApiUser & {
   unread_counts: MeResponse["unread_counts"];
   // null = never submitted
   kyc_status: MeResponse["kyc_status"];
+  // The mode the API remembers; the header falls back to it when this
+  // browser hasn't picked one yet
+  active_mode: MeResponse["active_mode"];
 };

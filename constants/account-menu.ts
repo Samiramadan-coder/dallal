@@ -19,7 +19,7 @@ export function storeMenu(storeId: number): readonly AccountMenuItem[] {
     { key: "listings", href: "/dashboard/listings" },
     { key: "offersReservations", href: "/dashboard/offers" },
     { key: "sellRequests", href: "/dashboard/sell-requests" },
-    { key: "storeMessages", href: "/messages" },
+    { key: "storeMessages", href: "/dashboard/messages" },
     { key: "storePage", href: `/store/${storeId}` },
     { key: "planBilling", href: "/dashboard/billing" },
   ];

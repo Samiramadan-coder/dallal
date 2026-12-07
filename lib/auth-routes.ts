@@ -28,6 +28,8 @@ export const PROTECTED_ROUTES: readonly string[] = [
   "/market/new",
   "/verify",
   "/store/open",
+  // Store owners only: the layout checks for the store (requireStore)
+  "/dashboard",
 ];
 
 // Pages a signed-in user is sent away from. "/auth" covers sign-in,
