@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { getCategories } from "@/lib/api/catalog";
-import { getCities } from "@/lib/api/global";
+import { getCities, getCountries } from "@/lib/api/global";
 import { getCountryCode, getSelectedCountry } from "@/lib/api/selected-country";
 import { getMyStoreApplications } from "@/lib/api/stores";
 import ApplicationStatus from "@/components/store-open/application-status";
 import OpenStore from "@/components/store-open/open-store";
+import RegisterInterest from "@/components/store-open/register-interest";
 
 // Private page: keep it out of search results
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,12 +24,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   // The store opens in the country of the URL
   const countryCode = (await getCountryCode()).toUpperCase();
-  const [country, cities, categories, applications] = await Promise.all([
-    getSelectedCountry(),
-    getCities(countryCode),
-    getCategories("merchant"),
-    getMyStoreApplications(),
-  ]);
+  const [country, cities, categories, applications, countries] =
+    await Promise.all([
+      getSelectedCountry(),
+      getCities(countryCode),
+      getCategories("merchant"),
+      getMyStoreApplications(),
+      getCountries(),
+    ]);
 
   // Newest first: the latest one decides what this page shows
   const application = applications.find(
@@ -50,6 +53,10 @@ export default async function Page() {
             categories={categories.map(({ key, name }) => ({ key, name }))}
           />
         )}
+
+        <RegisterInterest
+          countries={countries.filter((c) => c.status === "coming_soon")}
+        />
       </div>
     </div>
   );

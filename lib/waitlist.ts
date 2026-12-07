@@ -3,7 +3,11 @@
 import { api } from "@/lib/api/client";
 import { runAction } from "@/lib/api/errors";
 import type { ActionResult } from "@/lib/api/errors";
-import { isWaitlistPhone, type WaitlistFormData } from "@/types/waitlist";
+import {
+  isWaitlistPhone,
+  type MerchantWaitlistFormData,
+  type WaitlistFormData,
+} from "@/types/waitlist";
 
 type MessageResponse = { message: string };
 
@@ -27,6 +31,30 @@ export async function joinWaitlist(
     const res = await api.post<MessageResponse>(
       `/v1/countries/${code}/waitlist`,
       { type: "user", name: values.name, ...channel },
+      { skipAuthRedirect: true },
+    );
+    return { message: res.message };
+  });
+}
+
+// A merchant registering interest in opening a store in a coming-soon
+// country: shop name, city (free text) and phone
+export async function joinMerchantWaitlist(
+  countryCode: string,
+  values: MerchantWaitlistFormData,
+): Promise<ActionResult<{ message: string }>> {
+  return runAction(async () => {
+    const code = String(countryCode)
+      .replace(/[^a-z]/gi, "")
+      .toUpperCase();
+    const res = await api.post<MessageResponse>(
+      `/v1/countries/${code}/waitlist`,
+      {
+        type: "merchant",
+        shop_name: String(values.shop_name).trim(),
+        city: String(values.city).trim(),
+        phone: String(values.phone).replace(/[\s-]/g, ""),
+      },
       { skipAuthRedirect: true },
     );
     return { message: res.message };

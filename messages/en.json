@@ -1872,7 +1872,40 @@
       }
     },
     "submit": "Notify me",
-    "success": "You are on the list. We will email you when {country} launches."
+    "success": "You are on the list. We will email you when {country} launches.",
+    "switch": {
+      "merchant": {
+        "question": "Own a gold shop there?",
+        "action": "Register interest"
+      },
+      "user": {
+        "question": "Just want to know when it opens?",
+        "action": "Get notified"
+      }
+    },
+    "merchant": {
+      "title": "Open your store in {country}",
+      "description": "Dallal Hoolee is coming to {country} soon. Register your interest and our team will contact you to set up your store when it opens.",
+      "fields": {
+        "shopName": {
+          "label": "Shop name",
+          "placeholder": "Your shop's name",
+          "required": "Please enter your shop's name"
+        },
+        "city": {
+          "label": "City",
+          "placeholder": "Where your shop is",
+          "required": "Please enter your city"
+        },
+        "phone": {
+          "label": "Phone number",
+          "required": "Please enter your phone number",
+          "invalid": "Enter a valid phone number"
+        }
+      },
+      "submit": "Register interest",
+      "success": "Thanks. Our team will contact you when {country} opens."
+    }
   },
   "Account": {
     "signOut": "Sign out",
@@ -2225,6 +2258,10 @@
       "note": "Note (optional)",
       "send": "Send",
       "tooMany": "Choose up to 5 files."
+    },
+    "interest": {
+      "title": "Have a shop in a country that's coming soon?",
+      "body": "Register your interest and our team will contact you to set up your store when it opens."
     }
   }
 }
