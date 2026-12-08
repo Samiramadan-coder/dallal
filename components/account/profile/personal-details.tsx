@@ -117,7 +117,7 @@ export default function PersonalDetails({
             <Input
               id="email"
               type="email"
-              value={user.email}
+              value={user.email ?? ""}
               readOnly
               dir="ltr"
               className={`${controlClass} rtl:text-end`}

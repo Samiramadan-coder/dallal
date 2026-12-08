@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh, updateTag } from "next/cache";
+import { refresh } from "next/cache";
 
 import { api, toFormData } from "@/lib/api/client";
 import { clearSession } from "@/lib/api/auth-token";
@@ -10,65 +10,10 @@ import { redirect } from "@/i18n/server-navigation";
 import { runAction } from "@/lib/api/errors";
 import type { ActionResult } from "@/lib/api/errors";
 import type { Phone } from "@/types/global";
-import type {
-  AddNewPhoneFormValues,
-  OTPVerificationFormValues,
-} from "@/types/profile";
 
-type MessageResponse = { message: string };
-
-// Add New Phone
-export async function addNewPhone(
-  values: AddNewPhoneFormValues,
-): Promise<ActionResult<{ message: string; phone: Phone }>> {
-  return runAction(async () => {
-    const res = await api.post<{ message: string; data: Phone }>(
-      "/v1/me/phones",
-      values,
-    );
-    updateTag("phones");
-    return { message: res.message, phone: res.data };
-  });
-}
-
-// Delete Phone
-export async function deletePhone(
-  phoneId: number,
-): Promise<ActionResult<{ message: string }>> {
-  return runAction(async () => {
-    const res = await api.delete<MessageResponse>(`/v1/me/phones/${phoneId}`);
-    updateTag("phones");
-    return { message: res.message };
-  });
-}
-
-// Verify Phone
-export async function verifyPhone(
-  phoneId: number,
-  values: OTPVerificationFormValues,
-): Promise<ActionResult<{ message: string }>> {
-  return runAction(async () => {
-    const res = await api.post<MessageResponse>(
-      `/v1/me/phones/${phoneId}/verify`,
-      values,
-    );
-    updateTag("phones");
-    return { message: res.message };
-  });
-}
-
-// Set Primary Phone
-export async function setPrimaryPhone(
-  phoneId: number,
-): Promise<ActionResult<{ message: string }>> {
-  return runAction(async () => {
-    const res = await api.post<MessageResponse>(
-      `/v1/me/phones/${phoneId}/primary`,
-    );
-    updateTag("phones");
-    return { message: res.message };
-  });
-}
+// Bodiless POSTs must still send `{}`: one without a Content-Length is
+// downgraded to GET before it reaches the API, which answers 405
+const EMPTY_BODY = {};
 
 // Update Avatar
 // Multipart upload, so it goes through POST (PHP doesn't parse multipart
@@ -88,44 +33,47 @@ export async function updateAvatar(
   });
 }
 
-// Update Personal Details
+// Update Personal Details (PUT /me takes any of name, email, city_id, locale)
 export async function updatePersonalDetails(values: {
   name: string;
   city_id: number | null;
   locale: string;
 }): Promise<ActionResult<{ message: string | null }>> {
   return runAction(async () => {
-    const res = await api.post<{ message?: string }>("/v1/me", values);
+    const res = await api.put<{ message?: string }>("/v1/me", values);
     refresh();
     return { message: res?.message ?? null };
   });
 }
 
-// Preferred language (emails, notifications). POST /me accepts it alone
+// Preferred language (emails, notifications). PUT /me accepts it alone
 export async function updateLocale(
   locale: "ar" | "en",
 ): Promise<ActionResult<{ message: string | null }>> {
   return runAction(async () => {
-    const res = await api.post<{ message?: string }>("/v1/me", { locale });
+    const res = await api.put<{ message?: string }>("/v1/me", { locale });
     return { message: res?.message ?? null };
   });
 }
 
-// Download my data: the API emails a copy of the account's data. Asking
-// again within a few minutes answers 429 with a "check your email" message.
-// Sent with a JSON body: an empty POST is refused with 405
+// Download my data: the API emails a copy of the account's data (202).
+// Asking again within a few minutes answers 429 with a "check your email"
+// message
 export async function requestDataExport(): Promise<
   ActionResult<{ message: string | null }>
 > {
   return runAction(async () => {
-    const res = await api.post<{ message?: string }>("/v1/me/data-export", {});
+    const res = await api.post<{ message?: string }>(
+      "/v1/me/data-export",
+      EMPTY_BODY,
+    );
     return { message: res?.message ?? null };
   });
 }
 
-// Change Phone, step 1: sends an OTP to the new number. `phone` is the
-// number in international format ("+971559876543") for step 2, or null if
-// the API didn't return it
+// Change Phone, step 1: claims the new number and sends it a code.
+// `phone` is the number in international format ("+971559876543") for
+// step 2, or null if the API didn't return it
 export async function requestPhoneChange(values: {
   country_id: number;
   phone: string;
@@ -146,7 +94,8 @@ export async function requestPhoneChange(values: {
   });
 }
 
-// Change Phone, step 2: confirms the new number with the OTP
+// Change Phone, step 2: confirms the new number with the code. It becomes
+// the primary number and the old one is removed
 export async function confirmPhoneChange(values: {
   phone: string;
   code: string;
@@ -156,13 +105,12 @@ export async function confirmPhoneChange(values: {
       "/v1/me/phone/confirm",
       values,
     );
-    updateTag("phones");
     refresh();
     return { message: res?.message ?? null };
   });
 }
 
-// Change Password
+// Change Password. Other devices stay signed in
 export async function changePassword(values: {
   current_password: string;
   password: string;
@@ -174,18 +122,22 @@ export async function changePassword(values: {
   });
 }
 
-// Delete Account, step 1: emails/texts a verification code
+// Delete Account, step 1: sends a code to the primary number
 export async function sendDeleteAccountCode(): Promise<
   ActionResult<{ message: string | null }>
 > {
   return runAction(async () => {
-    const res = await api.post<{ message?: string }>("/v1/me/delete/code");
+    const res = await api.post<{ message?: string }>(
+      "/v1/me/delete/code",
+      EMPTY_BODY,
+    );
     return { message: res?.message ?? null };
   });
 }
 
-// Delete Account, step 2. On success the token is cleared and the user is
-// sent home (like signOut), so this only returns on failure
+// Delete Account, step 2. The API takes the password or the code. On
+// success every session ends, so the cookies are cleared and the user is
+// sent home (like signOut); this only returns on failure
 export async function deleteAccount(values: {
   password: string;
   code: string;

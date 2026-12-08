@@ -42,10 +42,11 @@ export type UserStore = {
 export type ApiUser = {
   id: number;
   name: string;
-  email: string;
+  // Optional at sign-up: a phone alone is enough
+  email: string | null;
   account_level: string;
   account_level_label: string;
-  status: "active" | "inactive" | "suspended";
+  status: "active" | "pending" | "inactive" | "suspended" | "banned";
   status_label: string;
   suspended_until: string | null;
   locale: string;
@@ -55,6 +56,8 @@ export type ApiUser = {
   primary_country: Country | null;
   browse_country: Country | null;
   city_id: number | null;
+  // In the request's language (DH-123)
+  city?: { id: number; name: string } | null;
   phone_verified_at: string | null;
   phones: Phone[];
 };
