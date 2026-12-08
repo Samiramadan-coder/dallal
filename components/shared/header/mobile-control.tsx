@@ -61,7 +61,10 @@ export default function MobileMenu({ countries }: { countries: Country[] }) {
                 <NavigationMenuList className="gap-6 flex-col items-start">
                   {links.map((link) => (
                     <NavigationMenuItem key={link.href}>
-                      <NavigationMenuLink asChild>
+                      <NavigationMenuLink
+                        asChild
+                        className="hover:bg-transparent focus:bg-transparent data-active:bg-transparent data-active:hover:bg-transparent data-active:focus:bg-transparent"
+                      >
                         <DrawerClose asChild>
                           <NavLink href={link.href}>{t(link.key)}</NavLink>
                         </DrawerClose>

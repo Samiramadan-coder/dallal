@@ -44,7 +44,10 @@ export default function Header({
             <NavigationMenuList className="gap-6">
               {links.map((link) => (
                 <NavigationMenuItem key={link.href}>
-                  <NavigationMenuLink asChild>
+                  <NavigationMenuLink
+                    asChild
+                    className="hover:bg-transparent focus:bg-transparent data-active:bg-transparent data-active:hover:bg-transparent data-active:focus:bg-transparent"
+                  >
                     <NavLink href={link.href}>{t(link.key)}</NavLink>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
