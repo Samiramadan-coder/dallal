@@ -1,4 +1,6 @@
-// POST /v1/calculator/* (public, gold only: karats 24/22/21/18)
+// POST /v1/calculator/* (public, gold only: karats 24/22/21/18/14).
+// 422 with data.code = price_unavailable when the country has no published
+// price for the karat
 
 type Money = { amount: number; currency: string; formatted: string };
 

@@ -370,7 +370,9 @@ export default function Portfolio({ data }: { data: PortfolioData | null }) {
                     {cost(item)}
                   </td>
                   <td className="whitespace-nowrap px-3 py-4 text-base font-bold text-foreground ltr:font-playfair">
-                    {money(item.current_value.amount, item.currency)}
+                    {item.current_value
+                      ? money(item.current_value.amount, item.currency)
+                      : "–"}
                   </td>
                   <td className="px-3 py-4">
                     <Gain
@@ -422,7 +424,9 @@ export default function Portfolio({ data }: { data: PortfolioData | null }) {
                   {t("columns.liveValue")}
                 </dt>
                 <dd className="mt-0.5 font-bold text-foreground">
-                  {money(item.current_value.amount, item.currency)}
+                  {item.current_value
+                    ? money(item.current_value.amount, item.currency)
+                    : "–"}
                 </dd>
               </div>
               <div>

@@ -11,7 +11,8 @@ export type MetalPrice = {
     /** Ready to show, e.g. "AED 392.70" / "392.70 د.إ" */
     formatted: string;
   };
-  /** Change vs the previous close, in percent; null with no previous close */
+  /** Change vs the price 24 hours earlier, in percent; null until a day of
+   * prices exists */
   change_pct: number | null;
   updated_at: string;
 };

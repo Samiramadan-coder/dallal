@@ -84,8 +84,9 @@ export type PortfolioItem = {
   weight_grams: number;
   purchase_price: Money | null;
   purchase_date: string | null;
-  current_value: Money;
-  /** null without a purchase price */
+  /** null while the country has no published price for the karat */
+  current_value: Money | null;
+  /** null without a purchase price or a current value */
   gain: Money | null;
   gain_pct: number | null;
   price_updated_at: string;
