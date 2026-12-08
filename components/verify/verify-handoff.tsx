@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useSyncExternalStore, useTransition } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  useTransition,
+} from "react";
 import { ExternalLink, FlaskConical, QrCode, Smartphone } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -8,7 +14,8 @@ import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "@/i18n/navigation";
 import { finishKycDemo, startKycSession } from "@/lib/kyc-actions";
-import type { KycDemoOutcome, KycSession } from "@/types/kyc";
+import { cn } from "@/lib/utils";
+import type { IdType, KycDemoOutcome, KycSession } from "@/types/kyc";
 
 import { useKycStatusPolling } from "./use-kyc-status-polling";
 
@@ -65,13 +72,15 @@ const DEMO_OUTCOMES: KycDemoOutcome[] = ["approved", "review", "declined"];
 // offers the phone (QR) or this computer's camera
 export default function VerifyHandoff({
   country,
-  idType,
+  idTypes,
   attemptsLeft,
   retryAt,
   retry,
 }: {
   country: string;
-  idType: string;
+  // The IDs that can be used now (at least one). More than one (e.g.
+  // National ID or Iqama in SA): the user picks theirs
+  idTypes: IdType[];
   attemptsLeft: number;
   retryAt: string | null;
   // Rejected / expired / revoked before: "Try again" instead of "Start"
@@ -81,6 +90,7 @@ export default function VerifyHandoff({
   const format = useFormatter();
   const [isStarting, startStarting] = useTransition();
   const [isFinishing, startFinishing] = useTransition();
+  const [idType, setIdType] = useState(idTypes[0].key);
 
   const router = useRouter();
   const raw = useSyncExternalStore(subscribe, readRaw, () => null);
@@ -137,6 +147,35 @@ export default function VerifyHandoff({
 
     return (
       <div className="mt-6">
+        {idTypes.length > 1 && (
+          <div
+            role="radiogroup"
+            aria-label={t("idType")}
+            className="mb-4 grid gap-2 sm:grid-cols-2"
+          >
+            {idTypes.map((type) => {
+              const active = type.key === idType;
+              return (
+                <button
+                  key={type.key}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setIdType(type.key)}
+                  disabled={isStarting}
+                  className={cn(
+                    "h-11 cursor-pointer rounded-xl border px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed",
+                    active
+                      ? "border-[#1B6B4A] bg-[#e8f2ec] text-[#0F4A31]"
+                      : "border-[#d9d3c4] bg-white text-[#4A4840] hover:bg-[#f7f4ee]",
+                  )}
+                >
+                  {type.name}
+                </button>
+              );
+            })}
+          </div>
+        )}
         <button
           type="button"
           onClick={start}

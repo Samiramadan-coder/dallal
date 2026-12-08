@@ -1724,6 +1724,7 @@
     },
     "privacy": "We only use your ID to confirm who you are. Photos are processed for the check and never shown to buyers.",
     "nationalId": "national ID",
+    "idType": "Your ID",
     "start": "Start verification",
     "attemptsLeft": "{count, plural, one {# attempt left} other {# attempts left}}",
     "noAttempts": "You've used all your attempts.",

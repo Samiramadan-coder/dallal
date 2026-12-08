@@ -56,10 +56,17 @@ export default async function Page() {
 
   const phase = status ? verifyPhase(status) : "start";
 
-  // The first ID the provider takes here (e.g. Emirates ID); none = not
-  // offered in this country yet
-  const idType = idTypes.find((type) => type.enabled && type.available);
-  const idName = idType?.name ?? t("nationalId");
+  // The IDs the provider takes here (e.g. Emirates ID; National ID or
+  // Iqama in SA); none = not offered in this country yet
+  const usableIdTypes = idTypes.filter(
+    (type) => type.enabled && type.available,
+  );
+  const idName = usableIdTypes.length
+    ? format.list(
+        usableIdTypes.map((type) => type.name),
+        { type: "disjunction" },
+      )
+    : t("nationalId");
 
   return (
     <div className="min-h-screen bg-card-foreground text-foreground">
@@ -151,10 +158,10 @@ export default async function Page() {
           )}
 
           {phase === "start" &&
-            (idType ? (
+            (usableIdTypes.length ? (
               <VerifyHandoff
                 country={countryCode}
-                idType={idType.key}
+                idTypes={usableIdTypes}
                 attemptsLeft={status?.attempts_left ?? 0}
                 retryAt={status?.retry_at ?? null}
                 retry={RETRY_STATUSES.has(status?.status ?? "")}
