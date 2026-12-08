@@ -203,6 +203,7 @@ function CategoryFieldFilter({ field }: { field: CatalogField }) {
 
   switch (field.type) {
     case "select":
+    case "multiselect":
       return (
         <Section title={field.label}>
           <CheckboxList

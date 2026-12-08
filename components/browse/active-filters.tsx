@@ -77,6 +77,7 @@ export default function ActiveFilters() {
       const value = fieldFilters[field.key];
       switch (field.type) {
         case "select":
+        case "multiselect":
           listChips(field.key, (value as string[]) ?? [], field.options, (v) =>
             setFieldFilters({ [field.key]: v }),
           );

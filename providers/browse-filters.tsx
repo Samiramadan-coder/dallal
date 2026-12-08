@@ -81,6 +81,7 @@ function buildFieldParsers(category: CatalogCategory | null) {
   for (const field of getCategoryFilterFields(category)) {
     switch (field.type) {
       case "select":
+      case "multiselect":
         parsers[field.key] = list() as AnyParser;
         break;
       case "bool":
