@@ -3,6 +3,8 @@
 import { api } from "@/lib/api/client";
 import { runAction } from "@/lib/api/errors";
 import type { ActionResult } from "@/lib/api/errors";
+import { getCities } from "@/lib/api/global";
+import type { City } from "@/types/global";
 import {
   isWaitlistPhone,
   type MerchantWaitlistFormData,
@@ -35,6 +37,17 @@ export async function joinWaitlist(
     );
     return { message: res.message };
   });
+}
+
+// The cities of a coming-soon country, for the merchant form's city picker.
+// Empty when the country has none yet (or the API failed): the form then
+// asks for the city as text
+export async function getWaitlistCities(countryCode: string): Promise<City[]> {
+  const code = String(countryCode)
+    .replace(/[^a-z]/gi, "")
+    .toUpperCase();
+  if (code.length !== 2) return [];
+  return getCities(code);
 }
 
 // A merchant registering interest in opening a store in a coming-soon

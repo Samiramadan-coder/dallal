@@ -1,11 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { AtSign, MapPin, Phone, Store, User } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, SubmitHandler, type FieldPath } from "react-hook-form";
+import {
+  Controller,
+  useForm,
+  SubmitHandler,
+  type FieldPath,
+} from "react-hook-form";
 
 import {
   Dialog,
@@ -18,12 +23,28 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Spinner } from "@/components/ui/spinner";
 import { fieldA11yProps } from "@/components/form/input";
 import AuthField from "@/components/auth/auth-field";
 import SubmitBtn from "@/components/auth/submit-btn";
-import { joinMerchantWaitlist, joinWaitlist } from "@/lib/waitlist";
+import {
+  getWaitlistCities,
+  joinMerchantWaitlist,
+  joinWaitlist,
+} from "@/lib/waitlist";
 import { useUser } from "@/providers/user-data";
-import { Country, type Phone as UserPhone } from "@/types/global";
+import {
+  type City,
+  Country,
+  type Phone as UserPhone,
+} from "@/types/global";
 import {
   MerchantWaitlistFormData,
   merchantWaitlistSchema,
@@ -232,7 +253,21 @@ function MerchantWaitlistForm({
   const t = useTranslations("Waitlist");
   const { user } = useUser();
 
+  // The country's cities; null while loading. The form is keyed by
+  // country, so this loads once per country
+  const [cities, setCities] = useState<City[] | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    getWaitlistCities(country.code)
+      .catch(() => [])
+      .then((list) => !cancelled && setCities(list));
+    return () => {
+      cancelled = true;
+    };
+  }, [country.code]);
+
   const {
+    control,
     register,
     handleSubmit,
     setError,
@@ -295,18 +330,59 @@ function MerchantWaitlistForm({
           error={errors.city}
           required
         >
-          <InputGroup className={INPUT_GROUP}>
-            <InputGroupAddon>
-              <MapPin />
-            </InputGroupAddon>
-            <InputGroupInput
-              {...register("city")}
-              {...fieldA11yProps("waitlist_city", errors.city)}
-              autoComplete="address-level2"
-              placeholder={t("merchant.fields.city.placeholder")}
-              className={INPUT}
+          {cities === null || cities.length > 0 ? (
+            // The API takes the city's name, so that's the value
+            <Controller
+              name="city"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  name={field.name}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  disabled={cities === null}
+                >
+                  <SelectTrigger
+                    {...fieldA11yProps("waitlist_city", errors.city)}
+                    onBlur={field.onBlur}
+                    className={`${INPUT_GROUP} w-full px-3 data-[size=default]:h-11`}
+                  >
+                    <span className="flex min-w-0 items-center gap-2">
+                      {cities === null ? (
+                        <Spinner className="size-4 text-muted-foreground" />
+                      ) : (
+                        <MapPin className="size-4 text-muted-foreground" />
+                      )}
+                      <SelectValue
+                        placeholder={t("merchant.fields.city.select")}
+                      />
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent position="popper">
+                    {cities?.map((city) => (
+                      <SelectItem key={city.id} value={city.name}>
+                        {city.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
             />
-          </InputGroup>
+          ) : (
+            // No cities set up for this country yet: type it
+            <InputGroup className={INPUT_GROUP}>
+              <InputGroupAddon>
+                <MapPin />
+              </InputGroupAddon>
+              <InputGroupInput
+                {...register("city")}
+                {...fieldA11yProps("waitlist_city", errors.city)}
+                autoComplete="address-level2"
+                placeholder={t("merchant.fields.city.placeholder")}
+                className={INPUT}
+              />
+            </InputGroup>
+          )}
         </AuthField>
 
         <AuthField

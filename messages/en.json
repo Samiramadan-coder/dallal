@@ -1895,6 +1895,7 @@
         "city": {
           "label": "City",
           "placeholder": "Where your shop is",
+          "select": "Select your shop's city",
           "required": "Please enter your city"
         },
         "phone": {
