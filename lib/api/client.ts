@@ -13,7 +13,7 @@ import {
 } from "@/lib/auth-routes";
 
 import { SESSION_EXPIRED, SESSION_PARAM } from "./auth-cookie";
-import { clearAuthToken, getAuthToken } from "./auth-token";
+import { clearSession, getAuthToken } from "./auth-token";
 import { ApiError, NetworkError, createResponseError, snippet } from "./errors";
 import { resolveLocale } from "./locale";
 import { getGenericErrorMessage } from "./messages";
@@ -144,7 +144,7 @@ function emptyStream(): ReadableStream<Uint8Array> {
 // current page afterwards. Never returns
 async function redirectToSignIn(locale: Locale): Promise<never> {
   try {
-    await clearAuthToken();
+    await clearSession();
   } catch (error) {
     // Cookies can't be modified while rendering a Server Component;
     // the proxy deletes the cookie when it sees `?session=expired`

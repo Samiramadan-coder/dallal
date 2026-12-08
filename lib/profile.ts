@@ -3,7 +3,7 @@
 import { refresh, updateTag } from "next/cache";
 
 import { api, toFormData } from "@/lib/api/client";
-import { clearAuthToken } from "@/lib/api/auth-token";
+import { clearSession } from "@/lib/api/auth-token";
 import { resolveLocale } from "@/lib/api/locale";
 import { HOME_PATH } from "@/lib/auth-routes";
 import { redirect } from "@/i18n/server-navigation";
@@ -196,6 +196,6 @@ export async function deleteAccount(values: {
   });
   if (!result.ok) return result;
 
-  await clearAuthToken();
+  await clearSession();
   return redirect({ href: HOME_PATH, locale: await resolveLocale() });
 }

@@ -12,6 +12,8 @@ import {
 } from "react";
 
 import { signInWithGoogle } from "@/lib/auth";
+import { otpVerifyHref } from "@/lib/auth-routes";
+import { useRouter as useLocalizedRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { Separator } from "@/components/ui/separator";
@@ -64,6 +66,8 @@ export default function GoogleSignIn({
   const locale = useLocale();
   // `redirectTo` is already localized, so it skips next-intl's router
   const router = useRouter();
+  // For unprefixed paths like the OTP page
+  const localizedRouter = useLocalizedRouter();
   const googleButtonRef = useRef<HTMLDivElement>(null);
   // Google's own button replaces ours once the script is ready
   const [gisReady, setGisReady] = useState(false);
@@ -78,9 +82,29 @@ export default function GoogleSignIn({
         toast.error(result.message);
         return;
       }
-      toast.success(result.data.message);
-      if (onSignedIn) onSignedIn();
-      else router.push(result.data.redirectTo);
+
+      const { data } = result;
+      switch (data.status) {
+        case "signed-in":
+          toast.success(data.message);
+          if (onSignedIn) onSignedIn();
+          else router.push(data.redirectTo);
+          return;
+        case "unverified":
+          // Only after a number was sent with the id_token; not reachable
+          // until the needs-phone step below exists
+          toast.success(data.message);
+          localizedRouter.push(
+            otpVerifyHref(data.phone, callbackUrl, data.channel),
+          );
+          return;
+        case "needs-phone":
+          // TODO: a new Google account must add a number: ask for phone +
+          // country, then call signInWithGoogle(idToken, callbackUrl,
+          // { phone, country_id }). Needs a design for that step
+          toast.info(data.message);
+          return;
+      }
     }),
   );
 
