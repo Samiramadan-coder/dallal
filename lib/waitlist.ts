@@ -23,8 +23,8 @@ export async function joinWaitlist(
       .replace(/[^a-z]/gi, "")
       .toUpperCase();
     const contact = String(values.contact).trim();
-    // Either `email` or `phone` is sent, never both.
-    // TODO: confirm the `phone` field name / format with the API
+    // Either `email` or `phone` is sent, never both (DH-26). Asking twice
+    // lists the person once; a live country answers 422
     const channel = isWaitlistPhone(contact)
       ? { phone: contact.replace(/[\s-]/g, "") }
       : { email: contact };
