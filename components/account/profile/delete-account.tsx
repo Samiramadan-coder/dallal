@@ -202,7 +202,7 @@ export default function DeleteAccount() {
                       showPassword ? "hidePassword" : "showPassword",
                     )}
                     aria-pressed={showPassword}
-                    className="absolute inset-y-0 end-0 flex w-12 items-center justify-center text-muted-foreground hover:text-foreground [&_svg]:size-4"
+                    className="absolute inset-y-0 inset-e-0 flex w-12 items-center justify-center text-muted-foreground hover:text-foreground [&_svg]:size-4"
                   >
                     {showPassword ? <EyeOff /> : <Eye />}
                   </button>
