@@ -5,13 +5,8 @@ import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import Price from "@/components/reusable/price";
 import { useLocale, useTranslations } from "next-intl";
-import type { MapStore } from "@/constants/nearby-stores";
+import { formatHour, type MapStore } from "@/constants/nearby-stores";
 import { BadgeCheck, MessageCircle, Navigation, Phone, Star, X } from "lucide-react";
-
-function formatHour(hour: number, locale: string) {
-  const date = new Date(2000, 0, 1, hour);
-  return new Intl.DateTimeFormat(locale, { hour: "numeric" }).format(date);
-}
 
 const actionClass =
   "inline-flex items-center gap-1.5 rounded-full border border-[rgba(27,107,74,0.2)] px-3 py-1.5 text-xs font-semibold text-[#1B6B4A] transition-colors hover:bg-[rgba(27,107,74,0.06)]";

@@ -2302,9 +2302,96 @@
       }
     }
   },
-  "StorePage": {
-    "title": "Store page",
-    "description": "This store’s page is coming soon."
+  "StoreProfile": {
+    "metaDescription": "{name}, a verified store in {city} on Dallal Hoolee: gold rates, listings, branches and buyer reviews.",
+    "verified": "Verified merchant",
+    "founded": "Founded in {year} · On Dallal Hoolee since {joined}",
+    "actions": {
+      "chat": "Chat",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "directions": "Directions",
+      "follow": "Follow",
+      "following": "Following",
+      "share": "Share",
+      "linkCopied": "Link copied",
+      "chatSoon": "Chat with stores is coming soon."
+    },
+    "stats": {
+      "rating": "Rating",
+      "reviews": "{count, plural, one {# review} other {# reviews}}",
+      "responseRate": "Response rate",
+      "replies": "Usually replies in ~{minutes} min",
+      "offersKept": "Offers kept",
+      "offersKeptHint": "Accepted offers honoured",
+      "itemsSold": "Items sold",
+      "followers": "Followers"
+    },
+    "rates": {
+      "title": "Gold price at this store",
+      "perGram": "/ g",
+      "note": "Per gram, includes the store's usual making charge."
+    },
+    "products": {
+      "title": "Products",
+      "listings": "{count, plural, one {# listing} other {# listings}}",
+      "collections": "Featured collections",
+      "items": "{count, plural, one {# item} other {# items}}",
+      "types": "Product types",
+      "all": "All",
+      "search": "Search {name}",
+      "sortBy": "Sort",
+      "price": "Price ({currency})",
+      "min": "Min",
+      "max": "Max",
+      "empty": "This store has no listings yet."
+    },
+    "branches": {
+      "title": "{count, plural, one {Branch} other {Branches}}",
+      "locations": "{count, plural, one {# location} other {# locations}}",
+      "openUntil": "Open now · until {time}",
+      "closed": "Closed now",
+      "hours": "Opening hours",
+      "hoursFor": "Opening hours for {area}",
+      "directions": "Directions"
+    },
+    "policies": {
+      "title": "Store policies",
+      "returns": "Returns",
+      "certificates": "Certificates",
+      "delivery": "Delivery"
+    },
+    "about": {
+      "title": "About {name}",
+      "specializations": "Specializations",
+      "brands": "Brands carried",
+      "photos": "Photos"
+    },
+    "reviews": {
+      "title": "Reviews",
+      "confirmedOnly": "Only buyers with a confirmed deal can review.",
+      "count": "{count, plural, one {# review} other {# reviews}}",
+      "distribution": "Rating distribution",
+      "star": "{count} star",
+      "subScores": "Sub-scores",
+      "accuracy": "Description accuracy",
+      "speed": "Response speed",
+      "fairness": "Price fairness",
+      "filter": "Filter reviews",
+      "all": "All ({count})",
+      "stars": "{stars} star ({count})",
+      "confirmed": "Confirmed deal",
+      "bought": "Bought: {item}",
+      "reply": "Reply from {name}",
+      "rated": "Rated {rating} out of 5"
+    },
+    "licence": {
+      "title": "Trade licence",
+      "number": "Licence number",
+      "issuer": "Issued by",
+      "country": "Country",
+      "note": "Checked by Dallal Hoolee. The full number is hidden to protect the merchant."
+    }
   },
   "NearbyStores": {
     "meta": {

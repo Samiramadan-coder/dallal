@@ -15,12 +15,12 @@ const CLUSTER_RADIUS = 48;
 const markerBase =
   "display:flex;align-items:center;justify-content:center;border-radius:9999px;background:#1B6B4A;color:#E8D5A0;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.25);border:2px solid";
 
-function storeIcon(store: MapStore, selected: boolean) {
+function storeIcon(label: string, selected: boolean) {
   return L.divIcon({
     className: "",
     iconSize: [36, 36],
     iconAnchor: [18, 18],
-    html: `<div style="${markerBase} ${selected ? "#D4AF37" : "#fff"};width:36px;height:36px;font-size:12px;${selected ? "transform:scale(1.15)" : ""}">${store.initials}</div>`,
+    html: `<div style="${markerBase} ${selected ? "#D4AF37" : "#fff"};width:36px;height:36px;font-size:12px;${selected ? "transform:scale(1.15)" : ""}">${label}</div>`,
   });
 }
 
@@ -53,12 +53,18 @@ export default function StoresMap({
   onSelect,
   zoomInLabel,
   zoomOutLabel,
+  fit = false,
+  numbered = false,
 }: {
   stores: MapStore[];
   selectedId: string | null;
   onSelect: (id: string) => void;
   zoomInLabel: string;
   zoomOutLabel: string;
+  // Open zoomed to the stores instead of the country's main city
+  fit?: boolean;
+  // Markers show 1, 2, 3… (the stores' order) instead of their initials
+  numbered?: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -89,6 +95,13 @@ export default function StoresMap({
     // Scroll-zoom only once the user has clicked into the map
     map.once("focus", () => map.scrollWheelZoom.enable());
 
+    if (fit && stores.length > 0) {
+      map.fitBounds(
+        L.latLngBounds(stores.map((s) => [s.lat, s.lng])).pad(0.3),
+        { maxZoom: 14 },
+      );
+    }
+
     const layer = L.layerGroup().addTo(map);
     mapRef.current = map;
     layerRef.current = layer;
@@ -103,7 +116,8 @@ export default function StoresMap({
       mapRef.current = null;
       layerRef.current = null;
     };
-    // The map is created once; labels don't change while it's mounted
+    // The map is created once; labels and the first view don't change while
+    // it's mounted
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -118,7 +132,10 @@ export default function StoresMap({
       if (group.length === 1) {
         const store = group[0];
         L.marker([store.lat, store.lng], {
-          icon: storeIcon(store, store.id === selectedId),
+          icon: storeIcon(
+            numbered ? String(stores.indexOf(store) + 1) : store.initials,
+            store.id === selectedId,
+          ),
           title: store.name,
           keyboard: true,
           zIndexOffset: store.id === selectedId ? 1000 : 0,

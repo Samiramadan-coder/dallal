@@ -39,6 +39,12 @@ export type MapStore = {
   whatsapp?: string;
 };
 
+/** "10 PM" / "١٠ م" for an hour of the day */
+export function formatHour(hour: number, locale: string) {
+  const date = new Date(2000, 0, 1, hour);
+  return new Intl.DateTimeFormat(locale, { hour: "numeric" }).format(date);
+}
+
 // Map centre when the user's location is unknown: the country's main city
 export const DEFAULT_CENTER: [number, number] = [25.27, 55.34];
 export const DEFAULT_ZOOM = 11;

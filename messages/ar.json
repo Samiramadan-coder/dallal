@@ -2302,9 +2302,96 @@
       }
     }
   },
-  "StorePage": {
-    "title": "صفحة المتجر",
-    "description": "صفحة هذا المتجر قادمة قريبًا."
+  "StoreProfile": {
+    "metaDescription": "{name}، متجر موثّق في {city} على دلال حولي: أسعار الذهب والإعلانات والفروع وتقييمات المشترين.",
+    "verified": "تاجر موثّق",
+    "founded": "تأسس عام {year} · على دلال حولي منذ {joined}",
+    "actions": {
+      "chat": "محادثة",
+      "call": "اتصال",
+      "whatsapp": "واتساب",
+      "directions": "الاتجاهات",
+      "follow": "متابعة",
+      "following": "تتابعه",
+      "share": "مشاركة",
+      "linkCopied": "تم نسخ الرابط",
+      "chatSoon": "المحادثة مع المتاجر قادمة قريبًا."
+    },
+    "stats": {
+      "rating": "التقييم",
+      "reviews": "{count, plural, one {تقييم واحد} two {تقييمان} few {# تقييمات} many {# تقييمًا} other {# تقييم}}",
+      "responseRate": "معدل الرد",
+      "replies": "يرد عادةً خلال ~{minutes} دقيقة",
+      "offersKept": "العروض المُلتزم بها",
+      "offersKeptHint": "عروض مقبولة تم الوفاء بها",
+      "itemsSold": "القطع المباعة",
+      "followers": "المتابعون"
+    },
+    "rates": {
+      "title": "سعر الذهب في هذا المتجر",
+      "perGram": "/ غ",
+      "note": "للغرام، شامل المصنعية المعتادة للمتجر."
+    },
+    "products": {
+      "title": "المنتجات",
+      "listings": "{count, plural, one {إعلان واحد} two {إعلانان} few {# إعلانات} many {# إعلانًا} other {# إعلان}}",
+      "collections": "مجموعات مميزة",
+      "items": "{count, plural, one {قطعة واحدة} two {قطعتان} few {# قطع} many {# قطعة} other {# قطعة}}",
+      "types": "أنواع المنتجات",
+      "all": "الكل",
+      "search": "ابحث في {name}",
+      "sortBy": "الترتيب",
+      "price": "السعر ({currency})",
+      "min": "الأدنى",
+      "max": "الأعلى",
+      "empty": "لا توجد إعلانات لهذا المتجر بعد."
+    },
+    "branches": {
+      "title": "{count, plural, one {الفرع} other {الفروع}}",
+      "locations": "{count, plural, one {موقع واحد} two {موقعان} few {# مواقع} many {# موقعًا} other {# موقع}}",
+      "openUntil": "مفتوح الآن · حتى {time}",
+      "closed": "مغلق الآن",
+      "hours": "ساعات العمل",
+      "hoursFor": "ساعات العمل في {area}",
+      "directions": "الاتجاهات"
+    },
+    "policies": {
+      "title": "سياسات المتجر",
+      "returns": "الإرجاع",
+      "certificates": "الشهادات",
+      "delivery": "التوصيل"
+    },
+    "about": {
+      "title": "عن {name}",
+      "specializations": "التخصصات",
+      "brands": "العلامات المتوفرة",
+      "photos": "الصور"
+    },
+    "reviews": {
+      "title": "التقييمات",
+      "confirmedOnly": "فقط المشترون بصفقة مؤكدة يمكنهم التقييم.",
+      "count": "{count, plural, one {تقييم واحد} two {تقييمان} few {# تقييمات} many {# تقييمًا} other {# تقييم}}",
+      "distribution": "توزيع التقييمات",
+      "star": "{count} نجوم",
+      "subScores": "تقييمات فرعية",
+      "accuracy": "دقة الوصف",
+      "speed": "سرعة الرد",
+      "fairness": "عدالة السعر",
+      "filter": "تصفية التقييمات",
+      "all": "الكل ({count})",
+      "stars": "{stars} نجوم ({count})",
+      "confirmed": "صفقة مؤكدة",
+      "bought": "اشترى: {item}",
+      "reply": "رد من {name}",
+      "rated": "التقييم {rating} من 5"
+    },
+    "licence": {
+      "title": "الرخصة التجارية",
+      "number": "رقم الرخصة",
+      "issuer": "جهة الإصدار",
+      "country": "الدولة",
+      "note": "تحققت منها دلال حولي. الرقم الكامل مخفي لحماية التاجر."
+    }
   },
   "NearbyStores": {
     "meta": {

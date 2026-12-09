@@ -8,9 +8,11 @@ import type { IdentityReason } from "@/lib/kyc";
 
 export type GatedAction =
   | { type: "save-listing"; listingId: string }
+  | { type: "follow-store"; storeSlug: string }
+  | { type: "chat-store"; storeSlug: string }
   // Opening a page that needs an account (Sell, Post listing)
   | { type: "navigate"; href: string };
-// TODO: add chat and make-offer once the listing page exists
+// TODO: add make-offer once the listing page exists
 
 // What a gated action asks for: an account and a verified ID (the
 // default), or just an account
@@ -19,6 +21,7 @@ export type GateLevel = "id" | "signIn";
 // Which "Verify your identity first" text the action shows
 export function identityReason(action: GatedAction): IdentityReason {
   if (action.type === "save-listing") return "save";
+  if (action.type !== "navigate") return "default";
   if (action.href.startsWith("/sell")) return "sell";
   if (action.href.startsWith("/market/new")) return "post";
   if (action.href.startsWith("/store/open")) return "store";
