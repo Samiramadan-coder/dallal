@@ -2,18 +2,10 @@ import Image from "next/image";
 import { nearbyStores } from "@/constants/marketplace";
 import { Link } from "@/i18n/navigation";
 import SectionHeading from "./section-heading";
+import StoresNearMap from "./stores-near-map";
 import { getTranslations } from "next-intl/server";
 import { getSelectedCountry } from "@/lib/api/selected-country";
 import { ArrowRight, BadgeCheck, MapPin, Star } from "lucide-react";
-
-// Decorative pin positions on the map preview (percentages).
-const pins = [
-  { top: "28%", left: "62%" },
-  { top: "46%", left: "38%" },
-  { top: "64%", left: "70%" },
-  { top: "38%", left: "20%" },
-  { top: "72%", left: "30%" },
-];
 
 export default async function StoresNear() {
   const t = await getTranslations("Home.nearby");
@@ -42,26 +34,11 @@ export default async function StoresNear() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-5">
-          <Link
-            href="/nearby-stores"
-            aria-label={t("openMap")}
-            className="relative h-72 overflow-hidden rounded-2xl border border-primary/25 bg-card lg:col-span-3 lg:h-auto lg:min-h-88"
-          >
-            <div className="absolute inset-0 bg-[linear-gradient(color-mix(in_srgb,var(--primary)_7%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_srgb,var(--primary)_7%,transparent)_1px,transparent_1px)] bg-size-[40px_40px]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--accent)_25%,transparent),transparent_70%)]" />
-            {pins.map((pin, i) => (
-              <span
-                key={i}
-                className="absolute -translate-x-1/2 -translate-y-full"
-                style={{ top: pin.top, left: pin.left }}
-              >
-                <MapPin className="size-7 fill-primary text-background" />
-              </span>
-            ))}
-            <span className="absolute bottom-4 start-4 rounded-full bg-background/80 px-3 py-1.5 text-xs font-semibold text-card-foreground backdrop-blur-sm">
-              {t("mapSoon")}
-            </span>
-          </Link>
+          <div className="relative isolate h-72 overflow-hidden rounded-2xl border border-primary/25 bg-card lg:col-span-3 lg:h-auto lg:min-h-88">
+            <div className="absolute inset-0">
+              <StoresNearMap />
+            </div>
+          </div>
 
           <ul className="flex flex-col gap-3 lg:col-span-2">
             {nearbyStores.map(({ store, distance, open }) => (

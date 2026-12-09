@@ -36,8 +36,9 @@ export default function PriceTicker() {
     ...metalRates.silver.slice(0, 1).map((r) => ({ ...r, name: t("silver") })),
   ];
 
+  // Hidden on the home page and auth pages.
   // No prices (API down): no empty bar
-  if (pathname.includes("auth") || items.length === 0) {
+  if (pathname === "/" || pathname.includes("auth") || items.length === 0) {
     return null;
   }
 

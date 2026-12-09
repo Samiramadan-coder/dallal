@@ -238,7 +238,6 @@
       "title": "Stores near you",
       "description": "Verified stores with a trade licence, on the map in {country}.",
       "openMap": "Open the map",
-      "mapSoon": "Map preview",
       "openNow": "Open now",
       "closed": "Closed",
       "km": "km"
