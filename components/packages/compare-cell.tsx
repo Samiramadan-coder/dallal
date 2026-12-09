@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Check, Minus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { FeatureValue } from "@/constants/packages";
+import { TableCell } from "@/components/ui/table";
 import { useFeatureText } from "./feature-value";
 
 export type ColumnStyle = {
@@ -45,7 +46,12 @@ export default function CompareCell({
   const text = useFeatureText();
 
   return (
-    <td className={cn("px-4 py-3.5 text-center", style.highlight && HIGHLIGHT_BG)}>
+    <TableCell
+      className={cn(
+        "whitespace-normal px-4 py-3.5 text-center",
+        style.highlight && HIGHLIGHT_BG,
+      )}
+    >
       {value === true ? (
         <span
           className={cn(
@@ -66,6 +72,6 @@ export default function CompareCell({
           {text(value)}
         </span>
       )}
-    </td>
+    </TableCell>
   );
 }

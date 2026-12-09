@@ -18,6 +18,15 @@ import CompareCell, {
 } from "./compare-cell";
 import { usePlanCopy } from "./use-plan-copy";
 import PlanCta from "./plan-cta";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 type Column = {
   key: string;
@@ -84,79 +93,77 @@ export default function CompareTable({ plans, current }: Props) {
           </h2>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-160 border-collapse">
-            <thead>
-              <tr className="border-b-2 border-[rgba(27,107,74,0.12)]">
-                <th className="w-48 py-4 pe-6 text-start text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                  {t("compare.feature")}
-                </th>
-                {columns.map((col) => (
-                  <th
-                    key={col.key}
-                    className={cn(
-                      "w-40 px-4 py-4 text-center",
-                      col.style.highlight && cn(HIGHLIGHT_BG, "rounded-t-xl"),
-                    )}
-                  >
-                    <span
-                      className={cn(font, "inline-block text-base font-bold")}
-                      style={{ color: col.style.color }}
-                    >
-                      {col.name}
-                    </span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {features.map((row, i) => (
-                <tr
-                  key={row.feature}
+        <Table className="min-w-160 border-collapse text-base">
+          <TableHeader>
+            <TableRow className="border-b-2 border-[rgba(27,107,74,0.12)] hover:bg-transparent">
+              <TableHead className="h-auto w-48 px-0 py-4 pe-6 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                {t("compare.feature")}
+              </TableHead>
+              {columns.map((col) => (
+                <TableHead
+                  key={col.key}
                   className={cn(
-                    "border-b border-[rgba(27,107,74,0.07)] transition-colors hover:bg-[rgba(27,107,74,0.025)]",
-                    i % 2 === 1 && "bg-card-foreground/50",
+                    "h-auto w-40 px-4 py-4 text-center",
+                    col.style.highlight && cn(HIGHLIGHT_BG, "rounded-t-xl"),
                   )}
                 >
-                  <td className="py-3.5 pe-6 text-sm font-medium text-[#4A4840]">
-                    {t(`features.${row.feature}`)}
-                  </td>
-                  <CompareCell value={row.personal} style={PERSONAL_STYLE} />
-                  {plans.map((plan) => (
-                    <CompareCell
-                      key={plan.key}
-                      value={row.plan(plan)}
-                      style={planStyle(plan.key)}
-                    />
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr className="border-t-2 border-[rgba(27,107,74,0.12)]">
-                <td className="py-5" />
-                {columns.map((col) => (
-                  <td
-                    key={col.key}
-                    className={cn(
-                      "px-4 py-5",
-                      col.style.highlight && cn(HIGHLIGHT_BG, "rounded-b-xl"),
-                    )}
+                  <span
+                    className={cn(font, "inline-block text-base font-bold")}
+                    style={{ color: col.style.color }}
                   >
-                    {col.cta(
-                      cn(
-                        "block w-full rounded-lg py-2.5 text-center text-xs font-bold tracking-wide transition-all duration-200",
-                        col.style.highlight
-                          ? "bg-primary text-background hover:bg-[#E8D5A0]"
-                          : "border border-[rgba(27,107,74,0.25)] text-[#1B6B4A] hover:bg-[rgba(27,107,74,0.05)]",
-                      ),
-                    )}
-                  </td>
+                    {col.name}
+                  </span>
+                </TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {features.map((row, i) => (
+              <TableRow
+                key={row.feature}
+                className={cn(
+                  "border-[rgba(27,107,74,0.07)] hover:bg-[rgba(27,107,74,0.025)]",
+                  i % 2 === 1 && "bg-card-foreground/50",
+                )}
+              >
+                <TableCell className="whitespace-normal px-0 py-3.5 pe-6 text-sm font-medium text-[#4A4840]">
+                  {t(`features.${row.feature}`)}
+                </TableCell>
+                <CompareCell value={row.personal} style={PERSONAL_STYLE} />
+                {plans.map((plan) => (
+                  <CompareCell
+                    key={plan.key}
+                    value={row.plan(plan)}
+                    style={planStyle(plan.key)}
+                  />
                 ))}
-              </tr>
-            </tfoot>
-          </table>
-        </div>
+              </TableRow>
+            ))}
+          </TableBody>
+          <TableFooter className="border-t-0 bg-transparent font-normal">
+            <TableRow className="border-t-2 border-b-0 border-[rgba(27,107,74,0.12)] hover:bg-transparent">
+              <TableCell className="px-0 py-5" />
+              {columns.map((col) => (
+                <TableCell
+                  key={col.key}
+                  className={cn(
+                    "px-4 py-5",
+                    col.style.highlight && cn(HIGHLIGHT_BG, "rounded-b-xl"),
+                  )}
+                >
+                  {col.cta(
+                    cn(
+                      "block w-full rounded-lg py-2.5 text-center text-xs font-bold tracking-wide transition-all duration-200",
+                      col.style.highlight
+                        ? "bg-primary text-background hover:bg-[#E8D5A0]"
+                        : "border border-[rgba(27,107,74,0.25)] text-[#1B6B4A] hover:bg-[rgba(27,107,74,0.05)]",
+                    ),
+                  )}
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableFooter>
+        </Table>
       </div>
     </section>
   );

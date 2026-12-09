@@ -4,6 +4,16 @@ import { Link } from "@/i18n/navigation";
 import EyeBrow from "../reusable/eye-brow";
 import { Button } from "@/components/ui/button";
 import { getLocale, getTranslations } from "next-intl/server";
+import { cn } from "@/lib/utils";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 const plans = ["free", "silver", "gold", "diamond"] as const;
 
@@ -163,107 +173,104 @@ export default async function PlansComparison() {
           <Title>{t("title")}</Title>
         </div>
 
-        <div className="mt-12 overflow-x-auto">
-          <table className="w-full min-w-225 border-collapse">
-            <thead>
-              <tr className="border-b border-border">
-                <th className="w-[28%] px-0 py-5 text-start text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                  {t("feature")}
-                </th>
+        <Table
+          containerClassName="mt-12"
+          className="min-w-225 border-collapse text-base"
+        >
+          <TableHeader>
+            <TableRow className="border-border hover:bg-transparent">
+              <TableHead className="h-auto w-[28%] px-0 py-5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                {t("feature")}
+              </TableHead>
 
-                {plans.map((plan) => (
-                  <th
-                    key={plan}
-                    className={[
-                      "w-[18%] px-5 py-5 text-center text-base font-semibold",
-                      plan === "free" && "text-muted-foreground",
-                      plan === "silver" && "text-[#9ca3af]",
-                      plan === "gold" && "bg-primary/5 text-primary",
-                      plan === "diamond" && "text-[#67e8f9]",
-                      fontClass,
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
-                  >
-                    {t(`plans.${plan}.name`)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-
-            <tbody>
-              {rows.map((row, index) => (
-                <tr
-                  key={row.key}
-                  className={[
-                    "border-b border-border/70",
-                    index % 2 === 1 ? "bg-[#faf9f6]" : "bg-white",
-                  ].join(" ")}
+              {plans.map((plan) => (
+                <TableHead
+                  key={plan}
+                  className={cn(
+                    "h-auto w-[18%] px-5 py-5 text-center text-base font-semibold",
+                    plan === "free" && "text-muted-foreground",
+                    plan === "silver" && "text-[#9ca3af]",
+                    plan === "gold" && "bg-primary/5 text-primary",
+                    plan === "diamond" && "text-[#67e8f9]",
+                    fontClass,
+                  )}
                 >
-                  <td className="px-0 py-4 text-sm font-medium font-[#4A4840]">
-                    {t(`rows.${row.key}.label`)}
-                  </td>
-
-                  {plans.map((plan) => {
-                    const type = row.values[plan];
-                    const isGold = plan === "gold";
-
-                    return (
-                      <td
-                        key={plan}
-                        className={[
-                          "px-5 py-4 text-center text-xs font-medium",
-                          isGold && "bg-primary/5",
-                        ]
-                          .filter(Boolean)
-                          .join(" ")}
-                      >
-                        <Cell
-                          type={type}
-                          gold={isGold}
-                          value={
-                            type === "text"
-                              ? t(`rows.${row.key}.${plan}`)
-                              : undefined
-                          }
-                        />
-                      </td>
-                    );
-                  })}
-                </tr>
+                  {t(`plans.${plan}.name`)}
+                </TableHead>
               ))}
-            </tbody>
+            </TableRow>
+          </TableHeader>
 
-            <tfoot>
-              <tr className="border-t-2 border-[#1b6b4a1f]">
-                <td />
-                {plans.map((plan) => (
-                  <td
-                    key={plan}
-                    className={["px-3 py-5", plan === "gold" && "bg-primary/5"]
-                      .filter(Boolean)
-                      .join(" ")}
-                  >
-                    <Button
-                      asChild
-                      variant={plan === "gold" ? "default" : "outline"}
-                      className={[
-                        "h-9 w-full rounded-md text-xs font-bold",
-                        plan === "gold"
-                          ? "bg-primary border-0 text-primary-foreground hover:opacity-90"
-                          : "border-accent/30 bg-white text-accent hover:bg-accent hover:text-accent-foreground",
-                      ].join(" ")}
+          <TableBody>
+            {rows.map((row, index) => (
+              <TableRow
+                key={row.key}
+                className={cn(
+                  "border-border/70",
+                  index % 2 === 1
+                    ? "bg-[#faf9f6] hover:bg-[#faf9f6]"
+                    : "bg-white hover:bg-white",
+                )}
+              >
+                <TableCell className="whitespace-normal px-0 py-4 text-sm font-medium text-[#4A4840]">
+                  {t(`rows.${row.key}.label`)}
+                </TableCell>
+
+                {plans.map((plan) => {
+                  const type = row.values[plan];
+                  const isGold = plan === "gold";
+
+                  return (
+                    <TableCell
+                      key={plan}
+                      className={cn(
+                        "whitespace-normal px-5 py-4 text-center text-xs font-medium",
+                        isGold && "bg-primary/5",
+                      )}
                     >
-                      <Link href={planLinks[plan]}>
-                        {t(`plans.${plan}.cta`)}
-                      </Link>
-                    </Button>
-                  </td>
-                ))}
-              </tr>
-            </tfoot>
-          </table>
-        </div>
+                      <Cell
+                        type={type}
+                        gold={isGold}
+                        value={
+                          type === "text"
+                            ? t(`rows.${row.key}.${plan}`)
+                            : undefined
+                        }
+                      />
+                    </TableCell>
+                  );
+                })}
+              </TableRow>
+            ))}
+          </TableBody>
+
+          <TableFooter className="border-t-0 bg-transparent font-normal">
+            <TableRow className="border-t-2 border-b-0 border-[#1b6b4a1f] hover:bg-transparent">
+              <TableCell />
+              {plans.map((plan) => (
+                <TableCell
+                  key={plan}
+                  className={cn("px-3 py-5", plan === "gold" && "bg-primary/5")}
+                >
+                  <Button
+                    asChild
+                    variant={plan === "gold" ? "default" : "outline"}
+                    className={[
+                      "h-9 w-full rounded-md text-xs font-bold",
+                      plan === "gold"
+                        ? "bg-primary border-0 text-primary-foreground hover:opacity-90"
+                        : "border-accent/30 bg-white text-accent hover:bg-accent hover:text-accent-foreground",
+                    ].join(" ")}
+                  >
+                    <Link href={planLinks[plan]}>
+                      {t(`plans.${plan}.cta`)}
+                    </Link>
+                  </Button>
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableFooter>
+        </Table>
       </div>
     </section>
   );

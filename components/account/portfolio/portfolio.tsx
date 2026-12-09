@@ -19,6 +19,14 @@ import { cn } from "@/lib/utils";
 import { formatMoney } from "@/lib/currency";
 import { Link } from "@/i18n/navigation";
 import { useCurrency } from "@/hook/use-currency";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import type {
   Portfolio as PortfolioData,
   PortfolioItem,
@@ -33,6 +41,9 @@ const typeIcons: Record<PortfolioItemType, typeof Gem> = {
   coin: Coins,
   bullion: Layers,
 };
+
+const HEAD =
+  "h-auto px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground";
 
 // Whole amounts in the piece's own currency (a portfolio can mix countries)
 function useMoney() {
@@ -305,90 +316,85 @@ export default function Portfolio({ data }: { data: PortfolioData | null }) {
 
       {/* Table from md up */}
       <div className="hidden overflow-hidden rounded-2xl border border-[#efe8db] bg-white md:block">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-200 text-sm">
-            <thead>
-              <tr className="border-b border-[#efe8db] bg-[#FAF8F3] text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                <th scope="col" className="px-5 py-3.5 text-start">
-                  {t("columns.piece")}
-                </th>
-                <th scope="col" className="px-3 py-3.5 text-start">
-                  {t("columns.karat")}
-                </th>
-                <th scope="col" className="px-3 py-3.5 text-start">
-                  {t("columns.weight")}
-                </th>
-                <th scope="col" className="px-3 py-3.5 text-start">
-                  {t("columns.cost")}
-                </th>
-                <th scope="col" className="px-3 py-3.5 text-start">
-                  {t("columns.liveValue")}
-                </th>
-                <th scope="col" className="px-3 py-3.5 text-start">
-                  {t("columns.gainLoss")}
-                </th>
-                <th scope="col" className="px-5 py-3.5">
-                  <span className="sr-only">{t("columns.actions")}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.items.map((item) => (
-                <tr
-                  key={item.id}
-                  className="border-b border-[#f3eee4] last:border-0"
-                >
-                  <td className="px-5 py-4">
-                    <div className="flex items-center gap-3">
-                      <Thumb type={item.type} />
-                      <div className="min-w-0">
-                        <p className="max-w-56 font-semibold text-foreground">
-                          {title(item)}
-                        </p>
-                        <p className="mt-0.5 text-xs text-muted-foreground">
-                          {[item.name && item.type_label, date(item.purchase_date)]
-                            .filter(Boolean)
-                            .join(" · ") || "—"}
-                        </p>
-                      </div>
+        <Table className="min-w-200">
+          <TableHeader>
+            <TableRow className="border-[#efe8db] bg-[#FAF8F3] hover:bg-[#FAF8F3]">
+              <TableHead scope="col" className={cn(HEAD, "px-5")}>
+                {t("columns.piece")}
+              </TableHead>
+              <TableHead scope="col" className={HEAD}>
+                {t("columns.karat")}
+              </TableHead>
+              <TableHead scope="col" className={HEAD}>
+                {t("columns.weight")}
+              </TableHead>
+              <TableHead scope="col" className={HEAD}>
+                {t("columns.cost")}
+              </TableHead>
+              <TableHead scope="col" className={HEAD}>
+                {t("columns.liveValue")}
+              </TableHead>
+              <TableHead scope="col" className={HEAD}>
+                {t("columns.gainLoss")}
+              </TableHead>
+              <TableHead scope="col" className={cn(HEAD, "px-5")}>
+                <span className="sr-only">{t("columns.actions")}</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.items.map((item) => (
+              <TableRow key={item.id} className="border-[#f3eee4]">
+                <TableCell className="whitespace-normal px-5 py-4">
+                  <div className="flex items-center gap-3">
+                    <Thumb type={item.type} />
+                    <div className="min-w-0">
+                      <p className="max-w-56 font-semibold text-foreground">
+                        {title(item)}
+                      </p>
+                      <p className="mt-0.5 text-xs text-muted-foreground">
+                        {[item.name && item.type_label, date(item.purchase_date)]
+                          .filter(Boolean)
+                          .join(" · ") || "—"}
+                      </p>
                     </div>
-                  </td>
-                  <td className="px-3 py-4 font-bold text-[#8B6F2F]">
-                    {item.karat}K
-                  </td>
-                  <td className="whitespace-nowrap px-3 py-4 text-[#4A4840]">
-                    {weight(item)}
-                    {item.unit !== "gram" && (
-                      <span className="block text-[11px] text-muted-foreground">
-                        {t("units.gram", {
-                          value: Math.round(item.weight_grams * 100) / 100,
-                        })}
-                      </span>
-                    )}
-                  </td>
-                  <td className="whitespace-nowrap px-3 py-4 text-[#4A4840]">
-                    {cost(item)}
-                  </td>
-                  <td className="whitespace-nowrap px-3 py-4 text-base font-bold text-foreground ltr:font-playfair">
-                    {item.current_value
-                      ? money(item.current_value.amount, item.currency)
-                      : "–"}
-                  </td>
-                  <td className="px-3 py-4">
-                    <Gain
-                      amount={item.gain?.amount}
-                      currency={item.currency}
-                      pct={item.gain_pct}
-                    />
-                  </td>
-                  <td className="px-5 py-4">
-                    <RowActions item={item} name={title(item)} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                  </div>
+                </TableCell>
+                <TableCell className="px-3 py-4 font-bold text-[#8B6F2F]">
+                  {item.karat}K
+                </TableCell>
+                <TableCell className="px-3 py-4 text-[#4A4840]">
+                  {weight(item)}
+                  {item.unit !== "gram" && (
+                    <span className="block text-[11px] text-muted-foreground">
+                      {t("units.gram", {
+                        value: Math.round(item.weight_grams * 100) / 100,
+                      })}
+                    </span>
+                  )}
+                </TableCell>
+                <TableCell className="px-3 py-4 text-[#4A4840]">
+                  {cost(item)}
+                </TableCell>
+                <TableCell className="px-3 py-4 text-base font-bold text-foreground ltr:font-playfair">
+                  {item.current_value
+                    ? money(item.current_value.amount, item.currency)
+                    : "–"}
+                </TableCell>
+                <TableCell className="px-3 py-4">
+                  <Gain
+                    amount={item.gain?.amount}
+                    currency={item.currency}
+                    pct={item.gain_pct}
+                  />
+                </TableCell>
+                <TableCell className="px-5 py-4">
+                  <RowActions item={item} name={title(item)} />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       </div>
 
       {/* Cards on phones */}

@@ -18,6 +18,17 @@ import { useMetalPrices } from "@/providers/metal-prices";
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { TrendingDown, TrendingUp } from "lucide-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+const HEAD =
+  "h-auto px-0 py-2.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground";
 
 // Formats an amount in the browse country's currency
 function useMoney() {
@@ -361,46 +372,50 @@ function ConversionTable() {
         {t("conversion.subtitle", { metal: t(`metals.${metal}`), currency })}
       </p>
 
-      <div className="-mx-5 mt-5 overflow-x-auto px-5 md:-mx-6 md:px-6">
-        <table className="w-full min-w-120 text-sm">
-          <thead>
-            <tr className="border-b border-[rgba(27,107,74,0.1)] text-[11px] uppercase tracking-wider text-muted-foreground">
-              <th scope="col" className="py-2.5 text-start font-bold">
-                {t("conversion.weight")}
-              </th>
-              {rates.map((r) => (
-                <th
-                  key={r.label}
-                  scope="col"
-                  className="py-2.5 text-end font-bold"
-                >
-                  {r.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {weightUnits.map((unit) => (
-              <tr
-                key={unit.key}
-                className="border-b border-[rgba(27,107,74,0.06)] last:border-0"
+      <Table
+        containerClassName="-mx-5 mt-5 w-auto px-5 md:-mx-6 md:px-6"
+        className="min-w-120"
+      >
+        <TableHeader>
+          <TableRow className="border-[rgba(27,107,74,0.1)] hover:bg-transparent">
+            <TableHead scope="col" className={HEAD}>
+              {t("conversion.weight")}
+            </TableHead>
+            {rates.map((r) => (
+              <TableHead
+                key={r.label}
+                scope="col"
+                className={cn(HEAD, "text-end")}
               >
-                <th
-                  scope="row"
-                  className="py-3 text-start font-semibold text-foreground"
-                >
-                  {t(`conversion.units.${unit.key}`)}
-                </th>
-                {rates.map((r) => (
-                  <td key={r.label} className="py-3 text-end text-[#4A4840]">
-                    {money(r.price * unit.grams)}
-                  </td>
-                ))}
-              </tr>
+                {r.label}
+              </TableHead>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {weightUnits.map((unit) => (
+            <TableRow
+              key={unit.key}
+              className="border-[rgba(27,107,74,0.06)]"
+            >
+              <TableHead
+                scope="row"
+                className="h-auto px-0 py-3 font-semibold text-foreground"
+              >
+                {t(`conversion.units.${unit.key}`)}
+              </TableHead>
+              {rates.map((r) => (
+                <TableCell
+                  key={r.label}
+                  className="px-0 py-3 text-end text-[#4A4840]"
+                >
+                  {money(r.price * unit.grams)}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
       <p className="mt-4 text-[11px] text-muted-foreground">
         {t("conversion.note", { currency })}
       </p>

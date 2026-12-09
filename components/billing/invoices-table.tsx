@@ -2,8 +2,19 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { Download } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { InvoicesPage } from "@/types/billing";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
-const PAGER = "rounded-lg border border-[#e2d9c6] px-3 py-1.5 font-semibold hover:bg-[#F5F0E8]";
+const PAGER =
+  "rounded-lg border border-[#e2d9c6] px-3 py-1.5 font-semibold hover:bg-[#F5F0E8]";
+const HEAD =
+  "h-auto px-0 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground";
 
 // The owner's invoices, newest first, with a PDF each. The PDF goes
 // through /api/invoices/{id}/pdf, which adds the token the API wants
@@ -20,29 +31,37 @@ export default async function InvoicesTable({ page }: { page: InvoicesPage }) {
       {page.data.length === 0 ? (
         <p className="mt-2 text-sm text-muted-foreground">{t("empty")}</p>
       ) : (
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[520px] text-sm">
-            <thead className="text-start text-xs uppercase tracking-wider text-muted-foreground">
-              <tr className="border-b border-[#e2d9c6]">
-                <th className="py-2 text-start font-semibold">{t("number")}</th>
-                <th className="py-2 text-start font-semibold">{t("date")}</th>
-                <th className="py-2 text-start font-semibold">{t("item")}</th>
-                <th className="py-2 text-start font-semibold">{t("total")}</th>
-                <th className="py-2" />
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#e2d9c6]">
-              {page.data.map((inv) => (
-                <tr key={inv.id}>
-                  <td className="py-3 font-semibold text-foreground" dir="ltr">{inv.number}</td>
-                  <td className="py-3 text-muted-foreground">
-                    {format.dateTime(new Date(inv.issued_at), { dateStyle: "medium" })}
-                  </td>
-                  <td className="py-3 text-muted-foreground">
-                    {format.list(inv.lines.map((l) => l.description))}
-                  </td>
-                  <td className="py-3 font-semibold text-foreground">{inv.total.formatted}</td>
-                  <td className="py-3 text-end">
+        <Table containerClassName="mt-4" className="min-w-130">
+          <TableHeader>
+            <TableRow className="border-[#e2d9c6] hover:bg-transparent">
+              <TableHead className={HEAD}>{t("number")}</TableHead>
+              <TableHead className={HEAD}>{t("date")}</TableHead>
+              <TableHead className={HEAD}>{t("item")}</TableHead>
+              <TableHead className={HEAD}>{t("total")}</TableHead>
+              <TableHead className="h-auto px-0 py-2" />
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {page.data.map((inv) => (
+              <TableRow key={inv.id} className="border-[#e2d9c6]">
+                <TableCell
+                  className="px-0 py-3 font-semibold text-foreground"
+                  dir="ltr"
+                >
+                  {inv.number}
+                </TableCell>
+                <TableCell className="px-0 py-3 text-muted-foreground">
+                  {format.dateTime(new Date(inv.issued_at), {
+                    dateStyle: "medium",
+                  })}
+                </TableCell>
+                <TableCell className="whitespace-normal px-0 py-3 text-muted-foreground">
+                  {format.list(inv.lines.map((l) => l.description))}
+                </TableCell>
+                <TableCell className="px-0 py-3 font-semibold text-foreground">
+                  {inv.total.formatted}
+                </TableCell>
+                <TableCell className="px-0 py-3 text-end">
                     {/* A file download, not a page: a plain link */}
                     <a
                       href={`/api/invoices/${inv.id}/pdf`}
@@ -52,22 +71,40 @@ export default async function InvoicesTable({ page }: { page: InvoicesPage }) {
                       <Download className="size-4" />
                       {t("download")}
                     </a>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       )}
       {last > 1 && (
-        <nav aria-label={t("pages")} className="mt-4 flex items-center justify-between text-sm">
+        <nav
+          aria-label={t("pages")}
+          className="mt-4 flex items-center justify-between text-sm"
+        >
           {current > 1 ? (
-            <Link href={`/dashboard/billing?page=${current - 1}`} className={PAGER}>{t("prev")}</Link>
-          ) : <span />}
-          <span className="text-muted-foreground">{t("pageOf", { current, last })}</span>
+            <Link
+              href={`/dashboard/billing?page=${current - 1}`}
+              className={PAGER}
+            >
+              {t("prev")}
+            </Link>
+          ) : (
+            <span />
+          )}
+          <span className="text-muted-foreground">
+            {t("pageOf", { current, last })}
+          </span>
           {current < last ? (
-            <Link href={`/dashboard/billing?page=${current + 1}`} className={PAGER}>{t("next")}</Link>
-          ) : <span />}
+            <Link
+              href={`/dashboard/billing?page=${current + 1}`}
+              className={PAGER}
+            >
+              {t("next")}
+            </Link>
+          ) : (
+            <span />
+          )}
         </nav>
       )}
     </section>

@@ -6,6 +6,14 @@ import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, Navigation, Phone } from "lucide-react";
 import { formatHour, type MapStore } from "@/constants/nearby-stores";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@/components/ui/table";
 
 // Leaflet needs `window`: load the map in the browser only
 const StoresMap = dynamic(() => import("@/components/nearby-stores/stores-map"), {
@@ -91,27 +99,30 @@ export default function StoreBranches({
                   <ChevronDown className="size-3.5 -rotate-90 transition-transform group-open:rotate-0 rtl:rotate-90 rtl:group-open:rotate-0" />
                   {t("hours")}
                 </summary>
-                <table className="mt-2 w-full max-w-xs text-xs">
-                  <caption className="sr-only">
+                <Table containerClassName="mt-2 max-w-xs" className="text-xs">
+                  <TableCaption className="sr-only">
                     {t("hoursFor", { area: branch.area })}
-                  </caption>
-                  <tbody>
+                  </TableCaption>
+                  <TableBody>
                     {WEEK.map((day) => (
-                      <tr
+                      <TableRow
                         key={day}
                         className={cn(
-                          "text-[#4A4840]",
+                          "border-0 text-[#4A4840] hover:bg-transparent",
                           day === today && "font-bold text-foreground",
                         )}
                       >
-                        <th scope="row" className="py-0.5 text-start font-[inherit]">
+                        <TableHead
+                          scope="row"
+                          className="h-auto px-0 py-0.5 font-[inherit] text-inherit"
+                        >
                           {dayName(day, locale)}
-                        </th>
-                        <td className="py-0.5">{hours}</td>
-                      </tr>
+                        </TableHead>
+                        <TableCell className="px-0 py-0.5">{hours}</TableCell>
+                      </TableRow>
                     ))}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
               </details>
 
               <div className="mt-3 flex flex-wrap gap-2">
