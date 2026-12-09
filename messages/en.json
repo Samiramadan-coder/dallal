@@ -9,6 +9,7 @@
   },
   "Navbar": {
     "browse": "Browse",
+    "nearbyStores": "Nearby stores",
     "individualMarket": "Individual market",
     "metalPrices": "Metal Prices",
     "calculator": "Calculator",

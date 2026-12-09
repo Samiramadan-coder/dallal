@@ -36,12 +36,12 @@ export default function Header({
           "bg-background border-b border-primary/18 shadow-[0_4px_40px_rgba(0,0,0,0.6)]",
       )}
     >
-      <div className="container max-w-350 h-21 text-white flex items-center justify-between">
+      <div className="container max-w-400 h-21 text-white flex items-center justify-between">
         <Logo />
 
         <nav className="hidden lg:block">
           <NavigationMenu>
-            <NavigationMenuList className="gap-6">
+            <NavigationMenuList className="gap-4 2xl:gap-6">
               {links.map((link) => (
                 <NavigationMenuItem key={link.href}>
                   <NavigationMenuLink

@@ -1,5 +1,6 @@
 export const links = [
   { key: "browse", href: "/browse" },
+  { key: "nearbyStores", href: "/nearby-stores" },
   { key: "individualMarket", href: "/market" },
   { key: "metalPrices", href: "/metal-prices" },
   { key: "calculator", href: "/calculator" },

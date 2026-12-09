@@ -64,7 +64,9 @@ export default function PriceTicker() {
           pauseOnHover
           gradient={false}
           direction={locale === "ar" ? "right" : "left"}
-          className="w-full"
+          // The library sets only overflow-x: hidden, so overflow-y becomes
+          // auto; the Arabic font's taller lines then showed a scrollbar
+          className="w-full overflow-y-hidden"
         >
           <div
             className="flex items-center gap-8 px-6"
