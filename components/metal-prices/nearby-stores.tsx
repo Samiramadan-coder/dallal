@@ -51,7 +51,7 @@ export default async function NearbyStores() {
             </p>
           </div>
           <Link
-            href="/browse?view=map"
+            href="/nearby-stores"
             className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-[#1B6B4A] hover:underline sm:self-auto"
           >
             {t("openMap")}

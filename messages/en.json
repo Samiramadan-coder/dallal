@@ -2305,5 +2305,52 @@
   "StorePage": {
     "title": "Store page",
     "description": "This store’s page is coming soon."
+  },
+  "NearbyStores": {
+    "meta": {
+      "title": "Gold stores near you",
+      "description": "Find verified gold, diamond and watch stores on the map, with their gold rates, hours and live listings."
+    },
+    "title": "Nearby stores",
+    "count": "{count, plural, one {# store} other {# stores}} in this area",
+    "listings": "Listings",
+    "viewLabel": "View",
+    "views": {
+      "map": "Map",
+      "list": "List"
+    },
+    "filters": {
+      "category": "Category",
+      "allCategories": "All categories",
+      "distance": "Distance",
+      "within": "Within {km} km",
+      "wholeCity": "Whole city",
+      "open": "Open now",
+      "rating": "Rating 4+",
+      "buysGold": "Buys gold",
+      "delivers": "Delivers",
+      "searchArea": "Search an area"
+    },
+    "locationOff": "Location is off, so the map is centred on {country}'s main city. Search an area above to move it.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "card": {
+      "verified": "Verified store",
+      "close": "Close",
+      "km": "{value} km",
+      "meters": "{value} m",
+      "fromCentre": "{distance} from the city centre",
+      "openUntil": "Open now · until {time}",
+      "closed": "Closed now",
+      "replies": "Replies in ~{minutes} min · {kept}% offers kept",
+      "perGram": "/g",
+      "listings": "{count, plural, one {# listing} other {# listings}}",
+      "sold": "Sold",
+      "reserved": "Reserved",
+      "viewStore": "View store",
+      "directions": "Directions",
+      "call": "Call",
+      "whatsapp": "WhatsApp"
+    }
   }
 }

@@ -2305,5 +2305,52 @@
   "StorePage": {
     "title": "صفحة المتجر",
     "description": "صفحة هذا المتجر قادمة قريبًا."
+  },
+  "NearbyStores": {
+    "meta": {
+      "title": "محلات الذهب القريبة منك",
+      "description": "اعثر على محلات الذهب والألماس والساعات الموثّقة على الخريطة، مع أسعار الذهب ومواعيد العمل والإعلانات المتاحة."
+    },
+    "title": "المحلات القريبة",
+    "count": "{count, plural, zero {لا محلات} one {محل واحد} two {محلّان} few {# محلات} many {# محلًا} other {# محل}} في هذه المنطقة",
+    "listings": "الإعلانات",
+    "viewLabel": "طريقة العرض",
+    "views": {
+      "map": "خريطة",
+      "list": "قائمة"
+    },
+    "filters": {
+      "category": "الفئة",
+      "allCategories": "كل الفئات",
+      "distance": "المسافة",
+      "within": "ضمن {km} كم",
+      "wholeCity": "كل المدينة",
+      "open": "مفتوح الآن",
+      "rating": "تقييم 4+",
+      "buysGold": "يشتري الذهب",
+      "delivers": "يوصّل",
+      "searchArea": "ابحث عن منطقة"
+    },
+    "locationOff": "خدمة الموقع متوقفة، لذا الخريطة متمركزة على المدينة الرئيسية في {country}. ابحث عن منطقة بالأعلى لتحريكها.",
+    "zoomIn": "تكبير",
+    "zoomOut": "تصغير",
+    "card": {
+      "verified": "محل موثّق",
+      "close": "إغلاق",
+      "km": "{value} كم",
+      "meters": "{value} م",
+      "fromCentre": "{distance} من وسط المدينة",
+      "openUntil": "مفتوح الآن · حتى {time}",
+      "closed": "مغلق الآن",
+      "replies": "يرد خلال ~{minutes} دقيقة · يلتزم بـ{kept}% من العروض",
+      "perGram": "/غ",
+      "listings": "{count, plural, zero {لا إعلانات} one {إعلان واحد} two {إعلانان} few {# إعلانات} many {# إعلانًا} other {# إعلان}}",
+      "sold": "مباع",
+      "reserved": "محجوز",
+      "viewStore": "عرض المحل",
+      "directions": "الاتجاهات",
+      "call": "اتصال",
+      "whatsapp": "واتساب"
+    }
   }
 }

@@ -11,7 +11,7 @@ export const footerColumns = [
     key: "explore",
     links: [
       { key: "browse", href: "/browse" },
-      { key: "nearbyStores", href: "/browse?view=map" },
+      { key: "nearbyStores", href: "/nearby-stores" },
       { key: "individualMarket", href: "/market" },
       { key: "metalPrices", href: "/metal-prices" },
       { key: "calculator", href: "/calculator" },

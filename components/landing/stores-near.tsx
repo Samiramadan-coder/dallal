@@ -33,7 +33,7 @@ export default async function StoresNear() {
             description={t("description", { country: country?.name ?? "" })}
           />
           <Link
-            href="/browse?view=map"
+            href="/nearby-stores"
             className="inline-flex items-center gap-2 self-start rounded-full bg-primary px-6 py-3 text-sm font-bold text-background hover:bg-[#D9B55A] md:self-auto"
           >
             {t("openMap")}
@@ -43,7 +43,7 @@ export default async function StoresNear() {
 
         <div className="grid gap-6 lg:grid-cols-5">
           <Link
-            href="/browse?view=map"
+            href="/nearby-stores"
             aria-label={t("openMap")}
             className="relative h-72 overflow-hidden rounded-2xl border border-primary/25 bg-card lg:col-span-3 lg:h-auto lg:min-h-88"
           >
