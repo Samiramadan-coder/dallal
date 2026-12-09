@@ -155,8 +155,9 @@ export const STEP_FIELDS: Record<Step, StoreApplicationField[]> = {
   review: ["confirm"],
 };
 
-export function stepOf(field: StoreApplicationField): Step {
-  return STEPS.find((step) => STEP_FIELDS[step].includes(field)) ?? "review";
+// The first step, in wizard order, holding one of these fields
+export function earliestStep(fields: readonly StoreApplicationField[]): Step | null {
+  return STEPS.find((step) => STEP_FIELDS[step].some((field) => fields.includes(field))) ?? null;
 }
 
 // An API error key ("name.ar", "categories.0", "lng") → the form field,
