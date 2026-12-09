@@ -2315,6 +2315,12 @@
       "following": "Following",
       "share": "Share",
       "linkCopied": "Link copied",
+      "shareTitle": "Share {name}",
+      "qrHint": "Scan the code to open this store's page, or copy the link.",
+      "qrLabel": "QR code for {name}'s page",
+      "link": "Store link",
+      "copyLink": "Copy",
+      "shareVia": "Share via…",
       "chatSoon": "Chat with stores is coming soon."
     },
     "stats": {
@@ -2330,21 +2336,27 @@
     "rates": {
       "title": "Gold price at this store",
       "perGram": "/ g",
-      "note": "Per gram, includes the store's usual making charge."
+      "note": "Per gram: today's gold price plus the store's usual {making}% making charge.",
+      "live": "Live",
+      "updated": "Updated {time}",
+      "unavailable": "Live gold prices are unavailable right now."
     },
     "products": {
       "title": "Products",
       "listings": "{count, plural, one {# listing} other {# listings}}",
       "collections": "Featured collections",
       "items": "{count, plural, one {# item} other {# items}}",
-      "types": "Product types",
       "all": "All",
       "search": "Search {name}",
       "sortBy": "Sort",
       "price": "Price ({currency})",
       "min": "Min",
       "max": "Max",
-      "empty": "This store has no listings yet."
+      "empty": "This store has no listings yet.",
+      "categories": "Categories",
+      "karat": "Karat",
+      "anyKarat": "Any karat",
+      "weight": "Weight (g)"
     },
     "branches": {
       "title": "{count, plural, one {Branch} other {Branches}}",
@@ -2391,6 +2403,12 @@
       "issuer": "Issued by",
       "country": "Country",
       "note": "Checked by Dallal Hoolee. The full number is hidden to protect the merchant."
+    },
+    "unavailable": {
+      "title": "Currently unavailable",
+      "body": "{name} isn't taking orders on Dallal Hoolee right now. Here are similar pieces from other verified stores.",
+      "similar": "Similar listings",
+      "browse": "Find stores near you"
     }
   },
   "NearbyStores": {

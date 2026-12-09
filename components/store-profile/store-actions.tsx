@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import ShareStore from "./share-store";
 import type { MapStore } from "@/constants/nearby-stores";
 import { useAuthGate, useResumeAction } from "@/providers/auth-gate";
 import {
@@ -13,7 +14,6 @@ import {
   Navigation,
   Phone,
   Plus,
-  Share2,
 } from "lucide-react";
 
 const outline =
@@ -35,17 +35,6 @@ export default function StoreActions({ store }: { store: MapStore }) {
     (action) => action.type === "follow-store" && action.storeSlug === storeSlug,
     () => setFollowing(true),
   );
-
-  async function share() {
-    const url = window.location.href;
-    if (navigator.share) {
-      // Closing the share sheet rejects: nothing to report
-      await navigator.share({ title: store.name, url }).catch(() => {});
-      return;
-    }
-    await navigator.clipboard.writeText(url);
-    toast.success(t("linkCopied"));
-  }
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -106,10 +95,7 @@ export default function StoreActions({ store }: { store: MapStore }) {
           {following ? <Check className="size-4" /> : <Plus className="size-4" />}
           {following ? t("following") : t("follow")}
         </button>
-        <button type="button" className={outline} onClick={share}>
-          <Share2 className="size-4" />
-          {t("share")}
-        </button>
+        <ShareStore name={store.name} className={outline} />
       </div>
     </div>
   );

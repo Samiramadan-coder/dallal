@@ -18,7 +18,13 @@ export type StoreReview = {
 };
 
 export type StoreDetails = {
+  /** "unavailable": paused or suspended; the page shows similar listings */
+  status: "active" | "unavailable";
   nameAr: string;
+  /** Gold karats the store prices, as the prices API names them */
+  karats: string[];
+  /** The store's usual making charge, in percent over the live gold price */
+  making: number;
   cover: string;
   tier?: string;
   founded: number;
@@ -137,7 +143,10 @@ const reviews: StoreReview[] = [
 ];
 
 const defaults: StoreDetails = {
+  status: "active",
   nameAr: "",
+  karats: ["24", "22", "21", "18"],
+  making: 8,
   cover: "/listing-ring.webp",
   founded: 2012,
   joined: "2024-09-01",
@@ -190,6 +199,7 @@ const defaults: StoreDetails = {
 const details: Record<string, Partial<StoreDetails>> = {
   "horological-house": {
     nameAr: "دار الساعات",
+    making: 10,
     tier: "Diamond VIP",
     founded: 2015,
     responseRate: 94,
@@ -232,7 +242,12 @@ const details: Record<string, Partial<StoreDetails>> = {
     founded: 2017,
     brands: ["Rolex", "Cartier", "Omega"],
   },
-  "pearl-gem-gallery": { nameAr: "معرض اللؤلؤ والأحجار", founded: 2019 },
+  // Shows the "currently unavailable" state
+  "pearl-gem-gallery": {
+    status: "unavailable",
+    nameAr: "معرض اللؤلؤ والأحجار",
+    founded: 2019,
+  },
   "gulf-bullion": { nameAr: "الخليج للسبائك", founded: 2010 },
 };
 
@@ -248,6 +263,22 @@ export function getStoreProfile(slug: string) {
     listings: listings.filter((l) => l.store === slug),
     reviews,
   };
+}
+
+// Other stores' listings in the store's categories (most viewed first), for
+// an unavailable store's page; the listings API will provide these
+export function getSimilarListings(slug: string, limit = 4) {
+  const categories = new Set(
+    listings.filter((l) => l.store === slug).map((l) => l.category),
+  );
+  return listings
+    .filter((l) => l.store !== slug && !l.reserved)
+    .sort(
+      (a, b) =>
+        Number(categories.has(b.category)) - Number(categories.has(a.category)) ||
+        b.views - a.views,
+    )
+    .slice(0, limit);
 }
 
 export type StoreProfile = NonNullable<ReturnType<typeof getStoreProfile>>;
