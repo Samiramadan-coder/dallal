@@ -28,6 +28,7 @@ export default function StoreCard({
 }) {
   const locale = useLocale();
   const t = useTranslations("NearbyStores.card");
+  const tCities = useTranslations("Cities");
 
   const distance =
     store.distance < 1
@@ -58,7 +59,7 @@ export default function StoreCard({
             />
           </h3>
           <p className="truncate text-xs text-muted-foreground">
-            {store.area}, {store.city}
+            {store.area}, {tCities(store.city)}
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
             <Star className="size-3 fill-primary text-primary" />

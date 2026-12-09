@@ -17,6 +17,7 @@ export type MapStore = {
   logo: string;
   initials: string;
   area: string;
+  /** Key in the Cities messages */
   city: string;
   lat: number;
   lng: number;
@@ -62,7 +63,7 @@ export const mapStores: MapStore[] = [
     logo: "/logos/premium-timepieces.webp",
     initials: "PT",
     area: "Downtown Dubai",
-    city: "Dubai",
+    city: "dubai",
     lat: 25.1972,
     lng: 55.2744,
     rating: 4.6,
@@ -88,7 +89,7 @@ export const mapStores: MapStore[] = [
     logo: "/logos/horological-house.webp",
     initials: "HH",
     area: "DIFC",
-    city: "Dubai",
+    city: "dubai",
     lat: 25.2121,
     lng: 55.2797,
     rating: 4.9,
@@ -113,7 +114,7 @@ export const mapStores: MapStore[] = [
     logo: "/logos/pearl-gem-gallery.webp",
     initials: "PG",
     area: "Meena Bazaar",
-    city: "Dubai",
+    city: "dubai",
     lat: 25.2612,
     lng: 55.2958,
     rating: 4.4,
@@ -138,7 +139,7 @@ export const mapStores: MapStore[] = [
     logo: "/logos/al-faris-jewellers.webp",
     initials: "AF",
     area: "Gold Souk, Deira",
-    city: "Dubai",
+    city: "dubai",
     lat: 25.2697,
     lng: 55.2972,
     rating: 4.8,
@@ -161,7 +162,7 @@ export const mapStores: MapStore[] = [
     logo: "/logos/al-faris-jewellers.webp",
     initials: "AF",
     area: "Sharjah Gold Centre",
-    city: "Sharjah",
+    city: "sharjah",
     lat: 25.3285,
     lng: 55.3921,
     rating: 4.8,
@@ -184,7 +185,7 @@ export const mapStores: MapStore[] = [
     logo: "/logos/gulf-bullion.webp",
     initials: "GB",
     area: "Ajman Gold Souk",
-    city: "Ajman",
+    city: "ajman",
     lat: 25.4085,
     lng: 55.4435,
     rating: 4.5,

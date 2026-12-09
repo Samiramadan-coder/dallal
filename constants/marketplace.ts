@@ -83,14 +83,6 @@ export const stores: Store[] = [
   { slug: "pearl-gem-gallery", name: "Pearl & Gem Gallery", logo: "/logos/pearl-gem-gallery.webp", city: "dubai", rating: 4.4, reviews: 53, listings: 2, open: true },
 ];
 
-export const nearbyStores = [
-  { slug: "premium-timepieces", distance: 21 },
-  { slug: "horological-house", distance: 23 },
-  { slug: "pearl-gem-gallery", distance: 27 },
-].map((s) => {
-  const store = stores.find((x) => x.slug === s.slug)!;
-  return { ...s, store, open: store.open };
-});
 
 export const conditions = ["new", "like-new", "good", "fair"] as const;
 export type Condition = (typeof conditions)[number];

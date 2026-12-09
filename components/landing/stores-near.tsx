@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { nearbyStores } from "@/constants/marketplace";
+import { mapStores } from "@/constants/nearby-stores";
 import { Link } from "@/i18n/navigation";
 import SectionHeading from "./section-heading";
 import StoresNearMap from "./stores-near-map";
@@ -41,8 +41,9 @@ export default async function StoresNear() {
           </div>
 
           <ul className="flex flex-col gap-3 lg:col-span-2">
-            {nearbyStores.map(({ store, distance, open }) => (
-              <li key={store.slug}>
+            {/* The map's three closest stores (the mock list is sorted by distance) */}
+            {mapStores.slice(0, 3).map(({ distance, open, ...store }) => (
+              <li key={store.id}>
                 <Link
                   href={`/store/${store.slug}`}
                   className="flex items-center gap-4 rounded-2xl border border-primary/20 bg-card p-4 transition-colors hover:border-primary/50"
