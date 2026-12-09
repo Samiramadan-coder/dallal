@@ -1572,35 +1572,37 @@
       "save": "Save {value}%",
       "perMonth": "/ month",
       "billedMonthly": "Billed monthly, cancel anytime",
-      "billedYearly": "Billed yearly: AED {value} per year",
-      "currency": "AED"
+      "billedYearly": "Billed yearly: {value} per year",
+      "excludesVat": "Plus {rate}% VAT at checkout",
+      "includesVat": "VAT included"
     },
+    "unavailable": "Plans aren't available right now. Please try again later.",
     "plans": {
       "personal": {
         "name": "Personal"
       },
       "gold": {
-        "name": "Gold",
         "who": "Verified shops & active traders",
-        "badge": "Most popular",
-        "cta": "Start 14-day free trial"
+        "badge": "Most popular"
       },
-      "vip": {
-        "name": "Diamond VIP",
+      "diamond_vip": {
         "who": "Jewellery groups & large traders",
-        "badge": "Best Value",
-        "cta": "Choose plan"
+        "badge": "Best Value"
       }
+    },
+    "planCta": {
+      "trial": "Start {days}-day free trial",
+      "choose": "Choose plan"
     },
     "values": {
       "unlimited": "Unlimited",
       "plusVideo": "{n} + video",
       "perMonth": "{n} / month",
-      "oneHour": "1 hour before Gold",
       "individualMarket": "{n} (individual market)",
       "full": "Full",
       "priority": "Priority",
-      "accountManager": "Account manager"
+      "accountManager": "Account manager",
+      "headStart": "{n} min before others"
     },
     "features": {
       "activeListings": "Active listings",
@@ -1610,20 +1612,15 @@
       "branches": "Branches",
       "offers": "Offers on sell requests",
       "earlyAccess": "Sell requests early access",
-      "seesEarly": "Sees sell requests early",
       "freeFeatured": "Free Featured",
-      "freeFeaturedMonth": "Free Featured / month",
       "boostCredits": "Boost credits",
-      "boostCreditsMonth": "Boost credits / month",
-      "fullAnalytics": "Full analytics",
       "analytics": "Analytics dashboard",
       "bulkUpload": "Bulk upload",
-      "exportApi": "Data export & API",
       "team": "Team members",
       "homepagePriority": "Homepage priority",
-      "prioritySupport": "Priority support",
-      "accountManager": "Dedicated account manager",
-      "support": "Support"
+      "support": "Support",
+      "dataExport": "Data export",
+      "listingsApi": "Listings API"
     },
     "compare": {
       "eyebrow": "Full Breakdown",
@@ -1631,9 +1628,7 @@
       "feature": "Feature",
       "included": "Included",
       "notIncluded": "Not included",
-      "signUp": "Sign up free",
-      "startGold": "Start Gold",
-      "contactSales": "Contact Sales"
+      "signUp": "Sign up free"
     },
     "boosts": {
       "eyebrow": "Boosts",
@@ -2320,6 +2315,69 @@
       "billing": {
         "title": "Plan & billing",
         "description": "Your store’s plan and invoices"
+      }
+    },
+    "billing": {
+      "current": "Current plan",
+      "trialEnds": "Free trial ends on {date}",
+      "graceEnds": "Grace period ends on {date}",
+      "renewsOn": "Renews on {date}",
+      "endsOn": "Ends on {date}",
+      "nextPlan": "Changes to {plan} at the end of this period",
+      "credits": "Credits left this month: {featured} featured, {boost} boost",
+      "cycle": {
+        "monthly": "Monthly",
+        "yearly": "Yearly"
+      },
+      "cycleLabel": "Billing period",
+      "change": "Choose a plan",
+      "price": {
+        "monthly": "{price} / month",
+        "yearly": "{price} / year"
+      },
+      "yourPlan": "Your plan",
+      "continue": "Continue to payment",
+      "vatNote": "VAT is added at checkout. Downgrades take effect at the end of the current period.",
+      "scheduled": "Your plan change is scheduled for the end of this period.",
+      "done": "Done",
+      "back": "Go back",
+      "unpaid": "We couldn't renew your plan. Pay now by choosing your plan below, or your store pauses when the grace period ends.",
+      "cancel": {
+        "action": "Cancel plan",
+        "title": "Cancel your plan?",
+        "body": "It won't renew. You keep everything until the end of this period, then get 7 days' grace before the store pauses. Nothing is deleted.",
+        "confirm": "Cancel plan"
+      },
+      "refund": {
+        "action": "Ask for a refund",
+        "title": "Ask for a refund?",
+        "body": "You can ask until {date}. Our finance team reviews it and replies within 3 working days.",
+        "confirm": "Send request"
+      },
+      "cards": {
+        "title": "Payment methods",
+        "empty": "No saved card. When you pay, choose to save your card so the plan renews on its own.",
+        "expires": "Expires {date}",
+        "default": "Default",
+        "remove": {
+          "action": "Remove",
+          "title": "Remove this card?",
+          "body": "The card ending {last4} will be removed. Your next renewal will need a new payment.",
+          "confirm": "Remove"
+        }
+      },
+      "invoices": {
+        "title": "Invoices",
+        "empty": "No invoices yet.",
+        "number": "Invoice",
+        "date": "Date",
+        "item": "Item",
+        "total": "Total",
+        "download": "PDF",
+        "pages": "Invoice pages",
+        "prev": "Previous",
+        "next": "Next",
+        "pageOf": "Page {current} of {last}"
       }
     }
   },

@@ -6,12 +6,16 @@ import Pricing from "@/components/packages/pricing";
 import { headingFont } from "@/constants/marketplace";
 import { getLocale, getTranslations } from "next-intl/server";
 import CompareTable from "@/components/packages/compare-table";
+import { getPlans } from "@/lib/api/plans";
 
 const faqs = ["q1", "q2", "q3", "q4", "q5", "q6"] as const;
 
 export default async function Page() {
   const locale = await getLocale();
-  const t = await getTranslations("Packages");
+  const [t, plans] = await Promise.all([
+    getTranslations("Packages"),
+    getPlans(),
+  ]);
   const font = headingFont(locale);
 
   return (
@@ -43,8 +47,8 @@ export default async function Page() {
         </div>
       </div>
 
-      <Pricing />
-      <CompareTable />
+      <Pricing plans={plans} />
+      {plans.length > 0 && <CompareTable plans={plans} />}
       <Boosts />
 
       {/* FAQ */}
