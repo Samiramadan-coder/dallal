@@ -111,7 +111,11 @@ function ChipGroup({
         })}
       </div>
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-2 text-[13px] text-[#B3261E]">
+        <p
+          id={`${id}-error`}
+          role="alert"
+          className="mt-2 text-[13px] text-[#B3261E]"
+        >
           {error}
         </p>
       )}
@@ -119,12 +123,21 @@ function ChipGroup({
   );
 }
 
-function StepHeading({ title, description }: { title: string; description: string }) {
+function StepHeading({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
   const locale = useLocale();
   return (
     <div className="mb-6">
       <h2
-        className={cn(headingFont(locale), "text-2xl font-bold text-[#1A1A14] md:text-3xl")}
+        className={cn(
+          headingFont(locale),
+          "text-2xl font-bold text-[#1A1A14] md:text-3xl",
+        )}
       >
         {title}
       </h2>
@@ -176,7 +189,7 @@ function ReviewRow({
       <dt className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8A8678] sm:w-40 sm:shrink-0 sm:pt-0.5">
         {label}
       </dt>
-      <dd className="min-w-0 flex-1 break-words text-sm font-semibold text-[#1A1A14] sm:text-end">
+      <dd className="min-w-0 flex-1 wrap-break-word text-sm font-semibold text-[#1A1A14] sm:text-end">
         {children}
       </dd>
       <button
@@ -273,7 +286,11 @@ export default function ApplicationWizard({
   }
 
   function onValid(form: StoreApplicationValues) {
-    const extra = crossFieldErrors(t, form, Object.keys(form) as StoreApplicationField[]);
+    const extra = crossFieldErrors(
+      t,
+      form,
+      Object.keys(form) as StoreApplicationField[],
+    );
     if (extra.length) {
       for (const { field, message } of extra) setError(field, { message });
       goTo(stepOf(extra[0].field));
@@ -282,7 +299,9 @@ export default function ApplicationWizard({
 
     setFormError(null);
     startTransition(async () => {
-      const result = await applyForStore(toApplicationFormData(form, countryCode));
+      const result = await applyForStore(
+        toApplicationFormData(form, countryCode),
+      );
 
       if (!result.ok) {
         // Field errors go back to their step; the rest is shown here
@@ -292,7 +311,10 @@ export default function ApplicationWizard({
           if (!field) continue;
           setError(field, { message });
           const fieldStep = stepOf(field);
-          if (firstStep === null || STEPS.indexOf(fieldStep) < STEPS.indexOf(firstStep)) {
+          if (
+            firstStep === null ||
+            STEPS.indexOf(fieldStep) < STEPS.indexOf(firstStep)
+          ) {
             firstStep = fieldStep;
           }
         }
@@ -346,7 +368,10 @@ export default function ApplicationWizard({
       >
         {step === "store" && (
           <>
-            <StepHeading title={t("store.title")} description={t("store.description")} />
+            <StepHeading
+              title={t("store.title")}
+              description={t("store.description")}
+            />
             <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
               <LabeledField
                 id="name_ar"
@@ -377,8 +402,17 @@ export default function ApplicationWizard({
                 />
               </LabeledField>
 
-              <LabeledField id="country" label={t("store.country")} labelClassName={labelClass}>
-                <Input id="country" value={countryName} readOnly className={controlClass} />
+              <LabeledField
+                id="country"
+                label={t("store.country")}
+                labelClassName={labelClass}
+              >
+                <Input
+                  id="country"
+                  value={countryName}
+                  readOnly
+                  className={controlClass}
+                />
               </LabeledField>
               <LabeledField
                 id="city_id"
@@ -390,7 +424,13 @@ export default function ApplicationWizard({
                   control={control}
                   name="city_id"
                   render={({ field }) => (
-                    <Select name={field.name} value={field.value} onValueChange={changeAndRevalidate("city_id", field.onChange)}
+                    <Select
+                      name={field.name}
+                      value={field.value}
+                      onValueChange={changeAndRevalidate(
+                        "city_id",
+                        field.onChange,
+                      )}
                     >
                       <SelectTrigger
                         {...fieldA11yProps("city_id", errors.city_id)}
@@ -422,7 +462,10 @@ export default function ApplicationWizard({
                       label={t("store.categories")}
                       options={categories}
                       value={field.value}
-                      onChange={changeAndRevalidate("categories", field.onChange)}
+                      onChange={changeAndRevalidate(
+                        "categories",
+                        field.onChange,
+                      )}
                       error={errors.categories?.message}
                     />
                   )}
@@ -453,7 +496,9 @@ export default function ApplicationWizard({
               <legend className="px-1.5 text-sm font-bold text-[#1A1A14]">
                 {t("store.profile")}
               </legend>
-              <p className="-mt-1 mb-5 text-xs text-[#8A8678]">{t("store.profileHint")}</p>
+              <p className="-mt-1 mb-5 text-xs text-[#8A8678]">
+                {t("store.profileHint")}
+              </p>
 
               <div className="space-y-5">
                 <LabeledField
@@ -471,7 +516,10 @@ export default function ApplicationWizard({
                     placeholder={t("store.aboutPlaceholder")}
                     className={`${controlClass} h-auto min-h-24 py-3`}
                   />
-                  <p className="text-end text-xs text-[#8A8678]" aria-live="polite">
+                  <p
+                    className="text-end text-xs text-[#8A8678]"
+                    aria-live="polite"
+                  >
                     {t("store.aboutCount", {
                       count: values.description.length,
                       max: MAX_DESCRIPTION,
@@ -524,7 +572,10 @@ export default function ApplicationWizard({
 
         {step === "licence" && (
           <>
-            <StepHeading title={t("licence.title")} description={t("licence.description")} />
+            <StepHeading
+              title={t("licence.title")}
+              description={t("licence.description")}
+            />
             <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <Controller
@@ -567,7 +618,10 @@ export default function ApplicationWizard({
               >
                 <Input
                   {...register("licence_authority")}
-                  {...fieldA11yProps("licence_authority", errors.licence_authority)}
+                  {...fieldA11yProps(
+                    "licence_authority",
+                    errors.licence_authority,
+                  )}
                   className={controlClass}
                 />
               </LabeledField>
@@ -579,7 +633,10 @@ export default function ApplicationWizard({
               >
                 <Input
                   {...register("licence_expires_at")}
-                  {...fieldA11yProps("licence_expires_at", errors.licence_expires_at)}
+                  {...fieldA11yProps(
+                    "licence_expires_at",
+                    errors.licence_expires_at,
+                  )}
                   type="date"
                   className={controlClass}
                 />
@@ -595,7 +652,10 @@ export default function ApplicationWizard({
                       label={t("licence.activities")}
                       options={activityOptions}
                       value={field.value}
-                      onChange={changeAndRevalidate("licence_activities", field.onChange)}
+                      onChange={changeAndRevalidate(
+                        "licence_activities",
+                        field.onChange,
+                      )}
                       error={errors.licence_activities?.message}
                     />
                   )}
@@ -646,7 +706,10 @@ export default function ApplicationWizard({
                             {t(`authorisation.${key}.body`)}
                           </span>
                         </span>
-                        <RadioGroupItem id={`is_owner_${option}`} value={option} />
+                        <RadioGroupItem
+                          id={`is_owner_${option}`}
+                          value={option}
+                        />
                       </label>
                     );
                   })}
@@ -680,7 +743,10 @@ export default function ApplicationWizard({
 
         {step === "location" && (
           <>
-            <StepHeading title={t("location.title")} description={t("location.description")} />
+            <StepHeading
+              title={t("location.title")}
+              description={t("location.description")}
+            />
             <fieldset className="rounded-xl border border-[#e8e2d6] p-4 sm:p-5">
               <legend className="flex items-center gap-1.5 px-1.5 text-sm font-bold text-[#1A1A14]">
                 <MapPin className="size-4 text-[#C9A24D]" aria-hidden />
@@ -736,7 +802,9 @@ export default function ApplicationWizard({
                     autoComplete="street-address"
                     className={controlClass}
                   />
-                  <p className="text-xs text-[#8A8678]">{t("location.addressHint")}</p>
+                  <p className="text-xs text-[#8A8678]">
+                    {t("location.addressHint")}
+                  </p>
                 </LabeledField>
 
                 <Controller
@@ -764,25 +832,40 @@ export default function ApplicationWizard({
 
         {step === "review" && (
           <>
-            <StepHeading title={t("review.title")} description={t("review.description")} />
+            <StepHeading
+              title={t("review.title")}
+              description={t("review.description")}
+            />
             <dl className="divide-y divide-[#efe8db] overflow-hidden rounded-xl border border-[#e8e2d6]">
-              <ReviewRow label={t("review.storeName")} onEdit={() => goTo("store")}>
+              <ReviewRow
+                label={t("review.storeName")}
+                onEdit={() => goTo("store")}
+              >
                 <span dir="auto">{values.name_en}</span>
                 {" / "}
-                <span dir="rtl" lang="ar">{values.name_ar}</span>
+                <span dir="rtl" lang="ar">
+                  {values.name_ar}
+                </span>
               </ReviewRow>
               {values.description.trim() && (
-                <ReviewRow label={t("review.about")} onEdit={() => goTo("store")}>
+                <ReviewRow
+                  label={t("review.about")}
+                  onEdit={() => goTo("store")}
+                >
                   <span dir="auto" className="whitespace-pre-line font-normal">
                     {values.description.trim()}
                   </span>
                 </ReviewRow>
               )}
               {(values.logo || values.cover) && (
-                <ReviewRow label={t("review.images")} onEdit={() => goTo("store")}>
+                <ReviewRow
+                  label={t("review.images")}
+                  onEdit={() => goTo("store")}
+                >
                   {[
                     values.logo && t("review.logo", { file: values.logo.name }),
-                    values.cover && t("review.cover", { file: values.cover.name }),
+                    values.cover &&
+                      t("review.cover", { file: values.cover.name }),
                   ]
                     .filter(Boolean)
                     .map((line) => (
@@ -792,10 +875,16 @@ export default function ApplicationWizard({
                     ))}
                 </ReviewRow>
               )}
-              <ReviewRow label={t("review.location")} onEdit={() => goTo("store")}>
+              <ReviewRow
+                label={t("review.location")}
+                onEdit={() => goTo("store")}
+              >
                 {[city?.name, countryName].filter(Boolean).join(", ")}
               </ReviewRow>
-              <ReviewRow label={t("review.categories")} onEdit={() => goTo("store")}>
+              <ReviewRow
+                label={t("review.categories")}
+                onEdit={() => goTo("store")}
+              >
                 {format.list(
                   categories
                     .filter((c) => values.categories.includes(c.key))
@@ -809,7 +898,10 @@ export default function ApplicationWizard({
                   t("review.notVatRegistered")
                 )}
               </ReviewRow>
-              <ReviewRow label={t("review.licence")} onEdit={() => goTo("licence")}>
+              <ReviewRow
+                label={t("review.licence")}
+                onEdit={() => goTo("licence")}
+              >
                 <span dir="ltr">{values.licence_number}</span>
                 {" · "}
                 {values.licence_authority}
@@ -817,15 +909,26 @@ export default function ApplicationWizard({
                   {values.licence?.name}
                 </span>
               </ReviewRow>
-              <ReviewRow label={t("review.licenceExpiry")} onEdit={() => goTo("licence")}>
+              <ReviewRow
+                label={t("review.licenceExpiry")}
+                onEdit={() => goTo("licence")}
+              >
                 {values.licence_expires_at &&
-                  format.dateTime(new Date(`${values.licence_expires_at}T00:00:00`), {
-                    dateStyle: "long",
-                  })}
+                  format.dateTime(
+                    new Date(`${values.licence_expires_at}T00:00:00`),
+                    {
+                      dateStyle: "long",
+                    },
+                  )}
               </ReviewRow>
-              <ReviewRow label={t("review.activities")} onEdit={() => goTo("licence")}>
+              <ReviewRow
+                label={t("review.activities")}
+                onEdit={() => goTo("licence")}
+              >
                 {format.list(
-                  values.licence_activities.map((key) => t(`licence.activity.${key}`)),
+                  values.licence_activities.map((key) =>
+                    t(`licence.activity.${key}`),
+                  ),
                 )}
               </ReviewRow>
               <ReviewRow
@@ -838,10 +941,16 @@ export default function ApplicationWizard({
                       file: values.authorisation_letter?.name ?? "",
                     })}
               </ReviewRow>
-              <ReviewRow label={t("review.address")} onEdit={() => goTo("location")}>
+              <ReviewRow
+                label={t("review.address")}
+                onEdit={() => goTo("location")}
+              >
                 <span dir="auto">{values.address}</span>
               </ReviewRow>
-              <ReviewRow label={t("review.storefront")} onEdit={() => goTo("location")}>
+              <ReviewRow
+                label={t("review.storefront")}
+                onEdit={() => goTo("location")}
+              >
                 {values.storefront?.name}
               </ReviewRow>
             </dl>
@@ -855,22 +964,36 @@ export default function ApplicationWizard({
               name="confirm"
               render={({ field }) => (
                 <div className="mt-5">
-                  <label htmlFor="confirm" className="flex cursor-pointer items-start gap-3">
+                  <label
+                    htmlFor="confirm"
+                    className="flex cursor-pointer items-start gap-3"
+                  >
                     <Checkbox
                       id="confirm"
                       ref={field.ref}
                       checked={field.value}
                       onCheckedChange={(checked) =>
-                        changeAndRevalidate("confirm", field.onChange)(checked === true)
+                        changeAndRevalidate(
+                          "confirm",
+                          field.onChange,
+                        )(checked === true)
                       }
                       aria-invalid={errors.confirm ? true : undefined}
-                      aria-describedby={errors.confirm ? "confirm-error" : undefined}
+                      aria-describedby={
+                        errors.confirm ? "confirm-error" : undefined
+                      }
                       className="mt-0.5 size-5"
                     />
-                    <span className="text-sm text-[#1A1A14]">{t("review.confirm")}</span>
+                    <span className="text-sm text-[#1A1A14]">
+                      {t("review.confirm")}
+                    </span>
                   </label>
                   {errors.confirm && (
-                    <p id="confirm-error" role="alert" className="mt-2 text-[13px] text-[#B3261E]">
+                    <p
+                      id="confirm-error"
+                      role="alert"
+                      className="mt-2 text-[13px] text-[#B3261E]"
+                    >
                       {errors.confirm.message}
                     </p>
                   )}
@@ -890,7 +1013,12 @@ export default function ApplicationWizard({
         )}
 
         <div className="mt-8 flex gap-3">
-          <button type="button" onClick={back} disabled={isPending} className={secondaryButton}>
+          <button
+            type="button"
+            onClick={back}
+            disabled={isPending}
+            className={secondaryButton}
+          >
             {t("back")}
           </button>
           <button type="submit" disabled={isPending} className={primaryButton}>
