@@ -11,6 +11,7 @@ import { UserProvider } from "@/providers/user-data";
 import { IdentityGateProvider } from "@/providers/identity-gate";
 import { notFound } from "next/navigation";
 import { DirectionProvider } from "@/components/ui/direction";
+import ViewAsBanner from "@/components/view-as/view-as-banner";
 import {
   Inter,
   Playfair_Display,
@@ -77,6 +78,8 @@ export default async function LocaleLayout({ children, params }: Props) {
               <DirectionProvider dir={dir}>
                 {/* "Verify your identity first" for actions that need KYC */}
                 <IdentityGateProvider>
+                  {/* "You're viewing the account as …" (admin view-as) */}
+                  <ViewAsBanner />
                   <main>{children}</main>
                 </IdentityGateProvider>
                 <Toaster richColors position="top-center" />

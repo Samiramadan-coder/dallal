@@ -9,8 +9,18 @@ export const AUTH_COOKIE_NAME = "token";
 // access + refresh pair once the access token's cookie has expired
 export const REFRESH_COOKIE_NAME = "refresh_token";
 
+// Set while an admin views a user's account read-only (from the admin
+// dashboard): holds the user's name, for the banner. That session has no
+// refresh token, so it ends with its 30-minute access token
+export const VIEW_AS_COOKIE_NAME = "view_as";
+export const VIEW_AS_MAX_AGE = 30 * 60;
+
 // Every cookie that makes up a session, so sign-out clears them all
-export const SESSION_COOKIES = [AUTH_COOKIE_NAME, REFRESH_COOKIE_NAME] as const;
+export const SESSION_COOKIES = [
+  AUTH_COOKIE_NAME,
+  REFRESH_COOKIE_NAME,
+  VIEW_AS_COOKIE_NAME,
+] as const;
 
 // Fallback lifetimes for when the API leaves them out. The API answers
 // expires_in: 3600 (access) and refresh_expires_in: 2592000 (30 days)
@@ -75,6 +85,16 @@ export function sessionCookies(
   }
 
   return list;
+}
+
+// The cookies of a read-only view-as session: the access token alone (no
+// refresh, so it can't outlive the token) and the marker with the name
+export function viewAsCookies(
+  token: string,
+  name: string,
+): [name: string, value: string, options: CookieOptions][] {
+  const [access] = sessionCookies({ token, expires_in: VIEW_AS_MAX_AGE });
+  return [access, [VIEW_AS_COOKIE_NAME, name, access[2]]];
 }
 
 // Narrows an API response's `data` to the tokens, or null if it has none

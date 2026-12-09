@@ -2457,5 +2457,15 @@
       "call": "Call",
       "whatsapp": "WhatsApp"
     }
+  },
+  "ViewAs": {
+    "title": "View account as user",
+    "starting": "Opening the account read-only…",
+    "missing": "This link has no view token. Open it from the admin dashboard again.",
+    "invalid": "This view token isn't valid. Open it from the admin dashboard again.",
+    "home": "Home",
+    "banner": "You're viewing the account as {name}",
+    "readOnly": "Read-only: nothing can be changed.",
+    "exit": "Exit view"
   }
 }
