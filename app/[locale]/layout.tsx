@@ -11,7 +11,11 @@ import { UserProvider } from "@/providers/user-data";
 import { IdentityGateProvider } from "@/providers/identity-gate";
 import { notFound } from "next/navigation";
 import { DirectionProvider } from "@/components/ui/direction";
-import { Inter, Playfair_Display, Cairo } from "next/font/google";
+import {
+  Inter,
+  Playfair_Display,
+  IBM_Plex_Sans_Arabic,
+} from "next/font/google";
 
 type Props = {
   children: React.ReactNode;
@@ -28,9 +32,11 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
 });
 
-const cairo = Cairo({
-  variable: "--font-cairo",
-  subsets: ["latin"],
+// Arabic UI font. Not a variable font, so the weights must be listed.
+const plexArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-plex-arabic",
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -62,7 +68,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html
       lang={locale}
       dir={dir}
-      className={`${inter.variable} ${playfair.variable} ${cairo.variable} h-full antialiased`}
+      className={`${inter.variable} ${playfair.variable} ${plexArabic.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <UserProvider initialUser={user}>
