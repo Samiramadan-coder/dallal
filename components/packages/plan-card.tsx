@@ -1,17 +1,24 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Link } from "@/i18n/navigation";
 import { currencyLabel } from "@/lib/currency";
 import { useLocale, useTranslations } from "next-intl";
 import { headingFont } from "@/constants/marketplace";
+import type { CurrentPlan } from "@/lib/plan-change";
 import type { BillingCycle, Plan } from "@/types/plans";
+import PlanCta from "./plan-cta";
 import PlanFeatures from "./plan-features";
 import { usePlanCopy } from "./use-plan-copy";
 
-type Props = { plan: Plan; cycle: BillingCycle; featured: boolean };
+type Props = {
+  plan: Plan;
+  plans: Plan[];
+  cycle: BillingCycle;
+  featured: boolean;
+  current: CurrentPlan | null;
+};
 
-export default function PlanCard({ plan, cycle, featured: dark }: Props) {
+export default function PlanCard({ plan, plans, cycle, featured: dark, current }: Props) {
   const locale = useLocale();
   const t = useTranslations("Packages");
   const font = headingFont(locale);
@@ -34,7 +41,7 @@ export default function PlanCard({ plan, cycle, featured: dark }: Props) {
       {badge && (
         <span
           className={cn(
-            "absolute -top-3.5 start-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-[11px] font-bold uppercase tracking-wider rtl:translate-x-1/2",
+            "absolute -top-3.5 inset-s-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-[11px] font-bold uppercase tracking-wider rtl:translate-x-1/2",
             dark ? "bg-primary text-background" : "bg-card text-[#E8D5A0]",
           )}
         >
@@ -80,17 +87,18 @@ export default function PlanCard({ plan, cycle, featured: dark }: Props) {
             : t("billing.excludesVat", { rate: plan.vat_rate })}
         </p>
 
-        <Link
-          href="/store/open"
+        <PlanCta
+          plan={plan}
+          plans={plans}
+          cycle={cycle}
+          current={current}
           className={cn(
-            "mt-6 block w-full rounded-xl py-3 text-center text-sm font-bold transition-colors",
+            "mt-6 block w-full rounded-xl py-3 text-center text-sm font-bold transition-colors data-current:opacity-60",
             dark
               ? "bg-primary text-background hover:bg-[#E8D5A0]"
               : "bg-[#1B6B4A] text-white hover:bg-card",
           )}
-        >
-          {copy.cta(plan)}
-        </Link>
+        />
       </div>
 
       <PlanFeatures plan={plan} dark={dark} />

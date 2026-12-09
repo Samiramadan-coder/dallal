@@ -7,14 +7,32 @@ import { headingFont } from "@/constants/marketplace";
 import { getLocale, getTranslations } from "next-intl/server";
 import CompareTable from "@/components/packages/compare-table";
 import { getPlans } from "@/lib/api/plans";
+import { getMySubscription } from "@/lib/api/billing";
+import { getCurrentUser } from "@/lib/session";
+import { BILLING_HREF, type CurrentPlan } from "@/lib/plan-change";
+import { OPEN_STORE_HREF } from "@/lib/store-application";
+import GatedLink from "@/components/auth/gated-link";
 
 const faqs = ["q1", "q2", "q3", "q4", "q5", "q6"] as const;
 
+const primaryCta =
+  "rounded-xl bg-primary px-8 py-3.5 text-sm font-bold tracking-wide text-background shadow-[0_4px_24px_color-mix(in_srgb,var(--primary)_35%,transparent)] transition-all duration-200 hover:bg-[#E8D5A0]";
+
+// The signed-in owner's store plan, so the buttons offer upgrade / downgrade
+// instead of opening a store; null for guests and individuals
+async function getCurrentPlan(): Promise<CurrentPlan | null> {
+  const user = await getCurrentUser();
+  if (!user?.store) return null;
+  const sub = await getMySubscription(user.store.id);
+  return sub && { plan: sub.plan, cycle: sub.cycle, status: sub.status };
+}
+
 export default async function Page() {
   const locale = await getLocale();
-  const [t, plans] = await Promise.all([
+  const [t, plans, current] = await Promise.all([
     getTranslations("Packages"),
     getPlans(),
+    getCurrentPlan(),
   ]);
   const font = headingFont(locale);
 
@@ -47,8 +65,8 @@ export default async function Page() {
         </div>
       </div>
 
-      <Pricing plans={plans} />
-      {plans.length > 0 && <CompareTable plans={plans} />}
+      <Pricing plans={plans} current={current} />
+      {plans.length > 0 && <CompareTable plans={plans} current={current} />}
       <Boosts />
 
       {/* FAQ */}
@@ -95,12 +113,15 @@ export default async function Page() {
             {t("cta.description")}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/store/open"
-              className="rounded-xl bg-primary px-8 py-3.5 text-sm font-bold tracking-wide text-background shadow-[0_4px_24px_color-mix(in_srgb,var(--primary)_35%,transparent)] transition-all duration-200 hover:bg-[#E8D5A0]"
-            >
-              {t("cta.open")}
-            </Link>
+            {current ? (
+              <Link href={BILLING_HREF} className={primaryCta}>
+                {t("planCta.manage")}
+              </Link>
+            ) : (
+              <GatedLink href={OPEN_STORE_HREF} className={primaryCta}>
+                {t("cta.open")}
+              </GatedLink>
+            )}
             <Link
               href="/browse"
               className="rounded-xl border border-primary/25 px-8 py-3.5 text-sm font-medium tracking-wide text-[rgba(245,240,232,0.7)] transition-all duration-200 hover:border-primary/50 hover:text-primary"

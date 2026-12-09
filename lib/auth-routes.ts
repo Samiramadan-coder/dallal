@@ -11,6 +11,7 @@ import type { OTPChannel } from "@/types/otp-verify";
 
 // Shows the sign-in form when there's no `?action=sign-up`
 export const SIGN_IN_PATH = "/auth";
+export const SIGN_UP_HREF = `${SIGN_IN_PATH}?action=sign-up`;
 export const FORGOT_PASSWORD_PATH = "/auth/forgot-password";
 export const OTP_VERIFY_PATH = "/auth/otp-verify";
 export const HOME_PATH = "/";
@@ -28,6 +29,8 @@ export const PROTECTED_ROUTES: readonly string[] = [
   "/market/new",
   "/verify",
   "/store/open",
+  // Store owners only (the page calls requireStore)
+  "/checkout",
   // Store owners only: the layout checks for the store (requireStore)
   "/dashboard",
 ];

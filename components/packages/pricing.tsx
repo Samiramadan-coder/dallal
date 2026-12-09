@@ -5,11 +5,16 @@ import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import type { BillingCycle, Plan } from "@/types/plans";
 import { yearlySaving } from "@/constants/packages";
+import type { CurrentPlan } from "@/lib/plan-change";
 import PlanCard from "./plan-card";
 
-export default function Pricing({ plans }: { plans: Plan[] }) {
+// current: the signed-in owner's store subscription, for the plan buttons
+type Props = { plans: Plan[]; current: CurrentPlan | null };
+
+export default function Pricing({ plans, current }: Props) {
   const t = useTranslations("Packages");
-  const [cycle, setCycle] = useState<BillingCycle>("monthly");
+  // An owner starts on the cycle they pay
+  const [cycle, setCycle] = useState<BillingCycle>(current?.cycle ?? "monthly");
   const saving = Math.max(0, ...plans.map(yearlySaving));
 
   return (
@@ -57,7 +62,9 @@ export default function Pricing({ plans }: { plans: Plan[] }) {
                 <PlanCard
                   key={plan.key}
                   plan={plan}
+                  plans={plans}
                   cycle={cycle}
+                  current={current}
                   featured={plan.key === "gold"}
                 />
               ))}

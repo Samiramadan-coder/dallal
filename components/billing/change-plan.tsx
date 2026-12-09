@@ -1,42 +1,25 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { subscribe } from "@/lib/billing-actions";
+import { Link } from "@/i18n/navigation";
+import { usePlanCopy } from "@/components/packages/use-plan-copy";
+import { changePays, checkoutHref, planChange, type CurrentPlan } from "@/lib/plan-change";
 import type { BillingCycle, Plan } from "@/types/plans";
 
-// renew: the current plan is unpaid (past_due, grace, paused, cancelled), so
-// choosing it again pays for it
-type Props = {
-  plans: Plan[];
-  current: string | null;
-  currentCycle: BillingCycle | null;
-  renew?: boolean;
-};
+type Props = { plans: Plan[]; current: CurrentPlan | null };
 
-// Picks a plan and a cycle, then opens the gateway's payment page. A
-// downgrade has no payment: the API schedules it and we show its message
-export default function ChangePlan({ plans, current, currentCycle, renew = false }: Props) {
+// Picks a plan and a cycle, then goes to the order summary (/checkout),
+// which pays for it or confirms a downgrade (nothing paid)
+export default function ChangePlan({ plans, current }: Props) {
   const t = useTranslations("Dashboard.billing");
-  const router = useRouter();
-  const [cycle, setCycle] = useState<BillingCycle>(currentCycle ?? "monthly");
-  const [plan, setPlan] = useState(current ?? plans[0]?.key ?? "");
-  const [notice, setNotice] = useState<{ error: boolean; text: string } | null>(null);
-  const [pending, start] = useTransition();
-  const unchanged = !renew && plan === current && cycle === currentCycle;
-
-  const submit = () =>
-    start(async () => {
-      setNotice(null);
-      const res = await subscribe(plan, cycle);
-      if (!res.ok) return setNotice({ error: true, text: res.message });
-      if (res.data.checkoutUrl) return window.location.assign(res.data.checkoutUrl);
-      setNotice({ error: false, text: res.data.message ?? t("scheduled") });
-      router.refresh();
-    });
+  const copy = usePlanCopy();
+  const [cycle, setCycle] = useState<BillingCycle>(current?.cycle ?? "monthly");
+  const [plan, setPlan] = useState(current?.plan ?? plans[0]?.key ?? "");
+  const change = planChange(plans, current, plan, cycle);
+  const button =
+    "mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-background transition-colors hover:bg-[#E8D5A0]";
 
   return (
     <section className="rounded-2xl border border-[#e2d9c6] bg-white p-6">
@@ -74,32 +57,26 @@ export default function ChangePlan({ plans, current, currentCycle, renew = false
               plan === p.key ? "border-primary bg-primary/5" : "border-[#e2d9c6] hover:border-primary/50",
             )}
           >
-            <span className="block font-bold text-foreground">{p.name}</span>
+            <span className="block font-bold text-foreground">{copy.name(p)}</span>
             <span className="mt-1 block text-sm text-muted-foreground">
               {t(`price.${cycle}`, { price: p.prices[cycle].formatted })}
             </span>
-            {p.key === current && (
+            {p.key === current?.plan && (
               <span className="mt-2 inline-block text-xs font-semibold text-[#1B6B4A]">{t("yourPlan")}</span>
             )}
           </button>
         ))}
       </div>
 
-      {notice && (
-        <p role="status" className={cn("mt-4 text-sm", notice.error ? "text-red-700" : "text-[#1B6B4A]")}>
-          {notice.text}
-        </p>
+      {change === "current" || !plan ? (
+        <button type="button" disabled className={cn(button, "opacity-50")}>
+          {t("continue")}
+        </button>
+      ) : (
+        <Link href={checkoutHref(plan, cycle)} className={button}>
+          {changePays(change, current) ? t("continue") : t("changePlan")}
+        </Link>
       )}
-
-      <button
-        type="button"
-        onClick={submit}
-        disabled={pending || unchanged || !plan}
-        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-background transition-colors hover:bg-[#E8D5A0] disabled:opacity-50"
-      >
-        {pending && <Loader2 className="size-4 animate-spin" />}
-        {t("continue")}
-      </button>
       <p className="mt-2 text-xs text-muted-foreground">{t("vatNote")}</p>
     </section>
   );

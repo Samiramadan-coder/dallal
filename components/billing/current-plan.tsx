@@ -1,6 +1,8 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { cn } from "@/lib/utils";
 import type { StoreSubscription } from "@/types/billing";
+import type { Plan } from "@/types/plans";
+import { planName } from "@/components/packages/plan-name";
 import PlanActions from "./plan-actions";
 
 const TONES: Record<string, string> = {
@@ -13,11 +15,15 @@ const TONES: Record<string, string> = {
 };
 
 // The store's current plan, its status and the date that matters now
-export default async function CurrentPlan({ sub }: { sub: StoreSubscription }) {
-  const [t, format] = await Promise.all([
+export default async function CurrentPlan({ sub, plans }: { sub: StoreSubscription; plans: Plan[] }) {
+  const [t, tPlans, format] = await Promise.all([
     getTranslations("Dashboard.billing"),
+    getTranslations("Packages"),
     getFormatter(),
   ]);
+  // Named as on the packages page; next_plan is only a key
+  const name = (key: string, fallback?: string) =>
+    planName(tPlans, key, fallback ?? plans.find((p) => p.key === key)?.name ?? key);
   const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
 
   const when =
@@ -37,7 +43,7 @@ export default async function CurrentPlan({ sub }: { sub: StoreSubscription }) {
         {t("current")}
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        <h2 className="text-2xl font-bold text-foreground">{sub.plan_name}</h2>
+        <h2 className="text-2xl font-bold text-foreground">{name(sub.plan, sub.plan_name)}</h2>
         <span
           className={cn(
             "rounded-full px-3 py-1 text-xs font-bold",
@@ -60,7 +66,7 @@ export default async function CurrentPlan({ sub }: { sub: StoreSubscription }) {
       )}
       {sub.next_plan && (
         <p className="mt-1 text-sm text-muted-foreground">
-          {t("nextPlan", { plan: sub.next_plan })}
+          {t("nextPlan", { plan: name(sub.next_plan) })}
         </p>
       )}
       <p className="mt-4 text-sm text-[#4A4840]">

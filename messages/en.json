@@ -1592,7 +1592,12 @@
     },
     "planCta": {
       "trial": "Start {days}-day free trial",
-      "choose": "Choose plan"
+      "choose": "Choose plan",
+      "current": "Your current plan",
+      "upgrade": "Upgrade",
+      "downgrade": "Downgrade",
+      "renew": "Renew your plan",
+      "manage": "Manage your plan"
     },
     "values": {
       "unlimited": "Unlimited",
@@ -2378,7 +2383,8 @@
         "prev": "Previous",
         "next": "Next",
         "pageOf": "Page {current} of {last}"
-      }
+      },
+      "changePlan": "Change plan"
     }
   },
   "StoreProfile": {
@@ -2546,5 +2552,23 @@
     "banner": "You're viewing the account as {name}",
     "readOnly": "Read-only: nothing can be changed.",
     "exit": "Exit view"
+  },
+  "Checkout": {
+    "title": "Checkout",
+    "summary": "Order summary",
+    "plan": "Plan",
+    "cycle": "Billing period",
+    "startsOn": "Starts on",
+    "subtotal": "Plan price",
+    "vat": "VAT ({rate}%)",
+    "total": "Total",
+    "fullTotal": "Total before credit",
+    "prorated": "The unused part of your current plan is deducted, so you pay less than this total. The final amount is shown on the payment page before you confirm.",
+    "noPayment": "Nothing to pay now. You keep your current plan and its features until the end of this period, then switch to the new plan.",
+    "pay": "Continue to payment",
+    "confirmDowngrade": "Confirm downgrade",
+    "gatewayNote": "You'll pay on the payment gateway's secure page.",
+    "back": "Back to plan & billing",
+    "unavailable": "Listing boosts aren't on sale yet."
   }
 }

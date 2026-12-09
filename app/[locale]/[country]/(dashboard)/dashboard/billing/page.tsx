@@ -34,13 +34,11 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/[count
         title={t("title")}
         description={t("description")}
       />
-      {sub && <CurrentPlan sub={sub} />}
+      {sub && <CurrentPlan sub={sub} plans={plans} />}
       {plans.length > 0 && (
         <ChangePlan
           plans={plans}
-          current={sub?.plan ?? null}
-          currentCycle={sub?.cycle ?? null}
-          renew={["past_due", "grace", "paused", "cancelled"].includes(sub?.status ?? "")}
+          current={sub && { plan: sub.plan, cycle: sub.cycle, status: sub.status }}
         />
       )}
       {billing && <PaymentMethods cards={billing.payment_methods} />}

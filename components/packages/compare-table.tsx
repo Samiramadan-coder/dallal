@@ -1,7 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
+import { useUser } from "@/providers/user-data";
+import type { CurrentPlan } from "@/lib/plan-change";
+import { SIGN_UP_HREF } from "@/lib/auth-routes";
 import type { Plan } from "@/types/plans";
 import { features } from "@/constants/packages";
 import { useLocale, useTranslations } from "next-intl";
@@ -13,32 +17,58 @@ import CompareCell, {
   type ColumnStyle,
 } from "./compare-cell";
 import { usePlanCopy } from "./use-plan-copy";
+import PlanCta from "./plan-cta";
 
 type Column = {
   key: string;
   name: string;
   style: ColumnStyle;
-  cta: { label: string; href: string };
+  cta: (className: string) => ReactNode;
 };
 
-export default function CompareTable({ plans }: { plans: Plan[] }) {
+// current: the signed-in owner's store subscription, for the plan buttons
+type Props = { plans: Plan[]; current: CurrentPlan | null };
+
+export default function CompareTable({ plans, current }: Props) {
   const locale = useLocale();
   const t = useTranslations("Packages");
   const font = headingFont(locale);
   const copy = usePlanCopy();
+  const { user } = useUser();
+  // The table has no cycle toggle: an owner compares on the cycle they pay
+  const cycle = current?.cycle ?? "monthly";
+
+  // The free account: guests sign up, individuals already have it, and an
+  // owner's store is past it
+  const personalCta = (className: string) =>
+    !user ? (
+      <Link href={SIGN_UP_HREF} className={className}>
+        {t("compare.signUp")}
+      </Link>
+    ) : !user.store ? (
+      <span className={cn(className, "opacity-60")}>{t("planCta.current")}</span>
+    ) : null;
 
   const columns: Column[] = [
     {
       key: "personal",
       name: t("plans.personal.name"),
       style: PERSONAL_STYLE,
-      cta: { label: t("compare.signUp"), href: "/auth" },
+      cta: personalCta,
     },
     ...plans.map((plan) => ({
       key: plan.key,
       name: copy.name(plan),
       style: planStyle(plan.key),
-      cta: { label: copy.cta(plan), href: "/store/open" },
+      cta: (className: string) => (
+        <PlanCta
+          plan={plan}
+          plans={plans}
+          cycle={cycle}
+          current={current}
+          className={cn(className, "data-current:opacity-60")}
+        />
+      ),
     })),
   ];
 
@@ -113,17 +143,14 @@ export default function CompareTable({ plans }: { plans: Plan[] }) {
                       col.style.highlight && cn(HIGHLIGHT_BG, "rounded-b-xl"),
                     )}
                   >
-                    <Link
-                      href={col.cta.href}
-                      className={cn(
-                        "block rounded-lg py-2.5 text-center text-xs font-bold tracking-wide transition-all duration-200",
+                    {col.cta(
+                      cn(
+                        "block w-full rounded-lg py-2.5 text-center text-xs font-bold tracking-wide transition-all duration-200",
                         col.style.highlight
                           ? "bg-primary text-background hover:bg-[#E8D5A0]"
                           : "border border-[rgba(27,107,74,0.25)] text-[#1B6B4A] hover:bg-[rgba(27,107,74,0.05)]",
-                      )}
-                    >
-                      {col.cta.label}
-                    </Link>
+                      ),
+                    )}
                   </td>
                 ))}
               </tr>
