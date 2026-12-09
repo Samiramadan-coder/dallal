@@ -38,6 +38,27 @@ export type StoreApplicationDocument = {
   uploaded_at: string;
 };
 
+// One step of the application's timeline (history[], oldest first)
+export type StoreApplicationEventType =
+  | "submitted"
+  | "review_started"
+  // note: what was asked
+  | "document_requested"
+  | "video_call_requested"
+  | "document_uploaded"
+  // note: the reason
+  | "approved"
+  | "rejected";
+
+export type StoreApplicationEvent = {
+  // Kept a string: a value added on the API must not break the page
+  event: StoreApplicationEventType | (string & {});
+  // Localized, e.g. "Review started"
+  label: string;
+  at: string;
+  note: string | null;
+};
+
 // GET /v1/stores/applications (newest first), GET …/{id}, and what
 // POST /v1/stores/applications and POST …/{id}/documents answer
 export type StoreApplication = {
@@ -71,6 +92,8 @@ export type StoreApplication = {
   store_id: number | null;
   decided_at: string | null;
   created_at: string;
+  // Oldest first, no admin names
+  history?: StoreApplicationEvent[];
 };
 
 // Still in our team's hands: a second one for the same country answers

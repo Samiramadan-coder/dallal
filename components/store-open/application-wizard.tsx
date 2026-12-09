@@ -16,6 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Spinner } from "@/components/ui/spinner";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -34,6 +35,8 @@ import {
   crossFieldErrors,
   EMPTY_APPLICATION,
   formFieldOf,
+  MAX_DESCRIPTION,
+  MAX_LOGO_BYTES,
   STEP_FIELDS,
   STEPS,
   stepOf,
@@ -443,6 +446,79 @@ export default function ApplicationWizard({
                 <p className="text-xs text-[#8A8678]">{t("store.vatHint")}</p>
               </LabeledField>
             </div>
+
+            {/* Optional: published with the store on approval, and
+                editable later from the store profile */}
+            <fieldset className="mt-6 rounded-xl border border-[#e8e2d6] p-4 sm:p-5">
+              <legend className="px-1.5 text-sm font-bold text-[#1A1A14]">
+                {t("store.profile")}
+              </legend>
+              <p className="-mt-1 mb-5 text-xs text-[#8A8678]">{t("store.profileHint")}</p>
+
+              <div className="space-y-5">
+                <LabeledField
+                  id="description"
+                  label={t("store.about")}
+                  error={errors.description}
+                  labelClassName={labelClass}
+                >
+                  <Textarea
+                    {...register("description")}
+                    {...fieldA11yProps("description", errors.description)}
+                    dir="auto"
+                    rows={3}
+                    maxLength={MAX_DESCRIPTION}
+                    placeholder={t("store.aboutPlaceholder")}
+                    className={`${controlClass} h-auto min-h-24 py-3`}
+                  />
+                  <p className="text-end text-xs text-[#8A8678]" aria-live="polite">
+                    {t("store.aboutCount", {
+                      count: values.description.length,
+                      max: MAX_DESCRIPTION,
+                    })}
+                  </p>
+                </LabeledField>
+
+                <Controller
+                  control={control}
+                  name="logo"
+                  render={({ field }) => (
+                    <FilePicker
+                      id="logo"
+                      label={t("store.logo")}
+                      kind="image"
+                      maxBytes={MAX_LOGO_BYTES}
+                      hint={t("store.logoHint")}
+                      value={field.value}
+                      onChange={(file) => {
+                        field.onChange(file);
+                        clearErrors("logo");
+                      }}
+                      error={fileError("logo")}
+                    />
+                  )}
+                />
+                <Controller
+                  control={control}
+                  name="cover"
+                  render={({ field }) => (
+                    <FilePicker
+                      id="cover"
+                      label={t("store.cover")}
+                      kind="image"
+                      shape="wide"
+                      hint={t("store.coverHint")}
+                      value={field.value}
+                      onChange={(file) => {
+                        field.onChange(file);
+                        clearErrors("cover");
+                      }}
+                      error={fileError("cover")}
+                    />
+                  )}
+                />
+              </div>
+            </fieldset>
           </>
         )}
 
@@ -695,6 +771,27 @@ export default function ApplicationWizard({
                 {" / "}
                 <span dir="rtl" lang="ar">{values.name_ar}</span>
               </ReviewRow>
+              {values.description.trim() && (
+                <ReviewRow label={t("review.about")} onEdit={() => goTo("store")}>
+                  <span dir="auto" className="whitespace-pre-line font-normal">
+                    {values.description.trim()}
+                  </span>
+                </ReviewRow>
+              )}
+              {(values.logo || values.cover) && (
+                <ReviewRow label={t("review.images")} onEdit={() => goTo("store")}>
+                  {[
+                    values.logo && t("review.logo", { file: values.logo.name }),
+                    values.cover && t("review.cover", { file: values.cover.name }),
+                  ]
+                    .filter(Boolean)
+                    .map((line) => (
+                      <span key={line as string} className="block">
+                        {line}
+                      </span>
+                    ))}
+                </ReviewRow>
+              )}
               <ReviewRow label={t("review.location")} onEdit={() => goTo("store")}>
                 {[city?.name, countryName].filter(Boolean).join(", ")}
               </ReviewRow>

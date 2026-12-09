@@ -5,8 +5,9 @@ import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
 import { STORE_HOME } from "@/constants/account-menu";
 import { Link } from "@/i18n/navigation";
-import type { StoreApplication } from "@/types/store";
+import { OPEN_APPLICATION_STATUSES, type StoreApplication } from "@/types/store";
 import ApplicationDocumentUpload from "./application-document-upload";
+import ApplicationTimeline from "./application-timeline";
 
 // The latest application in this country: what our team is doing with it
 // and what the user can do (send a requested document, open the store)
@@ -106,6 +107,14 @@ export default async function ApplicationStatus({
         >
           {t("status.goToStore")}
         </Link>
+      )}
+
+      {Boolean(application.history?.length) && (
+        <ApplicationTimeline
+          history={application.history ?? []}
+          // Still with our team: the decision is the step to come
+          pending={OPEN_APPLICATION_STATUSES.includes(status)}
+        />
       )}
 
       {!application.documents_hidden && application.documents.length > 0 && (

@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Camera, FileText, Upload, X } from "lucide-react";
+import { Camera, FileText, ImageIcon, Upload, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import {
   DOCUMENT_TYPES,
+  IMAGE_TYPES,
   MAX_FILE_BYTES,
   PHOTO_TYPES,
 } from "@/lib/store-application";
@@ -14,14 +15,21 @@ import {
 type FilePickerProps = {
   id: string;
   label: string;
-  // "document": a photo or a PDF (licence, letter); "photo": images only
-  kind: "document" | "photo";
+  // "document": a photo or a PDF (licence, letter); "photo": a camera
+  // photo (storefront); "image": an existing picture (logo, cover)
+  kind: "document" | "photo" | "image";
   value: File | null;
   onChange: (file: File | null) => void;
   // Shown next to the buttons when nothing is picked yet
   hint?: string;
   error?: string;
+  // The API's limit for this file
+  maxBytes?: number;
+  // "wide" for a banner (the cover)
+  shape?: "square" | "wide";
 };
+
+const TYPES = { document: DOCUMENT_TYPES, photo: PHOTO_TYPES, image: IMAGE_TYPES };
 
 const secondaryButton =
   "inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#d5e2dc] bg-white px-4 text-sm font-bold text-[#1A1A14] transition-colors hover:bg-[#f4f8f6]";
@@ -52,6 +60,8 @@ export default function FilePicker({
   onChange,
   hint,
   error,
+  maxBytes = MAX_FILE_BYTES,
+  shape = "square",
 }: FilePickerProps) {
   const t = useTranslations("StoreOpen.picker");
   const photoRef = useRef<HTMLInputElement>(null);
@@ -59,9 +69,11 @@ export default function FilePicker({
   const [pickError, setPickError] = useState<string | null>(null);
   const preview = usePreview(value);
 
-  const accepted = kind === "document" ? DOCUMENT_TYPES : PHOTO_TYPES;
+  const accepted = TYPES[kind];
+  const size = Math.round(maxBytes / (1024 * 1024));
   const shownError = pickError ?? error;
   const errorId = `${id}-error`;
+  const isImage = kind === "image";
 
   function pick(input: HTMLInputElement) {
     const file = input.files?.[0] ?? null;
@@ -73,8 +85,8 @@ export default function FilePicker({
       setPickError(t("wrongType"));
       return;
     }
-    if (file.size > MAX_FILE_BYTES) {
-      setPickError(t("tooBig"));
+    if (file.size > maxBytes) {
+      setPickError(t("tooBig", { size }));
       return;
     }
     setPickError(null);
@@ -99,7 +111,12 @@ export default function FilePicker({
           shownError ? "border-[#B3261E]" : "border-[#d9d3c4]",
         )}
       >
-        <div className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e8e2d6] bg-white text-[#b5b0a2] sm:size-28">
+        <div
+          className={cn(
+            "flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e8e2d6] bg-white text-[#b5b0a2]",
+            shape === "wide" ? "aspect-3/1 w-full sm:w-56" : "size-24 sm:size-28",
+          )}
+        >
           {preview ? (
             // A local blob URL: next/image can't optimise it
             // eslint-disable-next-line @next/next/no-img-element
@@ -108,6 +125,8 @@ export default function FilePicker({
             <FileText className="size-8 text-[#1B6B4A]" aria-hidden />
           ) : kind === "photo" ? (
             <Camera className="size-7" aria-hidden />
+          ) : isImage ? (
+            <ImageIcon className="size-7" aria-hidden />
           ) : (
             <FileText className="size-7" aria-hidden />
           )}
@@ -118,7 +137,7 @@ export default function FilePicker({
             {value ? value.name : (hint ?? t("empty"))}
           </p>
           <p className="mt-0.5 text-xs text-[#8A8678]">
-            {kind === "document" ? t("documentHint") : t("photoHint")}
+            {t(`${kind}Hint`, { size })}
           </p>
 
           <div className="mt-3 flex flex-wrap gap-2">
@@ -127,8 +146,12 @@ export default function FilePicker({
               className={value ? secondaryButton : primaryButton}
               onClick={() => photoRef.current?.click()}
             >
-              <Camera className="size-4" aria-hidden />
-              {value ? t("replace") : t("takePhoto")}
+              {isImage ? (
+                <Upload className="size-4" aria-hidden />
+              ) : (
+                <Camera className="size-4" aria-hidden />
+              )}
+              {value ? t("replace") : isImage ? t("chooseImage") : t("takePhoto")}
             </button>
             {kind === "document" && !value && (
               <button
@@ -160,8 +183,11 @@ export default function FilePicker({
           ref={photoRef}
           type="file"
           // A replacement may be a PDF too, for documents
-          accept={(value && kind === "document" ? DOCUMENT_TYPES : PHOTO_TYPES).join(",")}
-          capture={value ? undefined : "environment"}
+          accept={(
+            isImage ? IMAGE_TYPES : value && kind === "document" ? DOCUMENT_TYPES : PHOTO_TYPES
+          ).join(",")}
+          // A logo or cover is an existing picture, not a camera shot
+          capture={value || isImage ? undefined : "environment"}
           className="sr-only"
           tabIndex={-1}
           aria-hidden

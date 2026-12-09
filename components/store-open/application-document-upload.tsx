@@ -41,7 +41,7 @@ export default function ApplicationDocumentUpload({
       return;
     }
     if (picked.some((file) => file.size > MAX_FILE_BYTES)) {
-      setError(t("picker.tooBig"));
+      setError(t("picker.tooBig", { size: MAX_FILE_BYTES / (1024 * 1024) }));
       return;
     }
     setFiles(picked);

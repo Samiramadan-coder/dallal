@@ -11,6 +11,10 @@ export const OPEN_STORE_HREF = "/store/open";
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
 export const DOCUMENT_TYPES = ["image/jpeg", "image/png", "application/pdf"];
 export const PHOTO_TYPES = ["image/jpeg", "image/png"];
+// The store's logo and cover (DH-138)
+export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+export const MAX_LOGO_BYTES = 2 * 1024 * 1024;
+export const MAX_DESCRIPTION = 500;
 
 // VAT numbers are 15 digits in these countries
 const FIFTEEN_DIGIT_VAT = new Set(["AE", "SA"]);
@@ -27,6 +31,10 @@ export function storeApplicationSchema(t: Translate, countryCode: string) {
     .object({
       name_ar: z.string().trim().min(1, t("errors.nameAr")),
       name_en: z.string().trim().min(1, t("errors.nameEn")),
+      // Optional store profile; can be changed later from the store
+      description: z.string().trim().max(MAX_DESCRIPTION, t("errors.description")),
+      logo: file.nullable(),
+      cover: file.nullable(),
       city_id: z.string().min(1, t("errors.city")),
       categories: z.array(z.string()).min(1, t("errors.categories")),
       vat_number: z
@@ -94,6 +102,9 @@ export type StoreApplicationField = keyof StoreApplicationValues;
 export const EMPTY_APPLICATION: StoreApplicationValues = {
   name_ar: "",
   name_en: "",
+  description: "",
+  logo: null,
+  cover: null,
   city_id: "",
   categories: [],
   vat_number: "",
@@ -122,7 +133,16 @@ export type Step = (typeof STEPS)[number];
 
 // The fields each step checks before moving on
 export const STEP_FIELDS: Record<Step, StoreApplicationField[]> = {
-  store: ["name_ar", "name_en", "city_id", "categories", "vat_number"],
+  store: [
+    "name_ar",
+    "name_en",
+    "city_id",
+    "categories",
+    "vat_number",
+    "description",
+    "logo",
+    "cover",
+  ],
   licence: [
     "licence",
     "licence_number",
@@ -156,9 +176,14 @@ export function toApplicationFormData(
 ): FormData {
   const isOwner = values.is_owner === "1";
   const vat = values.vat_number.trim();
+  const description = values.description.trim();
 
   return toFormData({
     name: { ar: values.name_ar.trim(), en: values.name_en.trim() },
+    // Optional: left out when not given
+    description: description || null,
+    logo: values.logo,
+    cover: values.cover,
     country: countryCode.toUpperCase(),
     city_id: values.city_id,
     licence_number: values.licence_number.trim(),

@@ -2149,7 +2149,16 @@
       "cityPlaceholder": "Choose a city",
       "categories": "What you sell",
       "vat": "VAT number (optional)",
-      "vatHint": "Leave it empty if you are not VAT registered. VAT is added to your prices only when you have a number."
+      "vatHint": "Leave it empty if you are not VAT registered. VAT is added to your prices only when you have a number.",
+      "profile": "Store profile (optional)",
+      "profileHint": "Shown on your store page once it is approved. You can add or change these later from your store.",
+      "about": "About your store",
+      "aboutPlaceholder": "What you sell, since when, what makes your shop special",
+      "aboutCount": "{count} / {max}",
+      "logo": "Logo",
+      "logoHint": "A square image works best",
+      "cover": "Cover image",
+      "coverHint": "A wide image across the top of your store page"
     },
     "licence": {
       "title": "Trade licence",
@@ -2211,7 +2220,11 @@
       "storefront": "Storefront photo",
       "edit": "Edit",
       "notice": "Our team reviews applications within 24 to 48 hours. You will get a 14-day free Gold trial when your store is approved.",
-      "confirm": "I confirm that the information and documents are correct and belong to my business."
+      "confirm": "I confirm that the information and documents are correct and belong to my business.",
+      "about": "About",
+      "images": "Logo and cover",
+      "logo": "Logo: {file}",
+      "cover": "Cover: {file}"
     },
     "picker": {
       "empty": "Nothing added yet",
@@ -2222,7 +2235,9 @@
       "documentHint": "JPEG, PNG or PDF, up to 5 MB",
       "photoHint": "JPEG or PNG, up to 5 MB",
       "wrongType": "This file type isn't accepted here.",
-      "tooBig": "The file is larger than 5 MB."
+      "tooBig": "The file is larger than {size} MB.",
+      "chooseImage": "Choose image",
+      "imageHint": "JPEG, PNG or WebP, up to {size} MB"
     },
     "errors": {
       "nameAr": "Enter the store name in Arabic.",
@@ -2239,7 +2254,8 @@
       "pin": "Place the pin on your shop.",
       "address": "Enter the shop address.",
       "storefront": "Add a photo of your shop front.",
-      "confirm": "Confirm the information to submit."
+      "confirm": "Confirm the information to submit.",
+      "description": "Keep it to 500 characters."
     },
     "status": {
       "title": "Your store application",
@@ -2264,6 +2280,11 @@
     "interest": {
       "title": "Have a shop in a country that's coming soon?",
       "body": "Register your interest and our team will contact you to set up your store when it opens."
+    },
+    "timeline": {
+      "title": "Timeline",
+      "decision": "Decision",
+      "decisionHint": "Approved or not, we'll let you know here."
     }
   },
   "Dashboard": {
