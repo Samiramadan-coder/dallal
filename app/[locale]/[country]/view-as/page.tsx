@@ -12,5 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
 // the URL fragment (#token=…), which never reaches a server. The client
 // reads it and starts the session
 export default function Page() {
-  return <ViewAsStart />;
+  return (
+    <main>
+      <ViewAsStart />
+    </main>
+  );
 }

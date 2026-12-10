@@ -26,10 +26,10 @@ export default async function AccountShell({
         <div className="container max-w-350 flex items-start gap-8 py-8 lg:py-10">
           <AccountSidebar mode={mode} />
 
-          <div className="flex-1 min-w-0">
+          <main className="flex-1 min-w-0">
             <AccountMobileNav mode={mode} />
             {children}
-          </div>
+          </main>
         </div>
       </div>
     </>

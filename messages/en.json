@@ -1,4 +1,11 @@
 {
+  "NotFound": {
+    "metaTitle": "Page not found",
+    "title": "We couldn't find this page",
+    "description": "The link may have changed, or the page isn't available in this country.",
+    "home": "Back to home",
+    "browse": "Browse the market"
+  },
   "CountrySuggestion": {
     "title": "Country suggestion",
     "message": "You seem to be in {country}. Switch to it?",
@@ -1598,6 +1605,7 @@
       "upgrade": "Upgrade",
       "downgrade": "Downgrade",
       "renew": "Renew your plan",
+      "subscribe": "Subscribe now",
       "manage": "Manage your plan"
     },
     "values": {
@@ -2481,7 +2489,16 @@
         "cancel": "Cancel",
         "delete": "Delete {name}",
         "limit": "You have {max} collections, the most allowed.",
-        "listingsSoon": "Choosing the pieces in each collection comes with listings."
+        "pick": "Choose pieces for {name}",
+        "pieces": {
+          "title": "Pieces in {name}",
+          "selected": "{count, plural, =0 {No pieces chosen} one {# piece chosen} other {# pieces chosen}}",
+          "search": "Search your active listings",
+          "empty": "No active listings yet.",
+          "noResults": "No results.",
+          "more": "Show more",
+          "cancel": "Cancel"
+        }
       }
     },
     "billing": {
@@ -2503,6 +2520,7 @@
         "yearly": "{price} / year"
       },
       "yourPlan": "Your plan",
+      "yourTrial": "On trial",
       "continue": "Continue to payment",
       "vatNote": "VAT is added at checkout. Downgrades take effect at the end of the current period.",
       "scheduled": "Your plan change is scheduled for the end of this period.",
@@ -3103,6 +3121,8 @@
       "validating": "Checking your rows…",
       "processing": "Creating your listings…",
       "keepOpen": "This can take a few minutes. You can leave and come back to this page.",
+      "slow": "Still working on it, and it is taking longer than usual. You can leave and come back later.",
+      "checkNow": "Check now",
       "failed": "The upload couldn't be processed. Check the file and try again.",
       "checked": "{valid} of {total} rows are ready",
       "someInvalid": "{count, plural, one {# row has} other {# rows have}} problems. Fix them in the sheet and upload again, or create the valid rows now.",

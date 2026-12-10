@@ -48,6 +48,7 @@ export default async function Page({ searchParams }: Props) {
       <AccountPageHeader eyebrow={user.store.name} title={t("title")} description={t("description")} />
       <SettingsCard title={t("upload.title")} description={t("upload.description")}>
         <BulkUpload
+          storeId={user.store.id}
           categories={categories.map(({ key, name }) => ({ value: key, label: name }))}
           initial={initial}
         />

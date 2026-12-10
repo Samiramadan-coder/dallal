@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, Pencil, Plus, Trash2, X } from "lucide-react";
+import { Check, ListChecks, Pencil, Plus, Trash2, X } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
@@ -12,6 +12,7 @@ import { controlClass } from "@/components/account/profile/styles";
 import type { Translations } from "@/types/store-page";
 import type { ManagedCollection } from "@/types/my-store";
 import { useStoreAction } from "./use-store-action";
+import CollectionPiecesDialog from "./collection-pieces-dialog";
 
 // The API allows this many (422 collections_limit)
 const MAX = 3;
@@ -31,8 +32,8 @@ function NameInputs({ value, onChange }: { value: Translations; onChange: (v: Tr
 
 const iconButton = "rounded-full p-2 text-muted-foreground hover:bg-black/5 disabled:opacity-50";
 
-// Up to 3 featured collections on the store page. Picking their pieces
-// comes with the listings API
+// Up to 3 featured collections on the store page, each with the pieces
+// picked from the store's active listings
 export default function Collections({ collections }: { collections: ManagedCollection[] }) {
   const t = useTranslations("Dashboard.storeSettings.collections");
   const lang = useLocale() === "ar" ? "ar" : "en";
@@ -40,6 +41,7 @@ export default function Collections({ collections }: { collections: ManagedColle
   const [pending, startTransition] = useTransition();
   const [draft, setDraft] = useState<Translations>({ ar: "", en: "" });
   const [editing, setEditing] = useState<{ id: number; name: Translations } | null>(null);
+  const [picking, setPicking] = useState<ManagedCollection | null>(null);
   const full = collections.length >= MAX;
   const filled = (n: Translations) => Boolean(n.ar.trim() && n.en.trim());
 
@@ -72,6 +74,10 @@ export default function Collections({ collections }: { collections: ManagedColle
                   <span className="block font-semibold">{c.name[lang]}</span>
                   <span className="block text-xs text-muted-foreground">{t("items", { count: c.listing_ids.length })}</span>
                 </span>
+                <button type="button" aria-label={t("pick", { name: c.name[lang] })} title={t("pick", { name: c.name[lang] })}
+                  className={iconButton} onClick={() => setPicking(c)}>
+                  <ListChecks className="size-4" />
+                </button>
                 <button type="button" aria-label={t("rename", { name: c.name[lang] })} className={iconButton}
                   onClick={() => setEditing({ id: c.id, name: c.name })}>
                   <Pencil className="size-4" />
@@ -99,7 +105,15 @@ export default function Collections({ collections }: { collections: ManagedColle
           </button>
         </div>
       )}
-      <p className="mt-3 text-xs text-muted-foreground">{t("listingsSoon")}</p>
+      {picking && (
+        <CollectionPiecesDialog
+          key={picking.id}
+          collection={picking}
+          name={picking.name[lang]}
+          open
+          onOpenChange={(open) => !open && setPicking(null)}
+        />
+      )}
     </SettingsCard>
   );
 }

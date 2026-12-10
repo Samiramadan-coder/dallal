@@ -7,10 +7,11 @@ import type { BillingCycle, Plan } from "@/types/plans";
 // The parts of the store's subscription the plan pickers need
 export type CurrentPlan = Pick<StoreSubscription, "plan" | "cycle" | "status">;
 
-// current: nothing to do; renew: pay again for the unpaid current plan;
-// upgrade: paid now (less the unused part of a paid period); downgrade:
-// scheduled for the period end, nothing paid
-export type PlanChange = "current" | "renew" | "upgrade" | "downgrade";
+// current: nothing to do; subscribe: pay now for the plan being trialed,
+// in either cycle, without waiting for the trial to end; renew: pay again
+// for the unpaid current plan; upgrade: paid now (less the unused part of a
+// paid period); downgrade: scheduled for the period end, nothing paid
+export type PlanChange = "current" | "subscribe" | "renew" | "upgrade" | "downgrade";
 
 // Not paid for: choosing any plan pays for it now
 const UNPAID = ["past_due", "grace", "paused", "cancelled"];
@@ -20,7 +21,7 @@ export const isUnpaid = (current: CurrentPlan | null) =>
 
 // Ranks plans by monthly price; on the same plan, yearly ranks above monthly
 // (the API charges the switch to yearly, prorated). During the trial the
-// cycle is null, so the plan alone decides
+// cycle is null: the trialed plan can be paid for now, in either cycle
 export function planChange(
   plans: Plan[],
   current: CurrentPlan | null,
@@ -31,6 +32,7 @@ export function planChange(
 
   if (plan === current.plan) {
     if (isUnpaid(current)) return "renew";
+    if (current.status === "trialing") return "subscribe";
     if (!current.cycle || cycle === current.cycle) return "current";
     return cycle === "yearly" ? "upgrade" : "downgrade";
   }
@@ -42,7 +44,10 @@ export function planChange(
 
 // Whether confirming the change opens the payment page
 export const changePays = (change: PlanChange, current: CurrentPlan | null) =>
-  change === "upgrade" || change === "renew" || (change === "downgrade" && isUnpaid(current));
+  change === "upgrade" ||
+  change === "subscribe" ||
+  change === "renew" ||
+  (change === "downgrade" && isUnpaid(current));
 
 // The order summary before paying. Unprefixed, like every Link href
 export const checkoutHref = (plan: string, cycle: BillingCycle) =>

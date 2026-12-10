@@ -5,7 +5,7 @@ import { getPlans } from "@/lib/api/plans";
 import { getMySubscription } from "@/lib/api/billing";
 import { requireStore } from "@/lib/store-session";
 import { OWNER_ONLY } from "@/types/my-store";
-import { BILLING_HREF, checkoutHref, isUnpaid } from "@/lib/plan-change";
+import { BILLING_HREF, checkoutHref } from "@/lib/plan-change";
 import { STORE_HOME } from "@/constants/account-menu";
 import { planName } from "@/components/packages/plan-name";
 import PaymentResult, { type PaymentState } from "@/components/checkout/payment-result";
@@ -27,7 +27,8 @@ const param = (value: string | string[] | undefined) =>
   typeof value === "string" ? value.toLowerCase() : undefined;
 
 // Paid only when the store's subscription says so, never from the URL alone,
-// so an edited link can't show a payment that didn't happen
+// so an edited link can't show a payment that didn't happen. A store still
+// on its trial (no cycle yet) hasn't paid: it may be paying for that plan now
 function paymentState(
   sub: StoreSubscription | null,
   plan: string,
@@ -35,11 +36,7 @@ function paymentState(
   status: string | undefined,
 ): PaymentState {
   const paid =
-    sub &&
-    sub.plan === plan &&
-    (!sub.cycle || sub.cycle === cycle) &&
-    !isUnpaid(sub) &&
-    (sub.status === "active" || sub.status === "trialing");
+    sub && sub.plan === plan && sub.cycle === cycle && sub.status === "active";
   if (paid) return "success";
   if (status && FAILED.includes(status)) return "failure";
   return "pending";

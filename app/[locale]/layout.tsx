@@ -80,7 +80,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                 <IdentityGateProvider>
                   {/* "You're viewing the account as …" (admin view-as) */}
                   <ViewAsBanner />
-                  <main>{children}</main>
+                  {children}
                 </IdentityGateProvider>
                 <Toaster richColors position="top-center" />
               </DirectionProvider>

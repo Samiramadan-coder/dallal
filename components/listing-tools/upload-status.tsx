@@ -50,11 +50,16 @@ function RowErrors({ errors }: { errors: BulkUploadRowError[] }) {
 export default function UploadStatus({
   upload,
   pending,
+  slow,
+  onCheckNow,
   onConfirm,
   onReset,
 }: {
   upload: BulkUpload;
   pending: boolean;
+  // Still working after a long while: the queue is slow
+  slow: boolean;
+  onCheckNow: () => void;
   onConfirm: () => void;
   onReset: () => void;
 }) {
@@ -73,7 +78,16 @@ export default function UploadStatus({
         <Loader2 className="size-6 animate-spin text-[#1B6B4A]" aria-hidden />
         <div>
           <p className="font-semibold">{t(upload.status)}</p>
-          <p className="text-sm text-muted-foreground">{t("keepOpen")}</p>
+          <p className="text-sm text-muted-foreground">{t(slow ? "slow" : "keepOpen")}</p>
+          {slow && (
+            <button
+              type="button"
+              onClick={onCheckNow}
+              className="mt-2 text-sm font-semibold text-[#1B6B4A] underline underline-offset-4"
+            >
+              {t("checkNow")}
+            </button>
+          )}
         </div>
       </div>
     );

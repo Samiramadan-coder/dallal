@@ -62,7 +62,7 @@ export default function ChangePlan({ plans, current }: Props) {
               {t(`price.${cycle}`, { price: p.prices[cycle].formatted })}
             </span>
             {p.key === current?.plan && (
-              <span className="mt-2 inline-block text-xs font-semibold text-[#1B6B4A]">{t("yourPlan")}</span>
+              <span className="mt-2 inline-block text-xs font-semibold text-[#1B6B4A]">{t(current?.status === "trialing" ? "yourTrial" : "yourPlan")}</span>
             )}
           </button>
         ))}
