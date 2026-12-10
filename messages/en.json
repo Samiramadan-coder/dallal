@@ -2912,7 +2912,7 @@
       "offers": "{count, plural, one {# offer} other {# offers}}"
     },
     "notes": {
-      "rejected": "Not approved: {reason}",
+      "rejectedTitle": "Why it was rejected:",
       "review": "Our team is reviewing it, usually within 24 hours.",
       "reviewBecause": "Under review because of: {reasons}.",
       "paused": "Paused: {reason}",
@@ -2931,11 +2931,13 @@
     },
     "actions": {
       "edit": "Edit",
+      "resubmit": "Edit and resubmit",
       "publish": "Publish",
       "pause": "Pause",
       "resume": "Resume",
       "renew": "Renew",
-      "markSold": "Mark sold",
+      "markSold": "Mark as sold",
+      "boost": "Boost",
       "delete": "Delete",
       "deleteTitle": "Delete this listing?",
       "deleteDescription": "\"{title}\" will be removed for good, with its photos."
@@ -2971,6 +2973,11 @@
       "skipped": "{count, plural, one {# listing skipped} other {# listings skipped}}",
       "deleteTitle": "{count, plural, one {Delete # listing?} other {Delete # listings?}}",
       "deleteDescription": "They are removed for good, with their photos."
+    },
+    "search": {
+      "label": "Search your listings",
+      "placeholder": "Search by title or SKU",
+      "noMatch": "No listings match “{q}”."
     }
   },
   "ListingPage": {

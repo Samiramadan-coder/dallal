@@ -39,13 +39,13 @@ function pageMeta(meta: PageMeta | undefined, count: number): PageMeta {
 // The store's listings in store mode, the user's own otherwise, with counts
 // per status. Per user, never cached. Reading needs any role in the store
 export const getMyListings = cache(
-  async (mode: ListingMode, status?: ListingStatus, page?: number): Promise<MyListings> => {
+  async (mode: ListingMode, status?: ListingStatus, page?: number, q?: string): Promise<MyListings> => {
     try {
       const headers = await readHeaders(mode);
       const res = await api.get<Envelope<MyListings>>("/v1/my/listings", {
         cache: "no-store",
         headers,
-        query: { status, page: page && page > 1 ? page : undefined },
+        query: { status, q: q?.trim() || undefined, page: page && page > 1 ? page : undefined },
       });
       const data = res.data.data ?? [];
       return { counts: res.data.counts ?? EMPTY_COUNTS, data, meta: pageMeta(res.data.meta, data.length) };

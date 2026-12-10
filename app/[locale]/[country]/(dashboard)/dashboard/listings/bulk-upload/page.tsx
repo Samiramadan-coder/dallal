@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-// /dashboard/listings/bulk: many listings at once from a sheet (owners and
+// /dashboard/listings/bulk-upload: many listings at once from a sheet (owners and
 // managers), and the listings API token (owners). ?upload={id} reopens an
 // upload in progress
 export default async function Page({ searchParams }: Props) {

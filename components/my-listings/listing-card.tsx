@@ -1,7 +1,8 @@
-import { getFormatter, getTranslations } from "next-intl/server";
-import { Eye, Heart, ImageOff, MessageSquareQuote } from "lucide-react";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { ImageOff, TriangleAlert } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { headingFont } from "@/constants/marketplace";
 import { mediaUrl } from "@/lib/listing-media";
 import type { Listing, ListingMode, ListingStatus } from "@/types/listing";
 import { reasonParts } from "@/lib/listing-status";
@@ -11,7 +12,7 @@ import { SelectCheckbox } from "./bulk-selection";
 const STATUS_STYLES: Record<ListingStatus, string> = {
   draft: "bg-[#F2EEE6] text-foreground/70",
   under_review: "bg-[#fbf5e6] text-[#8B6914]",
-  rejected: "bg-[#fdf1ef] text-[#8C1D18]",
+  rejected: "bg-[#fde8e6] text-[#8C1D18]",
   active: "bg-[#e8f2ec] text-[#1B6B4A]",
   reserved: "bg-[#eaf0fb] text-[#1d4f9a]",
   paused: "bg-[#F2EEE6] text-foreground/70",
@@ -19,9 +20,10 @@ const STATUS_STYLES: Record<ListingStatus, string> = {
   sold: "bg-[#1B6B4A] text-white",
 };
 
-// One of my listings: cover, title, price, status, how it's doing, why it's
-// held back, and what can be done with it (without `canEdit`, read only)
-export default async function ListingRow({
+// One of my listings, as a card: photo with its status, category, title,
+// price, how it's doing, why it's held back, and what can be done with it
+// (without `canEdit`, read only)
+export default async function ListingCard({
   listing,
   mode,
   basePath,
@@ -35,10 +37,10 @@ export default async function ListingRow({
   // A checkbox for bulk actions (store mode)
   selectable?: boolean;
 }) {
-  const [t, format] = await Promise.all([getTranslations("MyListings"), getFormatter()]);
+  const [t, format, locale] = await Promise.all([getTranslations("MyListings"), getFormatter(), getLocale()]);
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: "medium" });
   const cover = listing.media.find((media) => media.kind === "photo");
-  const src = cover ? mediaUrl(cover.thumb_url ?? cover.url) : null;
+  const src = cover ? mediaUrl(cover.url) : null;
 
   // Our wording for a known code, else the API's label, else the raw code
   const reasonText = (reason: Parameters<typeof reasonParts>[0]): string | null => {
@@ -47,9 +49,8 @@ export default async function ListingRow({
     return label ?? code;
   };
 
-  const notes: string[] = [];
   const rejected = listing.status === "rejected" ? reasonText(listing.reject_reason) : null;
-  if (rejected) notes.push(t("notes.rejected", { reason: rejected }));
+  const notes: string[] = [];
   if (listing.status === "under_review") {
     const reasons = (listing.review_reasons ?? [])
       .map(reasonText)
@@ -75,64 +76,71 @@ export default async function ListingRow({
     notes.push(t("notes.quantity", { sold: listing.sold_quantity ?? 0, total: listing.quantity ?? 1 }));
   }
 
+  const stats = [
+    t("counts.views", { count: listing.counts.views }),
+    t("counts.saves", { count: listing.counts.saves }),
+    t("counts.offers", { count: listing.counts.offers }),
+  ].join(" · ");
+
   return (
-    <li className="flex flex-col gap-4 p-4 sm:flex-row">
-      {selectable && (
-        <div className="flex pt-1 sm:pt-7">
-          <SelectCheckbox id={listing.id} label={listing.title} />
-        </div>
-      )}
-      <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#efe8db] bg-[#faf7ef] text-[#b5b0a2]">
+    <li className="flex flex-col overflow-hidden rounded-2xl border border-[#efe8db] bg-white shadow-[0_1px_2px_rgba(15,74,49,0.04)]">
+      <div className="relative aspect-4/3 bg-[#f3efe6]">
         {src ? (
-          // Served by the API host; next/image isn't configured for it
+          // Served by the API host
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt="" className="size-full object-cover" />
+          <img src={src} alt="" loading="lazy" className="size-full object-cover" />
         ) : (
-          <ImageOff className="size-6" aria-hidden />
+          <div className="flex size-full items-center justify-center text-[#b5b0a2]">
+            <ImageOff className="size-8" aria-hidden />
+          </div>
+        )}
+        <span
+          className={cn(
+            "absolute top-3 inset-s-3 rounded-full px-2.5 py-1 text-xs font-bold",
+            STATUS_STYLES[listing.status],
+          )}
+        >
+          {listing.status_label}
+        </span>
+        {selectable && (
+          <span className="absolute top-3 inset-e-3 flex size-8 items-center justify-center rounded-lg bg-white/95 shadow-sm">
+            <SelectCheckbox id={listing.id} label={listing.title} />
+          </span>
         )}
       </div>
 
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="truncate font-semibold text-foreground">{listing.title}</h3>
-          <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", STATUS_STYLES[listing.status])}>
-            {listing.status_label}
-          </span>
-        </div>
-        <p className="mt-0.5 text-sm text-muted-foreground">
+      <div className="flex flex-1 flex-col p-4">
+        <p className="truncate text-[11px] font-bold tracking-[0.12em] text-[#8A8678] uppercase">
           {listing.category_name}
           {listing.city && ` · ${listing.city.name}`}
         </p>
-        <p className="mt-1 font-bold text-[#0F4A31]">
-          <span dir="ltr">{listing.price.formatted}</span>
+        <h3 className="mt-1.5 line-clamp-2 font-semibold text-foreground">{listing.title}</h3>
+        <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
+          <span dir="ltr" className={cn(headingFont(locale), "text-xl font-bold text-foreground")}>
+            {listing.price.formatted}
+          </span>
           {listing.badge_label && (
-            <span className="ms-2 text-xs font-semibold text-[#8A8678]">{listing.badge_label}</span>
+            <span className="text-xs font-semibold text-[#8A8678]">{listing.badge_label}</span>
           )}
         </p>
+        <p className="mt-1 text-xs text-muted-foreground">{stats}</p>
 
-        <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          <li className="inline-flex items-center gap-1">
-            <Eye className="size-3.5" aria-hidden />
-            {t("counts.views", { count: listing.counts.views })}
-          </li>
-          <li className="inline-flex items-center gap-1">
-            <Heart className="size-3.5" aria-hidden />
-            {t("counts.saves", { count: listing.counts.saves })}
-          </li>
-          <li className="inline-flex items-center gap-1">
-            <MessageSquareQuote className="size-3.5" aria-hidden />
-            {t("counts.offers", { count: listing.counts.offers })}
-          </li>
-        </ul>
-
+        {rejected && (
+          <div className="mt-4 flex gap-2.5 rounded-xl bg-[#fde8e6] p-3 text-sm leading-relaxed text-[#8C1D18]">
+            <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+            <p>
+              <strong className="font-bold">{t("notes.rejectedTitle")}</strong> {rejected}
+            </p>
+          </div>
+        )}
         {notes.map((note) => (
-          <p key={note} className="mt-2 text-sm text-[#4A4840]">
+          <p key={note} className="mt-3 text-xs leading-relaxed text-[#4A4840]">
             {note}
           </p>
         ))}
 
         {canEdit && (
-          <div className="mt-3">
+          <div className="mt-auto pt-5">
             <ListingActions listing={listing} mode={mode} basePath={basePath} />
           </div>
         )}

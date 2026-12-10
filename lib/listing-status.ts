@@ -22,14 +22,23 @@ export function reasonParts(reason: ReviewReason | null | undefined): {
   };
 }
 
-export type ListingAction = "edit" | "publish" | "pause" | "resume" | "renew" | "markSold" | "delete";
+export type ListingAction =
+  | "edit"
+  | "publish"
+  | "pause"
+  | "resume"
+  | "renew"
+  | "markSold"
+  | "boost"
+  | "delete";
 
 const ACTIONS: Record<ListingStatus, readonly ListingAction[]> = {
   draft: ["edit", "publish", "delete"],
   under_review: ["edit", "delete"],
-  // Fix what our team pointed out, then publish again
-  rejected: ["edit", "publish", "delete"],
-  active: ["edit", "markSold", "pause", "delete"],
+  // Fix what our team pointed out and send it again (the form publishes)
+  rejected: ["edit", "delete"],
+  // Boost: more reach for a live listing
+  active: ["edit", "markSold", "boost", "pause", "delete"],
   // A buyer is holding it
   reserved: ["markSold", "edit"],
   paused: ["resume", "edit", "delete"],

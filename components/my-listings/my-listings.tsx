@@ -8,7 +8,8 @@ import Pagination from "@/components/reusable/pagination";
 import { isListingStatus, type ListingMode } from "@/types/listing";
 import BulkBar from "./bulk-bar";
 import { BulkSelectionProvider } from "./bulk-selection";
-import ListingRow from "./listing-row";
+import ListingCard from "./listing-card";
+import ListingSearch from "./listing-search";
 import StatusTabs from "./status-tabs";
 
 const secondaryButton =
@@ -18,11 +19,13 @@ const newButton =
   "inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#1B6B4A] px-5 text-sm font-semibold text-white hover:bg-[#155a3d]";
 
 // /account/listings and /dashboard/listings: the seller's listings with a
-// tab per status. `status` is the URL's ?status= (anything else = all)
+// tab per status and a search. `status` is the URL's ?status= (anything
+// else = all), `q` its ?q=
 export default async function MyListings({
   mode,
   status: param,
   page: pageParam,
+  q: qParam,
   basePath,
   newHref,
   canEdit,
@@ -32,6 +35,7 @@ export default async function MyListings({
   mode: ListingMode;
   status: string | string[] | undefined;
   page: string | string[] | undefined;
+  q: string | string[] | undefined;
   basePath: string;
   // Where "New listing" goes
   newHref: string;
@@ -44,8 +48,9 @@ export default async function MyListings({
 }) {
   const status = isListingStatus(param) ? param : null;
   const page = Number(pageParam) > 1 ? Math.floor(Number(pageParam)) : 1;
+  const q = typeof qParam === "string" ? qParam.trim() : "";
   const [{ counts, data, meta }, t] = await Promise.all([
-    getMyListings(mode, status ?? undefined, page),
+    getMyListings(mode, status ?? undefined, page, q || undefined),
     getTranslations("MyListings"),
   ]);
   const area = mode === "store" ? "store" : "personal";
@@ -70,14 +75,15 @@ export default async function MyListings({
         )}
       </div>
 
-      <StatusTabs basePath={basePath} current={status} counts={counts} />
+      <StatusTabs basePath={basePath} current={status} counts={counts} q={q || undefined} />
+      <ListingSearch />
 
       {data.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-16 text-center">
           <p className="text-sm text-muted-foreground">
-            {status ? t("emptyStatus") : t(`${area}.empty`)}
+            {q ? t("search.noMatch", { q }) : status ? t("emptyStatus") : t(`${area}.empty`)}
           </p>
-          {!status && canEdit && (
+          {!status && !q && canEdit && (
             <Link href={newHref} className={`${newButton} mt-5`}>
               <Plus className="size-4" aria-hidden />
               {t(`${area}.new`)}
@@ -87,9 +93,9 @@ export default async function MyListings({
       ) : (
         <BulkSelectionProvider ids={data.map((listing) => listing.id)}>
           {bulkHref && <BulkBar />}
-          <ul className="divide-y divide-[#efe8db] rounded-2xl border border-[#efe8db] bg-white">
+          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {data.map((listing) => (
-              <ListingRow
+              <ListingCard
                 key={listing.id}
                 listing={listing}
                 mode={mode}

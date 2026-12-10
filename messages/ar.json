@@ -2913,7 +2913,7 @@
       "offers": "{count, plural, zero {لا عروض} one {عرض واحد} two {عرضان} few {# عروض} many {# عرضًا} other {# عرض}}"
     },
     "notes": {
-      "rejected": "لم يُقبل: {reason}",
+      "rejectedTitle": "سبب الرفض:",
       "review": "يراجعه فريقنا، عادةً خلال 24 ساعة.",
       "reviewBecause": "قيد المراجعة بسبب: {reasons}.",
       "paused": "متوقف: {reason}",
@@ -2932,11 +2932,13 @@
     },
     "actions": {
       "edit": "تعديل",
+      "resubmit": "عدّل وأعد الإرسال",
       "publish": "نشر",
       "pause": "إيقاف",
       "resume": "استئناف",
       "renew": "تجديد",
       "markSold": "تحديد كمُباع",
+      "boost": "ترويج",
       "delete": "حذف",
       "deleteTitle": "حذف هذا الإعلان؟",
       "deleteDescription": "سيُحذف \"{title}\" نهائيًا مع صوره."
@@ -2972,6 +2974,11 @@
       "skipped": "{count, plural, one {تُخطّي إعلان واحد} two {تُخطّي إعلانان} few {تُخطّيت # إعلانات} many {تُخطّي # إعلانًا} other {تُخطّي # إعلان}}",
       "deleteTitle": "{count, plural, one {حذف إعلان واحد؟} two {حذف إعلانين؟} few {حذف # إعلانات؟} many {حذف # إعلانًا؟} other {حذف # إعلان؟}}",
       "deleteDescription": "ستُحذف نهائيًا مع صورها."
+    },
+    "search": {
+      "label": "ابحث في إعلاناتك",
+      "placeholder": "ابحث بالعنوان أو رمز المنتج",
+      "noMatch": "لا توجد إعلانات تطابق “{q}”."
     }
   },
   "ListingPage": {

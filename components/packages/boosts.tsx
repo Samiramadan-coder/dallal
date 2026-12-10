@@ -14,7 +14,7 @@ export default async function Boosts() {
   const currency = locale === "ar" ? "د.إ" : "AED";
 
   return (
-    <section className="bg-card-foreground py-20">
+    <section id="boosts" className="scroll-mt-20 bg-card-foreground py-20">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-12 text-center">
           <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#1B6B4A]">

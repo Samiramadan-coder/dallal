@@ -11,8 +11,11 @@ export default async function StatusTabs({
   basePath,
   current,
   counts,
+  q,
 }: {
   basePath: string;
+  // The search, kept when the tab changes
+  q?: string;
   current: ListingStatus | null;
   counts: MyListings["counts"];
 }) {
@@ -31,7 +34,10 @@ export default async function StatusTabs({
           return (
             <li key={tab}>
               <Link
-                href={tab === "all" ? basePath : { pathname: basePath, query: { [STATUS_PARAM]: tab } }}
+                href={{
+                  pathname: basePath,
+                  query: { ...(tab === "all" ? {} : { [STATUS_PARAM]: tab }), ...(q ? { q } : {}) },
+                }}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
