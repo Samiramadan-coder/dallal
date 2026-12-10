@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils";
 import CategoryIcon from "@/components/reusable/category-icon";
 import { labelClass } from "@/components/account/profile/styles";
 import type { CatalogCategory } from "@/types/catalog";
-import { useListingForm, useListingValues } from "./context";
+import { useListingForm, useListingValues, useListingWizard } from "./context";
+import MerchantOnlyNotice from "./merchant-only-notice";
 import { StepHeading } from "./step-header";
 import { errorClass, hintClass } from "./styles";
 
@@ -35,11 +36,13 @@ export default function CategoryStep({
     formState: { errors },
   } = useListingForm();
   const values = useListingValues();
+  const { mode } = useListingWizard();
   const picked = categories.find((category) => category.key === values.category);
 
   return (
     <>
       <StepHeading title={t("title")} description={t("description")} />
+      {mode === "personal" && <MerchantOnlyNotice />}
 
       <fieldset aria-describedby={errors.category ? "category-error" : undefined}>
         <legend className="sr-only">{t("title")}</legend>

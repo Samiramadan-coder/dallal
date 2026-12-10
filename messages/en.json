@@ -2830,7 +2830,12 @@
       "type": "Type",
       "livePrice": "Live price",
       "fixedPrice": "Fixed price",
-      "reviewed": "Reviewed before it goes live"
+      "reviewed": "Reviewed before it goes live",
+      "merchantOnly": {
+        "title": "Gold and bullion are for merchants",
+        "body": "Gold jewellery, bullion and coins are sold on Dallal Hoolee through merchants. Offer your gold to merchants and get their offers, or pick an individual market category below.",
+        "cta": "Offer your gold to merchants"
+      }
     },
     "details": {
       "title": "Details",
@@ -2839,7 +2844,8 @@
     },
     "fields": {
       "choose": "Choose",
-      "private": "Only you see this. It is never shown to buyers."
+      "private": "Only you see this. It is never shown to buyers.",
+      "units": "Unit"
     },
     "price": {
       "title": "Price",
@@ -2850,7 +2856,19 @@
       "cap": "Up to {max} in the individual market",
       "minPrice": "Lowest offer you accept",
       "minPriceHint": "Optional. Offers below it are declined for you. Buyers never see it",
-      "makingDefault": "Leave the making charge empty to use your store's usual one."
+      "makingDefault": "Leave the making charge empty to use your store's usual one.",
+      "preview": {
+        "title": "Current price (estimate)",
+        "gold_value": "Gold value",
+        "making": "Making",
+        "stones": "Stones",
+        "total": "Total before VAT",
+        "note": "Follows the gold price. The final price shows on the review step once saved.",
+        "makingDefault": "Doesn't include your store's usual making charge.",
+        "calculating": "Calculating…",
+        "unavailable": "The price can't be calculated right now.",
+        "missing": "Enter the weight and karat in the details to see the price."
+      }
     },
     "photos": {
       "title": "Photos",
@@ -2866,7 +2884,10 @@
       "wrongType": "{name}: only photos (JPEG, PNG, WebP) and videos (MP4, MOV)",
       "photoTooBig": "{name} is larger than 10 MB",
       "videoTooBig": "{name} is larger than 50 MB",
-      "oneVideo": "{name}: a listing can have one video"
+      "oneVideo": "{name}: a listing can have one video",
+      "drop": "Drop the files here",
+      "makeCover": "Make it the cover",
+      "drag": "Drag to reorder"
     },
     "review": {
       "title": "Review",

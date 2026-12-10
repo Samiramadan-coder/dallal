@@ -15,6 +15,7 @@ import type { CatalogField as Field } from "@/types/catalog";
 import { ChipsInput, SelectInput } from "./choice-inputs";
 import { useListingForm, useListingWizard } from "./context";
 import { hintClass } from "./styles";
+import UnitSwitch, { MAX_SWITCH_UNITS } from "./unit-switch";
 
 // Bare keys can repeat across categories; the prefix keeps ids unique on
 // the page
@@ -36,6 +37,7 @@ export default function CatalogField({ field }: { field: Field }) {
   const error = get(errors, name) as FieldError | undefined;
   const a11y = fieldA11yProps(id, error);
   const maxLength = field.validation?.max_length;
+  const units = field.units ?? [];
   const options =
     field.options ??
     (isCityField(field) ? cities.map((city) => ({ value: String(city.id), label: city.name })) : []);
@@ -98,14 +100,25 @@ export default function CatalogField({ field }: { field: Field }) {
                   dir="ltr"
                   className={cn(controlClass, "flex-1 rtl:text-end")}
                 />
-                <SelectInput
-                  a11y={{ id: `${id}-unit` }}
-                  name={`${name}.unit`}
-                  value={unit.unit}
-                  options={field.units ?? []}
-                  onChange={(next) => change({ ...unit, unit: next })}
-                  className="w-28"
-                />
+                {units.length <= MAX_SWITCH_UNITS ? (
+                  <UnitSwitch
+                    id={`${id}-unit`}
+                    name={`${name}.unit`}
+                    label={`${field.label}: ${t("units")}`}
+                    value={unit.unit}
+                    units={units}
+                    onChange={(next) => change({ ...unit, unit: next })}
+                  />
+                ) : (
+                  <SelectInput
+                    a11y={{ id: `${id}-unit` }}
+                    name={`${name}.unit`}
+                    value={unit.unit}
+                    options={units}
+                    onChange={(next) => change({ ...unit, unit: next })}
+                    className="w-28"
+                  />
+                )}
               </div>
             );
             break;

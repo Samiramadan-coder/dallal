@@ -9,6 +9,7 @@ import { controlClass, labelClass } from "@/components/account/profile/styles";
 import { fieldsOfStep, isVisible } from "@/lib/listing-form/fields";
 import CatalogField from "./catalog-field";
 import { useListingForm, useListingValues, useListingWizard } from "./context";
+import LivePricePreview from "./live-price-preview";
 import { StepHeading } from "./step-header";
 import { hintClass, noticeClass } from "./styles";
 
@@ -58,6 +59,8 @@ export default function PriceStep() {
           </div>
         ))}
       </div>
+
+      {live && <LivePricePreview />}
     </>
   );
 }
