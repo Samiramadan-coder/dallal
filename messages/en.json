@@ -1581,10 +1581,12 @@
         "name": "Personal"
       },
       "gold": {
+        "name": "Gold",
         "who": "Verified shops & active traders",
         "badge": "Most popular"
       },
       "diamond_vip": {
+        "name": "Diamond VIP",
         "who": "Jewellery groups & large traders",
         "badge": "Best Value"
       }
@@ -2780,7 +2782,26 @@
     "confirmDowngrade": "Confirm downgrade",
     "gatewayNote": "You'll pay on the payment gateway's secure page.",
     "back": "Back to plan & billing",
-    "unavailable": "Listing boosts aren't on sale yet."
+    "unavailable": "Listing boosts aren't on sale yet.",
+    "result": {
+      "title": "Payment result",
+      "success": {
+        "title": "Payment complete",
+        "body": "Your store's plan is now {plan}.",
+        "renewsOn": "Renews on {date}"
+      },
+      "failure": {
+        "title": "Payment didn't go through",
+        "body": "Your plan hasn't changed. You can try again, or use another card."
+      },
+      "pending": {
+        "title": "Confirming your payment…",
+        "body": "We're confirming the payment with the payment gateway. This takes a few seconds.",
+        "slow": "We haven't received the confirmation yet. Once the payment completes, your new plan shows on the Plan & billing page within a few minutes."
+      },
+      "tryAgain": "Try again",
+      "toDashboard": "Go to dashboard"
+    }
   },
   "ListingForm": {
     "pages": {

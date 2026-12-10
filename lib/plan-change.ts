@@ -48,4 +48,8 @@ export const changePays = (change: PlanChange, current: CurrentPlan | null) =>
 export const checkoutHref = (plan: string, cycle: BillingCycle) =>
   `/checkout?${new URLSearchParams({ item: "plan", plan, cycle })}`;
 
+// Where the gateway sends the user back after paying. Unprefixed
+export const checkoutResultHref = (plan: string, cycle: BillingCycle) =>
+  `/checkout/result?${new URLSearchParams({ item: "plan", plan, cycle })}`;
+
 export const BILLING_HREF = "/dashboard/billing";

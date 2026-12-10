@@ -29,7 +29,7 @@ export default async function Page({ params }: Props) {
   if (!listing) notFound();
 
   return (
-    <div className="max-w-3xl">
+    <div className="mx-auto max-w-3xl">
       <AccountPageHeader eyebrow={store.name} title={t("edit")} description={listing.title} />
       <ListingFormLoader mode="store" listing={listing} doneHref="/dashboard/listings" />
     </div>

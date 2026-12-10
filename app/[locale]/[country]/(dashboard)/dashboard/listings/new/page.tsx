@@ -20,7 +20,7 @@ export default async function Page() {
   ]);
 
   return (
-    <div className="max-w-3xl">
+    <div className="mx-auto max-w-3xl">
       <AccountPageHeader eyebrow={store.name} title={t("new")} description={t("newDescription")} />
       <ListingFormLoader mode="store" doneHref="/dashboard/listings" />
     </div>
