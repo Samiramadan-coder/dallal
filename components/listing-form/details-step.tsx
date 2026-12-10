@@ -10,7 +10,7 @@ import { useListingValues, useListingWizard } from "./context";
 import { StepHeading } from "./step-header";
 import { noticeClass } from "./styles";
 
-// Wide fields take the whole row: long text, chips, switches
+// Wide fields take the whole row: long text, chips
 function isWide(field: Field): boolean {
   const max = field.validation?.max_length;
   return (
@@ -38,7 +38,12 @@ export default function DetailsStep() {
       )}
       <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
         {shown.map((field) => (
-          <div key={field.key} className={cn(isWide(field) && "sm:col-span-2")}>
+          // A switch has no label above it: sit it at the row's bottom so it
+          // lines up with the inputs beside it, not their labels
+          <div
+            key={field.key}
+            className={cn(isWide(field) && "sm:col-span-2", field.type === "bool" && "sm:self-end")}
+          >
             <CatalogField field={field} />
           </div>
         ))}

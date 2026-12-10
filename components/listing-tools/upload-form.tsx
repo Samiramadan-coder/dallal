@@ -175,7 +175,7 @@ export default function UploadForm({
           <span className="block text-[15px] font-semibold text-[#1A1A14]">{t("publish")}</span>
           <span className={cn(hintClass, "mt-0.5 block")}>{t("publishHint")}</span>
         </span>
-        <Switch checked={publish} onCheckedChange={setPublish} className="mt-1 data-checked:bg-[#1B6B4A]" />
+        <Switch checked={publish} onCheckedChange={setPublish} className="mt-1" />
       </label>
 
       {error && (

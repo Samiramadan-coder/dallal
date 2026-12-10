@@ -59,7 +59,6 @@ export default function CatalogField({ field }: { field: Field }) {
                 id={id}
                 checked={value === true}
                 onCheckedChange={change}
-                className="data-checked:bg-[#1B6B4A]"
               />
             </label>
           );
