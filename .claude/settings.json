@@ -1,5 +1,7 @@
 {
+  "model": "opusplan",
   "permissions": {
+    "defaultMode": "plan",
     "deny": [
       "Read(./package-lock.json)",
       "Read(./pnpm-lock.yaml)",

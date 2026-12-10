@@ -24,7 +24,7 @@ export function isListingStatus(value: unknown): value is ListingStatus {
 }
 
 // Why publishing sent the listing to our team instead of going live
-export type ReviewReason =
+export type ReviewReasonCode =
   | "new_store"
   | "first_listing"
   | "banned_word"
@@ -32,6 +32,12 @@ export type ReviewReason =
   | "category_rule"
   | "below_fair_price"
   | (string & {});
+
+// Apidog shows bare codes; the live API may send an object with the code
+// and a translated label. Read with reasonParts (lib/listing-status)
+export type ReviewReason =
+  | ReviewReasonCode
+  | { code?: string | null; key?: string | null; label?: string | null; message?: string | null };
 
 // "live" follows the metal price; the others compare a fixed gold price
 // with fair_price
@@ -105,7 +111,8 @@ export type Listing = {
   quantity?: number;
   sold_quantity?: number;
   review_reasons?: ReviewReason[];
-  reject_reason?: string | null;
+  // Text, or an object like a review reason
+  reject_reason?: ReviewReason | null;
   paused_reason?: string | null;
   paused_reason_label?: string | null;
   reserved_until?: string | null;

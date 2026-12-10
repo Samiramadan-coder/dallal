@@ -4,6 +4,7 @@ import { Eye, Heart, ImageOff, MessageSquareQuote } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { mediaUrl } from "@/lib/listing-media";
 import type { Listing, ListingMode, ListingStatus } from "@/types/listing";
+import { reasonParts } from "@/lib/listing-status";
 import ListingActions from "./listing-actions";
 import { SelectCheckbox } from "./bulk-selection";
 
@@ -39,15 +40,26 @@ export default async function ListingRow({
   const cover = listing.media.find((media) => media.kind === "photo");
   const src = cover ? mediaUrl(cover.thumb_url ?? cover.url) : null;
 
+  // Our wording for a known code, else the API's label, else the raw code
+  const reasonText = (reason: Parameters<typeof reasonParts>[0]): string | null => {
+    const { code, label } = reasonParts(reason);
+    if (code && t.has(`reviewReasons.${code}`)) return t(`reviewReasons.${code}`);
+    return label ?? code;
+  };
+
   const notes: string[] = [];
-  if (listing.status === "rejected" && listing.reject_reason) {
-    notes.push(t("notes.rejected", { reason: listing.reject_reason }));
-  }
+  const rejected = listing.status === "rejected" ? reasonText(listing.reject_reason) : null;
+  if (rejected) notes.push(t("notes.rejected", { reason: rejected }));
   if (listing.status === "under_review") {
-    const reasons = (listing.review_reasons ?? []).map((reason) =>
-      t.has(`reviewReasons.${reason}`) ? t(`reviewReasons.${reason}`) : reason,
+    const reasons = (listing.review_reasons ?? [])
+      .map(reasonText)
+      .filter((reason): reason is string => !!reason);
+    // Joined to one string: message values must be text, not a list
+    notes.push(
+      reasons.length
+        ? t("notes.reviewBecause", { reasons: format.list(reasons, { type: "conjunction" }).toString() })
+        : t("notes.review"),
     );
-    notes.push(reasons.length ? t("notes.reviewBecause", { reasons: format.list(reasons) }) : t("notes.review"));
   }
   if (listing.status === "paused" && listing.paused_reason_label) {
     notes.push(t("notes.paused", { reason: listing.paused_reason_label }));
