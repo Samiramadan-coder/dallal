@@ -1,0 +1,211 @@
+// The Listings API (/v1/listings, /v1/my/listings, /v1/stores/{id}/listings).
+// Labels come back translated for the request's Accept-Language
+
+import type { Money } from "./plans";
+
+// Who a listing request is made as: the managed store (merchant categories)
+// or the user in the individual market (see lib/listing-mode)
+export type ListingMode = "personal" | "store";
+
+export const LISTING_STATUSES = [
+  "draft",
+  "under_review",
+  "rejected",
+  "active",
+  "reserved",
+  "paused",
+  "expired",
+  "sold",
+] as const;
+export type ListingStatus = (typeof LISTING_STATUSES)[number];
+
+export function isListingStatus(value: unknown): value is ListingStatus {
+  return (LISTING_STATUSES as readonly unknown[]).includes(value);
+}
+
+// Why publishing sent the listing to our team instead of going live
+export type ReviewReason =
+  | "new_store"
+  | "first_listing"
+  | "banned_word"
+  | "antique"
+  | "category_rule"
+  | "below_fair_price"
+  | (string & {});
+
+// "live" follows the metal price; the others compare a fixed gold price
+// with fair_price
+export type ListingBadge = "live" | "below_market" | "fair" | "above_market" | (string & {});
+
+export type PriceBreakdown = {
+  gold_value: Money;
+  making: Money;
+  stones: Money;
+  vat: Money;
+  total: Money;
+  updated_at: string;
+};
+
+export type ListingMedia = {
+  id: number;
+  kind: "photo" | "video";
+  // May be a path on the API host ("/storage/…"): see mediaUrl
+  url: string;
+  thumb_url: string | null;
+};
+
+export type ListingSeller = {
+  type: "store" | "individual" | (string & {});
+  id: number;
+  name: string;
+  // Stores only
+  slug: string | null;
+  logo_url: string | null;
+};
+
+// A weight or other measured value, as sent and as stored
+export type UnitValue = { value: number; unit: string };
+
+// Values keyed by the catalog's field keys (common_fields + the category's)
+export type ListingAttributes = Record<string, unknown>;
+
+export type Listing = {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  category_name: string;
+  type: string | null;
+  attributes: ListingAttributes;
+  pricing_mode: "live" | "fixed";
+  price: Money;
+  price_breakdown: PriceBreakdown | null;
+  price_updated_at: string | null;
+  badge: ListingBadge | null;
+  badge_label: string | null;
+  fair_price: string | null;
+  karat: string | null;
+  weight_g: number | null;
+  country: string;
+  city: { id: number; name: string } | null;
+  status: ListingStatus;
+  status_label: string;
+  quantity_available: number;
+  // The first photo is the cover
+  media: ListingMedia[];
+  seller: ListingSeller;
+  counts: { views: number; saves: number; offers: number };
+  published_at: string | null;
+
+  // The seller's view only (GET /listings/{id} hides them from buyers)
+  store_id?: number | null;
+  fixed_price?: Money | null;
+  min_price?: Money | null;
+  making?: { type: string; value: number } | null;
+  quantity?: number;
+  sold_quantity?: number;
+  review_reasons?: ReviewReason[];
+  reject_reason?: string | null;
+  paused_reason?: string | null;
+  paused_reason_label?: string | null;
+  reserved_until?: string | null;
+  // Unless renewed; a reminder comes 7 days before
+  expires_at?: string | null;
+};
+
+// POST /listings. Attribute errors come back as "attributes.<key>"
+export type ListingDraftInput = {
+  category: string;
+  type?: string | null;
+  attributes: ListingAttributes;
+  // Fixed-price categories
+  price?: number | null;
+  min_price?: number | null;
+};
+
+// PUT /listings/{id}: the draft body without the category
+export type ListingUpdate = Omit<Partial<ListingDraftInput>, "category">;
+
+// The pages of a long list (?page=, from 1)
+export type PageMeta = { current_page: number; last_page: number; total: number };
+
+// GET /my/listings
+export type MyListings = {
+  counts: Record<ListingStatus, number>;
+  data: Listing[];
+  meta: PageMeta;
+};
+
+// GET /stores/{id}/listings
+export const STORE_LISTING_SORTS = ["newest", "price_asc", "price_desc"] as const;
+export type StoreListingSort = (typeof STORE_LISTING_SORTS)[number];
+
+export type StoreListingsQuery = {
+  category?: string;
+  q?: string;
+  karat?: string;
+  min_price?: number;
+  max_price?: number;
+  min_weight?: number;
+  max_weight?: number;
+  sort?: StoreListingSort;
+  page?: number;
+};
+
+export type StoreListings = {
+  // One tab per category, with its count
+  tabs: { category: string; count: number }[];
+  data: Listing[];
+  meta: PageMeta;
+};
+
+// Bulk upload (DH-62): validating → previewed → processing → done | failed
+export type BulkUploadStatus = "validating" | "previewed" | "processing" | "done" | "failed";
+
+export type BulkUploadRowError = {
+  // The sheet's row number
+  row: number;
+  sku: string | null;
+  // "attributes.<key>" → messages
+  errors: Record<string, string[]>;
+};
+
+export type BulkUpload = {
+  id: number;
+  category: string;
+  status: BulkUploadStatus;
+  publish: boolean;
+  total_rows: number;
+  valid_rows: number;
+  errors: BulkUploadRowError[];
+  // When done: created listing ids and failed rows with reasons. Shape not
+  // confirmed yet (Apidog only describes it)
+  report: {
+    created: number[];
+    failed: { row: number; sku: string | null; reason: string }[];
+  } | null;
+  failure: string | null;
+  created_at: string;
+};
+
+export const BULK_ACTIONS = [
+  "making",
+  "price",
+  "price_percent",
+  "pause",
+  "resume",
+  "delete",
+] as const;
+export type BulkAction = (typeof BULK_ACTIONS)[number];
+
+// value: making per gram (live gold), price or price_percent (fixed prices)
+export type BulkActionInput = { ids: number[]; action: BulkAction; value?: number };
+
+export type BulkActionResult = {
+  done: number[];
+  // id → reason
+  skipped: Record<string, string>;
+};
+
+// Shown once: creating a new one revokes the old
+export type ListingsApiToken = { token: string; store_id: number; scope: "listings" };

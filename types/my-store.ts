@@ -20,7 +20,10 @@ export type MemberRole = (typeof MEMBER_ROLES)[number];
 
 // Who sees what in the dashboard (the API checks it too)
 export const STORE_EDITORS = ["owner", "manager"] as const satisfies readonly StoreRole[];
-export const OWNER_ONLY = ["owner"] as const satisfies readonly StoreRole[];
+// Can create and change the store's listings. Assumed: Apidog doesn't list
+// the roles per endpoint
+export const LISTING_EDITORS = ["owner", "manager", "seller"] as const satisfies readonly StoreRole[];
+export const OWNER_ONLY =["owner"] as const satisfies readonly StoreRole[];
 
 export function hasRole(role: string | undefined, roles?: readonly StoreRole[]): boolean {
   return !roles || (roles as readonly string[]).includes(role ?? "");

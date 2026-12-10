@@ -1433,8 +1433,7 @@
     },
     "new": {
       "title": "Post in the market",
-      "description": "List a pre-owned item for verified buyers near you",
-      "comingSoon": "The listing form is coming soon."
+      "description": "List a pre-owned item for verified buyers near you"
     }
   },
   "MetalPrices": {
@@ -2641,7 +2640,6 @@
     "products": {
       "title": "Products",
       "listings": "{count, plural, one {# listing} other {# listings}}",
-      "collections": "Featured collections",
       "items": "{count, plural, one {# item} other {# items}}",
       "all": "All",
       "search": "Search {name}",
@@ -2653,7 +2651,8 @@
       "categories": "Categories",
       "karat": "Karat",
       "anyKarat": "Any karat",
-      "weight": "Weight (g)"
+      "weight": "Weight (g)",
+      "noMatch": "No listings match these filters."
     },
     "branches": {
       "title": "{count, plural, one {Branch} other {Branches}}",
@@ -2782,5 +2781,309 @@
     "gatewayNote": "You'll pay on the payment gateway's secure page.",
     "back": "Back to plan & billing",
     "unavailable": "Listing boosts aren't on sale yet."
+  },
+  "ListingForm": {
+    "pages": {
+      "new": "New listing",
+      "newDescription": "List a piece from your store",
+      "edit": "Edit listing"
+    },
+    "steps": {
+      "label": "Listing steps",
+      "category": "Category",
+      "details": "Details",
+      "price": "Price",
+      "photos": "Photos",
+      "review": "Review"
+    },
+    "continue": "Continue",
+    "saveAndContinue": "Save and continue",
+    "back": "Back",
+    "cancel": "Cancel",
+    "publish": "Publish",
+    "keepDraft": "Keep as draft",
+    "done": "Done",
+    "category": {
+      "title": "What are you listing?",
+      "description": "Pick the category that fits the item best",
+      "type": "Type",
+      "livePrice": "Live price",
+      "fixedPrice": "Fixed price",
+      "reviewed": "Reviewed before it goes live"
+    },
+    "details": {
+      "title": "Details",
+      "description": "Describe your {category}. Buyers filter by these details",
+      "reviewed": "Listings in this category are reviewed by our team before they go live."
+    },
+    "fields": {
+      "choose": "Choose",
+      "private": "Only you see this. It is never shown to buyers."
+    },
+    "price": {
+      "title": "Price",
+      "liveDescription": "The price follows the live metal price. Set your making charge and we calculate the rest.",
+      "fixedDescription": "Set your asking price",
+      "price": "Price",
+      "priceHint": "The price buyers see",
+      "cap": "Up to {max} in the individual market",
+      "minPrice": "Lowest offer you accept",
+      "minPriceHint": "Optional. Offers below it are declined for you. Buyers never see it",
+      "makingDefault": "Leave the making charge empty to use your store's usual one."
+    },
+    "photos": {
+      "title": "Photos",
+      "description": "Add clear photos of the real item. The first photo is the cover",
+      "add": "Add photos",
+      "uploading": "Uploading {count}…",
+      "hint": "JPEG, PNG or WebP up to 10 MB each, and one MP4 or MOV video up to 50 MB. How many you can add depends on your plan.",
+      "cover": "Cover",
+      "video": "Video",
+      "earlier": "Move earlier",
+      "later": "Move later",
+      "remove": "Remove",
+      "wrongType": "{name}: only photos (JPEG, PNG, WebP) and videos (MP4, MOV)",
+      "photoTooBig": "{name} is larger than 10 MB",
+      "videoTooBig": "{name} is larger than 50 MB",
+      "oneVideo": "{name}: a listing can have one video"
+    },
+    "review": {
+      "title": "Review",
+      "description": "This is how buyers will see the price. Check the details before publishing",
+      "yes": "Yes",
+      "no": "No",
+      "breakdown": {
+        "gold_value": "Gold value",
+        "making": "Making charge",
+        "stones": "Stones",
+        "vat": "VAT"
+      },
+      "willBeReviewed": "Our team reviews this listing before it goes live, usually within 24 hours.",
+      "mayBeReviewed": "Most listings go live at once. Some are reviewed first, for example a first listing."
+    },
+    "errors": {
+      "category": "Choose a category",
+      "type": "Choose a type",
+      "required": "Enter {field}",
+      "maxLength": "{field} can be up to {max} characters",
+      "number": "{field} must be a number",
+      "integer": "{field} must be a whole number",
+      "min": "{field} must be at least {min}",
+      "max": "{field} can be at most {max}",
+      "notMoreThan": "{field} can't be more than {other}",
+      "priceRequired": "Enter a price",
+      "pricePositive": "Enter an amount above zero",
+      "priceCap": "The individual market allows up to {max}",
+      "minPrice": "The lowest offer can't be more than the price",
+      "photo": "Add at least one photo"
+    }
+  },
+  "MyListings": {
+    "personal": {
+      "title": "My listings",
+      "description": "Items you have listed on the market",
+      "new": "Post in the market",
+      "empty": "You haven't listed anything yet."
+    },
+    "store": {
+      "title": "Listings",
+      "description": "The pieces listed in your store",
+      "new": "New listing",
+      "empty": "Your store has no listings yet."
+    },
+    "emptyStatus": "No listings here.",
+    "saved": "Saved.",
+    "upgrade": "Upgrade",
+    "status": {
+      "label": "Listing status",
+      "all": "All",
+      "active": "Active",
+      "draft": "Drafts",
+      "under_review": "Under review",
+      "rejected": "Rejected",
+      "reserved": "Reserved",
+      "paused": "Paused",
+      "expired": "Expired",
+      "sold": "Sold"
+    },
+    "counts": {
+      "views": "{count, plural, one {# view} other {# views}}",
+      "saves": "{count, plural, one {# save} other {# saves}}",
+      "offers": "{count, plural, one {# offer} other {# offers}}"
+    },
+    "notes": {
+      "rejected": "Not approved: {reason}",
+      "review": "Our team is reviewing it, usually within 24 hours.",
+      "reviewBecause": "Under review because of: {reasons}.",
+      "paused": "Paused: {reason}",
+      "reserved": "Reserved until {date}",
+      "expires": "Shown until {date}. Renew it before then to keep it live.",
+      "expired": "No longer shown. Renew it to show it again.",
+      "quantity": "{sold} of {total} sold"
+    },
+    "reviewReasons": {
+      "new_store": "a new store",
+      "first_listing": "your first listing",
+      "banned_word": "a word that needs checking",
+      "antique": "an antique",
+      "category_rule": "the category's rules",
+      "below_fair_price": "a price well below the market"
+    },
+    "actions": {
+      "edit": "Edit",
+      "publish": "Publish",
+      "pause": "Pause",
+      "resume": "Resume",
+      "renew": "Renew",
+      "markSold": "Mark sold",
+      "delete": "Delete",
+      "deleteTitle": "Delete this listing?",
+      "deleteDescription": "\"{title}\" will be removed for good, with its photos."
+    },
+    "markSold": {
+      "title": "Mark as sold",
+      "quantity": "How many were sold? ({available} available)",
+      "hint": "The listing stops showing to buyers.",
+      "partHint": "It stays live while some are left.",
+      "cancel": "Cancel",
+      "confirm": "Mark sold"
+    },
+    "bulk": {
+      "upload": "Bulk upload",
+      "selectAll": "Select all",
+      "select": "Select {title}",
+      "selected": "{count, plural, =0 {None selected} one {# selected} other {# selected}}",
+      "apply": "Apply",
+      "actions": {
+        "making": "Set making charge",
+        "price": "Set price",
+        "price_percent": "Change price by %",
+        "pause": "Pause",
+        "resume": "Resume",
+        "delete": "Delete"
+      },
+      "valueLabel": {
+        "making": "Per gram",
+        "price": "Price",
+        "price_percent": "%, e.g. -10"
+      },
+      "done": "{count, plural, one {# listing updated} other {# listings updated}}",
+      "skipped": "{count, plural, one {# listing skipped} other {# listings skipped}}",
+      "deleteTitle": "{count, plural, one {Delete # listing?} other {Delete # listings?}}",
+      "deleteDescription": "They are removed for good, with their photos."
+    }
+  },
+  "ListingPage": {
+    "save": "Save listing",
+    "description": "Description",
+    "specs": "Details",
+    "yes": "Yes",
+    "no": "No",
+    "type": "Type",
+    "card": {
+      "save": "Save listing",
+      "karat": "{karat}K",
+      "weight": "{weight} g",
+      "verifiedMerchant": "Verified merchant",
+      "verifiedIndividual": "Verified individual"
+    },
+    "gallery": {
+      "label": "Photos and video",
+      "photo": "{title}, photo {n} of {total}",
+      "video": "Video"
+    },
+    "price": {
+      "updated": "Live price, updated {time}",
+      "breakdown": {
+        "gold_value": "Gold value",
+        "making": "Making charge",
+        "stones": "Stones",
+        "vat": "VAT"
+      }
+    },
+    "seller": {
+      "title": "Seller",
+      "verifiedMerchant": "Verified merchant",
+      "verifiedIndividual": "Verified individual",
+      "visitStore": "Visit the store",
+      "meetSafely": "Meet in a public place and check the item before you pay."
+    },
+    "breadcrumbs": {
+      "label": "Breadcrumb",
+      "home": "Home",
+      "browse": "Browse",
+      "market": "Individual market"
+    }
+  },
+  "Pagination": {
+    "label": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}"
+  },
+  "ListingTools": {
+    "title": "Bulk tools",
+    "description": "Add many listings at once, or connect your own system",
+    "upload": {
+      "title": "Bulk upload",
+      "description": "Fill in a template, upload it, check the rows, then create the listings",
+      "category": "Category",
+      "templateXlsx": "Excel template",
+      "templateCsv": "CSV template",
+      "templateHint": "One row per listing. Keep the [key] in each column header; the second row lists the allowed values.",
+      "sheet": "Filled-in sheet",
+      "sheetHint": "XLSX or CSV, up to 10 MB and {rows} rows",
+      "photos": "Photos (optional)",
+      "photosHint": "A ZIP named by SKU: SKU.jpg, SKU-2.jpg…",
+      "choose": "Choose a file",
+      "removeFile": "Remove",
+      "publish": "Publish rows that have a photo",
+      "publishHint": "Off: every row becomes a draft you can check and publish later.",
+      "submit": "Upload and check",
+      "sending": "Uploading…",
+      "errors": {
+        "sheetMissing": "Choose the filled-in sheet",
+        "sheetType": "The sheet must be an XLSX or CSV file",
+        "sheetSize": "The sheet is larger than 10 MB",
+        "zipType": "Photos must be in a ZIP file",
+        "totalSize": "The sheet and photos together must be under 15 MB. Upload the photos in smaller batches."
+      }
+    },
+    "status": {
+      "uploadOf": "Upload for {category}",
+      "validating": "Checking your rows…",
+      "processing": "Creating your listings…",
+      "keepOpen": "This can take a few minutes. You can leave and come back to this page.",
+      "failed": "The upload couldn't be processed. Check the file and try again.",
+      "checked": "{valid} of {total} rows are ready",
+      "someInvalid": "{count, plural, one {# row has} other {# rows have}} problems. Fix them in the sheet and upload again, or create the valid rows now.",
+      "row": "Row",
+      "sku": "SKU",
+      "problem": "Problem",
+      "more": "And {count} more",
+      "confirmDrafts": "{count, plural, one {Create # draft} other {Create # drafts}}",
+      "confirmPublish": "{count, plural, one {Create and publish # listing} other {Create and publish # listings}}",
+      "doneDrafts": "{count, plural, one {# draft created} other {# drafts created}}",
+      "donePublished": "{count, plural, one {# listing created} other {# listings created}}",
+      "seeListings": "See listings",
+      "startOver": "Upload another file"
+    },
+    "token": {
+      "title": "Listings API",
+      "description": "Let your own system create and update this store's listings",
+      "diamondOnly": "The listings API is part of the Diamond VIP plan.",
+      "upgrade": "See plans",
+      "scope": "The token acts as your store on the listings endpoints only. Keep it secret, like a password.",
+      "create": "Create a new token",
+      "createTitle": "Create a new token?",
+      "createDescription": "Any token you created before stops working at once.",
+      "revoke": "Revoke token",
+      "revokeTitle": "Revoke the token?",
+      "revokeDescription": "Your system can't reach your listings until you create a new one.",
+      "revoked": "Token revoked.",
+      "copyNow": "Copy this token now. You won't see it again.",
+      "copy": "Copy",
+      "copied": "Copied"
+    }
   }
 }

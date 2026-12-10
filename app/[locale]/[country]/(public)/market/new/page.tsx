@@ -5,8 +5,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { isIdVerified } from "@/lib/kyc";
 import { getCurrentUser } from "@/lib/session";
 import { redirect } from "@/i18n/server-navigation";
+import ListingFormLoader from "@/components/listing-form/listing-form-loader";
 
 const MARKET_PATH = "/market";
+const MY_LISTINGS = "/account/listings";
 
 // Private page: keep it out of search results
 export const metadata: Metadata = {
@@ -43,11 +45,8 @@ export default async function Page() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-10">
-        {/* Until the listing form is designed */}
-        <div className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-16 text-center text-sm text-muted-foreground">
-          {t("comingSoon")}
-        </div>
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 md:py-10">
+        <ListingFormLoader mode="personal" doneHref={MY_LISTINGS} />
       </div>
     </div>
   );

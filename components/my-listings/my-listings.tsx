@@ -1,0 +1,108 @@
+import { getTranslations } from "next-intl/server";
+import { FileSpreadsheet, Plus } from "lucide-react";
+
+import { Link } from "@/i18n/navigation";
+import { getMyListings } from "@/lib/api/listings";
+import AccountPageHeader from "@/components/account/page-header";
+import Pagination from "@/components/reusable/pagination";
+import { isListingStatus, type ListingMode } from "@/types/listing";
+import BulkBar from "./bulk-bar";
+import { BulkSelectionProvider } from "./bulk-selection";
+import ListingRow from "./listing-row";
+import StatusTabs from "./status-tabs";
+
+const secondaryButton =
+  "inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-[#e2d9c6] bg-white px-5 text-sm font-semibold text-foreground hover:bg-[#f3ede1]";
+
+const newButton =
+  "inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#1B6B4A] px-5 text-sm font-semibold text-white hover:bg-[#155a3d]";
+
+// /account/listings and /dashboard/listings: the seller's listings with a
+// tab per status. `status` is the URL's ?status= (anything else = all)
+export default async function MyListings({
+  mode,
+  status: param,
+  page: pageParam,
+  basePath,
+  newHref,
+  canEdit,
+  bulkHref,
+  eyebrow,
+}: {
+  mode: ListingMode;
+  status: string | string[] | undefined;
+  page: string | string[] | undefined;
+  basePath: string;
+  // Where "New listing" goes
+  newHref: string;
+  // Store viewers only look
+  canEdit: boolean;
+  // Store owners and managers: the bulk tools page; also turns on row
+  // selection with bulk actions
+  bulkHref?: string;
+  eyebrow?: string;
+}) {
+  const status = isListingStatus(param) ? param : null;
+  const page = Number(pageParam) > 1 ? Math.floor(Number(pageParam)) : 1;
+  const [{ counts, data, meta }, t] = await Promise.all([
+    getMyListings(mode, status ?? undefined, page),
+    getTranslations("MyListings"),
+  ]);
+  const area = mode === "store" ? "store" : "personal";
+
+  return (
+    <div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <AccountPageHeader eyebrow={eyebrow} title={t(`${area}.title`)} description={t(`${area}.description`)} />
+        {canEdit && (
+          <div className="flex shrink-0 flex-wrap gap-2">
+            {bulkHref && (
+              <Link href={bulkHref} className={secondaryButton}>
+                <FileSpreadsheet className="size-4" aria-hidden />
+                {t("bulk.upload")}
+              </Link>
+            )}
+            <Link href={newHref} className={newButton}>
+              <Plus className="size-4" aria-hidden />
+              {t(`${area}.new`)}
+            </Link>
+          </div>
+        )}
+      </div>
+
+      <StatusTabs basePath={basePath} current={status} counts={counts} />
+
+      {data.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-16 text-center">
+          <p className="text-sm text-muted-foreground">
+            {status ? t("emptyStatus") : t(`${area}.empty`)}
+          </p>
+          {!status && canEdit && (
+            <Link href={newHref} className={`${newButton} mt-5`}>
+              <Plus className="size-4" aria-hidden />
+              {t(`${area}.new`)}
+            </Link>
+          )}
+        </div>
+      ) : (
+        <BulkSelectionProvider ids={data.map((listing) => listing.id)}>
+          {bulkHref && <BulkBar />}
+          <ul className="divide-y divide-[#efe8db] rounded-2xl border border-[#efe8db] bg-white">
+            {data.map((listing) => (
+              <ListingRow
+                key={listing.id}
+                listing={listing}
+                mode={mode}
+                basePath={basePath}
+                canEdit={canEdit}
+                selectable={!!bulkHref}
+              />
+            ))}
+          </ul>
+        </BulkSelectionProvider>
+      )}
+
+      <Pagination page={meta.current_page} lastPage={meta.last_page} />
+    </div>
+  );
+}

@@ -15,7 +15,8 @@ import {
 } from "@/lib/api/stores";
 import { StoreFollowProvider } from "@/components/store-profile/store-follow";
 import { getSelectedCountry } from "@/lib/api/selected-country";
-import { getStoreListings } from "@/constants/store-details";
+import { getStoreListings } from "@/lib/api/listings";
+import { loadStoreListingParams, toStoreListingsQuery } from "@/lib/store-listing-params";
 import Section, { sectionCard } from "@/components/store-profile/section";
 import StoreAbout, { hasAbout } from "@/components/store-profile/store-about";
 import StoreActions from "@/components/store-profile/store-actions";
@@ -30,7 +31,10 @@ import StoreReviews from "@/components/store-profile/store-reviews";
 import StoreStats from "@/components/store-profile/store-stats";
 import StoreUnavailable from "@/components/store-profile/store-unavailable";
 
-type Props = { params: Promise<{ country: string; slug: string }> };
+type Props = {
+  params: Promise<{ country: string; slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { country, slug } = await params;
@@ -71,9 +75,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// /store/[slug]: a store's public page, from the store API. The listings are
-// still mock data until the listings API is wired
-export default async function Page({ params }: Props) {
+// /store/[slug]: a store's public page, from the store API. The listings
+// follow the URL's filters (see lib/store-listing-params)
+export default async function Page({ params, searchParams }: Props) {
   const { country, slug } = await params;
   const store = await getStorePage(country, slug);
   if (!store) {
@@ -111,12 +115,20 @@ export default async function Page({ params }: Props) {
   }
 
   const main = store.branches.find((b) => b.is_main) ?? store.branches[0];
-  const listings = getStoreListings(slug);
-  const [categories, following, share] = await Promise.all([
+  const filters = await loadStoreListingParams(searchParams);
+  const [categories, following, share, listings] = await Promise.all([
     getCategories("merchant"),
     isFollowingStore(store.id),
     getStoreShare(store.id),
+    getStoreListings(store.id, toStoreListingsQuery(filters)),
   ]);
+  // The API's tabs, named in the page's language
+  const names = new Map(categories.map((c) => [c.key, c.name]));
+  const tabs = listings.tabs
+    .filter((tab) => tab.count > 0)
+    .map((tab) => ({ key: tab.category, name: names.get(tab.category) ?? tab.category, count: tab.count }));
+  // Without tabs, the matches' count stands in
+  const total = tabs.reduce((sum, tab) => sum + tab.count, 0) || listings.meta.total;
   const deliversIn = store.delivers_in_country ? (countryName ?? store.country) : null;
 
   return page(
@@ -152,13 +164,15 @@ export default async function Page({ params }: Props) {
       <Section
         id="products-title"
         title={t("products.title")}
-        aside={t("products.listings", { count: listings.length })}
+        aside={t("products.listings", { count: total })}
         font={font}
       >
         <StoreProducts
           storeName={store.name}
-          listings={listings}
-          categories={categories.map(({ key, name }) => ({ key, name }))}
+          listings={listings.data}
+          meta={listings.meta}
+          tabs={tabs}
+          total={total}
         />
       </Section>
 

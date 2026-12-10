@@ -1,0 +1,86 @@
+// Which catalog fields the listing form shows, and on which step. Usable on
+// the server and in the browser
+
+import type { CatalogCategory, CatalogField, CatalogFieldType } from "@/types/catalog";
+import type { ListingMode } from "@/types/listing";
+import type { ListingFormValues } from "./values";
+
+export const LISTING_STEPS = ["category", "details", "price", "photos", "review"] as const;
+export type ListingStep = (typeof LISTING_STEPS)[number];
+
+// The common field the photos step handles (media is uploaded on its own)
+export const PHOTOS_KEY = "photos";
+export const CITY_KEY = "city_id";
+
+// Category fields shown with the price, not the details
+const PRICE_KEYS: ReadonlySet<string> = new Set([
+  "making_charge_type",
+  "making_charge_value",
+  "premium_type",
+  "premium_value",
+  "negotiable",
+]);
+
+// Types the form can draw. `file` fields other than photos aren't sent by
+// the JSON draft (the contract for them isn't known yet)
+const FORM_TYPES: ReadonlySet<CatalogFieldType> = new Set([
+  "text",
+  "number",
+  "unit_number",
+  "select",
+  "multiselect",
+  "bool",
+  "date",
+]);
+
+// Long text gets a textarea
+export const LONG_TEXT = 500;
+
+function forMode(field: CatalogField, mode: ListingMode): boolean {
+  if (!field.audience) return true;
+  return field.audience === (mode === "store" ? "merchant" : "individual_market");
+}
+
+// Every field the form can draw for this category and seller, in API order:
+// the common fields, then the category's
+export function formFields(
+  category: CatalogCategory,
+  commonFields: CatalogField[],
+  mode: ListingMode,
+): CatalogField[] {
+  const forbidden = new Set(category.forbidden_fields);
+  return [...commonFields, ...category.fields].filter(
+    (field) =>
+      field.key !== PHOTOS_KEY &&
+      FORM_TYPES.has(field.type) &&
+      !forbidden.has(field.key) &&
+      forMode(field, mode),
+  );
+}
+
+export function stepOfField(key: string): ListingStep {
+  if (key === "category" || key === "type") return "category";
+  if (key === "price" || key === "min_price" || PRICE_KEYS.has(key)) return "price";
+  if (key === PHOTOS_KEY || key === "media") return "photos";
+  return "details";
+}
+
+export function fieldsOfStep(fields: CatalogField[], step: ListingStep): CatalogField[] {
+  return fields.filter((field) => stepOfField(field.key) === step);
+}
+
+// show_if: { has_stones: true } or { type: "diamond_jewellery" }. Every
+// condition must hold; `type` is the listing's sub-type
+export function isVisible(field: CatalogField, values: ListingFormValues): boolean {
+  if (!field.show_if) return true;
+  return Object.entries(field.show_if).every(([key, expected]) => {
+    const actual = key === "type" ? values.type : values.attributes[key];
+    if (Array.isArray(expected)) return expected.includes(actual);
+    return actual === expected;
+  });
+}
+
+// Options of a select: its own, or the cities (validation.options_source)
+export function isCityField(field: CatalogField): boolean {
+  return field.key === CITY_KEY || field.validation?.options_source === "cities";
+}

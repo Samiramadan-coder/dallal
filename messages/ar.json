@@ -1433,8 +1433,7 @@
     },
     "new": {
       "title": "انشر في السوق",
-      "description": "اعرض منتجًا مستعملًا لمشترين موثّقين بالقرب منك",
-      "comingSoon": "نموذج نشر الإعلان قادم قريبًا."
+      "description": "اعرض منتجًا مستعملًا لمشترين موثّقين بالقرب منك"
     }
   },
   "MetalPrices": {
@@ -2642,7 +2641,6 @@
     "products": {
       "title": "المنتجات",
       "listings": "{count, plural, one {إعلان واحد} two {إعلانان} few {# إعلانات} many {# إعلانًا} other {# إعلان}}",
-      "collections": "مجموعات مميزة",
       "items": "{count, plural, one {قطعة واحدة} two {قطعتان} few {# قطع} many {# قطعة} other {# قطعة}}",
       "all": "الكل",
       "search": "ابحث في {name}",
@@ -2654,7 +2652,8 @@
       "categories": "الفئات",
       "karat": "العيار",
       "anyKarat": "كل العيارات",
-      "weight": "الوزن (غ)"
+      "weight": "الوزن (غ)",
+      "noMatch": "لا توجد إعلانات تطابق هذه الفلاتر."
     },
     "branches": {
       "title": "{count, plural, one {الفرع} other {الفروع}}",
@@ -2783,5 +2782,309 @@
     "gatewayNote": "تُكمل الدفع في صفحة بوابة الدفع الآمنة.",
     "back": "العودة إلى الباقة والفوترة",
     "unavailable": "تمييز الإعلانات غير متاح للشراء بعد."
+  },
+  "ListingForm": {
+    "pages": {
+      "new": "إعلان جديد",
+      "newDescription": "أضف قطعة من متجرك",
+      "edit": "تعديل الإعلان"
+    },
+    "steps": {
+      "label": "خطوات الإعلان",
+      "category": "القسم",
+      "details": "التفاصيل",
+      "price": "السعر",
+      "photos": "الصور",
+      "review": "المراجعة"
+    },
+    "continue": "متابعة",
+    "saveAndContinue": "حفظ ومتابعة",
+    "back": "رجوع",
+    "cancel": "إلغاء",
+    "publish": "نشر",
+    "keepDraft": "إبقاء كمسودة",
+    "done": "تم",
+    "category": {
+      "title": "ماذا تعرض؟",
+      "description": "اختر القسم الأنسب للقطعة",
+      "type": "النوع",
+      "livePrice": "سعر لحظي",
+      "fixedPrice": "سعر ثابت",
+      "reviewed": "يُراجع قبل النشر"
+    },
+    "details": {
+      "title": "التفاصيل",
+      "description": "صِف قطعتك في {category}. يبحث المشترون بهذه التفاصيل",
+      "reviewed": "يراجع فريقنا إعلانات هذا القسم قبل نشرها."
+    },
+    "fields": {
+      "choose": "اختر",
+      "private": "تظهر لك فقط ولا تُعرض للمشترين."
+    },
+    "price": {
+      "title": "السعر",
+      "liveDescription": "يتبع السعر سعر المعدن اللحظي. أدخل المصنعية ونحسب الباقي.",
+      "fixedDescription": "حدد السعر المطلوب",
+      "price": "السعر",
+      "priceHint": "السعر الذي يراه المشترون",
+      "cap": "حتى {max} في سوق الأفراد",
+      "minPrice": "أقل عرض تقبله",
+      "minPriceHint": "اختياري. تُرفض العروض الأقل منه تلقائيًا، ولا يراه المشترون",
+      "makingDefault": "اترك المصنعية فارغة لاستخدام مصنعية متجرك المعتادة."
+    },
+    "photos": {
+      "title": "الصور",
+      "description": "أضف صورًا واضحة للقطعة الحقيقية. الصورة الأولى هي الغلاف",
+      "add": "إضافة صور",
+      "uploading": "جارٍ رفع {count}…",
+      "hint": "صور JPEG أو PNG أو WebP حتى 10 ميغابايت لكل صورة، وفيديو واحد MP4 أو MOV حتى 50 ميغابايت. يعتمد العدد على باقتك.",
+      "cover": "الغلاف",
+      "video": "فيديو",
+      "earlier": "تقديم",
+      "later": "تأخير",
+      "remove": "حذف",
+      "wrongType": "{name}: الصور (JPEG وPNG وWebP) والفيديو (MP4 وMOV) فقط",
+      "photoTooBig": "حجم {name} أكبر من 10 ميغابايت",
+      "videoTooBig": "حجم {name} أكبر من 50 ميغابايت",
+      "oneVideo": "{name}: يمكن إضافة فيديو واحد فقط للإعلان"
+    },
+    "review": {
+      "title": "المراجعة",
+      "description": "هكذا سيرى المشترون السعر. راجع التفاصيل قبل النشر",
+      "yes": "نعم",
+      "no": "لا",
+      "breakdown": {
+        "gold_value": "قيمة الذهب",
+        "making": "المصنعية",
+        "stones": "الأحجار",
+        "vat": "ضريبة القيمة المضافة"
+      },
+      "willBeReviewed": "يراجع فريقنا هذا الإعلان قبل نشره، عادةً خلال 24 ساعة.",
+      "mayBeReviewed": "تُنشر معظم الإعلانات فورًا، وبعضها يُراجع أولًا مثل الإعلان الأول."
+    },
+    "errors": {
+      "category": "اختر القسم",
+      "type": "اختر النوع",
+      "required": "أدخل {field}",
+      "maxLength": "يمكن أن يصل {field} إلى {max} حرفًا",
+      "number": "يجب أن يكون {field} رقمًا",
+      "integer": "يجب أن يكون {field} عددًا صحيحًا",
+      "min": "يجب ألا يقل {field} عن {min}",
+      "max": "يجب ألا يزيد {field} عن {max}",
+      "notMoreThan": "لا يمكن أن يزيد {field} عن {other}",
+      "priceRequired": "أدخل السعر",
+      "pricePositive": "أدخل مبلغًا أكبر من صفر",
+      "priceCap": "الحد الأقصى في سوق الأفراد {max}",
+      "minPrice": "لا يمكن أن يزيد أقل عرض عن السعر",
+      "photo": "أضف صورة واحدة على الأقل"
+    }
+  },
+  "MyListings": {
+    "personal": {
+      "title": "إعلاناتي",
+      "description": "القطع التي عرضتها في السوق",
+      "new": "أضف إعلانًا في السوق",
+      "empty": "لم تعرض أي قطعة بعد."
+    },
+    "store": {
+      "title": "الإعلانات",
+      "description": "القطع المعروضة في متجرك",
+      "new": "إعلان جديد",
+      "empty": "لا توجد إعلانات في متجرك بعد."
+    },
+    "emptyStatus": "لا توجد إعلانات هنا.",
+    "saved": "تم الحفظ.",
+    "upgrade": "ترقية الباقة",
+    "status": {
+      "label": "حالة الإعلان",
+      "all": "الكل",
+      "active": "نشطة",
+      "draft": "مسودات",
+      "under_review": "قيد المراجعة",
+      "rejected": "مرفوضة",
+      "reserved": "محجوزة",
+      "paused": "متوقفة",
+      "expired": "منتهية",
+      "sold": "مباعة"
+    },
+    "counts": {
+      "views": "{count, plural, zero {لا مشاهدات} one {مشاهدة واحدة} two {مشاهدتان} few {# مشاهدات} many {# مشاهدة} other {# مشاهدة}}",
+      "saves": "{count, plural, zero {لا حفظ} one {حفظ واحد} two {حفظان} few {# مرات حفظ} many {# مرة حفظ} other {# مرة حفظ}}",
+      "offers": "{count, plural, zero {لا عروض} one {عرض واحد} two {عرضان} few {# عروض} many {# عرضًا} other {# عرض}}"
+    },
+    "notes": {
+      "rejected": "لم يُقبل: {reason}",
+      "review": "يراجعه فريقنا، عادةً خلال 24 ساعة.",
+      "reviewBecause": "قيد المراجعة بسبب: {reasons}.",
+      "paused": "متوقف: {reason}",
+      "reserved": "محجوز حتى {date}",
+      "expires": "يظهر حتى {date}. جدّده قبل ذلك ليبقى منشورًا.",
+      "expired": "لم يعد ظاهرًا. جدّده ليظهر من جديد.",
+      "quantity": "بيع {sold} من {total}"
+    },
+    "reviewReasons": {
+      "new_store": "متجر جديد",
+      "first_listing": "إعلانك الأول",
+      "banned_word": "كلمة تحتاج إلى تدقيق",
+      "antique": "قطعة أثرية",
+      "category_rule": "قواعد القسم",
+      "below_fair_price": "سعر أقل بكثير من السوق"
+    },
+    "actions": {
+      "edit": "تعديل",
+      "publish": "نشر",
+      "pause": "إيقاف",
+      "resume": "استئناف",
+      "renew": "تجديد",
+      "markSold": "تحديد كمُباع",
+      "delete": "حذف",
+      "deleteTitle": "حذف هذا الإعلان؟",
+      "deleteDescription": "سيُحذف \"{title}\" نهائيًا مع صوره."
+    },
+    "markSold": {
+      "title": "تحديد كمُباع",
+      "quantity": "كم قطعة بيعت؟ (المتاح {available})",
+      "hint": "يتوقف ظهور الإعلان للمشترين.",
+      "partHint": "يبقى منشورًا ما دامت هناك قطع متبقية.",
+      "cancel": "إلغاء",
+      "confirm": "تحديد كمُباع"
+    },
+    "bulk": {
+      "upload": "رفع جماعي",
+      "selectAll": "تحديد الكل",
+      "select": "تحديد {title}",
+      "selected": "{count, plural, =0 {لم يُحدَّد شيء} one {إعلان واحد محدد} two {إعلانان محددان} few {# إعلانات محددة} many {# إعلانًا محددًا} other {# إعلان محدد}}",
+      "apply": "تطبيق",
+      "actions": {
+        "making": "تعديل المصنعية",
+        "price": "تعديل السعر",
+        "price_percent": "تغيير السعر بنسبة %",
+        "pause": "إيقاف",
+        "resume": "استئناف",
+        "delete": "حذف"
+      },
+      "valueLabel": {
+        "making": "لكل غرام",
+        "price": "السعر",
+        "price_percent": "%، مثل -10"
+      },
+      "done": "{count, plural, one {عُدِّل إعلان واحد} two {عُدِّل إعلانان} few {عُدِّلت # إعلانات} many {عُدِّل # إعلانًا} other {عُدِّل # إعلان}}",
+      "skipped": "{count, plural, one {تُخطّي إعلان واحد} two {تُخطّي إعلانان} few {تُخطّيت # إعلانات} many {تُخطّي # إعلانًا} other {تُخطّي # إعلان}}",
+      "deleteTitle": "{count, plural, one {حذف إعلان واحد؟} two {حذف إعلانين؟} few {حذف # إعلانات؟} many {حذف # إعلانًا؟} other {حذف # إعلان؟}}",
+      "deleteDescription": "ستُحذف نهائيًا مع صورها."
+    }
+  },
+  "ListingPage": {
+    "save": "حفظ الإعلان",
+    "description": "الوصف",
+    "specs": "التفاصيل",
+    "yes": "نعم",
+    "no": "لا",
+    "type": "النوع",
+    "card": {
+      "save": "حفظ الإعلان",
+      "karat": "عيار {karat}",
+      "weight": "{weight} غ",
+      "verifiedMerchant": "تاجر موثّق",
+      "verifiedIndividual": "فرد موثّق"
+    },
+    "gallery": {
+      "label": "الصور والفيديو",
+      "photo": "{title}، الصورة {n} من {total}",
+      "video": "فيديو"
+    },
+    "price": {
+      "updated": "سعر لحظي، آخر تحديث {time}",
+      "breakdown": {
+        "gold_value": "قيمة الذهب",
+        "making": "المصنعية",
+        "stones": "الأحجار",
+        "vat": "ضريبة القيمة المضافة"
+      }
+    },
+    "seller": {
+      "title": "البائع",
+      "verifiedMerchant": "تاجر موثّق",
+      "verifiedIndividual": "فرد موثّق",
+      "visitStore": "زيارة المتجر",
+      "meetSafely": "قابل البائع في مكان عام وافحص القطعة قبل الدفع."
+    },
+    "breadcrumbs": {
+      "label": "مسار التنقل",
+      "home": "الرئيسية",
+      "browse": "تصفّح",
+      "market": "سوق الأفراد"
+    }
+  },
+  "Pagination": {
+    "label": "الصفحات",
+    "previous": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "page": "الصفحة {page}"
+  },
+  "ListingTools": {
+    "title": "أدوات الإعلانات المتعددة",
+    "description": "أضف إعلانات كثيرة دفعة واحدة، أو اربط نظامك الخاص",
+    "upload": {
+      "title": "رفع جماعي",
+      "description": "املأ القالب وارفعه، راجع الصفوف، ثم أنشئ الإعلانات",
+      "category": "القسم",
+      "templateXlsx": "قالب Excel",
+      "templateCsv": "قالب CSV",
+      "templateHint": "صف واحد لكل إعلان. أبقِ [المفتاح] في عنوان كل عمود؛ يوضح الصف الثاني القيم المسموحة.",
+      "sheet": "الملف بعد تعبئته",
+      "sheetHint": "XLSX أو CSV، حتى 10 ميغابايت و{rows} صف",
+      "photos": "الصور (اختياري)",
+      "photosHint": "ملف ZIP بأسماء رموز المنتجات: SKU.jpg وSKU-2.jpg…",
+      "choose": "اختر ملفًا",
+      "removeFile": "إزالة",
+      "publish": "نشر الصفوف التي لها صورة",
+      "publishHint": "عند الإيقاف: يصبح كل صف مسودة تراجعها وتنشرها لاحقًا.",
+      "submit": "رفع ومراجعة",
+      "sending": "جارٍ الرفع…",
+      "errors": {
+        "sheetMissing": "اختر الملف بعد تعبئته",
+        "sheetType": "يجب أن يكون الملف بصيغة XLSX أو CSV",
+        "sheetSize": "حجم الملف أكبر من 10 ميغابايت",
+        "zipType": "يجب أن تكون الصور في ملف ZIP",
+        "totalSize": "يجب أن يكون حجم الملف والصور معًا أقل من 15 ميغابايت. ارفع الصور على دفعات أصغر."
+      }
+    },
+    "status": {
+      "uploadOf": "رفع لقسم {category}",
+      "validating": "نراجع الصفوف…",
+      "processing": "ننشئ إعلاناتك…",
+      "keepOpen": "قد يستغرق ذلك بضع دقائق. يمكنك المغادرة والعودة إلى هذه الصفحة.",
+      "failed": "تعذّرت معالجة الملف. راجعه وحاول مرة أخرى.",
+      "checked": "{valid} من {total} صف جاهزة",
+      "someInvalid": "{count, plural, one {في صف واحد مشكلة} two {في صفين مشكلات} few {في # صفوف مشكلات} many {في # صفًا مشكلات} other {في # صف مشكلات}}. صحّحها في الملف وارفعه من جديد، أو أنشئ الصفوف الصحيحة الآن.",
+      "row": "الصف",
+      "sku": "رمز المنتج",
+      "problem": "المشكلة",
+      "more": "و{count} أخرى",
+      "confirmDrafts": "{count, plural, one {إنشاء مسودة واحدة} two {إنشاء مسودتين} few {إنشاء # مسودات} many {إنشاء # مسودة} other {إنشاء # مسودة}}",
+      "confirmPublish": "{count, plural, one {إنشاء ونشر إعلان واحد} two {إنشاء ونشر إعلانين} few {إنشاء ونشر # إعلانات} many {إنشاء ونشر # إعلانًا} other {إنشاء ونشر # إعلان}}",
+      "doneDrafts": "{count, plural, one {أُنشئت مسودة واحدة} two {أُنشئت مسودتان} few {أُنشئت # مسودات} many {أُنشئت # مسودة} other {أُنشئت # مسودة}}",
+      "donePublished": "{count, plural, one {أُنشئ إعلان واحد} two {أُنشئ إعلانان} few {أُنشئت # إعلانات} many {أُنشئ # إعلانًا} other {أُنشئ # إعلان}}",
+      "seeListings": "عرض الإعلانات",
+      "startOver": "رفع ملف آخر"
+    },
+    "token": {
+      "title": "واجهة الإعلانات البرمجية",
+      "description": "اسمح لنظامك الخاص بإنشاء إعلانات هذا المتجر وتحديثها",
+      "diamondOnly": "واجهة الإعلانات البرمجية جزء من باقة Diamond VIP.",
+      "upgrade": "عرض الباقات",
+      "scope": "يعمل الرمز باسم متجرك على واجهات الإعلانات فقط. احفظه سرًا مثل كلمة المرور.",
+      "create": "إنشاء رمز جديد",
+      "createTitle": "إنشاء رمز جديد؟",
+      "createDescription": "يتوقف أي رمز أنشأته سابقًا عن العمل فورًا.",
+      "revoke": "إلغاء الرمز",
+      "revokeTitle": "إلغاء الرمز؟",
+      "revokeDescription": "لن يصل نظامك إلى إعلاناتك حتى تنشئ رمزًا جديدًا.",
+      "revoked": "أُلغي الرمز.",
+      "copyNow": "انسخ هذا الرمز الآن، فلن يظهر مرة أخرى.",
+      "copy": "نسخ",
+      "copied": "تم النسخ"
+    }
   }
 }

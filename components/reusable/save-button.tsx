@@ -10,11 +10,14 @@ export default function SaveButton({
   label,
   listingId,
   requires = "id",
+  className,
 }: {
   label: string;
   listingId: string;
   // "id" (default): an account and a verified ID; "signIn": an account only
   requires?: GateLevel;
+  // Overrides the default spot (top corner of a card's photo)
+  className?: string;
 }) {
   const { requireAuth } = useAuthGate();
   // TODO: load and persist with the saved-listings API once it exists
@@ -44,6 +47,7 @@ export default function SaveButton({
         saved
           ? "bg-white text-destructive"
           : "bg-white/85 text-muted-foreground hover:bg-white hover:text-destructive",
+        className,
       )}
     >
       <Heart className={cn("size-4", saved && "fill-current")} />
