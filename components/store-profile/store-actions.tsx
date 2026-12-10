@@ -1,40 +1,38 @@
 "use client";
 
-import { useState } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import ShareStore from "./share-store";
-import type { MapStore } from "@/constants/nearby-stores";
-import { useAuthGate, useResumeAction } from "@/providers/auth-gate";
-import {
-  Check,
-  MessageCircle,
-  MessageSquare,
-  Navigation,
-  Phone,
-  Plus,
-} from "lucide-react";
+import { useStoreFollow } from "./store-follow";
+import { useAuthGate } from "@/providers/auth-gate";
+import { Check, MessageSquare, Navigation, Phone, Plus } from "lucide-react";
 
 const outline =
   "inline-flex items-center gap-1.5 rounded-lg border border-[rgba(27,107,74,0.2)] bg-white px-3.5 py-2 text-sm font-semibold text-[#1B6B4A] transition-colors hover:bg-[rgba(27,107,74,0.06)]";
 const solid =
   "inline-flex items-center gap-1.5 rounded-lg bg-[#1B6B4A] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#165a3e]";
 
-// Chat, call, WhatsApp and directions for the main branch; follow and share.
+// Chat, call and directions for the main branch; follow and share.
 // Chat and follow need an account (not a verified ID)
-export default function StoreActions({ store }: { store: MapStore }) {
+export default function StoreActions({
+  store,
+}: {
+  store: {
+    slug: string;
+    name: string;
+    // The main branch's
+    phone: string | null;
+    location: { lat: number; lng: number } | null;
+    // From GET /v1/stores/{id}/share; the QR code is drawn here without it
+    shareUrl: string;
+    qrUrl: string | null;
+  };
+}) {
   const t = useTranslations("StoreProfile.actions");
   const { requireAuth } = useAuthGate();
-  // TODO: load and persist with the follow API once it exists
-  const [following, setFollowing] = useState(false);
+  const { following, pending, setFollowing } = useStoreFollow();
   const storeSlug = store.slug;
-
-  // A guest tapped Follow, then signed up: follow without another tap
-  useResumeAction(
-    (action) => action.type === "follow-store" && action.storeSlug === storeSlug,
-    () => setFollowing(true),
-  );
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -53,41 +51,35 @@ export default function StoreActions({ store }: { store: MapStore }) {
           <MessageSquare className="size-4" />
           {t("chat")}
         </button>
-        <a href={`tel:${store.phone}`} className={outline}>
-          <Phone className="size-4" />
-          {t("call")}
-        </a>
-        {store.whatsapp && (
+        {store.phone && (
+          <a href={`tel:${store.phone}`} className={outline}>
+            <Phone className="size-4" />
+            {t("call")}
+          </a>
+        )}
+        {store.location && (
           <a
-            href={`https://wa.me/${store.whatsapp}`}
+            href={`https://www.google.com/maps/dir/?api=1&destination=${store.location.lat},${store.location.lng}`}
             target="_blank"
             rel="noopener noreferrer"
             className={outline}
           >
-            <MessageCircle className="size-4" />
-            {t("whatsapp")}
+            <Navigation className="size-4 rtl:-scale-x-100" />
+            {t("directions")}
           </a>
         )}
-        <a
-          href={`https://www.google.com/maps/dir/?api=1&destination=${store.lat},${store.lng}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={outline}
-        >
-          <Navigation className="size-4 rtl:-scale-x-100" />
-          {t("directions")}
-        </a>
       </div>
 
       <div className="flex gap-2">
         <button
           type="button"
           aria-pressed={following}
+          aria-busy={pending}
           className={cn(following ? outline : solid)}
           onClick={() =>
             requireAuth(
               { type: "follow-store", storeSlug },
-              () => setFollowing((v) => !v),
+              () => setFollowing(!following),
               "signIn",
             )
           }
@@ -95,7 +87,12 @@ export default function StoreActions({ store }: { store: MapStore }) {
           {following ? <Check className="size-4" /> : <Plus className="size-4" />}
           {following ? t("following") : t("follow")}
         </button>
-        <ShareStore name={store.name} className={outline} />
+        <ShareStore
+          name={store.name}
+          url={store.shareUrl}
+          qrUrl={store.qrUrl}
+          className={outline}
+        />
       </div>
     </div>
   );

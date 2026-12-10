@@ -27,7 +27,7 @@ export default function PlanCta({ plan, plans, cycle, current, className }: Prop
   const { user } = useUser();
   const copy = usePlanCopy();
 
-  if (!user?.store) {
+  if (!user?.ownedStore) {
     return (
       <GatedLink href={OPEN_STORE_HREF} className={className}>
         {copy.cta(plan)}

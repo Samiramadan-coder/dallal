@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { requireStore } from "@/lib/store-session";
+import { OWNER_ONLY } from "@/types/my-store";
 import { getPlans } from "@/lib/api/plans";
 import { getMyBilling, getMyInvoices, getMySubscription } from "@/lib/api/billing";
 import AccountPageHeader from "@/components/account/page-header";
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page({ searchParams }: PageProps<"/[locale]/[country]/dashboard/billing">) {
-  const { store } = await requireStore();
+  const { store } = await requireStore(OWNER_ONLY);
   const { page } = await searchParams;
   const invoicePage = Math.max(1, Number.parseInt(String(page ?? "1"), 10) || 1);
 

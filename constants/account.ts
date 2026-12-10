@@ -1,3 +1,5 @@
+import type { StoreRole } from "@/types/my-store";
+
 // Account area: sidebar sections. The overview never shows sample data:
 // a feature without an API shows 0 or an empty state
 
@@ -7,6 +9,8 @@ export type AccountSection = {
   href: string;
   // Unread count from /v1/me shown next to the item
   unread?: "messages" | "notifications";
+  // Store dashboard only: the roles that see it (everyone when left out)
+  roles?: readonly StoreRole[];
 };
 
 export const ACCOUNT_SECTIONS: readonly AccountSection[] = [

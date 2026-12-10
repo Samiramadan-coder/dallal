@@ -1,0 +1,70 @@
+import { ArrowRight, CirclePause } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
+
+import { cn } from "@/lib/utils";
+import { Link } from "@/i18n/navigation";
+import { headingFont } from "@/constants/marketplace";
+import { getSimilarListings } from "@/constants/store-details";
+import ListingCard from "@/components/reusable/listing-card";
+
+import Section from "./section";
+
+// A paused or suspended store: say so (with the API's status label), and
+// offer other stores' listings instead
+export default async function StoreUnavailable({
+  slug,
+  name,
+  statusLabel,
+}: {
+  slug: string;
+  name: string;
+  statusLabel: string;
+}) {
+  const [locale, t] = await Promise.all([
+    getLocale(),
+    getTranslations("StoreProfile.unavailable"),
+  ]);
+  const font = headingFont(locale);
+  const similar = getSimilarListings(slug);
+
+  return (
+    <>
+      <section
+        aria-labelledby="unavailable-title"
+        className="flex flex-col items-center rounded-2xl border border-dashed border-[#e2d9c6] bg-white/70 px-6 py-12 text-center"
+      >
+        <span className="flex size-12 items-center justify-center rounded-full bg-[#fbf5e6] text-[#C9A24D]">
+          <CirclePause className="size-6" aria-hidden />
+        </span>
+        <h2
+          id="unavailable-title"
+          className={cn(font, "mt-4 text-2xl font-bold text-foreground")}
+        >
+          {statusLabel || t("title")}
+        </h2>
+        <p className="mt-2 max-w-md text-sm text-muted-foreground">
+          {t("body", { name })}
+        </p>
+        <Link
+          href="/nearby-stores"
+          className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-[#1B6B4A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#165a3e]"
+        >
+          {t("browse")}
+          <ArrowRight className="size-4 rtl:rotate-180" />
+        </Link>
+      </section>
+
+      {similar.length > 0 && (
+        <Section id="similar-title" title={t("similar")} font={font}>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {similar.map((listing) => (
+              <li key={listing.id} className="flex [&>article]:flex-1">
+                <ListingCard listing={listing} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+    </>
+  );
+}

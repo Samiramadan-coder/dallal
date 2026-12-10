@@ -22,8 +22,8 @@ const primaryCta =
 // instead of opening a store; null for guests and individuals
 async function getCurrentPlan(): Promise<CurrentPlan | null> {
   const user = await getCurrentUser();
-  if (!user?.store) return null;
-  const sub = await getMySubscription(user.store.id);
+  if (!user?.ownedStore) return null;
+  const sub = await getMySubscription(user.ownedStore.id);
   return sub && { plan: sub.plan, cycle: sub.cycle, status: sub.status };
 }
 

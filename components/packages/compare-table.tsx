@@ -54,7 +54,7 @@ export default function CompareTable({ plans, current }: Props) {
       <Link href={SIGN_UP_HREF} className={className}>
         {t("compare.signUp")}
       </Link>
-    ) : !user.store ? (
+    ) : !user.ownedStore ? (
       <span className={cn(className, "opacity-60")}>{t("planCta.current")}</span>
     ) : null;
 

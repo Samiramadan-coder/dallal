@@ -96,8 +96,8 @@ export default function AccountStatus() {
       <StatusRow
         icon={<Store />}
         title={t("store")}
-        badge={user.store?.name ?? t("noStore")}
-        tone={user.store ? "success" : "neutral"}
+        badge={user.ownedStore?.name ?? t("noStore")}
+        tone={user.ownedStore ? "success" : "neutral"}
       />
     </section>
   );

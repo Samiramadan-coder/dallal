@@ -1852,6 +1852,8 @@
       "sellRequests": "Sell requests",
       "storeMessages": "Store messages",
       "storePage": "Store page",
+      "storeSettings": "Store settings",
+      "storeTeam": "Team",
       "planBilling": "Plan & billing"
     }
   },
@@ -1953,12 +1955,30 @@
         "text": "Track offers you have sent and requests to sell your gold.",
         "offers": "My offers",
         "sellRequests": "Sell requests"
+      },
+      "invitations": {
+        "title": "Store invitations",
+        "description": "Stores that invited you to their team",
+        "invited": "{store} invited you as {role}.",
+        "accept": "Accept",
+        "decline": "Decline"
       }
     },
     "pages": {
       "saved": {
         "title": "Saved & following",
-        "description": "Listings you saved and stores you follow"
+        "description": "Listings you saved and stores you follow",
+        "listings": "Saved listings",
+        "following": {
+          "title": "Stores you follow",
+          "count": "{count, plural, =0 {} one {# store} other {# stores}}",
+          "empty": "You don't follow any stores yet. Follow a store to find it here quickly.",
+          "browse": "Find stores near you",
+          "unavailable": "Unavailable",
+          "unfollow": "Unfollow",
+          "unfollowStore": "Unfollow {name}",
+          "unfollowed": "You no longer follow {name}"
+        }
       },
       "alerts": {
         "title": "Search alerts",
@@ -2294,6 +2314,8 @@
       "offers": "Offers & reservations",
       "sellRequests": "Sell requests",
       "messages": "Store messages",
+      "store": "Store settings",
+      "team": "Team",
       "billing": "Plan & billing"
     },
     "pages": {
@@ -2320,6 +2342,145 @@
       "billing": {
         "title": "Plan & billing",
         "description": "Your store’s plan and invoices"
+      },
+      "store": {
+        "title": "Store settings",
+        "description": "What buyers see on your store page"
+      },
+      "team": {
+        "title": "Team",
+        "description": "People who help run your store"
+      }
+    },
+    "storeSettings": {
+      "viewPage": "View store page",
+      "loadError": "We couldn't load your store's settings. Please try again in a moment.",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "upgrade": "Upgrade plan",
+      "tabs": {
+        "label": "Store settings sections",
+        "profile": "Profile",
+        "branches": "Branches",
+        "pricing": "Pricing & collections"
+      },
+      "profile": {
+        "title": "Store details",
+        "description": "Your store's name and page address.",
+        "name": {
+          "ar": "Store name (Arabic)",
+          "en": "Store name (English)"
+        },
+        "slug": "Page address",
+        "slugHint": "Lowercase English letters, numbers and dashes. Changing it changes your page's link.",
+        "foundedYear": "Founded in",
+        "delivers": "We deliver anywhere in {country}"
+      },
+      "about": {
+        "title": "About the store",
+        "description": "Shown on your store page.",
+        "text": {
+          "ar": "About (Arabic)",
+          "en": "About (English)"
+        },
+        "specialities": "Specialities",
+        "brands": "Brands you carry",
+        "tagsHint": "Type one and press Enter.",
+        "add": "Add",
+        "removeItem": "Remove {item}"
+      },
+      "policies": {
+        "title": "Store policies",
+        "description": "Fill in only the ones that apply. Empty ones don't show on your page.",
+        "ar": "Arabic",
+        "en": "English"
+      },
+      "media": {
+        "title": "Logo, cover & photos",
+        "description": "Real photos of your shop build trust with buyers.",
+        "logo": "Logo",
+        "cover": "Cover image",
+        "photos": "Shop photos",
+        "addPhotos": "Add photos",
+        "photoKind": "Photo of",
+        "kind": {
+          "inside": "Inside the shop",
+          "outside": "Outside the shop"
+        },
+        "removePhoto": "Remove photo",
+        "keepPhoto": "Keep photo",
+        "willRemove": "Will be removed"
+      },
+      "branches": {
+        "title": "Branches",
+        "description": "Your shops. Our team checks new branches and new addresses before they show on your page.",
+        "main": "Main shop",
+        "add": "Add branch",
+        "edit": "Edit",
+        "delete": "Delete",
+        "deleteTitle": "Delete this branch?",
+        "deleteConfirm": "{name} will disappear from your store page.",
+        "rejectedReason": "Not approved: {reason}",
+        "status": {
+          "pending_review": "Under review",
+          "approved": "Live",
+          "rejected": "Not approved"
+        },
+        "form": {
+          "addTitle": "Add a branch",
+          "editTitle": "Edit branch",
+          "name": {
+            "ar": "Branch name (Arabic)",
+            "en": "Branch name (English)"
+          },
+          "city": "City",
+          "selectCity": "Choose a city",
+          "address": "Address",
+          "phone": "Phone",
+          "pin": "Location on the map",
+          "pinRequired": "Move the map so the pin sits on the shop.",
+          "hours": "Opening hours",
+          "hoursInvalid": "Check the opening hours: use times like 10:00.",
+          "closed": "Closed",
+          "opens": "opens",
+          "closes": "closes",
+          "addRange": "Add hours",
+          "removeRange": "Remove these hours",
+          "photo": "Outside photo",
+          "reviewWarning": "Hours and phone change at once. A new city, address or location goes back to our team for review.",
+          "cancel": "Cancel"
+        }
+      },
+      "making": {
+        "title": "Usual making charges",
+        "description": "Per gram, in {currency}. When you add a listing, the most specific one is filled in for you.",
+        "empty": "No making charges yet.",
+        "category": "Category",
+        "type": "Type",
+        "anyType": "Any type",
+        "karat": "Karat",
+        "anyKarat": "Any karat",
+        "amount": "Per gram",
+        "add": "Add",
+        "delete": "Delete {name}"
+      },
+      "collections": {
+        "title": "Featured collections",
+        "description": "Up to {max} collections, shown on your store page.",
+        "empty": "No collections yet.",
+        "name": {
+          "ar": "Name (Arabic)",
+          "en": "Name (English)"
+        },
+        "add": "Add collection",
+        "items": "{count, plural, =0 {No pieces yet} one {# piece} other {# pieces}}",
+        "rename": "Rename {name}",
+        "saveName": "Save name",
+        "cancel": "Cancel",
+        "delete": "Delete {name}",
+        "limit": "You have {max} collections, the most allowed.",
+        "listingsSoon": "Choosing the pieces in each collection comes with listings."
       }
     },
     "billing": {
@@ -2385,16 +2546,66 @@
         "pageOf": "Page {current} of {last}"
       },
       "changePlan": "Change plan"
+    },
+    "team": {
+      "title": "Team members",
+      "description": "They act as the store in chats and listings, under their own name.",
+      "empty": "No one on your team yet. Invite someone who already has a Dallal Hoolee account.",
+      "emptyReadOnly": "No one else on the team yet.",
+      "invite": "Invite member",
+      "you": "You",
+      "status": {
+        "invited": "Invitation sent",
+        "active": "Active"
+      },
+      "invitedOn": "Invited {date}",
+      "joinedOn": "Joined {date}",
+      "roles": {
+        "title": "What each role can do",
+        "manager": "Edits the store page, branches and pricing, and sees the team.",
+        "seller": "Adds listings and answers buyers' chats.",
+        "viewer": "Sees the dashboard but changes nothing."
+      },
+      "form": {
+        "inviteTitle": "Invite to your team",
+        "inviteDescription": "They need a Dallal Hoolee account. We email them the invitation.",
+        "by": "Invite by",
+        "phone": "Phone number",
+        "phoneHint": "With the country code, e.g. +971 50 123 4567",
+        "email": "Email",
+        "role": "Role",
+        "send": "Send invitation",
+        "editTitle": "Edit {name}",
+        "displayName": "Name in chats",
+        "displayNameHint": "Buyers see it in chats, e.g. \"Sara · {store}\".",
+        "save": "Save",
+        "cancel": "Cancel",
+        "roleNames": {
+          "manager": "Manager",
+          "seller": "Seller",
+          "viewer": "Viewer"
+        }
+      },
+      "edit": "Edit",
+      "remove": "Remove",
+      "cancelInvite": "Cancel invitation",
+      "removeTitle": "Remove {name} from the team?",
+      "removeConfirm": "They lose access to the store. Their personal account stays.",
+      "leave": "Leave store",
+      "leaveTitle": "Leave {store}?",
+      "leaveConfirm": "You lose access to this store's dashboard.",
+      "saved": "Saved.",
+      "switcher": "Store you're managing"
     }
   },
   "StoreProfile": {
     "metaDescription": "{name}, a verified store in {city} on Dallal Hoolee: gold rates, listings, branches and buyer reviews.",
     "verified": "Verified merchant",
     "founded": "Founded in {year} · On Dallal Hoolee since {joined}",
+    "joined": "On Dallal Hoolee since {joined}",
     "actions": {
       "chat": "Chat",
       "call": "Call",
-      "whatsapp": "WhatsApp",
       "directions": "Directions",
       "follow": "Follow",
       "following": "Following",
@@ -2411,6 +2622,7 @@
     "stats": {
       "rating": "Rating",
       "reviews": "{count, plural, one {# review} other {# reviews}}",
+      "noReviews": "No reviews yet",
       "responseRate": "Response rate",
       "replies": "Usually replies in ~{minutes} min",
       "offersKept": "Offers kept",
@@ -2421,10 +2633,10 @@
     "rates": {
       "title": "Gold price at this store",
       "perGram": "/ g",
-      "note": "Per gram: today's gold price plus the store's usual {making}% making charge.",
-      "live": "Live",
-      "updated": "Updated {time}",
-      "unavailable": "Live gold prices are unavailable right now."
+      "breakdown": "Gold {price} + making {making}",
+      "note": "Per gram: today's gold price plus the store's usual making charge.",
+      "noteNoMaking": "Per gram: today's gold price. Ask the store about its making charge.",
+      "unavailable": "Gold prices are unavailable right now."
     },
     "products": {
       "title": "Products",
@@ -2446,17 +2658,24 @@
     "branches": {
       "title": "{count, plural, one {Branch} other {Branches}}",
       "locations": "{count, plural, one {# location} other {# locations}}",
-      "openUntil": "Open now · until {time}",
+      "main": "Main shop",
+      "openNow": "Open now",
       "closed": "Closed now",
+      "closedDay": "Closed",
+      "noHours": "Opening hours not added yet",
       "hours": "Opening hours",
       "hoursFor": "Opening hours for {area}",
       "directions": "Directions"
     },
     "policies": {
       "title": "Store policies",
-      "returns": "Returns",
+      "exchange": "Exchange",
+      "return": "Returns",
+      "buyback": "Buyback",
+      "custom_orders": "Custom orders",
       "certificates": "Certificates",
-      "delivery": "Delivery"
+      "delivery": "Delivery",
+      "deliversIn": "Delivers anywhere in {country}."
     },
     "about": {
       "title": "About {name}",
@@ -2468,18 +2687,11 @@
       "title": "Reviews",
       "confirmedOnly": "Only buyers with a confirmed deal can review.",
       "count": "{count, plural, one {# review} other {# reviews}}",
-      "distribution": "Rating distribution",
-      "star": "{count} star",
+      "empty": "No reviews yet. Reviews appear here after buyers complete a deal with this store.",
       "subScores": "Sub-scores",
       "accuracy": "Description accuracy",
-      "speed": "Response speed",
-      "fairness": "Price fairness",
-      "filter": "Filter reviews",
-      "all": "All ({count})",
-      "stars": "{stars} star ({count})",
-      "confirmed": "Confirmed deal",
-      "bought": "Bought: {item}",
-      "reply": "Reply from {name}",
+      "response": "Response speed",
+      "fair_price": "Price fairness",
       "rated": "Rated {rating} out of 5"
     },
     "licence": {

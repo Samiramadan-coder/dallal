@@ -16,18 +16,21 @@ import {
 
 const noop = () => () => {};
 
-// Share: a dialog with the page link (copy, or the phone's share sheet) and
-// a QR code to scan, e.g. printed at the counter
+// Share: a dialog with the store's link (copy, or the phone's share sheet)
+// and a QR code to scan, e.g. printed at the counter. Both from the store
+// API; the QR code is drawn here when the API has none
 export default function ShareStore({
   name,
+  url,
+  qrUrl,
   className,
 }: {
   name: string;
+  url: string;
+  qrUrl: string | null;
   className: string;
 }) {
   const t = useTranslations("StoreProfile.actions");
-  // The page's own address; empty while server-rendering
-  const url = useSyncExternalStore(noop, () => window.location.href.split("?")[0], () => "");
   const canShare = useSyncExternalStore(noop, () => "share" in navigator, () => false);
 
   async function copy() {
@@ -50,7 +53,17 @@ export default function ShareStore({
         </DialogHeader>
 
         <div className="mx-auto rounded-xl border border-[rgba(27,107,74,0.15)] bg-white p-3">
-          {url ? (
+          {qrUrl ? (
+            // An SVG from the API: next/image doesn't optimise SVGs
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={qrUrl}
+              alt={t("qrLabel", { name })}
+              width={184}
+              height={184}
+              className="size-46"
+            />
+          ) : (
             <QRCodeSVG
               value={url}
               size={184}
@@ -58,8 +71,6 @@ export default function ShareStore({
               marginSize={0}
               title={t("qrLabel", { name })}
             />
-          ) : (
-            <div className="size-46 animate-pulse rounded bg-[#F2EEE6]" />
           )}
         </div>
 

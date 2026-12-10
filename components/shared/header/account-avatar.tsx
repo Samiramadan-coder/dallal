@@ -11,7 +11,7 @@ export default function AccountAvatar({ className }: { className?: string }) {
   const { mode, store } = useAccountMode();
   const inStore = mode === "store" && store;
   const name = (inStore ? store.name : user?.name) ?? "";
-  const image = inStore ? store.logo : user?.avatar_url;
+  const image = inStore ? store.logo_url : user?.avatar_url;
 
   return (
     <Avatar

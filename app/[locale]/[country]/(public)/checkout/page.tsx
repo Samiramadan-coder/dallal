@@ -5,6 +5,7 @@ import { redirect } from "@/i18n/server-navigation";
 import { getPlans } from "@/lib/api/plans";
 import { getMySubscription } from "@/lib/api/billing";
 import { requireStore } from "@/lib/store-session";
+import { OWNER_ONLY } from "@/types/my-store";
 import { BILLING_HREF, changePays, planChange } from "@/lib/plan-change";
 import OrderSummary from "@/components/checkout/order-summary";
 import ConfirmCheckout from "@/components/checkout/confirm-checkout";
@@ -22,7 +23,7 @@ const CYCLES: readonly string[] = ["monthly", "yearly"];
 // gateway's payment page, or the confirmation of a downgrade.
 // item=boost waits for the boosts API
 export default async function Page({ searchParams }: PageProps<"/[locale]/[country]/checkout">) {
-  const { store } = await requireStore();
+  const { store } = await requireStore(OWNER_ONLY);
   const { item, plan: planKey, cycle } = await searchParams;
   const t = await getTranslations("Checkout");
 

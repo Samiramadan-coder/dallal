@@ -3,6 +3,7 @@
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import { requireStore } from "@/lib/store-session";
+import { OWNER_ONLY } from "@/types/my-store";
 import type { SubscribeResponse } from "@/types/billing";
 
 const PLANS = ["gold", "diamond_vip"];
@@ -23,7 +24,7 @@ export async function subscribe(
       throw new Error("Invalid plan");
     }
 
-    const { store } = await requireStore();
+    const { store } = await requireStore(OWNER_ONLY);
     const res = await api.post<{ data: SubscribeResponse | null } & Message>(
       `/v1/my/stores/${store.id}/subscription`,
       { plan, cycle },
@@ -37,7 +38,7 @@ export async function subscribe(
 // store pauses (nothing is deleted)
 export async function cancelSubscription(): Promise<ActionResult<Message>> {
   return runAction(async () => {
-    const { store } = await requireStore();
+    const { store } = await requireStore(OWNER_ONLY);
     const res = await api.post<Message>(`/v1/my/stores/${store.id}/subscription/cancel`, {});
     return { message: res?.message ?? null };
   });
@@ -47,7 +48,7 @@ export async function cancelSubscription(): Promise<ActionResult<Message>> {
 // finance answers
 export async function requestRefund(): Promise<ActionResult<Message>> {
   return runAction(async () => {
-    const { store } = await requireStore();
+    const { store } = await requireStore(OWNER_ONLY);
     const res = await api.post<Message>(
       `/v1/my/stores/${store.id}/subscription/refund-request`,
       {},
@@ -60,7 +61,7 @@ export async function requestRefund(): Promise<ActionResult<Message>> {
 export async function removePaymentMethod(id: number): Promise<ActionResult<Message>> {
   return runAction(async () => {
     if (!Number.isInteger(id) || id <= 0) throw new Error("Invalid card");
-    await requireStore();
+    await requireStore(OWNER_ONLY);
     const res = await api.delete<Message>(`/v1/my/payment-methods/${id}`);
     return { message: res?.message ?? null };
   });

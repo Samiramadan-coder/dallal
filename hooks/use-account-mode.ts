@@ -71,7 +71,7 @@ export function useAccountMode() {
   const wanted = modeOfPath(pathname) ?? stored ?? user?.active_mode;
   const mode: AccountMode = store && wanted === "store" ? "store" : "personal";
   const items: readonly AccountMenuItem[] =
-    mode === "store" && store ? storeMenu(store.id) : PERSONAL_MENU;
+    mode === "store" && store ? storeMenu(store) : PERSONAL_MENU;
 
   const setMode = useCallback(
     (next: AccountMode) => writeAccountMode(next),

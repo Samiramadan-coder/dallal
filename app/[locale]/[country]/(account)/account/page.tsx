@@ -6,6 +6,8 @@ import OverviewStats from "@/components/account/overview/stats";
 import LatestPriceDrops from "@/components/account/overview/price-drops";
 import RecentActivity from "@/components/account/overview/recent-activity";
 import OffersCta from "@/components/account/overview/offers-cta";
+import StoreInvitations from "@/components/account/overview/store-invitations";
+import { getMyStoreInvitations } from "@/lib/api/my-store";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Account.overview");
@@ -13,9 +15,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [t, user] = await Promise.all([
+  const [t, user, invitations] = await Promise.all([
     getTranslations("Account.overview"),
     getCurrentUser(),
+    getMyStoreInvitations(),
   ]);
   const firstName = user?.name.split(" ")[0] ?? "";
 
@@ -33,6 +36,7 @@ export default async function Page() {
       </p>
 
       <div className="space-y-5 md:space-y-6">
+        {invitations.length > 0 && <StoreInvitations invitations={invitations} />}
         <OverviewStats user={user} />
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 md:gap-6">

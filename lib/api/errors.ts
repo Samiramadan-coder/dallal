@@ -12,6 +12,10 @@ export type ActionFailure = {
   ok: false;
   message: string;
   fieldErrors?: FieldErrors;
+  // The API's `data.code` on business errors (no_account, plan_limit, …)
+  code?: string;
+  // The rest of that `data`, e.g. upgrade_to / upgrade_limit with plan_limit
+  details?: Record<string, unknown>;
 };
 
 export type ActionResult<T = void> = { ok: true; data: T } | ActionFailure;
@@ -170,6 +174,18 @@ export async function createResponseError(
   }
 }
 
+// Business errors carry { data: { code, …details } }, e.g.
+// 422 { code: "plan_limit", upgrade_to: "diamond_vip", upgrade_limit: 10 }
+export function errorCode(
+  error: ApiError,
+): Pick<ActionFailure, "code" | "details"> {
+  const data = isRecord(error.body) ? error.body.data : undefined;
+  if (!isRecord(data) || typeof data.code !== "string") return {};
+
+  const { code, ...details } = data;
+  return Object.keys(details).length > 0 ? { code, details } : { code };
+}
+
 // Turns a caught error into a serializable Server Action result.
 // Next.js redirects/notFound are rethrown, so this is safe in a catch block
 export async function toActionResult(error: unknown): Promise<ActionFailure> {
@@ -180,11 +196,12 @@ export async function toActionResult(error: unknown): Promise<ActionFailure> {
       ok: false,
       message: error.message,
       fieldErrors: error.fieldErrors,
+      ...errorCode(error),
     };
   }
 
   if (error instanceof ApiError) {
-    return { ok: false, message: error.message };
+    return { ok: false, message: error.message, ...errorCode(error) };
   }
 
   console.error("[api] Unexpected error", error);

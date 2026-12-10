@@ -9,6 +9,9 @@ import {
   type MapStore,
 } from "@/constants/nearby-stores";
 
+// What a marker needs: map stores, or a store page's branches
+export type MapPin = Pick<MapStore, "id" | "lat" | "lng" | "initials" | "name">;
+
 // Markers closer than this (in screen pixels) merge into one cluster
 const CLUSTER_RADIUS = 48;
 
@@ -34,8 +37,8 @@ function clusterIcon(count: number) {
 }
 
 // Greedy pixel-distance clustering at the map's current zoom
-function cluster(map: L.Map, stores: MapStore[]) {
-  const groups: { point: L.Point; stores: MapStore[] }[] = [];
+function cluster(map: L.Map, stores: MapPin[]) {
+  const groups: { point: L.Point; stores: MapPin[] }[] = [];
   for (const store of stores) {
     const point = map.latLngToLayerPoint([store.lat, store.lng]);
     const group = groups.find(
@@ -56,7 +59,7 @@ export default function StoresMap({
   fit = false,
   numbered = false,
 }: {
-  stores: MapStore[];
+  stores: MapPin[];
   selectedId: string | null;
   onSelect: (id: string) => void;
   zoomInLabel: string;

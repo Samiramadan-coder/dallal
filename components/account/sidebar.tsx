@@ -14,8 +14,10 @@ import {
   LogOut,
   MessageSquare,
   Settings,
+  Store,
   Tag,
   User,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -24,9 +26,11 @@ import { useUser } from "@/providers/user-data";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ACCOUNT_SECTIONS, type AccountSection } from "@/constants/account";
 import { DASHBOARD_SECTIONS } from "@/constants/dashboard";
+import { hasRole } from "@/types/my-store";
 import type { AccountMode } from "@/hooks/use-account-mode";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Spinner } from "../ui/spinner";
+import StorePicker from "./store-picker";
 
 // By section key, for both modes
 const ICONS: Record<string, LucideIcon> = {
@@ -42,6 +46,8 @@ const ICONS: Record<string, LucideIcon> = {
   profile: User,
   settings: Settings,
   billing: CreditCard,
+  store: Store,
+  team: Users,
 };
 
 // What the sidebar shows in each mode: the person or their store
@@ -51,7 +57,9 @@ function useSidebar(mode: AccountMode) {
   const { user } = useUser();
   const store = mode === "store" ? (user?.store ?? null) : null;
   const sections: readonly AccountSection[] =
-    mode === "store" ? DASHBOARD_SECTIONS : ACCOUNT_SECTIONS;
+    mode === "store"
+      ? DASHBOARD_SECTIONS.filter((item) => hasRole(store?.role, item.roles))
+      : ACCOUNT_SECTIONS;
 
   return {
     t,
@@ -64,7 +72,7 @@ function useSidebar(mode: AccountMode) {
     identity: store
       ? {
           name: store.name,
-          image: store.logo,
+          image: store.logo_url,
           type: t("accountType.shop"),
         }
       : {
@@ -104,6 +112,13 @@ export default function AccountSidebar({ mode }: { mode: AccountMode }) {
           </p>
         </div>
       </div>
+
+      {mode === "store" && (
+        <StorePicker
+          className="px-5 pt-4"
+          triggerClassName="border-white/10 bg-white/5 text-card-foreground"
+        />
+      )}
 
       <nav className="flex-1 overflow-y-auto py-3">
         <ul>
@@ -161,36 +176,44 @@ export function AccountMobileNav({ mode }: { mode: AccountMode }) {
   const pathname = usePathname();
 
   return (
-    <nav className="lg:hidden -mx-4 sm:-mx-5 mb-6 overflow-x-auto scrollbar-none">
-      <ul className="flex gap-2 px-4 sm:px-5 w-max">
-        {sections.map((item) => {
-          const Icon = ICONS[item.key];
-          const active = isActive(pathname, item.href, home);
-          const count = badge(item);
-          return (
-            <li key={item.key}>
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex items-center gap-2 h-9 px-3.5 rounded-full border text-[13px] font-medium whitespace-nowrap transition-colors",
-                  active
-                    ? "bg-background text-primary border-background"
-                    : "bg-white text-foreground border-[#ebe4d6] hover:border-primary/50",
-                )}
-              >
-                <Icon className="size-3.5" />
-                {label(item.key)}
-                {count ? (
-                  <span className="grid place-items-center size-4.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold">
-                    {count}
-                  </span>
-                ) : null}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+    <>
+      {mode === "store" && (
+        <StorePicker
+          className="lg:hidden mb-4"
+          triggerClassName="border-[#ebe4d6] bg-white text-foreground"
+        />
+      )}
+      <nav className="lg:hidden -mx-4 sm:-mx-5 mb-6 overflow-x-auto scrollbar-none">
+        <ul className="flex gap-2 px-4 sm:px-5 w-max">
+          {sections.map((item) => {
+            const Icon = ICONS[item.key];
+            const active = isActive(pathname, item.href, home);
+            const count = badge(item);
+            return (
+              <li key={item.key}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex items-center gap-2 h-9 px-3.5 rounded-full border text-[13px] font-medium whitespace-nowrap transition-colors",
+                    active
+                      ? "bg-background text-primary border-background"
+                      : "bg-white text-foreground border-[#ebe4d6] hover:border-primary/50",
+                  )}
+                >
+                  <Icon className="size-3.5" />
+                  {label(item.key)}
+                  {count ? (
+                    <span className="grid place-items-center size-4.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold">
+                      {count}
+                    </span>
+                  ) : null}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
   );
 }
