@@ -265,7 +265,7 @@
         },
         "offers": {
           "title": "Stores send offers",
-          "body": "Verified stores in your country bid on it. Each offer stays open for 48 hours."
+          "body": "Verified stores in your country bid on it. Your request stays open for 72 hours."
         },
         "meet": {
           "title": "Pick one and meet",
@@ -682,7 +682,7 @@
       },
       "sellers": {
         "title": "Individuals selling gold",
-        "body": "Photograph your gold with the in-app camera. Verified stores send offers that stay open for 48 hours. Pick one and complete the sale in the store."
+        "body": "Photograph your gold with the in-app camera. Your request stays open for 72 hours, and verified stores send offers during that time. Pick one and complete the sale in the store."
       },
       "stores": {
         "title": "Stores",

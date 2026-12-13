@@ -8,9 +8,15 @@ export default function MetaRow({ listing }: { listing: ListingCard }) {
   const t = useTranslations("Listing");
   const { seller, city, distance_km: distance, badges } = listing;
   const individual = seller.type === "individual";
-  const verified =
-    badges.find((b) => b.key === "verified_merchant")?.label ??
-    (seller.verified ? t(individual ? "verifiedIndividual" : "verifiedMerchant") : null);
+  // An individual is never a merchant, whatever badges the API sends
+  const merchantBadge = badges.find((b) => b.key === "verified_merchant");
+  let verified: string | null = null;
+  if (individual) {
+    if (seller.verified) verified = t("verifiedIndividual");
+  } else {
+    verified =
+      merchantBadge?.label ?? (seller.verified ? t("verifiedMerchant") : null);
+  }
   // Some individuals have no name: they still show as verified
   const showSeller = !!seller.name || (individual && !!verified);
   const place = [city?.name, distance != null && `${distance} ${t("km")}`]
