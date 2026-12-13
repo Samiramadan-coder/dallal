@@ -65,7 +65,8 @@ export default function CategoryFieldFilter({ field }: { field: CatalogField }) 
       const units = field.type === "unit_number" ? (field.units ?? []) : [];
       const unit =
         (fieldFilters[unitParam(field.key)] as string) ?? units[0]?.value;
-      const suffix = unit ? ` (${unit})` : "";
+      const unitLabel = units.find((u) => u.value === unit)?.label ?? unit;
+      const suffix = unitLabel ? ` (${unitLabel})` : "";
       const integer = field.validation?.integer === true;
       // The API counts in the base unit; show the bounds in the picked one
       const facet = rangeFacet(facets, field.key);
@@ -89,7 +90,6 @@ export default function CategoryFieldFilter({ field }: { field: CatalogField }) 
                     type="button"
                     role="radio"
                     aria-checked={active}
-                    title={u.label}
                     onClick={() =>
                       setFieldFilters({
                         // The first unit is the default, so it stays out of the URL
@@ -104,7 +104,7 @@ export default function CategoryFieldFilter({ field }: { field: CatalogField }) 
                         : "text-[#4A4840] hover:text-[#1B6B4A]",
                     )}
                   >
-                    {u.value}
+                    {u.label}
                   </button>
                 );
               })}

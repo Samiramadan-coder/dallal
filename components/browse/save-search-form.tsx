@@ -19,7 +19,7 @@ export default function SaveSearchForm({ onSaved }: { onSaved: () => void }) {
   const t = useTranslations("Browse");
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { filters, activeCategory, cities } = useBrowseFilters();
+  const { filters, activeCategory } = useBrowseFilters();
   const chips = useActiveChips();
   const [pending, startTransition] = useTransition();
   const [frequency, setFrequency] = useState<AlertFrequency>("daily");
@@ -27,10 +27,12 @@ export default function SaveSearchForm({ onSaved }: { onSaved: () => void }) {
     [
       activeCategory?.name ?? t("saveSearch.allListings"),
       filters.q,
-      cities.find((c) => c.id === filters.city_id)?.name,
+      // The category is already first
+      ...chips.filter((c) => c.key !== "category").map((c) => c.label),
     ]
       .filter(Boolean)
-      .join(" · "),
+      .join(" · ")
+      .slice(0, 80),
   );
 
   const summary = [

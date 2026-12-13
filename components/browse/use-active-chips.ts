@@ -100,11 +100,13 @@ export function useActiveChips() {
           const min = (fieldFilters[minParam(field.key)] as number | null) ?? null;
           const max = (fieldFilters[maxParam(field.key)] as number | null) ?? null;
           if (min == null && max == null) break;
-          const unit =
+          const picked =
             field.type === "unit_number"
               ? ((fieldFilters[unitParam(field.key)] as string) ??
                 field.units?.[0]?.value)
               : undefined;
+          const unit =
+            field.units?.find((u) => u.value === picked)?.label ?? picked;
           chips.push({
             key: field.key,
             label: `${field.label}: ${formatRange(min, max)}${unit ? ` ${unit}` : ""}`,

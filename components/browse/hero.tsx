@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -5,8 +6,7 @@ import {
   getCountryCode,
   getSelectedCountry,
 } from "@/lib/api/selected-country";
-
-const stats = ["listings", "sellers", "cities"] as const;
+import HeroStats from "./hero-stats";
 
 export default async function Hero() {
   const locale = await getLocale();
@@ -52,18 +52,9 @@ export default async function Hero() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 md:gap-6">
-            {stats.map((stat) => (
-              <div key={stat} className="text-center">
-                <p className={cn(font, "gold-text text-3xl font-bold")}>
-                  {t(`stats.${stat}.value`)}
-                </p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-widest text-[rgba(245,240,232,0.45)]">
-                  {t(`stats.${stat}.label`)}
-                </p>
-              </div>
-            ))}
-          </div>
+          <Suspense>
+            <HeroStats />
+          </Suspense>
         </div>
       </div>
 

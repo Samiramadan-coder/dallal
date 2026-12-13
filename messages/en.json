@@ -559,16 +559,7 @@
       "description": "Verified gold jewelry, diamonds, watches and bullion from trusted sellers across {country} — priced against today's live market rate.",
       "stats": {
         "listings": {
-          "value": "1,248",
           "label": "Active Listings"
-        },
-        "sellers": {
-          "value": "342",
-          "label": "Verified Sellers"
-        },
-        "cities": {
-          "value": "7",
-          "label": "Cities Covered"
         }
       }
     },
@@ -2819,6 +2810,7 @@
     },
     "title": "Nearby stores",
     "count": "{count, plural, one {# store} other {# stores}} in this area",
+    "openFullMap": "Open the full map",
     "listings": "Listings",
     "viewLabel": "View",
     "views": {
@@ -3366,5 +3358,8 @@
       "copy": "Copy",
       "copied": "Copied"
     }
+  },
+  "UI": {
+    "close": "Close"
   }
 }

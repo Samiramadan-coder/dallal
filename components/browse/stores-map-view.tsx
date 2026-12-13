@@ -1,12 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion, useReducedMotion } from "motion/react";
-import { cn } from "@/lib/utils";
-import StoreCard from "@/components/nearby-stores/store-card";
-import { mapStores } from "@/constants/nearby-stores";
+import BranchList from "@/components/nearby-stores/branch-list";
+import StorePanel from "@/components/nearby-stores/card/store-panel";
+import { toPins } from "@/components/nearby-stores/to-pins";
+import { useMapEvents } from "@/components/nearby-stores/use-map-events";
+import { Link } from "@/i18n/navigation";
+import { useBrowseFilters } from "@/providers/browse-filters";
+import type { MapBranches } from "@/types/map";
 
 // Leaflet needs `window`: load the map in the browser only
 const StoresMap = dynamic(() => import("@/components/nearby-stores/stores-map"), {
@@ -14,75 +17,83 @@ const StoresMap = dynamic(() => import("@/components/nearby-stores/stores-map"),
   loading: () => <div className="size-full animate-pulse bg-[#F2EEE6]" />,
 });
 
-const ring = "0 0 0 2px rgba(212,175,55,1)";
-
-// The browse page's map view: stores on the map and as cards. Picking one in
-// either place highlights it in both.
-// TODO: mock stores until the stores-map API (DH-74) returns the matching ones
-export default function StoresMapView() {
+// The browse page's map view: the stores matching the category and city, on
+// the map and as a list. Picking one opens its card
+export default function StoresMapView({
+  branches,
+  fromUser,
+}: {
+  // null = the API call failed
+  branches: MapBranches | null;
+  // Whether distances are measured from the visitor
+  fromUser: boolean;
+}) {
   const t = useTranslations("NearbyStores");
-  const reduced = useReducedMotion();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const listRef = useRef<HTMLUListElement>(null);
+  const { filters } = useBrowseFilters();
+  const [picked, setPicked] = useState<number | null>(null);
+  const track = useMapEvents();
+  const stores = useMemo(() => branches?.data ?? [], [branches]);
+  const pins = useMemo(() => toPins(stores), [stores]);
+  // A filter may have dropped the picked store
+  const selectedId = stores.some((s) => s.id === picked) ? picked : null;
 
-  // Brings the picked store's card to the top of the list, not the page
-  useEffect(() => {
-    const list = listRef.current;
-    const card = list?.querySelector<HTMLElement>(
-      `[data-store="${selectedId}"]`,
-    );
-    if (!list || !card) return;
-    list.scrollTo({
-      top: card.offsetTop - 4,
-      behavior: reduced ? "auto" : "smooth",
-    });
-  }, [selectedId, reduced]);
+  if (!branches) {
+    return <p className="text-sm text-muted-foreground">{t("loadError")}</p>;
+  }
 
   return (
     <div>
-      <p className="mb-3 text-sm text-muted-foreground">
-        {t("count", { count: mapStores.length })}
-      </p>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <p className="text-muted-foreground">
+          {t("count", { count: branches.total })}
+        </p>
+        <Link
+          href={{
+            pathname: "/nearby-stores",
+            query: filters.category ? { category: filters.category } : {},
+          }}
+          className="font-semibold text-[#1B6B4A] hover:underline"
+        >
+          {t("openFullMap")}
+        </Link>
+      </div>
 
-      <div className="grid gap-5 xl:grid-cols-5">
+      <div className="grid gap-4 xl:grid-cols-5">
         <div className="relative isolate h-100 overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.12)] xl:col-span-3 xl:h-150">
           <StoresMap
-            stores={mapStores}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
+            // Fits the view to the stores again when they change
+            key={pins.map((pin) => pin.id).join()}
+            stores={pins}
+            selectedId={selectedId === null ? null : String(selectedId)}
+            onSelect={(id) => {
+              setPicked(Number(id));
+              track("pin_tap", [Number(id)]);
+            }}
+            onVisible={(ids) => track("impression", ids.map(Number))}
             zoomInLabel={t("zoomIn")}
             zoomOutLabel={t("zoomOut")}
             fit
           />
         </div>
 
-        <ul
-          ref={listRef}
-          className="relative flex max-h-150 flex-col gap-3 overflow-y-auto p-1 xl:col-span-2"
-        >
-          {mapStores.map((store) => {
-            const selected = store.id === selectedId;
-            return (
-              <motion.li
-                key={store.id}
-                data-store={store.id}
-                onClick={() => setSelectedId(store.id)}
-                onFocus={() => setSelectedId(store.id)}
-                initial={false}
-                // Two quick pulses, then the ring stays
-                animate={{
-                  boxShadow: selected
-                    ? [ring, "0 0 0 5px rgba(212,175,55,0.35)", ring]
-                    : "0 0 0 0px rgba(212,175,55,0)",
-                }}
-                transition={{ duration: 0.5 }}
-                className={cn("shrink-0 rounded-2xl", selected && "z-1")}
-              >
-                <StoreCard store={store} />
-              </motion.li>
-            );
-          })}
-        </ul>
+        <div className="max-h-150 min-w-0 overflow-y-auto xl:col-span-2">
+          {selectedId === null ? (
+            <BranchList
+              branches={stores}
+              fromUser={fromUser}
+              onSelect={setPicked}
+              className="grid-cols-1 sm:grid-cols-1"
+            />
+          ) : (
+            <StorePanel
+              key={selectedId}
+              branchId={selectedId}
+              withLocation={fromUser}
+              onClose={() => setPicked(null)}
+              onDirections={() => track("directions_tap", [selectedId])}
+            />
+          )}
+        </div>
       </div>
     </div>
   );

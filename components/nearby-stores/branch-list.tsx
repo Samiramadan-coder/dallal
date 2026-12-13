@@ -14,16 +14,18 @@ export default function BranchList({
   branches,
   fromUser,
   onSelect,
+  className,
 }: {
   branches: MapBranch[];
   fromUser: boolean;
   onSelect: (id: number) => void;
+  className?: string;
 }) {
   const t = useTranslations("NearbyStores");
   const distanceLabel = useDistanceLabel(fromUser);
 
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className={cn("grid gap-3 sm:grid-cols-2", className)}>
       {branches.map((branch) => (
         <li
           key={branch.id}

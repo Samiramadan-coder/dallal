@@ -15,7 +15,7 @@ export default function Toggle({
   return (
     <div className="flex items-center justify-between py-1.5">
       <span className="text-sm text-[#4A4840]">
-        {label}
+        {label}{" "}
         {count !== undefined && <Count value={count} />}
       </span>
       <button

@@ -5,10 +5,9 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { RotateCw } from "lucide-react";
 
-import { mediaUrl } from "@/lib/listing-media";
 import type { MapView as View } from "@/lib/map-query";
 import type { MapBranch } from "@/types/map";
-import { initials } from "./branch-logo";
+import { toPins } from "./to-pins";
 
 // Leaflet needs `window`: load the map in the browser only
 const StoresMap = dynamic(() => import("./stores-map"), {
@@ -37,19 +36,7 @@ export default function MapView({
   const t = useTranslations("NearbyStores");
   // Where the visitor moved to; the map never reloads by itself
   const [moved, setMoved] = useState<string | null>(null);
-  const pins = useMemo(
-    () =>
-      branches.map((branch) => ({
-        id: String(branch.id),
-        lat: branch.lat,
-        lng: branch.lng,
-        name: branch.name,
-        initials: initials(branch.name),
-        logo: mediaUrl(branch.logo_url),
-        vip: branch.vip,
-      })),
-    [branches],
-  );
+  const pins = useMemo(() => toPins(branches), [branches]);
 
   return (
     <div className="relative isolate h-130 overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.12)] md:h-150">

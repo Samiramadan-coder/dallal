@@ -3,10 +3,12 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Hero from "@/components/browse/hero";
 import { getCatalog } from "@/lib/api/catalog";
 import {
+  getCountryCode,
   getSelectedCountry,
   getSelectedCountryCities,
 } from "@/lib/api/selected-country";
 import { getCountries } from "@/lib/api/global";
+import { getMapBranches } from "@/lib/api/map";
 import { getLocation } from "@/lib/api/location";
 import { searchListings } from "@/lib/api/listings";
 import Results from "@/components/browse/results";
@@ -53,7 +55,8 @@ export async function generateMetadata({
 
 // Loading and error states live in ./loading.tsx and ./error.tsx
 export default async function Page({ searchParams }: Props) {
-  const params = toListingsQuery(await searchParams);
+  const rawParams = await searchParams;
+  const params = toListingsQuery(rawParams);
 
   // The catalog is cached and shared with every other page that needs it
   const [catalog, cities, location] = await Promise.all([
@@ -78,7 +81,21 @@ export default async function Page({ searchParams }: Props) {
     commonFields: catalog.common_fields,
     location,
   });
-  const listings = await searchListings(query);
+  // The stores are only asked for when the map is open
+  const [listings, branches] = await Promise.all([
+    searchListings(query),
+    rawParams.view === "map"
+      ? getCountryCode().then((code) =>
+          getMapBranches({
+            country: code.toUpperCase(),
+            category: params.category,
+            city_id: params.city_id,
+            lat: location?.lat,
+            lng: location?.lng,
+          }),
+        )
+      : undefined,
+  ]);
 
   return (
     <div className="min-h-screen bg-card-foreground">
@@ -108,7 +125,10 @@ export default async function Page({ searchParams }: Props) {
             <div className="min-w-0 flex-1">
               <Toolbar />
               <ActiveFilters />
-              <Results meta={listings.meta} />
+              <Results
+                meta={listings.meta}
+                map={{ branches, fromUser: !!location }}
+              />
             </div>
           </div>
         </BrowseFiltersProvider>

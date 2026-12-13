@@ -10,13 +10,16 @@ import ListingCard from "@/components/reusable/listing-card";
 import Pagination from "@/components/reusable/pagination";
 import { useBrowseFilters } from "@/providers/browse-filters";
 import type { PageMeta } from "@/types/listing";
+import type { MapBranches } from "@/types/map";
 
 // Only downloaded when the map view is opened
 const StoresMapView = dynamic(() => import("./stores-map-view"), {
-  loading: () => (
-    <div className="h-130 animate-pulse rounded-2xl bg-[#F2EEE6]" />
-  ),
+  loading: () => <MapSkeleton />,
 });
+
+function MapSkeleton() {
+  return <div className="h-130 animate-pulse rounded-2xl bg-[#F2EEE6]" />;
+}
 
 const cascade = { hidden: {}, shown: { transition: { staggerChildren: 0.06 } } };
 
@@ -75,9 +78,16 @@ function Listings() {
   );
 }
 
-export default function Results({ meta }: { meta: PageMeta }) {
+export default function Results({
+  meta,
+  map,
+}: {
+  meta: PageMeta;
+  // Pages with a map view only. No `branches` yet = still being fetched
+  map?: { branches?: MapBranches | null; fromUser: boolean };
+}) {
   const { filters, isPending } = useBrowseFilters();
-  const isMap = filters.view === "map";
+  const isMap = !!map && filters.view === "map";
 
   return (
     <div
@@ -96,7 +106,13 @@ export default function Results({ meta }: { meta: PageMeta }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
         >
-          {isMap ? <StoresMapView /> : <Listings />}
+          {!isMap ? (
+            <Listings />
+          ) : map.branches === undefined ? (
+            <MapSkeleton />
+          ) : (
+            <StoresMapView branches={map.branches} fromUser={map.fromUser} />
+          )}
         </motion.div>
       </AnimatePresence>
 

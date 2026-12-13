@@ -46,7 +46,7 @@ export default function CheckboxList({
               onChange={() => toggle(option.value)}
             />
             <span className="flex-1 text-sm text-[#4A4840]">
-              {option.label}
+              {option.label}{" "}
             </span>
             {option.count !== undefined && <Count value={option.count} />}
           </label>
