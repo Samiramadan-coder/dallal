@@ -9,6 +9,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { EASE } from "@/components/motion/reveal";
 import { useBrowseFilters } from "@/providers/browse-filters";
 import { getCategoryFilterFields } from "@/lib/browse-params";
+import { optionsFacet, rangeFacet, withCounts } from "@/lib/search-facets";
 import { TYPE_PARAM, maxParam, minParam, unitParam } from "@/lib/catalog";
 import type { CatalogField, CatalogOption } from "@/types/catalog";
 import {
@@ -69,18 +70,27 @@ function Section({
   );
 }
 
+function Count({ value }: { value: number }) {
+  return <span className="ms-1.5 text-xs text-muted-foreground">{value}</span>;
+}
+
 function Toggle({
   label,
+  count,
   checked,
   onChange,
 }: {
   label: string;
+  count?: number;
   checked: boolean;
   onChange: (value: boolean) => void;
 }) {
   return (
     <div className="flex items-center justify-between py-1.5">
-      <span className="text-sm text-[#4A4840]">{label}</span>
+      <span className="text-sm text-[#4A4840]">
+        {label}
+        {count !== undefined && <Count value={count} />}
+      </span>
       <button
         type="button"
         role="switch"
@@ -109,7 +119,7 @@ function CheckboxList({
   selected,
   onChange,
 }: {
-  options: CatalogOption[];
+  options: (CatalogOption & { count?: number })[];
   selected: string[];
   onChange: (value: string[] | null) => void;
 }) {
@@ -148,6 +158,7 @@ function CheckboxList({
             <span className="flex-1 text-sm text-[#4A4840]">
               {option.label}
             </span>
+            {option.count !== undefined && <Count value={option.count} />}
           </label>
         );
       })}
@@ -169,6 +180,7 @@ function RangeInputs({
   minLabel,
   maxLabel,
   step,
+  bounds,
 }: {
   min: number | null;
   max: number | null;
@@ -177,6 +189,8 @@ function RangeInputs({
   minLabel: string;
   maxLabel: string;
   step?: number;
+  // Lowest and highest of the matches, shown while the input is empty
+  bounds?: { min: number | null; max: number | null };
 }) {
   const t = useTranslations("Browse.filters");
 
@@ -187,7 +201,7 @@ function RangeInputs({
         inputMode="decimal"
         min={0}
         step={step}
-        placeholder={t("min")}
+        placeholder={bounds?.min?.toString() ?? t("min")}
         aria-label={minLabel}
         value={min ?? ""}
         onChange={(e) => onMin(parseNumber(e.target.value))}
@@ -199,7 +213,7 @@ function RangeInputs({
         inputMode="decimal"
         min={0}
         step={step}
-        placeholder={t("max")}
+        placeholder={bounds?.max?.toString() ?? t("max")}
         aria-label={maxLabel}
         value={max ?? ""}
         onChange={(e) => onMax(parseNumber(e.target.value))}
@@ -212,7 +226,8 @@ function RangeInputs({
 // One filter of the active category, drawn from its catalog field
 function CategoryFieldFilter({ field }: { field: CatalogField }) {
   const t = useTranslations("Browse.filters");
-  const { fieldFilters, setFieldFilters } = useBrowseFilters();
+  const { fieldFilters, setFieldFilters, facets } = useBrowseFilters();
+  const options = optionsFacet(facets, field.key);
 
   switch (field.type) {
     case "select":
@@ -220,7 +235,11 @@ function CategoryFieldFilter({ field }: { field: CatalogField }) {
       return (
         <Section title={field.label}>
           <CheckboxList
-            options={field.options ?? []}
+            options={withCounts(
+              field.options ?? [],
+              options,
+              (fieldFilters[field.key] as string[]) ?? [],
+            )}
             selected={(fieldFilters[field.key] as string[]) ?? []}
             onChange={(v) => setFieldFilters({ [field.key]: v })}
           />
@@ -232,6 +251,7 @@ function CategoryFieldFilter({ field }: { field: CatalogField }) {
         <div className="border-b border-[rgba(27,107,74,0.08)] py-2.5 last:border-0">
           <Toggle
             label={field.label}
+            count={options?.values.find((v) => v.value === true)?.count}
             checked={!!fieldFilters[field.key]}
             onChange={(v) => setFieldFilters({ [field.key]: v || null })}
           />
@@ -260,6 +280,11 @@ function CategoryFieldFilter({ field }: { field: CatalogField }) {
         (fieldFilters[unitParam(field.key)] as string) ?? units[0]?.value;
       const suffix = unit ? ` (${unit})` : "";
       const integer = field.validation?.integer === true;
+      // The API counts in the base unit; show the bounds in the picked one
+      const facet = rangeFacet(facets, field.key);
+      const factor = units.find((u) => u.value === unit)?.factor ?? 1;
+      const inUnit = (n: number | null) =>
+        n === null ? null : +(n / factor).toFixed(2);
 
       return (
         <Section title={`${field.label}${suffix}`}>
@@ -306,6 +331,9 @@ function CategoryFieldFilter({ field }: { field: CatalogField }) {
             minLabel={t("fieldMin", { label: `${field.label}${suffix}` })}
             maxLabel={t("fieldMax", { label: `${field.label}${suffix}` })}
             step={integer ? 1 : undefined}
+            bounds={
+              facet && { min: inUnit(facet.min), max: inUnit(facet.max) }
+            }
           />
         </Section>
       );
@@ -328,14 +356,16 @@ export function FilterFields() {
     cities,
     fieldFilters,
     setFieldFilters,
+    facets,
   } = useBrowseFilters();
 
   // Each common filter shows only while the catalog offers it as one
   const common = (key: string) =>
     commonFields.find((f) => f.key === key && f.filterable);
   const cityField = common("city_id");
-  const conditionField = common("condition");
-  const negotiable = common("negotiable");
+  // These two only filter inside a category
+  const conditionField = activeCategory && common("condition");
+  const negotiable = activeCategory && common("negotiable");
 
   return (
     <div>
@@ -344,12 +374,19 @@ export function FilterFields() {
           {activeCategory.types.length > 0 && (
             <Section title={t("type")}>
               <CheckboxList
-                options={activeCategory.types.map((type) => ({
-                  value: type.key,
-                  label: type.name,
-                }))}
+                options={withCounts(
+                  activeCategory.types.map((type) => ({
+                    value: type.key,
+                    label: type.name,
+                  })),
+                  optionsFacet(facets, TYPE_PARAM),
+                  (fieldFilters[TYPE_PARAM] as string[]) ?? [],
+                )}
                 selected={(fieldFilters[TYPE_PARAM] as string[]) ?? []}
-                onChange={(v) => setFieldFilters({ [TYPE_PARAM]: v })}
+                // The search takes one type: the last one ticked wins
+                onChange={(v) =>
+                  setFieldFilters({ [TYPE_PARAM]: v?.slice(-1) ?? null })
+                }
               />
             </Section>
           )}
@@ -399,7 +436,11 @@ export function FilterFields() {
       {conditionField?.options?.length ? (
         <Section title={conditionField.label}>
           <CheckboxList
-            options={conditionField.options}
+            options={withCounts(
+              conditionField.options,
+              optionsFacet(facets, "condition"),
+              filters.condition,
+            )}
             selected={filters.condition}
             onChange={(v) => setFilters({ condition: v })}
           />
@@ -410,6 +451,11 @@ export function FilterFields() {
         <div className="py-2.5">
           <Toggle
             label={negotiable.label}
+            count={
+              optionsFacet(facets, "negotiable")?.values.find(
+                (v) => v.value === true,
+              )?.count
+            }
             checked={filters.negotiable}
             onChange={(v) => setFilters({ negotiable: v || null })}
           />

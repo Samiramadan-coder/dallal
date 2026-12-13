@@ -7,6 +7,7 @@ import {
   getSelectedCountryCities,
 } from "@/lib/api/selected-country";
 import { getCountries } from "@/lib/api/global";
+import { getLocation } from "@/lib/api/location";
 import { searchListings } from "@/lib/api/listings";
 import Results from "@/components/browse/results";
 import Toolbar from "@/components/browse/toolbar";
@@ -17,6 +18,7 @@ import ActiveFilters from "@/components/browse/active-filters";
 import { BrowseFiltersProvider } from "@/providers/browse-filters";
 import { browseMetadata } from "@/lib/browse-metadata";
 import { toListingsQuery, type SearchParams } from "@/lib/browse-params";
+import { toSearchApiQuery } from "@/lib/search-query";
 
 type Props = {
   params: Promise<{ country: string }>;
@@ -51,14 +53,14 @@ export async function generateMetadata({
 
 // Loading and error states live in ./loading.tsx and ./error.tsx
 export default async function Page({ searchParams }: Props) {
-  const query = toListingsQuery(await searchParams);
+  const params = toListingsQuery(await searchParams);
 
   // The catalog is cached and shared with every other page that needs it
-  const [catalog, cities, listings] = await Promise.all([
+  const [catalog, cities, location] = await Promise.all([
     getCatalog(),
     // Options of the city_id filter
     getSelectedCountryCities(),
-    searchListings(query),
+    getLocation(),
   ]);
   // getCatalog() falls back to an empty catalog when the API fails; the page
   // is useless without categories, so show ./error.tsx (with retry) instead
@@ -68,6 +70,15 @@ export default async function Page({ searchParams }: Props) {
   const categories = catalog.categories.filter(
     (category) => category.audience === "merchant",
   );
+
+  // Needs the catalog, to know which of the URL's params are filters
+  const query = toSearchApiQuery({
+    params,
+    category: categories.find((c) => c.key === params.category) ?? null,
+    commonFields: catalog.common_fields,
+    location,
+  });
+  const listings = await searchListings(query);
 
   return (
     <div className="min-h-screen bg-card-foreground">
@@ -79,6 +90,7 @@ export default async function Page({ searchParams }: Props) {
           commonFields={catalog.common_fields}
           cities={cities}
           results={listings.data}
+          facets={listings.facets}
           total={listings.meta.total}
           resultsKey={JSON.stringify(query)}
         >

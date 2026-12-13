@@ -129,13 +129,14 @@ export function useActiveChips() {
       clear: () => setFilters({ city_id: null }),
     });
   }
+  // These two only filter inside a category
   listChips(
     "condition",
-    filters.condition,
+    activeCategory ? filters.condition : [],
     commonFields.find((f) => f.key === "condition")?.options ?? null,
     (v) => setFilters({ condition: v }),
   );
-  if (filters.negotiable) {
+  if (activeCategory && filters.negotiable) {
     chips.push({
       key: "negotiable",
       label:

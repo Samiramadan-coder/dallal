@@ -292,8 +292,11 @@
       "description": "Each one has a checked trade licence.",
       "previous": "Previous stores",
       "next": "Next stores",
-      "listings": "{count} listings",
-      "plans": "Run a store? See plans"
+      "plans": "Run a store? See plans",
+      "plan": {
+        "gold": "Gold",
+        "diamond_vip": "Diamond VIP"
+      }
     },
     "howItWorks": {
       "title": "How it works",
@@ -352,7 +355,8 @@
     "latestNearYou": {
       "title": "Latest listings in {place}",
       "description": "Just in from verified stores.",
-      "seeAll": "See all"
+      "seeAll": "See all",
+      "useLocation": "Use my location"
     },
     "calculatorTeaser": {
       "title": "What is your gold worth today?",
@@ -640,6 +644,9 @@
       "submit": "Save and create alert",
       "error": "We couldn't save this search. Try again.",
       "viewAlerts": "View alerts"
+    },
+    "location": {
+      "denied": "Allow location access to see what's nearest."
     }
   },
   "About": {
@@ -1433,7 +1440,9 @@
     "verifiedMerchant": "Verified merchant",
     "save": "Save listing",
     "km": "km",
-    "currency": "AED"
+    "currency": "AED",
+    "karat": "{karat}K",
+    "grams": "{value} g"
   },
   "Market": {
     "hero": {

@@ -2,7 +2,6 @@
 
 import { debounce, useQueryStates } from "nuqs";
 import { createContext, useContext, useMemo, useTransition } from "react";
-import type { Listing } from "@/constants/marketplace";
 import {
   buildFieldParsers,
   filtersParsers,
@@ -14,6 +13,7 @@ import { unitParam } from "@/lib/catalog";
 import type { FieldFilters } from "@/types/browse";
 import type { CatalogCategory, CatalogField } from "@/types/catalog";
 import type { City } from "@/types/global";
+import type { ListingCard, SearchFacets } from "@/types/search";
 
 // Typed values reach the server once the user pauses
 const typingOptions = () =>
@@ -49,7 +49,9 @@ type BrowseFiltersContextType = {
   // Switches category and drops the old category's filters
   selectCategory: (key: string | null) => void;
   // One page of the matches, from the server
-  results: Listing[];
+  results: ListingCard[];
+  // Match counts per filter option, for these results
+  facets: SearchFacets;
   // Every match, on all pages
   total: number;
   // Changes when a new set of results arrives
@@ -66,6 +68,8 @@ const BrowseFiltersContext = createContext<BrowseFiltersContextType | null>(
   null,
 );
 
+const NO_FACETS: SearchFacets = {};
+
 const nullAll = (keys: readonly string[]) =>
   Object.fromEntries(keys.map((key) => [key, null]));
 
@@ -75,6 +79,7 @@ export function BrowseFiltersProvider({
   commonFields,
   cities,
   results = [],
+  facets = NO_FACETS,
   total = results.length,
   resultsKey = "",
   children,
@@ -85,7 +90,8 @@ export function BrowseFiltersProvider({
   category?: CatalogCategory;
   commonFields: CatalogField[];
   cities: City[];
-  results?: Listing[];
+  results?: ListingCard[];
+  facets?: SearchFacets;
   total?: number;
   resultsKey?: string;
   children: React.ReactNode;
@@ -169,9 +175,15 @@ export function BrowseFiltersProvider({
         if (fixedCategory || (key ?? "") === filters.category) return;
         // Both updates land in the same URL change
         clearFields();
-        setFilters({ category: key || null });
+        // Condition and negotiable only filter inside a category
+        setFilters(
+          key
+            ? { category: key }
+            : { category: null, condition: null, negotiable: null },
+        );
       },
       results,
+      facets,
       total,
       resultsKey,
       isPending,
@@ -197,6 +209,7 @@ export function BrowseFiltersProvider({
     fieldFilters,
     setFieldFiltersState,
     results,
+    facets,
     total,
     resultsKey,
     isPending,

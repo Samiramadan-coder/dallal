@@ -12,7 +12,8 @@ import { useBrowseFilters } from "@/providers/browse-filters";
 
 export default function CategoryTabs() {
   const t = useTranslations("Browse");
-  const { categories, activeCategory, selectCategory } = useBrowseFilters();
+  const { categories, activeCategory, selectCategory, facets } =
+    useBrowseFilters();
   const searchParams = useSearchParams();
 
   // Names come from the catalog, already in the page's language
@@ -21,6 +22,8 @@ export default function CategoryTabs() {
     ...categories.map((c) => ({ key: c.key, label: c.name, icon: c.icon })),
   ];
   const activeKey = activeCategory?.key ?? "";
+  // Only sent while no category is picked
+  const counts = new Map(facets.categories?.map((c) => [c.value, c.count]));
 
   // The tab's own URL, for crawlers and "open in new tab": the current one
   // without the old category's filters and page
@@ -81,6 +84,11 @@ export default function CategoryTabs() {
                 )}
               />
               <span className="relative">{tab.label}</span>
+              {counts.has(tab.key) && (
+                <span className="relative text-xs opacity-70">
+                  {counts.get(tab.key)}
+                </span>
+              )}
             </Link>
           );
         })}

@@ -3,7 +3,6 @@ import "server-only";
 import { cache } from "react";
 import { unstable_rethrow } from "next/navigation";
 
-import { listings as mockListings } from "@/constants/marketplace";
 import { actingAs } from "@/lib/active-store";
 import { readHeaders, type ListingMode } from "@/lib/listing-mode";
 import { requireStore } from "@/lib/store-session";
@@ -16,10 +15,12 @@ import type {
   StoreListings,
   StoreListingsQuery,
 } from "@/types/listing";
+import type { SearchResult } from "@/types/search";
 import { STORE_EDITORS } from "@/types/my-store";
 
-import { api, type RequestOptions } from "./client";
-import { NotFoundError } from "./errors";
+import { api, type QueryParams, type RequestOptions } from "./client";
+import { NotFoundError, ValidationError } from "./errors";
+import { getCountryCode } from "./selected-country";
 
 // Tag of every public listing read (listing pages, store listings), to
 // refresh them early after a seller changes a listing. Otherwise they catch
@@ -107,29 +108,27 @@ export const getStoreListings = cache(
   },
 );
 
-// Newest listings of the country, or of one of its cities, for the home page.
-// TODO: mock until the API has a public feed; it will do the filtering
-export async function getLatestListings({
-  limit = 8,
-}: {
-  country?: string;
-  city?: number;
-  limit?: number;
-}) {
-  return [...mockListings].sort((a, b) => a.ageHours - b.ageHours).slice(0, limit);
-}
-
-// The browse page's listings for the URL's filters (see lib/browse-params).
-// TODO: mock until the API has a public search (e.g. GET /v1/listings with
-// `query` passed as is); it will do the filtering, sorting and paging
-export async function searchListings(query: Record<string, string>) {
-  const data = mockListings;
-  const meta: PageMeta = {
-    current_page: Math.max(1, Number(query.page) || 1),
-    last_page: 1,
-    total: data.length,
-  };
-  return { data, meta };
+// The public search: browse results with their facets. The API does the
+// filtering, sorting and paging (see lib/search-query for the params)
+export async function searchListings(query: QueryParams): Promise<SearchResult> {
+  const country = (await getCountryCode()).toUpperCase();
+  try {
+    const res = await api.get<Envelope<SearchResult>>("/v1/listings/search", {
+      ...PUBLIC,
+      query: { ...query, country },
+    });
+    return res.data;
+  } catch (error) {
+    // A filter the API doesn't take (stale URL): no matches, not a crash
+    if (!(error instanceof ValidationError)) throw error;
+    console.error("[listings] the search rejected its filters", error);
+    return {
+      country,
+      data: [],
+      facets: {},
+      meta: { current_page: 1, last_page: 1, total: 0, per_page: 0, from: null, to: null },
+    };
+  }
 }
 
 // A bulk upload of the managed store, polled while it's checked or

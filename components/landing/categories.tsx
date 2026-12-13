@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import SectionHeading from "./section-heading";
 import { getCategories } from "@/lib/api/catalog";
+import { getHome } from "@/lib/api/home";
 import { headingFont } from "@/constants/marketplace";
 import { getLocale, getTranslations } from "next-intl/server";
 
@@ -12,7 +13,14 @@ const FALLBACK_IMAGE = "/listing-necklace.webp";
 export default async function Categories() {
   const locale = await getLocale();
   const t = await getTranslations("Home.categories");
-  const categories = await getCategories("merchant");
+  const tCount = await getTranslations("Browse.toolbar");
+  const [categories, home] = await Promise.all([
+    getCategories("merchant"),
+    getHome(),
+  ]);
+  const counts = new Map(
+    home?.categories.map((c) => [c.key, c.listings_count]),
+  );
 
   return (
     <section
@@ -47,6 +55,11 @@ export default async function Categories() {
                   className={`absolute inset-x-0 bottom-0 p-4 ${headingFont(locale)} text-lg font-bold leading-tight text-card-foreground`}
                 >
                   {category.name}
+                  {counts.has(category.key) && (
+                    <span className="mt-1 block text-xs font-medium opacity-75">
+                      {tCount("results", { count: counts.get(category.key)! })}
+                    </span>
+                  )}
                 </span>
               </Link>
             </StaggerItem>

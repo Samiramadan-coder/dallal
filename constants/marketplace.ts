@@ -337,8 +337,6 @@ export const listings: Listing[] = [
   },
 ];
 
-export const featuredListings = listings.filter((l) => l.featured);
-
 export function getStore(slug: string) {
   return stores.find((s) => s.slug === slug)!;
 }

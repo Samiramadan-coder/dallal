@@ -8,6 +8,8 @@ import {
   SelectValue,
 } from "../ui/select";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { useGeolocation } from "@/hook/use-geolocation";
 import { Spinner } from "@/components/ui/spinner";
 import AnimatedAmount from "@/components/landing/animated-amount";
 import { useBrowseFilters } from "@/providers/browse-filters";
@@ -28,6 +30,17 @@ export default function Toolbar({
   const t = useTranslations("Browse.toolbar");
   const { filters, setFilters, total, isPending } = useBrowseFilters();
   const shown = count ?? total;
+  const tLocation = useTranslations("Browse.location");
+  const { request, hasLocation, isLocating } = useGeolocation();
+
+  const sortBy = async (sort: SortOption) => {
+    // Distances need the visitor's location: ask now, on demand
+    if (sort === "nearest" && !hasLocation() && !(await request())) {
+      toast.error(tLocation("denied"));
+      return;
+    }
+    setFilters({ sort: sort === "recommended" ? null : sort });
+  };
 
   return (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -42,7 +55,7 @@ export default function Toolbar({
         <span className="sr-only" aria-live="polite">
           {t("results", { count: shown })}
         </span>
-        {isPending && <Spinner className="size-3.5 text-[#1B6B4A]" />}
+        {(isPending || isLocating) && <Spinner className="size-3.5 text-[#1B6B4A]" />}
       </p>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -52,11 +65,7 @@ export default function Toolbar({
 
         <Select
           value={filters.sort}
-          onValueChange={(v) =>
-            setFilters({
-              sort: v === "recommended" ? null : (v as SortOption),
-            })
-          }
+          onValueChange={(v) => sortBy(v as SortOption)}
         >
           <SelectTrigger
             aria-label={t("sortBy")}

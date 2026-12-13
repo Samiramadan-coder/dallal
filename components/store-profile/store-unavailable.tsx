@@ -1,22 +1,37 @@
 import { ArrowRight, CirclePause } from "lucide-react";
+import { unstable_rethrow } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { headingFont } from "@/constants/marketplace";
-import { getSimilarListings } from "@/constants/store-details";
+import { searchListings } from "@/lib/api/listings";
 import ListingCard from "@/components/reusable/listing-card";
 
 import Section from "./section";
 
+// Newest listings of other sellers; none when the search fails
+async function otherListings(storeId: number) {
+  try {
+    const { data } = await searchListings({ sort: "newest", per_page: 12 });
+    return data
+      .filter((l) => l.seller.type !== "store" || l.seller.id !== storeId)
+      .slice(0, 4);
+  } catch (error) {
+    unstable_rethrow(error);
+    console.error("[store] failed to load other listings", error);
+    return [];
+  }
+}
+
 // A paused or suspended store: say so (with the API's status label), and
 // offer other stores' listings instead
 export default async function StoreUnavailable({
-  slug,
+  storeId,
   name,
   statusLabel,
 }: {
-  slug: string;
+  storeId: number;
   name: string;
   statusLabel: string;
 }) {
@@ -25,7 +40,7 @@ export default async function StoreUnavailable({
     getTranslations("StoreProfile.unavailable"),
   ]);
   const font = headingFont(locale);
-  const similar = getSimilarListings(slug);
+  const similar = await otherListings(storeId);
 
   return (
     <>

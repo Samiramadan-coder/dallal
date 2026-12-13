@@ -1,5 +1,6 @@
 import { headingFont } from "@/constants/marketplace";
 import SectionHeading from "./section-heading";
+import { getHome } from "@/lib/api/home";
 import { getLocale, getTranslations } from "next-intl/server";
 import GatedLink from "@/components/auth/gated-link";
 import { ArrowRight, Camera, Handshake, MessagesSquare } from "lucide-react";
@@ -13,6 +14,8 @@ const steps = [
 export default async function SellGold() {
   const locale = await getLocale();
   const t = await getTranslations("Home.sellGold");
+  // The API's wording, ours when it can't be reached
+  const banner = (await getHome())?.sell_gold;
 
   return (
     <section
@@ -23,8 +26,8 @@ export default async function SellGold() {
         <div className="mb-10">
           <SectionHeading
             id="sell-gold-title"
-            title={t("title")}
-            description={t("description")}
+            title={banner?.title ?? t("title")}
+            description={banner?.subtitle ?? t("description")}
           />
         </div>
 
