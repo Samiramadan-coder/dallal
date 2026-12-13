@@ -23,7 +23,8 @@ function sanitize(blocks: HomeBlockConfig[]): HomeBlockConfig[] {
 }
 
 export async function getHomeBlocks(): Promise<HomeBlockConfig[]> {
-  // TODO: replace with the admin Site & marketing endpoint
+  // TODO: replace with the admin Site & marketing endpoint (not in the API
+  // yet). sanitize() takes its [{ key, enabled }] in the admin's order
   return sanitize(DEFAULT_HOME_BLOCKS);
 }
 

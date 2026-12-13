@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import { Suspense, type ComponentType } from "react";
 
 import Reveal from "@/components/motion/reveal";
 import type { HomeBlockConfig, HomeBlockKey } from "@/lib/home/blocks";
@@ -15,6 +15,7 @@ import VerifiedStores from "./verified-stores";
 import LatestNearYou from "./latest-near-you";
 import FeaturedListings from "./featured-listings";
 import CalculatorTeaser from "./calculator-teaser";
+import BlockSkeleton, { type BlockSkeletonVariant } from "./block-skeleton";
 
 const blockComponents: Record<HomeBlockKey, ComponentType<{ city?: string }>> = {
   hero: Hero,
@@ -31,6 +32,18 @@ const blockComponents: Record<HomeBlockKey, ComponentType<{ city?: string }>> = 
   mobileApp: MobileApp,
 };
 
+// The blocks that wait on the API stream in behind a skeleton, so a slow
+// answer never holds back the hero and the prices
+const skeletons: Partial<Record<HomeBlockKey, BlockSkeletonVariant>> = {
+  categories: "tiles",
+  sellBanner: "banner",
+  featured: "cards",
+  latestNearYou: "cards",
+  storesNear: "cards",
+  verifiedStores: "cards",
+  market: "cards",
+};
+
 export default function HomeBlocks({
   blocks,
   city,
@@ -45,10 +58,17 @@ export default function HomeBlocks({
       // Only the latest listings depend on the city
       const block = <Block {...(key === "latestNearYou" ? { city } : {})} />;
       // The hero animates its own parts on load
-      return key === "hero" ? (
-        <div key={key}>{block}</div>
-      ) : (
-        <Reveal key={key}>{block}</Reveal>
+      if (key === "hero") return <div key={key}>{block}</div>;
+
+      const variant = skeletons[key];
+      return (
+        <Reveal key={key}>
+          {variant ? (
+            <Suspense fallback={<BlockSkeleton variant={variant} />}>{block}</Suspense>
+          ) : (
+            block
+          )}
+        </Reveal>
       );
     });
 }

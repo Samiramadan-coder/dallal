@@ -9,6 +9,7 @@ import { ArrowRight, TrendingDown, TrendingUp } from "lucide-react";
 import { headingFont, type Metal } from "@/constants/marketplace";
 import { useCurrency } from "@/hook/use-currency";
 import { useMetalRates } from "@/hook/use-metal-rates";
+import { useMetalPrices } from "@/providers/metal-prices";
 
 const metals: Metal[] = ["gold", "silver", "platinum"];
 
@@ -16,6 +17,7 @@ export default function MetalPrices() {
   const locale = useLocale();
   const t = useTranslations("Home.metals");
   const metalRates = useMetalRates();
+  const prices = useMetalPrices();
   const { format, label: currency } = useCurrency();
   const [metal, setMetal] = useState<Metal>("gold");
   const font = headingFont(locale);
@@ -58,8 +60,12 @@ export default function MetalPrices() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
             <span>{t("unit", { currency })}</span>
+            {/* "Market closed — last update …", worded by the API */}
+            {prices && !prices.market_open && prices.notice && (
+              <span className="text-[#B9B5A6]">{prices.notice}</span>
+            )}
             <Link
               href="/metal-prices"
               className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
