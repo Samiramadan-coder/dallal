@@ -2,6 +2,7 @@
 // Labels come back translated for the request's Accept-Language
 
 import type { Money } from "./plans";
+import type { ListingCard, ListingCardBadge } from "./search";
 
 // Who a listing request is made as: the managed store (merchant categories)
 // or the user in the individual market (see lib/listing-mode)
@@ -63,10 +64,40 @@ export type ListingMedia = {
 export type ListingSeller = {
   type: "store" | "individual" | (string & {});
   id: number;
-  name: string;
+  // null for some individuals
+  name: string | null;
   // Stores only
   slug: string | null;
   logo_url: string | null;
+  // false: the store is paused or suspended. Not sent yet (the API answers
+  // 404 for those today)
+  available?: boolean;
+};
+
+// The seller's trust details on a buyer's listing page
+export type SellerDetails = ListingSeller & {
+  verified: boolean;
+  joined_at: string;
+  // Individuals only
+  verified_label?: string | null;
+  listings_count?: number;
+  // Stores only
+  city?: { id: number; name: string } | null;
+  followers_count?: number;
+  sold_count?: number;
+};
+
+// The store's approved branch nearest to the visitor
+export type ListingBranch = {
+  id: number;
+  // null for the main shop
+  name: string | null;
+  address: string;
+  city: string;
+  lat: number;
+  lng: number;
+  // Only when the request sent a location
+  distance_km: number | null;
 };
 
 // A weight or other measured value, as sent and as stored
@@ -102,6 +133,17 @@ export type Listing = {
   seller: ListingSeller;
   counts: { views: number; saves: number; offers: number };
   published_at: string | null;
+
+  // Buyers' page only (GET /listings/{id})
+  category_badge?: string | null;
+  material_status?: string | null;
+  material_status_label?: string | null;
+  // Not sent yet; when it is, it replaces the badges worked out here
+  badges?: ListingCardBadge[];
+  seller_card?: SellerDetails;
+  branch?: ListingBranch | null;
+  similar?: ListingCard[];
+  safety_tips?: string[];
 
   // The seller's view only (GET /listings/{id} hides them from buyers)
   store_id?: number | null;

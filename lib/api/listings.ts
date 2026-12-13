@@ -60,16 +60,23 @@ export const getMyListings = cache(
 );
 
 // What buyers see (active, reserved or sold, of an open store): public and
-// cached, for the listing page. null = not found or not visible
-export const getListing = cache(async (listingId: number): Promise<Listing | null> => {
-  try {
-    const res = await api.get<Envelope<Listing>>(`/v1/listings/${listingId}`, PUBLIC);
-    return res.data;
-  } catch (error) {
-    if (error instanceof NotFoundError) return null;
-    throw error;
-  }
-});
+// cached, for the listing page. With the visitor's location, `branch` is the
+// nearest one and carries its distance. null = not found or not visible.
+// (Numbers rather than an object, so cache() matches repeat calls)
+export const getListing = cache(
+  async (listingId: number, lat?: number, lng?: number): Promise<Listing | null> => {
+    try {
+      const res = await api.get<Envelope<Listing>>(`/v1/listings/${listingId}`, {
+        ...PUBLIC,
+        query: { lat, lng },
+      });
+      return res.data;
+    } catch (error) {
+      if (error instanceof NotFoundError) return null;
+      throw error;
+    }
+  },
+);
 
 // The seller's full view (hidden fields, reasons, expiry), for editing.
 // null = not theirs or gone

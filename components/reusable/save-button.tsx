@@ -14,6 +14,7 @@ export default function SaveButton({
   initialSaved = false,
   onChange,
   className,
+  labels,
 }: {
   label: string;
   listingId: string;
@@ -25,6 +26,8 @@ export default function SaveButton({
   onChange?: (saved: boolean) => void;
   // Overrides the default spot (top corner of a card's photo)
   className?: string;
+  // A text button (heart and word) instead of the round icon
+  labels?: { save: string; saved: string };
 }) {
   const { requireAuth } = useAuthGate();
   const { isSaved, ensureLoaded, setSaved } = useSavedListings();
@@ -52,7 +55,7 @@ export default function SaveButton({
   return (
     <button
       type="button"
-      aria-label={label}
+      aria-label={labels ? undefined : label}
       aria-pressed={saved}
       onClick={() =>
         requireAuth(
@@ -62,14 +65,22 @@ export default function SaveButton({
         )
       }
       className={cn(
-        "absolute top-3 inset-e-3 z-6 flex size-8 items-center justify-center rounded-full shadow-md backdrop-blur-sm transition-all duration-200",
-        saved
-          ? "bg-white text-destructive"
-          : "bg-white/85 text-muted-foreground hover:bg-white hover:text-destructive",
+        labels
+          ? [
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 font-medium transition-colors hover:bg-[#F0EADB]",
+              saved ? "text-[#B3382E]" : "text-[#4A4840]",
+            ]
+          : [
+              "absolute top-3 inset-e-3 z-6 flex size-8 items-center justify-center rounded-full shadow-md backdrop-blur-sm transition-all duration-200",
+              saved
+                ? "bg-white text-destructive"
+                : "bg-white/85 text-muted-foreground hover:bg-white hover:text-destructive",
+            ],
         className,
       )}
     >
       <Heart className={cn("size-4", saved && "fill-current")} />
+      {labels && (saved ? labels.saved : labels.save)}
     </button>
   );
 }

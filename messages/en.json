@@ -3116,9 +3116,8 @@
     }
   },
   "ListingPage": {
-    "save": "Save listing",
     "description": "Description",
-    "specs": "Details",
+    "specs": "Specifications",
     "yes": "Yes",
     "no": "No",
     "type": "Type",
@@ -3132,30 +3131,123 @@
     "gallery": {
       "label": "Photos and video",
       "photo": "{title}, photo {n} of {total}",
-      "video": "Video"
+      "video": "Video",
+      "previous": "Previous",
+      "next": "Next",
+      "expand": "View full screen",
+      "close": "Close",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
     },
     "price": {
-      "updated": "Live price, updated {time}",
+      "updated": "Updated {time}",
       "breakdown": {
         "gold_value": "Gold value",
         "making": "Making charge",
         "stones": "Stones",
-        "vat": "VAT"
-      }
+        "vat": "VAT",
+        "total": "Total"
+      },
+      "live": "Live price",
+      "howCalculated": "How is this price calculated?",
+      "negotiable": "Negotiable",
+      "includesVat": "Includes VAT",
+      "goldNote": "{weight} g at about {price} per gram",
+      "makingPercent": "{percent}% of gold value",
+      "makingPerGram": "{price} per gram",
+      "vatNote": "Charged by this VAT-registered merchant"
     },
     "seller": {
-      "title": "Seller",
+      "individual": "Individual seller",
+      "title": "Sold by",
       "verifiedMerchant": "Verified merchant",
       "verifiedIndividual": "Verified individual",
-      "visitStore": "Visit the store",
-      "meetSafely": "Meet in a public place and check the item before you pay."
+      "meetSafely": "Meet in a public place and check the item before you pay.",
+      "reviews": "{count, plural, one {# review} other {# reviews}}",
+      "replies": "{minutes, plural, one {Usually replies within # minute} other {Usually replies within # minutes}}",
+      "offersKept": "Honoured {percent}% of accepted offers",
+      "activeListings": "{count, plural, one {# active listing} other {# active listings}}",
+      "delivers": "Delivers within the country",
+      "distance": "{km} km away",
+      "directions": "Get directions"
     },
     "breadcrumbs": {
       "label": "Breadcrumb",
       "home": "Home",
       "browse": "Browse",
       "market": "Individual market"
-    }
+    },
+    "badges": {
+      "labGrown": "Lab-grown"
+    },
+    "meta": {
+      "published": "Posted {time}",
+      "number": "Listing #{id}",
+      "uae": "UAE"
+    },
+    "actions": {
+      "chat": "Chat with seller",
+      "chatSoon": "Chat is coming soon.",
+      "offer": "Make an offer",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "save": "Save listing",
+      "report": "Report",
+      "chatShort": "Chat",
+      "offerShort": "Offer",
+      "price": "Price",
+      "saveShort": "Save",
+      "saved": "Saved",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied",
+      "copyFailed": "Couldn't copy the link.",
+      "share": "Share"
+    },
+    "offer": {
+      "title": "Make an offer",
+      "close": "Close",
+      "asking": "Asking price",
+      "amount": "Your offer ({currency})",
+      "termsStore": "Your offer is a fixed amount. If the store accepts, the item is reserved for you at this price. Valid for 48 hours.",
+      "termsSeller": "Your offer is a fixed amount. If the seller accepts, the item is reserved for you at this price. Valid for 48 hours.",
+      "message": "Message (optional)",
+      "messagePlaceholder": "Say when you can come and see it",
+      "errorRequired": "Enter an amount.",
+      "errorTooHigh": "Enter an amount below {price}.",
+      "submit": "Send offer",
+      "disclaimer": "An offer is not a commitment to buy. You agree the final price with the seller.",
+      "soon": "Offers are coming soon. Yours was not sent."
+    },
+    "report": {
+      "title": "Report this listing",
+      "hint": "Tell us what is wrong with it.",
+      "note": "More details (optional)",
+      "submit": "Send report",
+      "soon": "Reporting is coming soon. Your report was not sent.",
+      "reasons": {
+        "fake": "Fake or counterfeit",
+        "wrongPrice": "Misleading price or details",
+        "prohibited": "Prohibited item",
+        "scam": "Suspected scam",
+        "other": "Something else"
+      }
+    },
+    "safety": {
+      "title": "Buy safely",
+      "noCodes": "Dallal Hoolee staff will never ask you for verification codes or passwords."
+    },
+    "aml": {
+      "notice": "For purchases of AED 55,000 or more, UAE anti-money-laundering rules require the merchant to verify your ID and report the transaction."
+    },
+    "related": {
+      "store": "More from this store",
+      "similar": "Similar listings"
+    },
+    "unavailable": {
+      "title": "Currently unavailable",
+      "body": "{name} is not taking orders at the moment."
+    },
+    "category": "Category"
   },
   "Pagination": {
     "label": "Pages",

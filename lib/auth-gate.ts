@@ -10,10 +10,12 @@ export type GatedAction =
   | { type: "save-listing"; listingId: string }
   | { type: "follow-store"; storeSlug: string }
   | { type: "chat-store"; storeSlug: string }
+  | { type: "chat-listing"; listingId: string }
+  | { type: "make-offer"; listingId: string }
+  | { type: "report-listing"; listingId: string }
   | { type: "save-search" }
   // Opening a page that needs an account (Sell, Post listing)
   | { type: "navigate"; href: string };
-// TODO: add make-offer once the listing page exists
 
 // What a gated action asks for: an account and a verified ID (the
 // default), or just an account

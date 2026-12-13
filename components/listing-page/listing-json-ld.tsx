@@ -1,5 +1,6 @@
 import { mediaUrl } from "@/lib/listing-media";
 import type { Listing } from "@/types/listing";
+import type { StoreReviewsSummary } from "@/types/store-page";
 
 const AVAILABILITY = {
   active: "https://schema.org/InStock",
@@ -14,7 +15,19 @@ const CONDITION: Record<string, string> = {
 
 // schema.org Product with its offer, for search engines. `url` is the
 // page's address (absolute when the site URL is configured)
-export default function ListingJsonLd({ listing, url }: { listing: Listing; url: string }) {
+export default function ListingJsonLd({
+  listing,
+  url,
+  sellerReviews,
+  unavailable = false,
+}: {
+  listing: Listing;
+  url: string;
+  // The store's rating: it rates the seller, not this item
+  sellerReviews?: StoreReviewsSummary;
+  // The store is paused or suspended
+  unavailable?: boolean;
+}) {
   const condition =
     String(listing.attributes.condition ?? listing.attributes.watch_condition ?? "") || null;
   const images = listing.media
@@ -36,14 +49,24 @@ export default function ListingJsonLd({ listing, url }: { listing: Listing; url:
       url,
       price: listing.price.amount,
       priceCurrency: listing.price.currency,
-      availability:
-        AVAILABILITY[listing.status as keyof typeof AVAILABILITY] ?? "https://schema.org/InStock",
+      availability: unavailable
+        ? "https://schema.org/OutOfStock"
+        : (AVAILABILITY[listing.status as keyof typeof AVAILABILITY] ?? "https://schema.org/InStock"),
       itemCondition: condition
         ? (CONDITION[condition] ?? "https://schema.org/UsedCondition")
         : undefined,
       seller: {
         "@type": listing.seller.type === "store" ? "Organization" : "Person",
-        name: listing.seller.name,
+        ...(listing.seller.name && { name: listing.seller.name }),
+        ...(sellerReviews &&
+          sellerReviews.count > 0 &&
+          sellerReviews.average !== null && {
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: sellerReviews.average,
+              reviewCount: sellerReviews.count,
+            },
+          }),
       },
       ...(listing.city && {
         availableAtOrFrom: {

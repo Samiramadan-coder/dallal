@@ -3,67 +3,51 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/lib/utils";
-import { routing } from "@/i18n/routing";
 import { redirect } from "@/i18n/server-navigation";
-import { localizePath } from "@/lib/auth-routes";
 import { headingFont } from "@/constants/marketplace";
 import { getCatalog } from "@/lib/api/catalog";
-import { getListing } from "@/lib/api/listings";
 import { listingSpecs } from "@/lib/listing-display";
-import { mediaUrl } from "@/lib/listing-media";
+import { pageSpecs } from "@/lib/listing-specs";
+import { listingAlternates, listingSummary, loadListing, loadListingStore } from "@/lib/listing-page";
+import ActionsBar from "@/components/listing-page/actions-bar";
+import AmlNotice from "@/components/listing-page/aml-notice";
+import Badges from "@/components/listing-page/badges";
 import Breadcrumbs from "@/components/listing-page/breadcrumbs";
 import Gallery from "@/components/listing-page/gallery";
 import ListingJsonLd from "@/components/listing-page/listing-json-ld";
+import MetaLine from "@/components/listing-page/meta-line";
 import PriceBox from "@/components/listing-page/price-box";
 import RecordView from "@/components/listing-page/record-view";
+import RelatedListings from "@/components/listing-page/related-listings";
+import SafetyTips from "@/components/listing-page/safety-tips";
 import SellerCard from "@/components/listing-page/seller-card";
-import SaveButton from "@/components/reusable/save-button";
-import type { Listing } from "@/types/listing";
+import Specs from "@/components/listing-page/specs";
+import UnavailableNotice from "@/components/listing-page/unavailable-notice";
+import ListingTile from "@/components/listing/listing-tile";
+import ListingCard from "@/components/reusable/listing-card";
 
 type Props = { params: Promise<{ country: string; id: string }> };
 
-const DESCRIPTION_LENGTH = 160;
-
-async function load(id: string): Promise<Listing | null> {
-  const listingId = Number(id);
-  if (!Number.isInteger(listingId) || listingId <= 0) return null;
-  return getListing(listingId);
-}
-
-// A listing lives in one country: a version per language, not per country
-function alternates(listing: Listing, locale: string) {
-  const path = `/listing/${listing.id}`;
-  const country = listing.country.toLowerCase();
-  const languages: Record<string, string> = {
-    "x-default": localizePath(path, routing.defaultLocale, country),
-  };
-  for (const l of routing.locales) {
-    languages[`${l}-${listing.country.toUpperCase()}`] = localizePath(path, l, country);
-  }
-  return { canonical: localizePath(path, locale as (typeof routing.locales)[number], country), languages };
-}
-
-function summary(listing: Listing): string {
-  const text = listing.description.replace(/\s+/g, " ").trim();
-  return text.length > DESCRIPTION_LENGTH ? `${text.slice(0, DESCRIPTION_LENGTH - 1)}…` : text;
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const [listing, locale] = await Promise.all([load(id), getLocale()]);
+  const [listing, locale] = await Promise.all([loadListing(id), getLocale()]);
   if (!listing) return {};
 
-  const cover = listing.media.find((media) => media.kind === "photo");
-  const image = cover ? mediaUrl(cover.url) : null;
   const title = `${listing.title} · ${listing.price.formatted}`;
+  const description = listingSummary(listing);
+  const alternates = listingAlternates(listing, locale);
 
   return {
     title,
-    description: summary(listing),
-    alternates: alternates(listing, locale),
-    openGraph: { title, description: summary(listing), type: "website", ...(image && { images: [image] }) },
-    // A sold item can't be bought: keep it out of results, follow its links
-    ...(listing.status === "sold" && { robots: { index: false, follow: true } }),
+    description,
+    alternates,
+    // The images come from ./opengraph-image
+    openGraph: { title, description, type: "website", url: alternates.canonical },
+    twitter: { card: "summary_large_image", title, description },
+    // Nothing to buy: keep it out of results, follow its links
+    ...((listing.status === "sold" || listing.seller.available === false) && {
+      robots: { index: false, follow: true },
+    }),
   };
 }
 
@@ -71,7 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // open stores and verified individuals). 404 for anything else
 export default async function Page({ params }: Props) {
   const { country, id } = await params;
-  const listing = await load(id);
+  const listing = await loadListing(id);
   if (!listing) notFound();
 
   const locale = await getLocale();
@@ -80,74 +64,102 @@ export default async function Page({ params }: Props) {
     return redirect({ href: `/listing/${listing.id}`, locale, country: listing.country.toLowerCase() });
   }
 
-  const [t, catalog] = await Promise.all([getTranslations("ListingPage"), getCatalog()]);
-  const specs = listingSpecs(listing, catalog, { yes: t("yes"), no: t("no"), type: t("type") });
+  const [t, catalog, store] = await Promise.all([
+    getTranslations("ListingPage"),
+    getCatalog(),
+    loadListingStore(listing),
+  ]);
+  const rows = listingSpecs(listing, catalog, { yes: t("yes"), no: t("no"), type: t("type") });
+  const specs = pageSpecs(listing, rows, {
+    category: t("category"),
+    percent: (percent) => t("price.makingPercent", { percent }),
+    perGram: (price) => t("price.makingPerGram", { price }),
+  });
+  const path = listingAlternates(listing, locale).canonical;
   const url = process.env.NEXT_PUBLIC_SITE_URL
-    ? new URL(alternates(listing, locale).canonical, process.env.NEXT_PUBLIC_SITE_URL).toString()
-    : alternates(listing, locale).canonical;
+    ? new URL(path, process.env.NEXT_PUBLIC_SITE_URL).toString()
+    : path;
   const merchant = catalog.categories.find((c) => c.key === listing.category)?.audience !== "individual_market";
+
+  const unavailable = listing.seller.available === false || store?.store?.available === false;
+  const branches = store?.store?.branches ?? [];
+  const branch = branches.find((b) => b.id === listing.branch?.id) ?? branches.find((b) => b.is_main);
 
   return (
     <div className="min-h-screen bg-card-foreground text-foreground">
-      <ListingJsonLd listing={listing} url={url} />
+      <ListingJsonLd
+        listing={listing}
+        url={url}
+        sellerReviews={store?.store?.reviews}
+        unavailable={unavailable}
+      />
       <RecordView listingId={listing.id} />
-      <div className="mx-auto mt-30 max-w-7xl px-4 py-6 sm:px-6 md:py-8">
+      <div className="mx-auto mt-30 max-w-7xl px-4 pt-6 pb-28 sm:px-6 lg:pb-12">
         <Breadcrumbs listing={listing} merchant={merchant} />
 
-        <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <Gallery media={listing.media} title={listing.title} />
+        {/* One column on phones: gallery, price and actions, then the rest */}
+        <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-start-1 lg:row-start-1">
+            <Gallery media={listing.media} title={listing.title} />
+            <header className="flex flex-col gap-3">
+              <Badges listing={listing} />
+              <h1 className={cn(headingFont(locale), "text-2xl font-bold leading-snug text-balance sm:text-3xl")}>
+                {listing.title}
+              </h1>
+              <MetaLine listing={listing} />
+            </header>
+          </div>
 
-          <div className="flex flex-col gap-5">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C9A24D]">
-                {listing.category_name}
-              </p>
-              <div className="mt-1 flex items-start justify-between gap-3">
-                <h1 className={cn(headingFont(locale), "text-3xl font-bold leading-tight md:text-4xl")}>
-                  {listing.title}
-                </h1>
-                <SaveButton
-                  label={t("save")}
-                  listingId={String(listing.id)}
-                  className="static size-10 shrink-0 border border-[#efe8db]"
+          <aside className="flex flex-col gap-4 lg:sticky lg:top-[148px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+            {unavailable ? (
+              <UnavailableNotice name={listing.seller.name ?? ""} />
+            ) : (
+              <>
+                <PriceBox listing={listing} />
+                <ActionsBar
+                  listingId={listing.id}
+                  title={listing.title}
+                  path={path}
+                  price={listing.price}
+                  isStore={listing.seller.type === "store"}
+                  phone={branch?.phone ?? null}
+                  contact={listing.status !== "sold"}
                 />
-              </div>
-              {listing.status !== "active" && (
-                <p className="mt-3 inline-block rounded-full bg-[#F2EEE6] px-3 py-1 text-xs font-bold">
-                  {listing.status_label}
-                </p>
-              )}
-            </div>
+              </>
+            )}
+            <SellerCard listing={listing} store={store} showBranch={!unavailable} />
+            {!unavailable && <AmlNotice listing={listing} />}
+          </aside>
 
-            <PriceBox listing={listing} />
-            <SellerCard listing={listing} />
+          <div className="flex min-w-0 flex-col gap-8 lg:col-start-1 lg:row-start-2">
+            {listing.description && (
+              <section aria-labelledby="description-title">
+                <h2 id="description-title" className={cn(headingFont(locale), "mb-3 text-xl font-bold")}>
+                  {t("description")}
+                </h2>
+                <p className="whitespace-pre-line rounded-2xl border border-[#E8E1D0] bg-white p-5 text-sm leading-relaxed text-[#4A4840]">
+                  {listing.description}
+                </p>
+              </section>
+            )}
+            <Specs specs={specs} />
+            <SafetyTips tips={listing.safety_tips ?? []} />
           </div>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          {listing.description && (
-            <section aria-labelledby="description-title">
-              <h2 id="description-title" className={cn(headingFont(locale), "text-2xl font-bold")}>
-                {t("description")}
-              </h2>
-              <p className="mt-3 whitespace-pre-line leading-relaxed text-[#4A4840]">{listing.description}</p>
-            </section>
-          )}
-          {specs.length > 0 && (
-            <section aria-labelledby="specs-title">
-              <h2 id="specs-title" className={cn(headingFont(locale), "text-2xl font-bold")}>
-                {t("specs")}
-              </h2>
-              <dl className="mt-3 divide-y divide-[#efe8db] rounded-2xl border border-[#efe8db] bg-white">
-                {specs.map((spec) => (
-                  <div key={spec.key} className="flex justify-between gap-4 px-4 py-3 text-sm">
-                    <dt className="text-muted-foreground">{spec.label}</dt>
-                    <dd className="text-end font-semibold">{spec.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )}
+        <div className="mt-12 flex flex-col gap-10">
+        {!unavailable && (
+          <RelatedListings id="more-title" title={t("related.store")}>
+            {(store?.more ?? []).map((item) => (
+              <ListingTile key={item.id} listing={item} />
+            ))}
+          </RelatedListings>
+        )}
+        <RelatedListings id="similar-title" title={t("related.similar")}>
+          {(listing.similar ?? []).slice(0, 8).map((item) => (
+            <ListingCard key={item.id} listing={item} />
+          ))}
+        </RelatedListings>
         </div>
       </div>
     </div>
