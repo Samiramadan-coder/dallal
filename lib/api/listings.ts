@@ -119,6 +119,19 @@ export async function getLatestListings({
   return [...mockListings].sort((a, b) => a.ageHours - b.ageHours).slice(0, limit);
 }
 
+// The browse page's listings for the URL's filters (see lib/browse-params).
+// TODO: mock until the API has a public search (e.g. GET /v1/listings with
+// `query` passed as is); it will do the filtering, sorting and paging
+export async function searchListings(query: Record<string, string>) {
+  const data = mockListings;
+  const meta: PageMeta = {
+    current_page: Math.max(1, Number(query.page) || 1),
+    last_page: 1,
+    total: data.length,
+  };
+  return { data, meta };
+}
+
 // A bulk upload of the managed store, polled while it's checked or
 // processed. null = not found
 export async function getBulkUpload(uploadId: number): Promise<BulkUpload | null> {

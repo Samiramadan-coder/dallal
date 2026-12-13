@@ -552,7 +552,7 @@
       "eyebrow": "Marketplace",
       "title": "Browse",
       "titleHighlight": "Listings",
-      "description": "Verified gold jewelry, diamonds, watches and bullion from trusted sellers across the UAE — priced against today's live market rate.",
+      "description": "Verified gold jewelry, diamonds, watches and bullion from trusted sellers across {country} — priced against today's live market rate.",
       "stats": {
         "listings": {
           "value": "1,248",
@@ -615,14 +615,31 @@
       "title": "No listings found",
       "description": "Nothing matches your current filters. Try widening your search or clearing some filters."
     },
-    "map": {
-      "preview": "Map preview"
-    },
     "error": {
       "title": "We couldn't load listings",
       "description": "Something went wrong while loading this page. Check your connection and try again.",
       "retry": "Try again",
       "home": "Back to home"
+    },
+    "meta": {
+      "title": "Browse gold, diamond and watch listings in {country}",
+      "categoryTitle": "{category} for sale in {country}",
+      "description": "Listings from verified gold, diamond and watch sellers in {country}, priced against today's market rate.",
+      "categoryDescription": "Browse {category} from verified sellers in {country}, priced against today's market rate."
+    },
+    "saveSearch": {
+      "title": "Save this search",
+      "description": "We'll alert you when a new listing matches these filters.",
+      "name": "Name",
+      "allListings": "All listings",
+      "noFilters": "Any listing",
+      "frequency": "Alert me",
+      "instant": "Instantly",
+      "daily": "Once a day",
+      "weekly": "Once a week",
+      "submit": "Save and create alert",
+      "error": "We couldn't save this search. Try again.",
+      "viewAlerts": "View alerts"
     }
   },
   "About": {

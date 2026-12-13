@@ -1,6 +1,10 @@
 import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
 import { getLocale, getTranslations } from "next-intl/server";
+import {
+  getCountryCode,
+  getSelectedCountry,
+} from "@/lib/api/selected-country";
 
 const stats = ["listings", "sellers", "cities"] as const;
 
@@ -8,6 +12,9 @@ export default async function Hero() {
   const locale = await getLocale();
   const t = await getTranslations("Browse.hero");
   const font = headingFont(locale);
+  // The code stands in if the countries API is down
+  const country =
+    (await getSelectedCountry())?.name ?? (await getCountryCode()).toUpperCase();
 
   return (
     <div className="relative mt-30 overflow-hidden bg-card">
@@ -41,7 +48,7 @@ export default async function Hero() {
               <span className="gold-text italic">{t("titleHighlight")}</span>
             </h1>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-[rgba(245,240,232,0.5)]">
-              {t("description")}
+              {t("description", { country })}
             </p>
           </div>
 

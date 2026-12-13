@@ -1,134 +1,108 @@
 "use client";
 
-import Price from "@/components/reusable/price";
-
-import Image from "next/image";
-import { Link } from "@/i18n/navigation";
-import { SearchX, MapPin } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import ListingCard from "../reusable/listing-card";
+import dynamic from "next/dynamic";
+import { SearchX } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { AnimatePresence, motion } from "motion/react";
+import { cn } from "@/lib/utils";
+import { StaggerItem } from "@/components/motion/stagger";
+import ListingCard from "@/components/reusable/listing-card";
+import Pagination from "@/components/reusable/pagination";
 import { useBrowseFilters } from "@/providers/browse-filters";
-import { type Listing } from "@/constants/marketplace";
+import type { PageMeta } from "@/types/listing";
 
-// Deterministic pseudo-position on the map preview for each listing.
-function pinPosition(id: string) {
-  let h = 0;
-  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 997;
-  return { top: `${15 + (h % 70)}%`, left: `${10 + ((h * 7) % 80)}%` };
-}
+// Only downloaded when the map view is opened
+const StoresMapView = dynamic(() => import("./stores-map-view"), {
+  loading: () => (
+    <div className="h-130 animate-pulse rounded-2xl bg-[#F2EEE6]" />
+  ),
+});
 
-function MapView({ items }: { items: Listing[] }) {
-  const locale = useLocale();
-  const t = useTranslations("Browse.map");
-  const tListing = useTranslations("Listing");
-  const lang = locale === "ar" ? "ar" : "en";
+const cascade = { hidden: {}, shown: { transition: { staggerChildren: 0.06 } } };
+
+function EmptyState() {
+  const t = useTranslations("Browse");
+  const { resetFilters } = useBrowseFilters();
 
   return (
-    <div className="grid gap-5 xl:grid-cols-5">
-      <div className="relative h-80 overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.15)] bg-[#E9E4D6] xl:col-span-3 xl:h-auto xl:min-h-130">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(27,107,74,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(27,107,74,0.08)_1px,transparent_1px)] bg-size-[40px_40px]" />
-        {items.map((item) => {
-          const pos = pinPosition(item.id);
-          return (
-            <Link
-              key={item.id}
-              href={`/listing/${item.id}`}
-              style={pos}
-              className="absolute -translate-x-1/2 -translate-y-full rounded-full bg-[#1B6B4A] px-2.5 py-1 text-[11px] font-bold whitespace-nowrap text-card-foreground shadow-md transition-colors hover:bg-primary hover:text-background"
-            >
-              <Price value={item.price} mock />
-            </Link>
-          );
-        })}
-        <span className="absolute bottom-4 start-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm">
-          {t("preview")}
-        </span>
-      </div>
-
-      <ul className="flex max-h-130 flex-col gap-3 overflow-y-auto xl:col-span-2">
-        {items.map((item) => (
-          <li key={item.id}>
-            <Link
-              href={`/listing/${item.id}`}
-              className="flex items-center gap-3 rounded-2xl border border-[rgba(27,107,74,0.1)] bg-white p-3 transition-colors hover:border-[rgba(27,107,74,0.3)]"
-            >
-              <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#F5F0E8]">
-                <Image
-                  src={item.image}
-                  alt=""
-                  fill
-                  sizes="64px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-foreground">
-                  {item.title[lang]}
-                </p>
-                <p className="mt-0.5 text-sm font-bold text-[#1B6B4A]">
-                  <Price value={item.price} mock approx />
-                </p>
-                <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-                  <MapPin className="size-3" />
-                  {item.distance} {tListing("km")}
-                </p>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <div className="flex flex-col items-center rounded-2xl border border-dashed border-[rgba(27,107,74,0.2)] bg-white px-6 py-16 text-center">
+      <span className="flex size-12 items-center justify-center rounded-full bg-[rgba(27,107,74,0.08)] text-[#1B6B4A]">
+        <SearchX className="size-6" />
+      </span>
+      <h3 className="mt-4 text-lg font-bold text-foreground">
+        {t("empty.title")}
+      </h3>
+      <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+        {t("empty.description")}
+      </p>
+      <button
+        type="button"
+        onClick={resetFilters}
+        className="mt-5 rounded-lg bg-[#1B6B4A] px-4 py-2 text-sm font-semibold text-card-foreground"
+      >
+        {t("active.clearAll")}
+      </button>
     </div>
   );
 }
 
-export default function Results() {
-  const t = useTranslations("Browse");
-  const { filters, results, resetFilters } = useBrowseFilters();
+// Grid or list of the server's matches; the cards cascade in whenever a new
+// set arrives
+function Listings() {
+  const { filters, results, resultsKey } = useBrowseFilters();
+  const isList = filters.view === "list";
 
-  if (!results.length) {
-    return (
-      <div className="flex flex-col items-center rounded-2xl border border-dashed border-[rgba(27,107,74,0.2)] bg-white px-6 py-16 text-center">
-        <span className="flex size-12 items-center justify-center rounded-full bg-[rgba(27,107,74,0.08)] text-[#1B6B4A]">
-          <SearchX className="size-6" />
-        </span>
-        <h3 className="mt-4 text-lg font-bold text-foreground">
-          {t("empty.title")}
-        </h3>
-        <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-          {t("empty.description")}
-        </p>
-        <button
-          type="button"
-          onClick={resetFilters}
-          className="mt-5 rounded-lg bg-[#1B6B4A] px-4 py-2 text-sm font-semibold text-card-foreground"
-        >
-          {t("active.clearAll")}
-        </button>
-      </div>
-    );
-  }
-
-  if (filters.view === "map") return <MapView items={results} />;
-
-  if (filters.view === "list") {
-    return (
-      <ul className="flex flex-col gap-4">
-        {results.map((listing) => (
-          <li key={listing.id}>
-            <ListingCard listing={listing} layout="list" />
-          </li>
-        ))}
-      </ul>
-    );
-  }
+  if (!results.length) return <EmptyState />;
 
   return (
-    <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+    <motion.ul
+      key={resultsKey}
+      variants={cascade}
+      initial="hidden"
+      animate="shown"
+      className={
+        isList
+          ? "flex flex-col gap-4"
+          : "grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
+      }
+    >
       {results.map((listing) => (
-        <li key={listing.id} className="*:h-full">
-          <ListingCard listing={listing} />
-        </li>
+        <StaggerItem key={listing.id} lift className="*:h-full">
+          <ListingCard listing={listing} layout={isList ? "list" : "grid"} />
+        </StaggerItem>
       ))}
-    </ul>
+    </motion.ul>
+  );
+}
+
+export default function Results({ meta }: { meta: PageMeta }) {
+  const { filters, isPending } = useBrowseFilters();
+  const isMap = filters.view === "map";
+
+  return (
+    <div
+      aria-busy={isPending}
+      className={cn(
+        "transition-[opacity,filter] duration-200",
+        isPending && "opacity-60 blur-[1px]",
+      )}
+    >
+      {/* Crossfades between grid, list and map */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={filters.view}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          {isMap ? <StoresMapView /> : <Listings />}
+        </motion.div>
+      </AnimatePresence>
+
+      {!isMap && (
+        <Pagination page={meta.current_page} lastPage={meta.last_page} />
+      )}
+    </div>
   );
 }

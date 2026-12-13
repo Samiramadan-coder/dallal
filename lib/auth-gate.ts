@@ -10,6 +10,7 @@ export type GatedAction =
   | { type: "save-listing"; listingId: string }
   | { type: "follow-store"; storeSlug: string }
   | { type: "chat-store"; storeSlug: string }
+  | { type: "save-search" }
   // Opening a page that needs an account (Sell, Post listing)
   | { type: "navigate"; href: string };
 // TODO: add make-offer once the listing page exists

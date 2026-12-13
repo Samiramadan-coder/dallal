@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useBrowseCountry } from "@/hook/use-currency";
 import { Check, ChevronDown } from "lucide-react";
-import {
-  getCategoryFilterFields,
-  useBrowseFilters,
-} from "@/providers/browse-filters";
+import { AnimatePresence, motion } from "motion/react";
+import { EASE } from "@/components/motion/reveal";
+import { useBrowseFilters } from "@/providers/browse-filters";
+import { getCategoryFilterFields } from "@/lib/browse-params";
 import { TYPE_PARAM, maxParam, minParam, unitParam } from "@/lib/catalog";
 import type { CatalogField, CatalogOption } from "@/types/catalog";
 import {
@@ -51,7 +51,20 @@ function Section({
           )}
         />
       </button>
-      {open && <div className="pb-4">{children}</div>}
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            className="overflow-hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: EASE }}
+          >
+            {/* Room for focus rings, which overflow-hidden would cut */}
+            <div className="px-0.5 pt-0.5 pb-4">{children}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
 import Hero from "@/components/browse/hero";
 import { getCatalog } from "@/lib/api/catalog";
-import { getSelectedCountryCities } from "@/lib/api/selected-country";
+import {
+  getSelectedCountry,
+  getSelectedCountryCities,
+} from "@/lib/api/selected-country";
+import { getCountries } from "@/lib/api/global";
+import { searchListings } from "@/lib/api/listings";
 import Results from "@/components/browse/results";
 import Toolbar from "@/components/browse/toolbar";
 import SearchBar from "@/components/browse/search-bar";
@@ -8,14 +15,50 @@ import FiltersSidebar from "@/components/browse/filters";
 import CategoryTabs from "@/components/browse/category-tabs";
 import ActiveFilters from "@/components/browse/active-filters";
 import { BrowseFiltersProvider } from "@/providers/browse-filters";
+import { browseMetadata } from "@/lib/browse-metadata";
+import { toListingsQuery, type SearchParams } from "@/lib/browse-params";
+
+type Props = {
+  params: Promise<{ country: string }>;
+  searchParams: Promise<SearchParams>;
+};
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: Props): Promise<Metadata> {
+  const [{ country }, query, locale, t, catalog, countries, selected] =
+    await Promise.all([
+      params,
+      searchParams,
+      getLocale(),
+      getTranslations("Browse.meta"),
+      getCatalog(),
+      getCountries(),
+      getSelectedCountry(),
+    ]);
+
+  return browseMetadata({
+    country,
+    countryName: selected?.name ?? country.toUpperCase(),
+    countries,
+    categories: catalog.categories,
+    query,
+    locale,
+    t,
+  });
+}
 
 // Loading and error states live in ./loading.tsx and ./error.tsx
-export default async function Page() {
-  // Cached and shared with every other page that needs the catalog
-  const [catalog, cities] = await Promise.all([
+export default async function Page({ searchParams }: Props) {
+  const query = toListingsQuery(await searchParams);
+
+  // The catalog is cached and shared with every other page that needs it
+  const [catalog, cities, listings] = await Promise.all([
     getCatalog(),
     // Options of the city_id filter
     getSelectedCountryCities(),
+    searchListings(query),
   ]);
   // getCatalog() falls back to an empty catalog when the API fails; the page
   // is useless without categories, so show ./error.tsx (with retry) instead
@@ -35,6 +78,9 @@ export default async function Page() {
           categories={categories}
           commonFields={catalog.common_fields}
           cities={cities}
+          results={listings.data}
+          total={listings.meta.total}
+          resultsKey={JSON.stringify(query)}
         >
           <div className="mb-5">
             <SearchBar />
@@ -50,7 +96,7 @@ export default async function Page() {
             <div className="min-w-0 flex-1">
               <Toolbar />
               <ActiveFilters />
-              <Results />
+              <Results meta={listings.meta} />
             </div>
           </div>
         </BrowseFiltersProvider>

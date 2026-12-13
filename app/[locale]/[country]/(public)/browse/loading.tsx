@@ -47,6 +47,8 @@ export default function Loading() {
                 <ListingCardSkeleton key={i} />
               ))}
             </div>
+            {/* Pagination */}
+            <div className={`mx-auto mt-6 h-9 w-48 ${bar}`} />
           </div>
         </div>
       </div>
