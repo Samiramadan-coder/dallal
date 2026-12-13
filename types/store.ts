@@ -2,7 +2,6 @@
 
 // What the licence covers; at least one is required
 export const LICENCE_ACTIVITIES = ["gold", "jewellery", "watches"] as const;
-export type LicenceActivity = (typeof LICENCE_ACTIVITIES)[number];
 
 export type StoreApplicationStatus =
   // Waiting for our team

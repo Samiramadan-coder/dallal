@@ -50,8 +50,3 @@ export async function getCategories(audience?: CatalogAudience) {
     ? categories.filter((category) => category.audience === audience)
     : categories;
 }
-
-export async function getCategory(key: string) {
-  const { categories } = await getCatalog();
-  return categories.find((category) => category.key === key) ?? null;
-}

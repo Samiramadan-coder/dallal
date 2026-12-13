@@ -23,7 +23,6 @@
     "forMerchants": "For Merchants",
     "signIn": "Sign In",
     "sellYourGold": "Sell your gold",
-    "manageProfile": "Manage Profile",
     "language": "Language",
     "selectCountry": "Select country",
     "countryCurrency": "Country & currency",
@@ -88,15 +87,11 @@
       "or": "or",
       "continueWithGoogle": "Continue with Google",
       "googleUnavailable": "Google sign-in isn't available yet.",
-      "noAccount": "Don't have an account?",
-      "createAccount": "Create account",
       "protectedBy": "Protected by 256-bit SSL encryption.",
       "privacyPolicy": "Privacy Policy",
       "signIn": "Sign in",
       "signUp": "Create account",
-      "forgotPassword": "Forgot password?",
-      "resetPassword": "Reset Password",
-      "alreadyHaveAccount": "Already have an account?"
+      "forgotPassword": "Forgot password?"
     },
     "SignIn": {
       "error": "An error occurred while signing in. Please try again.",
@@ -203,9 +198,7 @@
       "sendViaWhatsapp": "Send via WhatsApp instead",
       "changeNumber": "Wrong number? Change it",
       "verifying": "Verifying…",
-      "invalid": "Invalid code. Please try again.",
-      "errorInResend": "An error occurred while resending the code. Please try again.",
-      "errorInVerify": "An error occurred while verifying the code. Please try again."
+      "invalid": "Invalid code. Please try again."
     },
     "Password": {
       "strength": {
@@ -218,7 +211,6 @@
   },
   "Home": {
     "hero": {
-      "badge": "🇦🇪 UAE",
       "title": "Gold, diamonds and watches from verified stores — at live market prices",
       "description": "Every store is verified. Every price follows today's rate.",
       "keywordLabel": "Keyword",
@@ -277,15 +269,7 @@
     "market": {
       "title": "The individual market",
       "description": "Everyday items from verified individuals. Gold, diamonds and luxury watches are for stores only.",
-      "cta": "Visit the market",
-      "items": {
-        "tools": "Tools & Equipment",
-        "silver": "Silver",
-        "watches": "Everyday & Smart Watches",
-        "accessories": "Accessories & Costume",
-        "antiques": "Antiques & Collectibles",
-        "beads": "Prayer Beads (Misbaha)"
-      }
+      "cta": "Visit the market"
     },
     "verifiedStores": {
       "title": "Verified stores",
@@ -542,13 +526,8 @@
       }
     },
     "listings": {
-      "eyebrow": "Marketplace",
       "title": "Verified listings near market rate",
-      "description": "Real listings from verified sellers — transparently priced against today's gold rate.",
-      "all": "All listings",
-      "below": "{value}% below",
-      "verified": "Verified",
-      "browseAll": "Browse All Listings"
+      "description": "Real listings from verified sellers — transparently priced against today's gold rate."
     }
   },
   "Browse": {
@@ -589,7 +568,6 @@
       "max": "Max",
       "allCities": "All {country}",
       "reset": "Reset",
-      "close": "Close filters",
       "showResults": "Show {count} results"
     },
     "toolbar": {
@@ -1275,19 +1253,12 @@
   },
   "Profile": {
     "hero": {
-      "eyebrow": "My Account",
-      "account": "Account",
-      "center": "Center",
       "description": "Manage your profile, listings, saved items and subscription."
     },
     "profileData": {
-      "logout": "Logout",
       "accountSettings": "Account Settings",
-      "personalInfo": "Personal Information",
       "personalInfoDescription": "Manage your public profile and account credentials.",
       "profileInformation": "Profile Information",
-      "profileInfo": "Profile Info",
-      "myPhones": "My Phones",
       "uploadPhoto": "Upload Photo",
       "memberSince": "Member since {date}",
       "verified": "Verified",
@@ -1393,55 +1364,19 @@
       "confirm": "Confirm",
       "cancel": "Cancel",
       "phoneChanged": "Your phone number was updated"
-    },
-    "myPhones": {
-      "phone": "Phone",
-      "country": "Country",
-      "isPrimary": "Is Primary",
-      "isVerified": "Is Verified",
-      "addNewPhone": "Add New Phone",
-      "addNewPhoneDescription": "Add a new phone number to your profile. Click save when you're done.",
-      "cancel": "Cancel",
-      "saveChanges": "Save changes",
-      "countryLabel": "Country",
-      "countryPlaceholder": "Select your country",
-      "countryRequired": "Country is required",
-      "phoneRequired": "Phone number is required",
-      "phoneLabel": "Phone",
-      "phonePlaceholder": "Enter your phone number",
-      "errors": "Error in adding new phone",
-      "delete": "Delete phone",
-      "deleteConfirmation": "Are you sure you want to delete this phone number?",
-      "errorDeleting": "Error deleting phone",
-      "verificationCodeRequired": "Verification code is required",
-      "enterVerificationCode": "Enter the verification code",
-      "pleaseEnterVerificationCode": "Please enter the verification code sent to your phone",
-      "verify": "Verify",
-      "otpError": "There was an error verifying the OTP",
-      "setPrimary": "Set as Primary",
-      "setPrimaryConfirmation": "Are you sure you want to set this phone number as your primary?",
-      "errorSettingPrimary": "Error setting primary phone"
     }
   },
   "Cities": {
     "dubai": "Dubai",
     "abuDhabi": "Abu Dhabi",
     "sharjah": "Sharjah",
-    "ajman": "Ajman",
-    "rasAlKhaimah": "Ras Al Khaimah",
-    "fujairah": "Fujairah",
-    "ummAlQuwain": "Umm Al Quwain"
+    "ajman": "Ajman"
   },
   "Listing": {
-    "pinned": "Pinned",
-    "featured": "Featured",
     "reserved": "Reserved",
-    "livePrice": "Live price",
-    "belowMarket": "{value}% below market",
     "verifiedMerchant": "Verified merchant",
     "save": "Save listing",
     "km": "km",
-    "currency": "AED",
     "karat": "{karat}K",
     "grams": "{value} g",
     "saveError": "We couldn't update your saved listings. Try again.",
@@ -2689,7 +2624,6 @@
       "leave": "Leave store",
       "leaveTitle": "Leave {store}?",
       "leaveConfirm": "You lose access to this store's dashboard.",
-      "saved": "Saved.",
       "switcher": "Store you're managing"
     }
   },
@@ -2840,17 +2774,12 @@
       "km": "{value} km",
       "meters": "{value} m",
       "fromCentre": "{distance} from the city centre",
-      "openUntil": "Open now · until {time}",
       "closed": "Closed now",
-      "replies": "Replies in ~{minutes} min · {kept}% offers kept",
       "perGram": "/g",
       "listings": "{count, plural, one {# listing} other {# listings}}",
-      "sold": "Sold",
-      "reserved": "Reserved",
       "viewStore": "View store",
       "directions": "Directions",
       "call": "Call",
-      "whatsapp": "WhatsApp",
       "away": "{distance} away",
       "openNow": "Open now",
       "opensAt": "Closed · opens {time}",

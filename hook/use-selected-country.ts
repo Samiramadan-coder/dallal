@@ -6,11 +6,6 @@ import { resolveCountry } from "@/lib/country";
 import { writeCountryCookie } from "@/lib/country-cookie";
 import { useCountryParam, usePathname, useRouter } from "@/i18n/navigation";
 
-// Country code of the current URL ("sa")
-export function useSelectedCountryCode() {
-  return useCountryParam();
-}
-
 // Country of the current URL. Selecting another one opens the same page
 // in that country ("/sa/browse" → "/ae/browse")
 export function useSelectedCountry(countries: Country[]) {

@@ -58,10 +58,3 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
     return null;
   }
 });
-
-// Cheap check (cookie only, no API call). Fine for UI decisions like
-// showing a "Sign in" button; use getCurrentUser() when you need the data
-// or a verified session
-export async function hasSession(): Promise<boolean> {
-  return Boolean(await getAuthToken());
-}

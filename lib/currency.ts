@@ -29,8 +29,7 @@ const USD_RATES: Record<string, number> = {
   EGP: 48.5,
 };
 
-// Mock amounts (listings, gold prices…) are written in dirhams.
-// TODO: drop once the APIs return amounts in the listing country's currency
+// Fallback when the browse country (and so its currency) is unknown
 export const MOCK_CURRENCY = "AED";
 
 // "SAR" + "ar" → "ر.س"; unknown codes are shown as-is

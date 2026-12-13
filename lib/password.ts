@@ -18,7 +18,6 @@ export function isStrongPassword(value: string): boolean {
 }
 
 export const STRENGTH_LEVELS = ["weak", "fair", "good", "strong"] as const;
-export type StrengthLevel = (typeof STRENGTH_LEVELS)[number];
 
 // 0–3 for the meter's three bars. "strong" (3) only when every rule passes,
 // so a full meter always means the password will be accepted

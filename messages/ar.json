@@ -23,7 +23,6 @@
     "forMerchants": "للتجار",
     "signIn": "تسجيل الدخول",
     "sellYourGold": "بِع ذهبك",
-    "manageProfile": "إدارة الحساب",
     "language": "اللغة",
     "selectCountry": "اختر الدولة",
     "countryCurrency": "الدولة والعملة",
@@ -88,15 +87,11 @@
       "or": "أو",
       "continueWithGoogle": "المتابعة باستخدام Google",
       "googleUnavailable": "تسجيل الدخول باستخدام Google غير متاح بعد.",
-      "noAccount": "ليس لديك حساب؟",
       "protectedBy": "محمي بتشفير SSL بطول 256 بت.",
-      "createAccount": "إنشاء حساب",
       "privacyPolicy": "سياسة الخصوصية",
       "signIn": "تسجيل الدخول",
       "signUp": "إنشاء حساب",
-      "forgotPassword": "نسيت كلمة المرور؟",
-      "resetPassword": "إعادة تعيين كلمة المرور",
-      "alreadyHaveAccount": "هل لديك حساب بالفعل؟"
+      "forgotPassword": "نسيت كلمة المرور؟"
     },
     "SignIn": {
       "error": "حدث خطأ أثناء تسجيل الدخول. يرجى المحاولة مرة أخرى.",
@@ -203,9 +198,7 @@
       "sendViaWhatsapp": "أرسل عبر واتساب بدلًا من ذلك",
       "changeNumber": "رقم خاطئ؟ غيّره",
       "verifying": "جارٍ التحقق…",
-      "invalid": "رمز غير صحيح. يرجى المحاولة مرة أخرى.",
-      "errorInResend": "حدث خطأ أثناء إعادة إرسال الرمز. يرجى المحاولة مرة أخرى.",
-      "errorInVerify": "حدث خطأ أثناء التحقق من الرمز. يرجى المحاولة مرة أخرى."
+      "invalid": "رمز غير صحيح. يرجى المحاولة مرة أخرى."
     },
     "Password": {
       "strength": {
@@ -218,7 +211,6 @@
   },
   "Home": {
     "hero": {
-      "badge": "🇦🇪 UAE",
       "title": "ذهب وألماس وساعات من متاجر موثّقة — بأسعار السوق المباشرة",
       "description": "كل متجر يتم التحقق منه. وكل سعر يتبع سعر اليوم.",
       "keywordLabel": "كلمة البحث",
@@ -277,15 +269,7 @@
     "market": {
       "title": "سوق الأفراد",
       "description": "أغراض يومية من أفراد موثّقين. الذهب والألماس والساعات الفاخرة للمتاجر فقط.",
-      "cta": "زر السوق",
-      "items": {
-        "tools": "أدوات ومعدات",
-        "silver": "فضة",
-        "watches": "ساعات يومية وذكية",
-        "accessories": "إكسسوارات",
-        "antiques": "تحف ومقتنيات",
-        "beads": "مسبحة"
-      }
+      "cta": "زر السوق"
     },
     "verifiedStores": {
       "title": "متاجر موثّقة",
@@ -542,13 +526,8 @@
       }
     },
     "listings": {
-      "eyebrow": "السوق",
       "title": "إعلانات موثّقة قريبة من سعر السوق",
-      "description": "إعلانات حقيقية من بائعين موثّقين — مسعّرة بشفافية وفق سعر الذهب اليوم.",
-      "all": "جميع الإعلانات",
-      "below": "أقل بنسبة {value}%",
-      "verified": "موثّق",
-      "browseAll": "تصفّح جميع الإعلانات"
+      "description": "إعلانات حقيقية من بائعين موثّقين — مسعّرة بشفافية وفق سعر الذهب اليوم."
     }
   },
   "Browse": {
@@ -589,7 +568,6 @@
       "max": "إلى",
       "allCities": "كل {country}",
       "reset": "إعادة تعيين",
-      "close": "إغلاق الفلاتر",
       "showResults": "عرض {count} نتيجة"
     },
     "toolbar": {
@@ -1275,19 +1253,12 @@
   },
   "Profile": {
     "hero": {
-      "eyebrow": "حسابي",
-      "account": "الحساب",
-      "center": "المركز",
       "description": "قم بإدارة ملفك الشخصي، إعلاناتك، العناصر المحفوظة والاشتراك الخاص بك."
     },
     "profileData": {
-      "logout": "تسجيل الخروج",
       "accountSettings": "إعدادات الحساب",
-      "personalInfo": "المعلومات الشخصية",
       "personalInfoDescription": "قم بإدارة ملفك الشخصي العام وبيانات اعتماد الحساب.",
       "profileInformation": "معلومات الملف الشخصي",
-      "profileInfo": "معلومات الملف الشخصي",
-      "myPhones": "أرقام هاتفي",
       "uploadPhoto": "تحميل صورة",
       "memberSince": "عضو منذ {date}",
       "verified": "موثّق",
@@ -1393,55 +1364,19 @@
       "confirm": "تأكيد",
       "cancel": "إلغاء",
       "phoneChanged": "تم تحديث رقم هاتفك"
-    },
-    "myPhones": {
-      "phone": "الهاتف",
-      "country": "الدولة",
-      "isPrimary": "رئيسي",
-      "isVerified": "تم التحقق",
-      "addNewPhone": "إضافة رقم هاتف جديد",
-      "addNewPhoneDescription": "أضف رقم هاتف جديد إلى ملفك الشخصي. انقر على حفظ عند الانتهاء.",
-      "cancel": "إلغاء",
-      "saveChanges": "حفظ التغييرات",
-      "countryLabel": "الدولة",
-      "countryPlaceholder": "اختر دولتك",
-      "countryRequired": "الدولة مطلوبة",
-      "phoneRequired": "رقم الهاتف مطلوب",
-      "phoneLabel": "الهاتف",
-      "phonePlaceholder": "أدخل رقم هاتفك",
-      "errors": "حدث خطأ أثناء إضافة رقم الهاتف الجديد",
-      "delete": "حذف الهاتف",
-      "deleteConfirmation": "هل أنت متأكد أنك تريد حذف رقم الهاتف هذا؟",
-      "errorDeleting": "حدث خطأ أثناء حذف الهاتف",
-      "verificationCodeRequired": "رمز التحقق مطلوب",
-      "enterVerificationCode": "أدخل رمز التحقق",
-      "pleaseEnterVerificationCode": "يرجى إدخال رمز التحقق المرسل إلى هاتفك",
-      "verify": "تحقق",
-      "otpError": "حدث خطأ أثناء التحقق من رمز OTP",
-      "setPrimary": "تعيين كرقم رئيسي",
-      "setPrimaryConfirmation": "هل أنت متأكد أنك تريد تعيين رقم الهاتف هذا كرقم رئيسي؟",
-      "errorSettingPrimary": "حدث خطأ أثناء تعيين الهاتف الرئيسي"
     }
   },
   "Cities": {
     "dubai": "دبي",
     "abuDhabi": "أبوظبي",
     "sharjah": "الشارقة",
-    "ajman": "عجمان",
-    "rasAlKhaimah": "رأس الخيمة",
-    "fujairah": "الفجيرة",
-    "ummAlQuwain": "أم القيوين"
+    "ajman": "عجمان"
   },
   "Listing": {
-    "pinned": "مثبّت",
-    "featured": "مميّز",
     "reserved": "محجوز",
-    "livePrice": "السعر المباشر",
-    "belowMarket": "أقل من السوق بنسبة {value}%",
     "verifiedMerchant": "تاجر موثّق",
     "save": "حفظ الإعلان",
     "km": "كم",
-    "currency": "د.إ",
     "karat": "عيار {karat}",
     "grams": "{value} غ",
     "saveError": "تعذّر تحديث إعلاناتك المحفوظة. حاول مرة أخرى.",
@@ -2689,7 +2624,6 @@
       "leave": "مغادرة المتجر",
       "leaveTitle": "مغادرة {store}؟",
       "leaveConfirm": "ستفقد الوصول إلى لوحة تحكم هذا المتجر.",
-      "saved": "تم الحفظ.",
       "switcher": "المتجر الذي تديره"
     }
   },
@@ -2840,17 +2774,12 @@
       "km": "{value} كم",
       "meters": "{value} م",
       "fromCentre": "{distance} من وسط المدينة",
-      "openUntil": "مفتوح الآن · حتى {time}",
       "closed": "مغلق الآن",
-      "replies": "يرد خلال ~{minutes} دقيقة · يلتزم بـ{kept}% من العروض",
       "perGram": "/غ",
       "listings": "{count, plural, zero {لا إعلانات} one {إعلان واحد} two {إعلانان} few {# إعلانات} many {# إعلانًا} other {# إعلان}}",
-      "sold": "مباع",
-      "reserved": "محجوز",
       "viewStore": "عرض المحل",
       "directions": "الاتجاهات",
       "call": "اتصال",
-      "whatsapp": "واتساب",
       "away": "على بُعد {distance}",
       "openNow": "مفتوح الآن",
       "opensAt": "مغلق · يفتح {time}",
