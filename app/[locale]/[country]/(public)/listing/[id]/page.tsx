@@ -13,6 +13,7 @@ import ActionsBar from "@/components/listing-page/actions-bar";
 import AmlNotice from "@/components/listing-page/aml-notice";
 import Badges from "@/components/listing-page/badges";
 import Breadcrumbs from "@/components/listing-page/breadcrumbs";
+import Description from "@/components/listing-page/description";
 import Gallery from "@/components/listing-page/gallery";
 import ListingJsonLd from "@/components/listing-page/listing-json-ld";
 import MetaLine from "@/components/listing-page/meta-line";
@@ -132,34 +133,25 @@ export default async function Page({ params }: Props) {
           </aside>
 
           <div className="flex min-w-0 flex-col gap-8 lg:col-start-1 lg:row-start-2">
-            {listing.description && (
-              <section aria-labelledby="description-title">
-                <h2 id="description-title" className={cn(headingFont(locale), "mb-3 text-xl font-bold")}>
-                  {t("description")}
-                </h2>
-                <p className="whitespace-pre-line rounded-2xl border border-[#E8E1D0] bg-white p-5 text-sm leading-relaxed text-[#4A4840]">
-                  {listing.description}
-                </p>
-              </section>
-            )}
+            {listing.description && <Description text={listing.description} />}
             <Specs specs={specs} />
             <SafetyTips tips={listing.safety_tips ?? []} />
           </div>
         </div>
 
         <div className="mt-12 flex flex-col gap-10">
-        {!unavailable && (
-          <RelatedListings id="more-title" title={t("related.store")}>
-            {(store?.more ?? []).map((item) => (
-              <ListingTile key={item.id} listing={item} />
+          {!unavailable && (
+            <RelatedListings id="more-title" title={t("related.store")}>
+              {(store?.more ?? []).map((item) => (
+                <ListingTile key={item.id} listing={item} />
+              ))}
+            </RelatedListings>
+          )}
+          <RelatedListings id="similar-title" title={t("related.similar")}>
+            {(listing.similar ?? []).slice(0, 8).map((item) => (
+              <ListingCard key={item.id} listing={item} />
             ))}
           </RelatedListings>
-        )}
-        <RelatedListings id="similar-title" title={t("related.similar")}>
-          {(listing.similar ?? []).slice(0, 8).map((item) => (
-            <ListingCard key={item.id} listing={item} />
-          ))}
-        </RelatedListings>
         </div>
       </div>
     </div>

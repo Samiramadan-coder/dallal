@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { XIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
+import { sendOffer } from "@/lib/listing-contact-actions";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import type { Money } from "@/types/plans";
@@ -17,13 +18,15 @@ const label = "text-xs font-bold uppercase tracking-wider text-muted-foreground"
 
 const below = (amount: number, percent: number) => String(Math.round(amount * (1 - percent / 100)));
 
-// An amount below the asking price. TODO: send it once there is an offers API
+// An amount below the asking price, sent to the seller
 export default function OfferDialog({
+  listingId,
   open,
   onClose,
   price,
   isStore,
 }: {
+  listingId: number;
   open: boolean;
   onClose: () => void;
   price: Money;
@@ -34,6 +37,7 @@ export default function OfferDialog({
   const [amount, setAmount] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [sending, startSending] = useTransition();
 
   function change(value: string) {
     setAmount(value);
@@ -44,11 +48,20 @@ export default function OfferDialog({
     event.preventDefault();
     const value = Number(amount);
     if (!(value > 0)) return setError(t("errorRequired"));
+    if (!Number.isInteger(value)) return setError(t("errorWhole"));
     if (value >= price.amount) return setError(t("errorTooHigh", { price: price.formatted }));
-    toast(t("soon"));
-    change("");
-    setMessage("");
-    onClose();
+
+    startSending(async () => {
+      const result = await sendOffer(listingId, value, message);
+      if (!result.ok) {
+        setError(Object.values(result.fieldErrors ?? {})[0] ?? result.message);
+        return;
+      }
+      toast.success(result.data.message ?? t("sent"));
+      change("");
+      setMessage("");
+      onClose();
+    });
   }
 
   return (
@@ -92,12 +105,6 @@ export default function OfferDialog({
               className="h-12 rounded-xl border border-[#ddd2ba] bg-white px-4 text-lg font-bold outline-none [appearance:textfield] focus:border-[#1B6B4A] aria-invalid:border-destructive rtl:text-right [&::-webkit-inner-spin-button]:appearance-none"
             />
           </label>
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
-
           <div className="grid grid-cols-3 gap-2">
             {DISCOUNTS.map((percent) => (
               <button
@@ -126,9 +133,17 @@ export default function OfferDialog({
             />
           </label>
 
+          {/* By the button: the API's refusals aren't only about the amount */}
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+
           <button
             type="submit"
-            className="mt-2 h-12 cursor-pointer rounded-xl bg-[#1B6B4A] text-sm font-bold text-white hover:bg-[#165a3e]"
+            disabled={sending}
+            className="mt-2 h-12 cursor-pointer rounded-xl bg-[#1B6B4A] text-sm font-bold text-white hover:bg-[#165a3e] disabled:cursor-wait disabled:opacity-60"
           >
             {t("submit")}
           </button>

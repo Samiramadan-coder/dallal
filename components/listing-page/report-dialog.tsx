@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -13,33 +13,70 @@ import {
 } from "@/components/ui/dialog";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
+import { reportListing } from "@/lib/listing-contact-actions";
 
-const REASONS = ["fake", "wrongPrice", "prohibited", "scam", "other"] as const;
+// The API's reason keys
+const REASONS = [
+  "fake_stolen",
+  "wrong_karat_weight",
+  "prohibited_item",
+  "scam_price",
+  "already_sold",
+  "other",
+] as const;
 
-// Why this listing shouldn't be here. TODO: send it once there is a reports API
-export default function ReportDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+// Why this listing shouldn't be here
+export default function ReportDialog({
+  listingId,
+  open,
+  onClose,
+}: {
+  listingId: number;
+  open: boolean;
+  onClose: () => void;
+}) {
   const t = useTranslations("ListingPage.report");
   const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [sending, startSending] = useTransition();
+  // "Something else" has to say what
+  const needsNote = reason === "other";
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    toast(t("soon"));
-    setReason("");
-    setNote("");
-    onClose();
+    setError(null);
+
+    startSending(async () => {
+      const result = await reportListing(listingId, reason, note);
+      if (!result.ok) {
+        setError(Object.values(result.fieldErrors ?? {})[0] ?? result.message);
+        return;
+      }
+      toast.success(result.data.message ?? t("sent"));
+      setReason("");
+      setNote("");
+      onClose();
+    });
   }
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent className="bg-white text-foreground">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white text-foreground">
         <DialogHeader>
           <DialogTitle>{t("title")}</DialogTitle>
           <DialogDescription>{t("hint")}</DialogDescription>
         </DialogHeader>
 
         <form onSubmit={submit} className="flex flex-col gap-4">
-          <RadioGroup value={reason} onValueChange={setReason} aria-label={t("title")}>
+          <RadioGroup
+            value={reason}
+            onValueChange={(value) => {
+              setReason(value);
+              setError(null);
+            }}
+            aria-label={t("title")}
+          >
             {REASONS.map((key) => (
               <label key={key} className="flex cursor-pointer items-center gap-2.5 text-sm">
                 <RadioGroupItem value={key} className="border-[#9bb5a8]" />
@@ -51,13 +88,19 @@ export default function ReportDialog({ open, onClose }: { open: boolean; onClose
             value={note}
             onChange={(e) => setNote(e.target.value)}
             maxLength={500}
+            required={needsNote}
             className="border-[#d5e2dc]"
-            aria-label={t("note")}
-            placeholder={t("note")}
+            aria-label={t(needsNote ? "noteRequired" : "note")}
+            placeholder={t(needsNote ? "noteRequired" : "note")}
           />
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
           <button
             type="submit"
-            disabled={!reason}
+            disabled={!reason || (needsNote && !note.trim()) || sending}
             className="h-11 cursor-pointer rounded-xl bg-[#1B6B4A] text-sm font-bold text-white hover:bg-[#165a3e] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t("submit")}

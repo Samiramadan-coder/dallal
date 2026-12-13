@@ -3226,19 +3226,22 @@
       "errorTooHigh": "Enter an amount below {price}.",
       "submit": "Send offer",
       "disclaimer": "An offer is not a commitment to buy. You agree the final price with the seller.",
-      "soon": "Offers are coming soon. Yours was not sent."
+      "errorWhole": "Enter a whole amount.",
+      "sent": "Your offer was sent."
     },
     "report": {
       "title": "Report this listing",
       "hint": "Tell us what is wrong with it.",
       "note": "More details (optional)",
       "submit": "Send report",
-      "soon": "Reporting is coming soon. Your report was not sent.",
+      "noteRequired": "Tell us what is wrong",
+      "sent": "Your report was sent.",
       "reasons": {
-        "fake": "Fake or counterfeit",
-        "wrongPrice": "Misleading price or details",
-        "prohibited": "Prohibited item",
-        "scam": "Suspected scam",
+        "fake_stolen": "Fake or stolen",
+        "wrong_karat_weight": "Wrong karat or weight",
+        "prohibited_item": "Prohibited item",
+        "scam_price": "Misleading price or scam",
+        "already_sold": "Already sold",
         "other": "Something else"
       }
     },

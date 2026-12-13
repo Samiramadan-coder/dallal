@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
 import type { Listing } from "@/types/listing";
 
+import ApproxPrice from "./approx-price";
 import PriceBreakdownDetails from "./price-breakdown";
 
 // The price as the API worked it out. A live price follows the metal price,
@@ -34,6 +35,7 @@ export default async function PriceBox({ listing }: { listing: Listing }) {
       <p className={cn(headingFont(locale), "text-4xl font-bold leading-tight rtl:text-right")} dir="ltr">
         {listing.price.formatted}
       </p>
+      <ApproxPrice price={listing.price} />
       {live && updated && (
         <p className="mt-1.5 text-xs leading-relaxed text-[#4A4840]">
           {t("updated", {

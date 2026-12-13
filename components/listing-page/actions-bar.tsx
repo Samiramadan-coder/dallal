@@ -107,8 +107,14 @@ export default function ActionsBar({
         onReport={() => requireAuth({ type: "report-listing", listingId: id }, () => setDialog("report"))}
       />
 
-      <OfferDialog open={dialog === "offer"} onClose={() => setDialog(null)} price={price} isStore={isStore} />
-      <ReportDialog open={dialog === "report"} onClose={() => setDialog(null)} />
+      <OfferDialog
+        listingId={listingId}
+        open={dialog === "offer"}
+        onClose={() => setDialog(null)}
+        price={price}
+        isStore={isStore}
+      />
+      <ReportDialog listingId={listingId} open={dialog === "report"} onClose={() => setDialog(null)} />
     </div>
   );
 }
