@@ -2835,9 +2835,11 @@
       "rating": "Rating 4+",
       "buysGold": "Buys gold",
       "delivers": "Delivers",
-      "searchArea": "Search an area"
+      "searchArea": "Search an area",
+      "city": "City",
+      "myLocation": "My location"
     },
-    "locationOff": "Location is off, so the map is centred on {country}'s main city. Search an area above to move it.",
+    "locationOff": "Location is off, so the map opens on {city}.",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "card": {
@@ -2856,8 +2858,21 @@
       "viewStore": "View store",
       "directions": "Directions",
       "call": "Call",
-      "whatsapp": "WhatsApp"
-    }
+      "whatsapp": "WhatsApp",
+      "away": "{distance} away",
+      "openNow": "Open now",
+      "opensAt": "Closed · opens {time}",
+      "commitment": "{rate}% offers kept",
+      "responseTime": "Replies in ~{minutes} min",
+      "making": "incl. {amount} making",
+      "notOnMap": "This store is no longer on the map."
+    },
+    "searchThisArea": "Search this area",
+    "vip": "VIP",
+    "locating": "Finding your location…",
+    "outside": "You're outside {country}, so the map opens on {city}.",
+    "truncated": "Too many stores to show them all. Zoom in and search the area.",
+    "loadError": "We couldn't load the stores. Try again in a moment."
   },
   "ViewAs": {
     "title": "View account as user",

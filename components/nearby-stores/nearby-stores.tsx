@@ -1,77 +1,68 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useState } from "react";
-import { cn } from "@/lib/utils";
-import StoreCard from "./store-card";
-import { Link } from "@/i18n/navigation";
+import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { mapStores } from "@/constants/nearby-stores";
-import { ArrowLeft, List, LocateFixed, Map as MapIcon, Search } from "lucide-react";
+import { useQueryStates } from "nuqs";
+import { ArrowLeft, List, Map as MapIcon } from "lucide-react";
+
 import { headingFont } from "@/constants/marketplace";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  parseAsBoolean,
-  parseAsString,
-  parseAsStringLiteral,
-  useQueryStates,
-} from "nuqs";
-
-// Leaflet needs `window`: load the map in the browser only
-const StoresMap = dynamic(() => import("./stores-map"), {
-  ssr: false,
-  loading: () => <div className="size-full animate-pulse bg-[#F2EEE6]" />,
-});
-
-const views = ["map", "list"] as const;
-const distances = ["1", "5", "10", "city"] as const;
-const toggles = ["open", "rating", "buysGold", "delivers"] as const;
-
-const click = { history: "push" } as const;
-const typing = { history: "replace" } as const;
-
-// Filters only write the URL; the stores API will return the matching stores
-const parsers = {
-  view: parseAsStringLiteral(views).withDefault("map").withOptions(click),
-  category: parseAsString.withDefault("").withOptions(click),
-  distance: parseAsStringLiteral(distances).withDefault("city").withOptions(click),
-  open: parseAsBoolean.withDefault(false).withOptions(click),
-  rating: parseAsBoolean.withDefault(false).withOptions(click),
-  buysGold: parseAsBoolean.withDefault(false).withOptions(click),
-  delivers: parseAsBoolean.withDefault(false).withOptions(click),
-  q: parseAsString.withDefault("").withOptions(typing),
-};
-
-const triggerClass =
-  "rounded-lg border border-[rgba(27,107,74,0.2)] bg-white px-3 text-xs font-semibold text-foreground focus-visible:border-[#1B6B4A] focus-visible:ring-[rgba(27,107,74,0.12)] data-[size=default]:h-9";
-
-// Radix Select items can't have an empty value: stands for "no category"
-const ALL = "all";
+import { Link } from "@/i18n/navigation";
+import type { MapView as View } from "@/lib/map-query";
+import { nearbyParsers, views } from "@/lib/nearby-stores-params";
+import { cn } from "@/lib/utils";
+import type { MapBranches } from "@/types/map";
+import BranchList from "./branch-list";
+import StorePanel from "./card/store-panel";
+import FiltersBar from "./filters-bar";
+import LocationPrompt from "./location-prompt";
+import MapView from "./map-view";
+import { useMapEvents } from "./use-map-events";
 
 export default function NearbyStores({
   categories,
+  cities,
   country,
+  branches,
+  view,
+  city,
+  pickedCity,
+  hasLocation,
+  fromUser,
+  outside,
 }: {
   categories: { key: string; name: string }[];
+  cities: { id: number; name: string }[];
   country: string;
+  // null = the API call failed
+  branches: MapBranches | null;
+  view: View | null;
+  // The city the map falls back to
+  city: string | null;
+  pickedCity: number | null;
+  hasLocation: boolean;
+  fromUser: boolean;
+  outside: boolean;
 }) {
   const locale = useLocale();
   const t = useTranslations("NearbyStores");
-  const [params, setParams] = useQueryStates(parsers);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const distanceLabel = (d: (typeof distances)[number]) =>
-    d === "city" ? t("filters.wholeCity") : t("filters.within", { km: Number(d) });
-  const selected = mapStores.find((s) => s.id === selectedId);
-  const stores = mapStores;
+  const [isPending, startTransition] = useTransition();
+  const [params, setParams] = useQueryStates(nearbyParsers, { startTransition });
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const track = useMapEvents();
+  const stores = branches?.data ?? [];
+
+  const panel = selectedId !== null && (
+    <StorePanel
+      key={selectedId}
+      branchId={selectedId}
+      withLocation={hasLocation && !outside}
+      onClose={() => setSelectedId(null)}
+      onDirections={() => track("directions_tap", [selectedId])}
+    />
+  );
 
   return (
-    <section aria-labelledby="nearby-title">
+    <section aria-labelledby="nearby-title" aria-busy={isPending}>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2
@@ -81,7 +72,9 @@ export default function NearbyStores({
             {t("title")}
           </h2>
           <p className="text-sm text-muted-foreground">
-            {t("count", { count: stores.length })}
+            {branches
+              ? t("count", { count: branches.total })
+              : t("loadError")}
           </p>
         </div>
 
@@ -98,15 +91,15 @@ export default function NearbyStores({
             aria-label={t("viewLabel")}
             className="flex rounded-lg border border-[rgba(27,107,74,0.2)] bg-white p-0.5"
           >
-            {views.map((view) => {
-              const Icon = view === "map" ? MapIcon : List;
-              const active = params.view === view;
+            {views.map((option) => {
+              const Icon = option === "map" ? MapIcon : List;
+              const active = params.view === option;
               return (
                 <button
-                  key={view}
+                  key={option}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setParams({ view })}
+                  onClick={() => setParams({ view: option })}
                   className={cn(
                     "inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-semibold transition-colors",
                     active
@@ -115,7 +108,7 @@ export default function NearbyStores({
                   )}
                 >
                   <Icon className="size-4" />
-                  {t(`views.${view}`)}
+                  {t(`views.${option}`)}
                 </button>
               );
             })}
@@ -123,111 +116,59 @@ export default function NearbyStores({
         </div>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <Select
-          value={params.category || ALL}
-          onValueChange={(v) => setParams({ category: v === ALL ? null : v })}
-        >
-          <SelectTrigger aria-label={t("filters.category")} className={triggerClass}>
-            {/* Label given directly, so it shows before hydration too */}
-            <SelectValue>
-              {categories.find((c) => c.key === params.category)?.name ??
-                t("filters.allCategories")}
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent position="popper" align="start">
-            <SelectItem value={ALL}>{t("filters.allCategories")}</SelectItem>
-            {categories.map((c) => (
-              <SelectItem key={c.key} value={c.key}>
-                {c.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <FiltersBar
+        params={params}
+        setParams={setParams}
+        categories={categories}
+        cities={cities}
+        pickedCity={pickedCity}
+        city={city}
+        hasLocation={hasLocation && !outside}
+      />
 
-        <Select
-          value={params.distance}
-          onValueChange={(v) =>
-            setParams({
-              distance: v === "city" ? null : (v as (typeof distances)[number]),
-            })
-          }
-        >
-          <SelectTrigger aria-label={t("filters.distance")} className={triggerClass}>
-            <SelectValue>{distanceLabel(params.distance)}</SelectValue>
-          </SelectTrigger>
-          <SelectContent position="popper" align="start">
-            {distances.map((d) => (
-              <SelectItem key={d} value={d}>
-                {distanceLabel(d)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <LocationPrompt
+        hasLocation={hasLocation}
+        outside={outside}
+        city={city}
+        country={country}
+      />
 
-        {toggles.map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={params[key]}
-            onClick={() => setParams({ [key]: params[key] ? null : true })}
-            className={cn(
-              "h-9 rounded-full border px-3.5 text-xs font-semibold transition-colors",
-              params[key]
-                ? "border-[#1B6B4A] bg-[#1B6B4A] text-white"
-                : "border-[rgba(27,107,74,0.2)] bg-white text-[#1B6B4A] hover:bg-[rgba(27,107,74,0.04)]",
-            )}
-          >
-            {t(`filters.${key}`)}
-          </button>
-        ))}
-
-        <div className="relative ms-auto w-full sm:w-64">
-          <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="search"
-            value={params.q}
-            onChange={(e) => setParams({ q: e.target.value || null })}
-            placeholder={t("filters.searchArea")}
-            aria-label={t("filters.searchArea")}
-            className="h-9 w-full rounded-full border border-[rgba(27,107,74,0.2)] bg-white ps-9 pe-3 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B6B4A]/40"
-          />
-        </div>
-      </div>
-
-      <p className="mb-4 flex items-center gap-2 rounded-lg bg-[#F2EAD6] px-3 py-2 text-xs text-[#6B5A2E]">
-        <LocateFixed className="size-3.5 shrink-0" />
-        {t("locationOff", { country })}
-      </p>
-
-      {params.view === "map" ? (
-        <div className="relative isolate h-130 overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.12)] md:h-150">
-          <StoresMap
-            stores={stores}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            zoomInLabel={t("zoomIn")}
-            zoomOutLabel={t("zoomOut")}
-          />
-          {selected && (
-            <div className="absolute inset-x-3 bottom-3 z-1000 max-h-[calc(100%-1.5rem)] overflow-y-auto rounded-2xl sm:inset-x-auto sm:bottom-auto sm:end-3 sm:top-3 sm:w-80">
-              <StoreCard
-                store={selected}
-                onClose={() => setSelectedId(null)}
-                className="shadow-xl"
-              />
-            </div>
-          )}
-        </div>
-      ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {stores.map((store) => (
-            <li key={store.id} className="flex">
-              <StoreCard store={store} className="w-full" />
-            </li>
-          ))}
-        </ul>
+      {branches?.truncated && (
+        <p className="mb-4 text-xs text-muted-foreground">{t("truncated")}</p>
       )}
+
+      <div className={cn("transition-opacity", isPending && "opacity-60")}>
+        {params.view === "map" ? (
+          <MapView
+            branches={stores}
+            view={view}
+            selectedId={selectedId}
+            onSelect={(id) => {
+              setSelectedId(id);
+              track("pin_tap", [id]);
+            }}
+            onVisible={(ids) => track("impression", ids)}
+            onSearchArea={(bbox) => setParams({ bbox, distance: null })}
+          >
+            {panel && (
+              <div className="absolute inset-x-3 bottom-3 z-1000 max-h-[calc(100%-1.5rem)] overflow-y-auto rounded-2xl sm:inset-x-auto sm:bottom-auto sm:end-3 sm:top-3 sm:w-80">
+                {panel}
+              </div>
+            )}
+          </MapView>
+        ) : (
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
+            <div className="min-w-0 flex-1">
+              <BranchList branches={stores} fromUser={fromUser} onSelect={setSelectedId} />
+            </div>
+            {panel && (
+              <div className="order-first lg:sticky lg:top-4 lg:order-last lg:w-80">
+                {panel}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
