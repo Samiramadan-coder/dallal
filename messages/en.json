@@ -580,6 +580,14 @@
     "all": "All",
     "individualMarket": "Individual market",
     "filters": {
+      "price": "Price",
+      "sellerType": "Seller",
+      "sellers": {
+        "all": "All",
+        "store": "Stores",
+        "individual": "Individuals"
+      },
+      "delivery": "Delivery available",
       "title": "Filters",
       "hint": "Pick a category to refine by karat, carat, brand and more.",
       "type": "Type",
@@ -611,6 +619,8 @@
       "map": "Map view"
     },
     "active": {
+      "price": "Price: {range} {currency}",
+      "store": "Store: {name}",
       "title": "Active filters",
       "clearAll": "Clear all",
       "remove": "Remove filter {label}"

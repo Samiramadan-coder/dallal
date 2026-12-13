@@ -1,17 +1,16 @@
 "use client";
 
 import { useBrowseFilters } from "@/providers/browse-filters";
+import { useListingChips } from "./use-listing-chips";
 import { getCategoryFilterFields } from "@/lib/browse-params";
 import { TYPE_PARAM, maxParam, minParam, unitParam } from "@/lib/catalog";
 import type { CatalogOption } from "@/types/catalog";
+import { formatRange } from "./format-range";
 
 export type Chip = { key: string; label: string; clear: () => void };
 
 const labelOf = (options: CatalogOption[] | null, value: string) =>
   options?.find((o) => o.value === value)?.label ?? value;
-
-const range = (min: number | null, max: number | null) =>
-  `${min?.toLocaleString("en-US") ?? "0"} – ${max?.toLocaleString("en-US") ?? "∞"}`;
 
 // The filters in use, one entry per removable value
 export function useActiveChips() {
@@ -28,6 +27,7 @@ export function useActiveChips() {
   } = useBrowseFilters();
 
   const chips: Chip[] = [];
+  const listingChips = useListingChips();
 
   // One chip per picked value of a multi-select filter
   const listChips = (
@@ -107,7 +107,7 @@ export function useActiveChips() {
               : undefined;
           chips.push({
             key: field.key,
-            label: `${field.label}: ${range(min, max)}${unit ? ` ${unit}` : ""}`,
+            label: `${field.label}: ${formatRange(min, max)}${unit ? ` ${unit}` : ""}`,
             clear: () =>
               setFieldFilters({
                 [minParam(field.key)]: null,
@@ -129,6 +129,7 @@ export function useActiveChips() {
       clear: () => setFilters({ city_id: null }),
     });
   }
+  chips.push(...listingChips);
   // These two only filter inside a category
   listChips(
     "condition",

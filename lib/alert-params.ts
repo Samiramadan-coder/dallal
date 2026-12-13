@@ -43,7 +43,6 @@ const PASSED = [
   "price_max",
   "store_id",
   "seller_type",
-  "delivery",
 ] as const;
 
 // Path + query of /browse showing what the alert matches. Weights stay in the
@@ -58,6 +57,8 @@ export function alertToBrowseHref({ params }: Pick<Alert, "params">): string {
     }
   }
   if (params.type) search.set(TYPE_PARAM, params.type);
+  // Saved as 1, which the URL writes as true
+  if (Number(params.delivery) === 1) search.set("delivery", "true");
 
   for (const [field, value] of Object.entries(params.filters ?? {})) {
     if (Array.isArray(value)) {

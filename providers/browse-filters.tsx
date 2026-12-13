@@ -25,6 +25,9 @@ function isSet(value: FieldFilters[string]) {
   return value !== null && value !== undefined && value !== false && value !== "";
 }
 
+// The page's own params that change while the user types
+const TYPED = new Set(["q", "price_min", "price_max"]);
+
 type Filters = ReturnType<typeof useQueryStates<typeof filtersParsers>>[0];
 type FiltersUpdate = { [K in keyof Filters]?: Filters[K] | null };
 
@@ -140,7 +143,7 @@ export function BrowseFiltersProvider({
       const keepsPage = keys.every((key) => key === "view" || key === "page");
       setFiltersState(
         keepsPage ? values : { ...values, page: null },
-        keys.includes("q") ? typingOptions() : undefined,
+        keys.some((key) => TYPED.has(key)) ? typingOptions() : undefined,
       );
     };
 
@@ -149,6 +152,11 @@ export function BrowseFiltersProvider({
       filters.city_id != null ||
       filters.condition.length > 0 ||
       filters.negotiable ||
+      filters.price_min != null ||
+      filters.price_max != null ||
+      filters.seller_type != null ||
+      filters.delivery ||
+      filters.store_id != null ||
       Object.entries(fieldFilters).some(
         // The unit alone isn't a filter
         ([param, v]) =>
@@ -195,6 +203,11 @@ export function BrowseFiltersProvider({
           city_id: null,
           condition: null,
           negotiable: null,
+          price_min: null,
+          price_max: null,
+          seller_type: null,
+          delivery: null,
+          store_id: null,
         });
       },
     };

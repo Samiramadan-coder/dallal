@@ -35,6 +35,9 @@ export type SortOption = (typeof sortOptions)[number];
 export const viewOptions = ["grid", "list", "map"] as const;
 export type ViewOption = (typeof viewOptions)[number];
 
+// The API's seller_type values
+export const sellerTypes = ["store", "individual"] as const;
+
 // Typing-driven params replace history entries instead of pushing new ones.
 const typing = { history: "replace" } as const;
 const click = { history: "push" } as const;
@@ -48,6 +51,14 @@ export const filtersParsers = {
   // Catalog condition values (new, like_new, good, fair)
   condition: parseAsArrayOf(parseAsString).withDefault([]).withOptions(click),
   negotiable: parseAsBoolean.withDefault(false).withOptions(click),
+  // In the browse country's currency
+  price_min: parseAsFloat.withOptions(typing),
+  price_max: parseAsFloat.withOptions(typing),
+  seller_type: parseAsStringLiteral(sellerTypes).withOptions(click),
+  // Only sellers that deliver
+  delivery: parseAsBoolean.withDefault(false).withOptions(click),
+  // Only set by links, e.g. one store's listings
+  store_id: parseAsInteger.withOptions(click),
   sort: parseAsStringLiteral(sortOptions)
     .withDefault("recommended")
     .withOptions(click),

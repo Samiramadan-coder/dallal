@@ -3,7 +3,7 @@
 // filters the catalog knows are sent: the API answers 422 to any other
 
 import type { QueryParams } from "@/lib/api/client";
-import { getCategoryFilterFields } from "@/lib/browse-params";
+import { getCategoryFilterFields, sellerTypes } from "@/lib/browse-params";
 import { TYPE_PARAM, maxParam, minParam, unitParam } from "@/lib/catalog";
 import type { Coordinates } from "@/lib/location-cookie";
 import type { CatalogCategory, CatalogField } from "@/types/catalog";
@@ -13,11 +13,7 @@ const PASSED = [
   "q",
   "category",
   "city_id",
-  "price_min",
-  "price_max",
   "store_id",
-  "seller_type",
-  "delivery",
   "page",
 ] as const;
 
@@ -40,6 +36,17 @@ export function toSearchApiQuery({
   for (const key of PASSED) {
     if (params[key]) query[key] = params[key];
   }
+  // The API answers 422 to anything else in these
+  for (const key of ["price_min", "price_max"] as const) {
+    if (params[key] && Number.isFinite(Number(params[key]))) {
+      query[key] = params[key];
+    }
+  }
+  if ((sellerTypes as readonly string[]).includes(params.seller_type)) {
+    query.seller_type = params.seller_type;
+  }
+  // It takes 1, not the URL's "true"
+  if (params.delivery === "true") query.delivery = 1;
   // A category the catalog doesn't have would be rejected
   if (!category) delete query.category;
 
