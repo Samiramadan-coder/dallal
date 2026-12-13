@@ -1,5 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { marketCategories } from "@/constants/marketplace";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import SectionHeading from "./section-heading";
 import { getTranslations } from "next-intl/server";
 import {
@@ -45,11 +46,11 @@ export default async function MarketTeaser() {
           </Link>
         </div>
 
-        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <Stagger className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
           {marketCategories.map((item) => {
             const Icon = icons[item.key];
             return (
-              <li key={item.key}>
+              <StaggerItem key={item.key}>
                 <Link
                   href={`/market/${item.slug}`}
                   className="flex h-full flex-col items-start gap-3 rounded-2xl border border-primary/20 bg-card p-5 transition-colors hover:border-primary/50"
@@ -61,10 +62,10 @@ export default async function MarketTeaser() {
                     {t(`items.${item.key}`)}
                   </span>
                 </Link>
-              </li>
+              </StaggerItem>
             );
           })}
-        </ul>
+        </Stagger>
       </div>
     </section>
   );

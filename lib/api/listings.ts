@@ -3,6 +3,7 @@ import "server-only";
 import { cache } from "react";
 import { unstable_rethrow } from "next/navigation";
 
+import { listings as mockListings } from "@/constants/marketplace";
 import { actingAs } from "@/lib/active-store";
 import { readHeaders, type ListingMode } from "@/lib/listing-mode";
 import { requireStore } from "@/lib/store-session";
@@ -105,6 +106,18 @@ export const getStoreListings = cache(
     }
   },
 );
+
+// Newest listings of the country, or of one of its cities, for the home page.
+// TODO: mock until the API has a public feed; it will do the filtering
+export async function getLatestListings({
+  limit = 8,
+}: {
+  country?: string;
+  city?: number;
+  limit?: number;
+}) {
+  return [...mockListings].sort((a, b) => a.ageHours - b.ageHours).slice(0, limit);
+}
 
 // A bulk upload of the managed store, polled while it's checked or
 // processed. null = not found

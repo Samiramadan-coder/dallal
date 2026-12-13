@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import SectionHeading from "./section-heading";
 import { getCategories } from "@/lib/api/catalog";
 import { headingFont } from "@/constants/marketplace";
@@ -27,9 +28,9 @@ export default async function Categories() {
           />
         </div>
 
-        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+        <Stagger className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
           {categories.map((category) => (
-            <li key={category.key}>
+            <StaggerItem key={category.key} lift>
               <Link
                 href={`/browse?category=${category.key}`}
                 className="group relative block aspect-4/5 overflow-hidden rounded-2xl border border-primary/20"
@@ -48,9 +49,9 @@ export default async function Categories() {
                   {category.name}
                 </span>
               </Link>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { changeTrend, cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -69,53 +70,64 @@ export default function MetalPrices() {
           </div>
         </div>
 
-        <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
-          {metalRates[metal].map((rate) => {
-            const trend =
-              rate.change === null ? "flat" : changeTrend(rate.change);
-            return (
-              <li
-                key={rate.label}
-                className="rounded-xl border border-primary/18 bg-card px-4 py-3"
-              >
-                <div className="flex items-center justify-between text-xs text-[#B9B5A6]">
-                  <span className="font-semibold text-card-foreground">
-                    {rate.label}
-                  </span>
-                  {/* No previous close yet (e.g. launch day): no percentage */}
-                  {rate.change === null ? (
-                    <span>—</span>
-                  ) : (
-                    <span
-                      dir="ltr"
-                      className={cn(
-                        "inline-flex items-center gap-1",
-                        trend === "up"
-                          ? "text-[#4ADE80]"
-                          : trend === "down"
-                            ? "text-[#F87171]"
-                            : "text-[#B9B5A6]",
-                      )}
-                    >
-                      {trend === "up" ? (
-                        <TrendingUp className="size-3" />
-                      ) : trend === "down" ? (
-                        <TrendingDown className="size-3" />
-                      ) : null}
-                      {trend === "up" ? "+" : ""}
-                      {trend === "flat" ? "0.00" : rate.change.toFixed(2)}%
-                    </span>
-                  )}
-                </div>
-                <div
-                  className={`mt-1 ${font} text-xl font-bold text-card-foreground`}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.ul
+            key={metal}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
+            {metalRates[metal].map((rate) => {
+              const trend =
+                rate.change === null ? "flat" : changeTrend(rate.change);
+              return (
+                <li
+                  key={rate.label}
+                  className="rounded-xl border border-primary/18 bg-card px-4 py-3"
                 >
-                  {format(rate.price)}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                  <div className="flex items-center justify-between text-xs text-[#B9B5A6]">
+                    <span className="font-semibold text-card-foreground">
+                      {rate.label}
+                    </span>
+                    {/* No previous close yet (e.g. launch day): no percentage */}
+                    {rate.change === null ? (
+                      <span>—</span>
+                    ) : (
+                      <span
+                        dir="ltr"
+                        className={cn(
+                          "inline-flex items-center gap-1",
+                          trend === "up"
+                            ? "text-[#4ADE80]"
+                            : trend === "down"
+                              ? "text-[#F87171]"
+                              : "text-[#B9B5A6]",
+                        )}
+                      >
+                        {trend === "up" ? (
+                          <TrendingUp className="size-3" />
+                        ) : trend === "down" ? (
+                          <TrendingDown className="size-3" />
+                        ) : null}
+                        {trend === "up" ? "+" : ""}
+                        {trend === "flat" ? "0.00" : rate.change.toFixed(2)}%
+                      </span>
+                    )}
+                  </div>
+                  <motion.div
+                    key={rate.price}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className={`mt-1 ${font} text-xl font-bold text-card-foreground`}
+                  >
+                    {format(rate.price)}
+                  </motion.div>
+                </li>
+              );
+            })}
+          </motion.ul>
+        </AnimatePresence>
       </div>
     </section>
   );

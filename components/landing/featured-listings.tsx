@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import SectionHeading from "./section-heading";
 import { getTranslations } from "next-intl/server";
 import { getSelectedCountry } from "@/lib/api/selected-country";
@@ -31,13 +32,13 @@ export default async function FeaturedListings() {
           </Link>
         </div>
 
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {featuredListings.map((listing) => (
-            <li key={listing.id} className="*:h-full">
+            <StaggerItem key={listing.id} lift className="*:h-full">
               <ListingCard listing={listing} />
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       </div>
     </section>
   );

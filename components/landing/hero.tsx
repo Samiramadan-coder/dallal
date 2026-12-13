@@ -5,12 +5,14 @@ import {
 } from "@/components/ui/input-group";
 
 import {
-  Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
+import Reveal from "@/components/motion/reveal";
+import HeroCitySelect from "./hero-city-select";
 
 import {
   getSelectedCountry,
@@ -49,84 +51,92 @@ export default async function Hero() {
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--background)_55%,transparent),var(--background))]" />
 
       <div className="relative mx-auto flex max-w-4xl flex-col items-center px-6 pb-20 pt-44 text-center md:pb-28 md:pt-52">
-        {country && (
-          <p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-            <Image
-              src={country.flag}
-              alt=""
-              width={20}
-              height={14}
-              className="h-3.5 w-5 rounded-xs object-cover"
-            />
-            {country.name}
-          </p>
-        )}
+        <Reveal onMount>
+          {country && (
+            <p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
+              <Image
+                src={country.flag}
+                alt=""
+                width={20}
+                height={14}
+                className="h-3.5 w-5 rounded-xs object-cover"
+              />
+              {country.name}
+            </p>
+          )}
 
-        <h1
-          className={`text-balance ${headingFont(locale)} text-4xl font-bold leading-tight text-card-foreground md:text-6xl`}
-        >
-          {t("title")}
-        </h1>
-
-        <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[#B9B5A6] md:text-lg">
-          {t("description")}
-        </p>
-
-        <form
-          role="search"
-          action={localizePath("/browse", locale, countryCode)}
-          method="GET"
-          className="mt-9 flex w-full flex-col gap-2 rounded-2xl border border-primary/25 bg-card p-2 md:flex-row"
-        >
-          <InputGroup className="h-12 flex-1 rounded-xl border-0 bg-background dark:bg-background">
-            <InputGroupAddon className="ps-4">
-              <Search className="text-muted-foreground" aria-hidden />
-            </InputGroupAddon>
-            <InputGroupInput
-              type="search"
-              name="q"
-              aria-label={t("keywordLabel")}
-              placeholder={t("placeholder")}
-              className="h-12 text-sm text-card-foreground placeholder:text-muted-foreground"
-            />
-          </InputGroup>
-
-          <Select name="city">
-            <SelectTrigger
-              aria-label={t("cityLabel")}
-              className="h-12! w-full rounded-xl border-0 bg-background px-4 text-sm text-card-foreground md:w-56 dark:bg-background dark:hover:bg-background"
-            >
-              <span className="flex items-center gap-2">
-                <MapPin className="text-muted-foreground" aria-hidden />
-                <SelectValue
-                  placeholder={t("allCities", { country: country?.name ?? "" })}
-                />
-              </span>
-            </SelectTrigger>
-            <SelectContent position="popper" className="bg-background">
-              {cities.map((city) => (
-                <SelectItem key={city.id} value={String(city.id)}>
-                  {city.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <Button
-            type="submit"
-            className="h-12 rounded-xl bg-primary px-7 text-sm font-bold text-background hover:bg-[#D9B55A]"
+          <h1
+            className={`text-balance ${headingFont(locale)} text-4xl font-bold leading-tight text-card-foreground md:text-6xl`}
           >
-            {t("search")}
-          </Button>
-        </form>
+            {t("title")}
+          </h1>
+        </Reveal>
 
-        <Link
-          href="/sell"
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/50 px-6 py-3 text-sm font-semibold text-card-foreground transition-colors hover:bg-primary/12"
-        >
-          {t("sellGold")}
-          <ArrowRight className="size-4 rtl:rotate-180" />
-        </Link>
+        <Reveal onMount delay={0.1}>
+          <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[#B9B5A6] md:text-lg">
+            {t("description")}
+          </p>
+        </Reveal>
+
+        <Reveal onMount delay={0.2} className="w-full">
+          <form
+            role="search"
+            action={localizePath("/browse", locale, countryCode)}
+            method="GET"
+            className="mt-9 flex w-full flex-col gap-2 rounded-2xl border border-primary/25 bg-card p-2 md:flex-row"
+          >
+            <InputGroup className="h-12 flex-1 rounded-xl border-0 bg-background dark:bg-background">
+              <InputGroupAddon className="ps-4">
+                <Search className="text-muted-foreground" aria-hidden />
+              </InputGroupAddon>
+              <InputGroupInput
+                type="search"
+                name="q"
+                aria-label={t("keywordLabel")}
+                placeholder={t("placeholder")}
+                className="h-12 text-sm text-card-foreground placeholder:text-muted-foreground"
+              />
+            </InputGroup>
+
+            <HeroCitySelect>
+              <SelectTrigger
+                aria-label={t("cityLabel")}
+                className="h-12! w-full rounded-xl border-0 bg-background px-4 text-sm text-card-foreground md:w-56 dark:bg-background dark:hover:bg-background"
+              >
+                <span className="flex items-center gap-2">
+                  <MapPin className="text-muted-foreground" aria-hidden />
+                  <SelectValue
+                    placeholder={t("allCities", { country: country?.name ?? "" })}
+                  />
+                </span>
+              </SelectTrigger>
+              <SelectContent position="popper" className="bg-background">
+                {cities.map((city) => (
+                  <SelectItem key={city.id} value={String(city.id)}>
+                    {city.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </HeroCitySelect>
+
+            <Button
+              type="submit"
+              className="h-12 rounded-xl bg-primary px-7 text-sm font-bold text-background hover:bg-[#D9B55A]"
+            >
+              {t("search")}
+            </Button>
+          </form>
+        </Reveal>
+
+        <Reveal onMount delay={0.3}>
+          <Link
+            href="/sell"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/50 px-6 py-3 text-sm font-semibold text-card-foreground transition-colors hover:bg-primary/12"
+          >
+            {t("sellGold")}
+            <ArrowRight className="size-4 rtl:rotate-180" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

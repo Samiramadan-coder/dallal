@@ -255,7 +255,7 @@
       "browseAll": "Browse all"
     },
     "sellGold": {
-      "title": "Sell your old gold safely",
+      "title": "Offer your gold to merchants",
       "description": "You deal only with verified stores, never with strangers.",
       "step": "Step {n}",
       "steps": {
@@ -272,7 +272,7 @@
           "body": "Choose the best offer, reserve it at that price and complete the sale in the store."
         }
       },
-      "cta": "Get offers"
+      "cta": "Offer your gold to merchants"
     },
     "market": {
       "title": "The individual market",
@@ -348,6 +348,19 @@
         },
         "cta": "See plans"
       }
+    },
+    "latestNearYou": {
+      "title": "Latest listings in {place}",
+      "description": "Just in from verified stores.",
+      "seeAll": "See all"
+    },
+    "calculatorTeaser": {
+      "title": "What is your gold worth today?",
+      "description": "Pick the karat and enter the weight to see its gold value at today's price.",
+      "karat": "Karat",
+      "weight": "Weight (grams)",
+      "value": "Estimated gold value",
+      "cta": "Open the calculator"
     },
     "mobileApp": {
       "eyebrow": "Mobile App",

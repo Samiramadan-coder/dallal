@@ -1,27 +1,22 @@
-import Hero from "@/components/landing/hero";
-import SellGold from "@/components/landing/sell-gold";
-import MobileApp from "@/components/landing/mobile-app";
-import Categories from "@/components/landing/categories";
-import StoresNear from "@/components/landing/stores-near";
-import HowItWorks from "@/components/landing/how-it-works";
-import MetalPrices from "@/components/landing/metal-prices";
-import MarketTeaser from "@/components/landing/market-teaser";
-import VerifiedStores from "@/components/landing/verified-stores";
-import FeaturedListings from "@/components/landing/featured-listings";
+import { getHomeBlocks } from "@/lib/api/home";
+import HomeBlocks from "@/components/landing/home-blocks";
+import MotionProvider from "@/components/motion/motion-config";
 
-export default async function Page() {
+type Props = { searchParams: Promise<{ city?: string | string[] }> };
+
+export default async function Page({ searchParams }: Props) {
+  const [{ city }, blocks] = await Promise.all([searchParams, getHomeBlocks()]);
+
   return (
-    <div className="overflow-x-hidden bg-background">
-      <Hero />
-      <MetalPrices />
-      <Categories />
-      <StoresNear />
-      <FeaturedListings />
-      <SellGold />
-      <MarketTeaser />
-      <VerifiedStores />
-      <HowItWorks />
-      <MobileApp />
+    // clip, not hidden: hidden makes this a second scroll container, and the
+    // not-yet-revealed sections (shifted down) give it its own scrollbar
+    <div className="overflow-x-clip bg-background">
+      <MotionProvider>
+        <HomeBlocks
+          blocks={blocks}
+          city={typeof city === "string" ? city : undefined}
+        />
+      </MotionProvider>
     </div>
   );
 }

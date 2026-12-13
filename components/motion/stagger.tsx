@@ -1,0 +1,54 @@
+"use client";
+
+import { motion } from "motion/react";
+import { EASE } from "./reveal";
+
+const list = {
+  hidden: {},
+  shown: { transition: { staggerChildren: 0.06 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 16 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
+};
+
+type Props = { children: React.ReactNode; className?: string };
+
+// A list whose items cascade in when it scrolls into view
+export function Stagger({
+  as = "ul",
+  children,
+  className,
+}: Props & { as?: "ul" | "ol" }) {
+  const List = as === "ol" ? motion.ol : motion.ul;
+  return (
+    <List
+      className={className}
+      variants={list}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: "some" }}
+    >
+      {children}
+    </List>
+  );
+}
+
+// `lift` raises the card a little on hover
+export function StaggerItem({
+  lift = false,
+  children,
+  className,
+}: Props & { lift?: boolean }) {
+  return (
+    <motion.li
+      data-reveal
+      className={className}
+      variants={item}
+      whileHover={lift ? { y: -4 } : undefined}
+    >
+      {children}
+    </motion.li>
+  );
+}
