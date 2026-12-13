@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
 import AccountLoadError from "@/components/account/load-error";
+import { getAlertSummaries } from "@/lib/api/alert-summaries";
 import { getAlerts } from "@/lib/api/saved";
 
 import AlertRow from "./alert-row";
@@ -29,10 +30,12 @@ export default async function AlertList() {
     );
   }
 
+  const texts = await getAlertSummaries(alerts);
+
   return (
     <ul className="flex flex-col gap-3">
       {alerts.map((alert) => (
-        <AlertRow key={alert.id} alert={alert} />
+        <AlertRow key={alert.id} alert={alert} {...texts.get(alert.id)!} />
       ))}
     </ul>
   );

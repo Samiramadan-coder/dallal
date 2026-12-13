@@ -36,6 +36,11 @@ const fetchCatalog = cache(async (country: string): Promise<Catalog> => {
   }
 });
 
+// Catalog of a given country, for data that isn't tied to the URL's one
+export function getCatalogFor(country: string): Promise<Catalog> {
+  return fetchCatalog(country.toUpperCase());
+}
+
 // Listing categories with their fields, for the URL's country. Deduped per
 // request, so any number of Server Components can call it
 export async function getCatalog(): Promise<Catalog> {

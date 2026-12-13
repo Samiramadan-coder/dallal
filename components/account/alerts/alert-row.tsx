@@ -16,7 +16,16 @@ const frequencies: AlertFrequency[] = ["instant", "daily"];
 const iconButton =
   "flex size-9 items-center justify-center rounded-lg border border-[#e2d9c6] text-muted-foreground transition-colors hover:bg-[#f7f4ee]";
 
-export default function AlertRow({ alert }: { alert: Alert }) {
+export default function AlertRow({
+  alert,
+  title,
+  summary,
+}: {
+  alert: Alert;
+  title: string;
+  // Country and filters
+  summary: string;
+}) {
   const t = useTranslations("Account.pages.alerts");
   const format = useFormatter();
   const { pending, run } = useAlertAction();
@@ -30,7 +39,7 @@ export default function AlertRow({ alert }: { alert: Alert }) {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <Link href={href} className="truncate font-semibold text-foreground hover:text-[#1B6B4A]">
-              {alert.name}
+              {title}
             </Link>
             {!!alert.new_matches_count && (
               <span className="rounded-full bg-[#1B6B4A] px-2 py-0.5 text-[11px] font-bold text-white">
@@ -38,6 +47,7 @@ export default function AlertRow({ alert }: { alert: Alert }) {
               </span>
             )}
           </div>
+          <p className="mt-1 line-clamp-2 text-xs text-foreground">{summary}</p>
           <p className="mt-1 text-xs text-muted-foreground">
             {t("matches", { count: alert.matches_count })}
             {alert.last_sent_at &&
@@ -85,7 +95,7 @@ export default function AlertRow({ alert }: { alert: Alert }) {
 
       {dialog === "rename" && (
         <RenameDialog
-          name={alert.name}
+          name={alert.name ?? ""}
           pending={pending}
           onClose={close}
           onSubmit={(name) => run(() => updateAlert(alert.id, { name }), close)}
@@ -93,7 +103,7 @@ export default function AlertRow({ alert }: { alert: Alert }) {
       )}
       <ConfirmDialog
         open={dialog === "delete"}
-        title={t("deleteTitle", { name: alert.name })}
+        title={t("deleteTitle", { name: title })}
         description={t("deleteDescription")}
         confirmLabel={t("delete")}
         pending={pending}

@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import AccountPageHeader from "@/components/account/page-header";
 import ListingCard from "@/components/reusable/listing-card";
 import { alertToBrowseHref } from "@/lib/alert-params";
+import { getAlertSummaries } from "@/lib/api/alert-summaries";
 import { getAlert } from "@/lib/api/saved";
 
 type Props = { params: Promise<{ id: string }> };
@@ -19,7 +20,8 @@ async function load(id: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const alert = await load((await params).id);
-  return alert ? { title: alert.name } : {};
+  if (!alert) return {};
+  return { title: (await getAlertSummaries([alert])).get(alert.id)!.title };
 }
 
 // One alert and its latest matches
@@ -30,6 +32,7 @@ export default async function Page({ params }: Props) {
     load(id),
   ]);
   if (!alert) notFound();
+  const { title, summary } = (await getAlertSummaries([alert])).get(alert.id)!;
 
   return (
     <div>
@@ -40,7 +43,10 @@ export default async function Page({ params }: Props) {
         <ArrowLeft className="size-3.5 rtl:rotate-180" />
         {t("back")}
       </Link>
-      <AccountPageHeader title={alert.name} description={alert.frequency_label} />
+      <AccountPageHeader
+        title={title}
+        description={`${summary} · ${alert.frequency_label}`}
+      />
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-bold text-foreground">{t("latest")}</h2>

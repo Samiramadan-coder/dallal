@@ -45,7 +45,7 @@ export type AlertParams = {
 
 export type Alert = {
   id: number;
-  name: string;
+  name: string | null;
   // Upper-case country code
   country: string;
   category: string | null;
