@@ -57,7 +57,7 @@ export default function MapView({
             setMoved(null);
             onSearchArea(moved);
           }}
-          className="absolute start-1/2 top-3 z-1000 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#1B6B4A] shadow-lg hover:bg-[#F5EFE0] rtl:translate-x-1/2"
+          className="absolute inset-s-1/2 top-3 z-1000 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#1B6B4A] shadow-lg hover:bg-[#F5EFE0] rtl:translate-x-1/2"
         >
           <RotateCw className="size-3.5" />
           {t("searchThisArea")}

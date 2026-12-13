@@ -46,7 +46,9 @@ export default function NearbyStores({
   const locale = useLocale();
   const t = useTranslations("NearbyStores");
   const [isPending, startTransition] = useTransition();
-  const [params, setParams] = useQueryStates(nearbyParsers, { startTransition });
+  const [params, setParams] = useQueryStates(nearbyParsers, {
+    startTransition,
+  });
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const track = useMapEvents();
   const stores = branches?.data ?? [];
@@ -67,14 +69,15 @@ export default function NearbyStores({
         <div>
           <h2
             id="nearby-title"
-            className={cn(headingFont(locale), "text-2xl font-bold text-foreground")}
+            className={cn(
+              headingFont(locale),
+              "text-2xl font-bold text-foreground",
+            )}
           >
             {t("title")}
           </h2>
           <p className="text-sm text-muted-foreground">
-            {branches
-              ? t("count", { count: branches.total })
-              : t("loadError")}
+            {branches ? t("count", { count: branches.total }) : t("loadError")}
           </p>
         </div>
 
@@ -151,7 +154,7 @@ export default function NearbyStores({
             onSearchArea={(bbox) => setParams({ bbox, distance: null })}
           >
             {panel && (
-              <div className="absolute inset-x-3 bottom-3 z-1000 max-h-[calc(100%-1.5rem)] overflow-y-auto rounded-2xl sm:inset-x-auto sm:bottom-auto sm:end-3 sm:top-3 sm:w-80">
+              <div className="absolute inset-x-3 bottom-3 z-1000 max-h-[calc(100%-1.5rem)] overflow-y-auto rounded-2xl sm:inset-x-auto sm:bottom-auto sm:inset-e-3 sm:top-3 sm:w-80">
                 {panel}
               </div>
             )}
@@ -159,7 +162,11 @@ export default function NearbyStores({
         ) : (
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
             <div className="min-w-0 flex-1">
-              <BranchList branches={stores} fromUser={fromUser} onSelect={setSelectedId} />
+              <BranchList
+                branches={stores}
+                fromUser={fromUser}
+                onSelect={setSelectedId}
+              />
             </div>
             {panel && (
               <div className="order-first lg:sticky lg:top-4 lg:order-last lg:w-80">

@@ -8,7 +8,12 @@ import { headingFont } from "@/constants/marketplace";
 import { getCatalog } from "@/lib/api/catalog";
 import { listingSpecs } from "@/lib/listing-display";
 import { pageSpecs } from "@/lib/listing-specs";
-import { listingAlternates, listingSummary, loadListing, loadListingStore } from "@/lib/listing-page";
+import {
+  listingAlternates,
+  listingSummary,
+  loadListing,
+  loadListingStore,
+} from "@/lib/listing-page";
 import ActionsBar from "@/components/listing-page/actions-bar";
 import AmlNotice from "@/components/listing-page/aml-notice";
 import Badges from "@/components/listing-page/badges";
@@ -43,7 +48,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates,
     // The images come from ./opengraph-image
-    openGraph: { title, description, type: "website", url: alternates.canonical },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: alternates.canonical,
+    },
     twitter: { card: "summary_large_image", title, description },
     // Nothing to buy: keep it out of results, follow its links
     ...((listing.status === "sold" || listing.seller.available === false) && {
@@ -62,7 +72,11 @@ export default async function Page({ params }: Props) {
   const locale = await getLocale();
   // The listing's own country, so there's one URL per language
   if (listing.country.toLowerCase() !== country.toLowerCase()) {
-    return redirect({ href: `/listing/${listing.id}`, locale, country: listing.country.toLowerCase() });
+    return redirect({
+      href: `/listing/${listing.id}`,
+      locale,
+      country: listing.country.toLowerCase(),
+    });
   }
 
   const [t, catalog, store] = await Promise.all([
@@ -70,7 +84,11 @@ export default async function Page({ params }: Props) {
     getCatalog(),
     loadListingStore(listing),
   ]);
-  const rows = listingSpecs(listing, catalog, { yes: t("yes"), no: t("no"), type: t("type") });
+  const rows = listingSpecs(listing, catalog, {
+    yes: t("yes"),
+    no: t("no"),
+    type: t("type"),
+  });
   const specs = pageSpecs(listing, rows, {
     category: t("category"),
     percent: (percent) => t("price.makingPercent", { percent }),
@@ -80,11 +98,16 @@ export default async function Page({ params }: Props) {
   const url = process.env.NEXT_PUBLIC_SITE_URL
     ? new URL(path, process.env.NEXT_PUBLIC_SITE_URL).toString()
     : path;
-  const merchant = catalog.categories.find((c) => c.key === listing.category)?.audience !== "individual_market";
+  const merchant =
+    catalog.categories.find((c) => c.key === listing.category)?.audience !==
+    "individual_market";
 
-  const unavailable = listing.seller.available === false || store?.store?.available === false;
+  const unavailable =
+    listing.seller.available === false || store?.store?.available === false;
   const branches = store?.store?.branches ?? [];
-  const branch = branches.find((b) => b.id === listing.branch?.id) ?? branches.find((b) => b.is_main);
+  const branch =
+    branches.find((b) => b.id === listing.branch?.id) ??
+    branches.find((b) => b.is_main);
 
   return (
     <div className="min-h-screen bg-card-foreground text-foreground">
@@ -104,14 +127,19 @@ export default async function Page({ params }: Props) {
             <Gallery media={listing.media} title={listing.title} />
             <header className="flex flex-col gap-3">
               <Badges listing={listing} />
-              <h1 className={cn(headingFont(locale), "text-2xl font-bold leading-snug text-balance sm:text-3xl")}>
+              <h1
+                className={cn(
+                  headingFont(locale),
+                  "text-2xl font-bold leading-snug text-balance sm:text-3xl",
+                )}
+              >
                 {listing.title}
               </h1>
               <MetaLine listing={listing} />
             </header>
           </div>
 
-          <aside className="flex flex-col gap-4 lg:sticky lg:top-[148px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <aside className="flex flex-col gap-4 lg:sticky lg:top-37 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             {unavailable ? (
               <UnavailableNotice name={listing.seller.name ?? ""} />
             ) : (
@@ -128,7 +156,11 @@ export default async function Page({ params }: Props) {
                 />
               </>
             )}
-            <SellerCard listing={listing} store={store} showBranch={!unavailable} />
+            <SellerCard
+              listing={listing}
+              store={store}
+              showBranch={!unavailable}
+            />
             {!unavailable && <AmlNotice listing={listing} />}
           </aside>
 
