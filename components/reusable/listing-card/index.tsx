@@ -18,9 +18,17 @@ import MetaRow from "./meta-row";
 export default function ListingCard({
   listing,
   layout = "grid",
+  saved,
+  onSavedChange,
+  unavailableLabel,
 }: {
   listing: ListingCardData;
   layout?: "grid" | "list";
+  // Known to be saved (the saved list)
+  saved?: boolean;
+  onSavedChange?: () => void;
+  // Greys the photo out: sold, paused or removed since it was saved
+  unavailableLabel?: string;
 }) {
   const locale = useLocale();
   const t = useTranslations("Listing");
@@ -41,11 +49,14 @@ export default function ListingCard({
         isList ? "flex-col sm:flex-row" : "flex-col",
       )}
     >
-      <Link
-        href={`/listing/${listing.id}`}
-        aria-label={listing.title}
-        className="absolute inset-0 z-1"
-      />
+      {/* A paused or removed listing has no page; a sold one does */}
+      {(!unavailableLabel || listing.status === "sold") && (
+        <Link
+          href={`/listing/${listing.id}`}
+          aria-label={listing.title}
+          className="absolute inset-0 z-1"
+        />
+      )}
 
       <div
         className={cn(
@@ -76,15 +87,20 @@ export default function ListingCard({
 
         <PhotoBadges badges={listing.badges} />
 
-        {listing.status === "reserved" && (
+        {(unavailableLabel || listing.status === "reserved") && (
           <div className="absolute inset-0 z-5 flex items-center justify-center bg-background/45">
             <span className="rounded-full bg-card-foreground px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-foreground">
-              {t("reserved")}
+              {unavailableLabel ?? t("reserved")}
             </span>
           </div>
         )}
 
-        <SaveButton label={t("save")} listingId={String(listing.id)} />
+        <SaveButton
+          label={t("save")}
+          listingId={String(listing.id)}
+          initialSaved={saved}
+          onChange={onSavedChange}
+        />
       </div>
 
       <div className={cn("flex flex-1 flex-col", isList ? "p-5" : "p-4")}>

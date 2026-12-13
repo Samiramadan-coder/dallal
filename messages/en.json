@@ -640,10 +640,10 @@
       "frequency": "Alert me",
       "instant": "Instantly",
       "daily": "Once a day",
-      "weekly": "Once a week",
       "submit": "Save and create alert",
       "error": "We couldn't save this search. Try again.",
-      "viewAlerts": "View alerts"
+      "viewAlerts": "View alerts",
+      "limit": "You've reached the limit of 20 alerts. Delete one to add another."
     },
     "location": {
       "denied": "Allow location access to see what's nearest."
@@ -1442,7 +1442,8 @@
     "km": "km",
     "currency": "AED",
     "karat": "{karat}K",
-    "grams": "{value} g"
+    "grams": "{value} g",
+    "saveError": "We couldn't update your saved listings. Try again."
   },
   "Market": {
     "hero": {
@@ -1992,7 +1993,8 @@
       "priceDrops": {
         "title": "Latest price drops",
         "all": "All saved",
-        "empty": "No price drops on your saved listings yet."
+        "empty": "No price drops on your saved listings yet.",
+        "was": "was {price}"
       },
       "activity": {
         "title": "Recent activity",
@@ -2010,6 +2012,10 @@
         "invited": "{store} invited you as {role}.",
         "accept": "Accept",
         "decline": "Decline"
+      },
+      "recentlyViewed": {
+        "title": "Recently viewed",
+        "all": "Browse"
       }
     },
     "pages": {
@@ -2026,11 +2032,41 @@
           "unfollow": "Unfollow",
           "unfollowStore": "Unfollow {name}",
           "unfollowed": "You no longer follow {name}"
-        }
+        },
+        "loadError": "We couldn't load your saved listings. Try again.",
+        "empty": "You haven't saved any listings yet. Tap the heart on a listing to keep it here.",
+        "browse": "Browse listings",
+        "unavailable": "Unavailable",
+        "priceDown": "▼ {percent}% since you saved",
+        "priceUp": "▲ {percent}% since you saved",
+        "feed": "New from stores you follow"
       },
       "alerts": {
         "title": "Search alerts",
-        "description": "Get notified when new listings match your searches"
+        "description": "Get notified when new listings match your searches",
+        "loadError": "We couldn't load your alerts. Try again.",
+        "empty": "No alerts yet. Search, then tap “Save search” to be told about new matches.",
+        "browse": "Browse listings",
+        "newMatches": "{count} new",
+        "matches": "{count, plural, =0 {No matches yet} one {# match} other {# matches}}",
+        "lastSent": "Last sent {date}",
+        "active": "Alert is on",
+        "frequency": "How often",
+        "instant": "Instantly",
+        "daily": "Once a day",
+        "view": "View matches",
+        "rename": "Rename",
+        "name": "Name",
+        "save": "Save",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "deleteTitle": "Delete “{name}”?",
+        "deleteDescription": "You'll stop being told about new matches.",
+        "error": "We couldn't update this alert. Try again.",
+        "back": "All alerts",
+        "seeAll": "See all on browse",
+        "latest": "Latest matches",
+        "noMatches": "Nothing matches this alert yet."
       },
       "offers": {
         "title": "My offers",

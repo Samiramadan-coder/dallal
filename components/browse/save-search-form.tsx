@@ -6,14 +6,12 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
 import { Spinner } from "@/components/ui/spinner";
-import {
-  createSavedSearch,
-  type AlertFrequency,
-} from "@/lib/saved-search-actions";
+import { createAlert } from "@/lib/saved-search-actions";
 import { useBrowseFilters } from "@/providers/browse-filters";
+import type { AlertFrequency } from "@/types/saved";
 import { useActiveChips } from "./use-active-chips";
 
-const frequencies: AlertFrequency[] = ["instant", "daily", "weekly"];
+const frequencies: AlertFrequency[] = ["instant", "daily"];
 
 // Mounted only while the dialog is open, so the name starts from the filters
 // in use at that moment
@@ -43,21 +41,24 @@ export default function SaveSearchForm({ onSaved }: { onSaved: () => void }) {
   function submit(event: React.FormEvent) {
     event.preventDefault();
     startTransition(async () => {
-      const result = await createSavedSearch({
+      const result = await createAlert({
         name,
         query: searchParams.toString(),
         frequency,
-      }).catch(() => ({ ok: false }));
-      if (!result.ok) {
-        toast.error(t("saveSearch.error"));
+      }).catch(() => null);
+      const viewAlerts = {
+        label: t("saveSearch.viewAlerts"),
+        onClick: () => router.push("/account/alerts"),
+      };
+      if (!result?.ok) {
+        if (result?.code === "alerts_limit") {
+          toast.error(t("saveSearch.limit"), { action: viewAlerts });
+        } else {
+          toast.error(result?.message ?? t("saveSearch.error"));
+        }
         return;
       }
-      toast.success(t("toolbar.searchSaved"), {
-        action: {
-          label: t("saveSearch.viewAlerts"),
-          onClick: () => router.push("/account/alerts"),
-        },
-      });
+      toast.success(t("toolbar.searchSaved"), { action: viewAlerts });
       onSaved();
     });
   }

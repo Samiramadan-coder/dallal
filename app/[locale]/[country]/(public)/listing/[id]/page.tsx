@@ -15,6 +15,7 @@ import Breadcrumbs from "@/components/listing-page/breadcrumbs";
 import Gallery from "@/components/listing-page/gallery";
 import ListingJsonLd from "@/components/listing-page/listing-json-ld";
 import PriceBox from "@/components/listing-page/price-box";
+import RecordView from "@/components/listing-page/record-view";
 import SellerCard from "@/components/listing-page/seller-card";
 import SaveButton from "@/components/reusable/save-button";
 import type { Listing } from "@/types/listing";
@@ -89,6 +90,7 @@ export default async function Page({ params }: Props) {
   return (
     <div className="min-h-screen bg-card-foreground text-foreground">
       <ListingJsonLd listing={listing} url={url} />
+      <RecordView listingId={listing.id} />
       <div className="mx-auto mt-30 max-w-7xl px-4 py-6 sm:px-6 md:py-8">
         <Breadcrumbs listing={listing} merchant={merchant} />
 

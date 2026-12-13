@@ -5,9 +5,11 @@ import AccountPageHeader from "@/components/account/page-header";
 import OverviewStats from "@/components/account/overview/stats";
 import LatestPriceDrops from "@/components/account/overview/price-drops";
 import RecentActivity from "@/components/account/overview/recent-activity";
+import RecentlyViewed from "@/components/account/overview/recently-viewed";
 import OffersCta from "@/components/account/overview/offers-cta";
 import StoreInvitations from "@/components/account/overview/store-invitations";
 import { getMyStoreInvitations } from "@/lib/api/my-store";
+import { getAlerts, getSavedListings } from "@/lib/api/saved";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Account.overview");
@@ -15,11 +17,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [t, user, invitations] = await Promise.all([
+  const [t, user, invitations, saved, alerts] = await Promise.all([
     getTranslations("Account.overview"),
     getCurrentUser(),
     getMyStoreInvitations(),
+    // Price drops are counted among the latest 100 saved
+    getSavedListings(1, 100),
+    getAlerts(),
   ]);
+  const drops =
+    saved?.data.filter((l) => l.price_change?.direction === "down") ?? [];
   const firstName = user?.name.split(" ")[0] ?? "";
 
   return (
@@ -37,12 +44,19 @@ export default async function Page() {
 
       <div className="space-y-5 md:space-y-6">
         {invitations.length > 0 && <StoreInvitations invitations={invitations} />}
-        <OverviewStats user={user} />
+        <OverviewStats
+          user={user}
+          saved={saved?.meta.total ?? null}
+          priceDrops={saved ? drops.length : null}
+          activeAlerts={alerts?.filter((a) => a.is_active).length ?? null}
+        />
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 md:gap-6">
-          <LatestPriceDrops />
+          <LatestPriceDrops drops={drops} />
           <RecentActivity />
         </div>
+
+        <RecentlyViewed />
 
         <OffersCta />
       </div>

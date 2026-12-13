@@ -8,6 +8,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { UserProvider } from "@/providers/user-data";
+import { SavedListingsProvider } from "@/providers/saved-listings";
 import { IdentityGateProvider } from "@/providers/identity-gate";
 import { notFound } from "next/navigation";
 import { DirectionProvider } from "@/components/ui/direction";
@@ -78,9 +79,12 @@ export default async function LocaleLayout({ children, params }: Props) {
               <DirectionProvider dir={dir}>
                 {/* "Verify your identity first" for actions that need KYC */}
                 <IdentityGateProvider>
-                  {/* "You're viewing the account as …" (admin view-as) */}
-                  <ViewAsBanner />
-                  {children}
+                  {/* The filled hearts on listing cards */}
+                  <SavedListingsProvider>
+                    {/* "You're viewing the account as …" (admin view-as) */}
+                    <ViewAsBanner />
+                    {children}
+                  </SavedListingsProvider>
                 </IdentityGateProvider>
                 <Toaster richColors position="top-center" />
               </DirectionProvider>
