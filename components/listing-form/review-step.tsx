@@ -8,6 +8,7 @@ import { isEmptyValue, type FieldValue, type UnitInput } from "@/lib/listing-for
 import { mediaUrl } from "@/lib/listing-media";
 import type { CatalogField } from "@/types/catalog";
 import type { PriceBreakdown } from "@/types/listing";
+import BannedWordWarning from "./banned-word-warning";
 import { useListingValues, useListingWizard } from "./context";
 import { StepHeading } from "./step-header";
 import { hintClass, noticeClass } from "./styles";
@@ -91,6 +92,7 @@ export default function ReviewStep() {
         ))}
       </dl>
 
+      <BannedWordWarning className="mt-6" />
       <p className={cn(noticeClass, "mt-6")}>
         {reviewed ? t("willBeReviewed") : t("mayBeReviewed")}
       </p>

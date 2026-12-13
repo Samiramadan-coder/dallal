@@ -55,6 +55,24 @@ export async function publishListing(mode: ListingMode, id: number): Result {
   return send(mode, "post", id, "/publish");
 }
 
+// The lab certificate of the material (prayer beads), one file under `file`
+export async function addMaterialCertificate(mode: ListingMode, id: number, formData: FormData): Result {
+  return send(mode, "post", id, "/certificate", formData);
+}
+
+export async function removeMaterialCertificate(mode: ListingMode, id: number): Result {
+  return runAction(async () => {
+    const headers = await writeHeaders(toMode(mode));
+    const res = await api.delete<Response>(
+      `/v1/listings/${toId(id, "listing")}/certificate`,
+      undefined,
+      { headers },
+    );
+    updateTag(LISTINGS_TAG);
+    return { listing: res.data, message: res.message ?? null };
+  });
+}
+
 export async function pauseListing(mode: ListingMode, id: number): Result {
   return send(mode, "post", id, "/pause");
 }

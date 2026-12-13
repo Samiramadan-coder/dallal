@@ -13,6 +13,7 @@ import {
   reorderListingMedia,
 } from "@/lib/listing-media-actions";
 import { checkMediaFile, MEDIA_ACCEPT } from "@/lib/listing-form/media";
+import CertificateField from "./certificate-field";
 import { useListingWizard } from "./context";
 import MediaTile from "./media-tile";
 import { StepHeading } from "./step-header";
@@ -141,6 +142,7 @@ export default function PhotosStep({ error }: { error: string | null }) {
       </ul>
 
       <p className={cn(hintClass, "mt-3")}>{t("hint")}</p>
+      <CertificateField />
       {error && (
         <p role="alert" className={cn(alertClass, "mt-4")}>
           {error}

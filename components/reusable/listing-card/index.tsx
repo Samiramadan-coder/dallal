@@ -13,6 +13,7 @@ import type { ListingCard as ListingCardData } from "@/types/search";
 import Price from "../price";
 import SaveButton from "../save-button";
 import { PhotoBadges, PriceBadges } from "./badges";
+import MaterialChip from "./material-chip";
 import MetaRow from "./meta-row";
 
 export default function ListingCard({
@@ -39,7 +40,6 @@ export default function ListingCard({
   const specs = [
     listing.karat && t("karat", { karat: listing.karat }),
     listing.weight_g && t("grams", { value: listing.weight_g }),
-    listing.material_status_label,
   ].filter(Boolean);
 
   return (
@@ -85,7 +85,15 @@ export default function ListingCard({
           />
         )}
 
-        <PhotoBadges badges={listing.badges} />
+        <PhotoBadges badges={listing.badges}>
+          {listing.material_status_label && (
+            <MaterialChip
+              status={listing.material_status}
+              label={listing.material_status_label}
+              className="shadow-md"
+            />
+          )}
+        </PhotoBadges>
 
         {(unavailableLabel || listing.status === "reserved") && (
           <div className="absolute inset-0 z-5 flex items-center justify-center bg-background/45">

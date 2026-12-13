@@ -9,6 +9,14 @@ import type { ListingFormValues } from "@/lib/listing-form/values";
 import type { CatalogCategory, CatalogField } from "@/types/catalog";
 import type { Listing, ListingMode } from "@/types/listing";
 
+// Prayer beads can go over the price cap with a certificate, which needs a
+// saved draft first: a new or draft listing is left to the API (at publish).
+// A published one without a certificate keeps the cap, on edit too
+function isCapLifted(category: CatalogCategory, listing: Listing | null) {
+  if (!category.material_status) return false;
+  return !listing || !!listing.has_material_certificate || ["draft", "rejected"].includes(listing.status);
+}
+
 // Checks one step before moving on: puts each problem on its field and
 // focuses the first. The photos step's problem is returned instead (it has
 // no field)
@@ -37,7 +45,7 @@ export function useStepCheck({
       case "price":
         return category
           ? [
-              ...validatePrice(t, category, values, mode),
+              ...validatePrice(t, category, values, mode, isCapLifted(category, listing)),
               ...validateFields(t, fieldsOfStep(fields, "price"), values, fields),
             ]
           : [];

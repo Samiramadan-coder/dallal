@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import { BadgeCheck, Check, Clock, Handshake, Star, Truck } from "lucide-react";
+import { BadgeCheck, CalendarDays, Check, Clock, Handshake, Star, Truck } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
@@ -44,7 +44,17 @@ export default async function SellerCard({
     .join("")
     .toUpperCase();
 
+  const verifiedLabel =
+    card?.verified_label ?? (isStore ? t("verifiedMerchant") : t("verifiedIndividual"));
+  const joined = !isStore && card?.joined_at ? new Date(card.joined_at) : null;
+
   const facts = [
+    joined && {
+      icon: CalendarDays,
+      text: t("memberSince", {
+        date: new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(joined),
+      }),
+    },
     minutes != null && { icon: Clock, text: t("replies", { minutes: Math.round(minutes) }) },
     kept != null && { icon: Handshake, text: t("offersKept", { percent: Math.round(kept) }) },
     listings ? { icon: Check, text: t("activeListings", { count: listings }) } : null,
@@ -65,12 +75,8 @@ export default async function SellerCard({
           ) : (
             <span className="line-clamp-2 min-w-0 wrap-anywhere">{name}</span>
           )}
-          {(card?.verified ?? true) && (
-            <BadgeCheck
-              className="size-4.5 shrink-0 text-[#1B6B4A]"
-              role="img"
-              aria-label={card?.verified_label ?? (isStore ? t("verifiedMerchant") : t("verifiedIndividual"))}
-            />
+          {isStore && card?.verified && (
+            <BadgeCheck className="size-4.5 shrink-0 text-[#1B6B4A]" role="img" aria-label={verifiedLabel} />
           )}
         </p>
         {store?.reviews.average != null && (
@@ -78,6 +84,12 @@ export default async function SellerCard({
             <Star className="size-3.5 fill-[#C9A445] text-[#C9A445]" aria-hidden />
             <span className="font-semibold">{decimal.format(store.reviews.average)}</span>
             <span className="text-[#8A8678]">({t("reviews", { count: store.reviews.count })})</span>
+          </p>
+        )}
+        {!isStore && card?.verified && (
+          <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#E4F2E9] px-2 py-0.5 text-[11px] font-bold text-[#17653F]">
+            <BadgeCheck className="size-3" aria-hidden />
+            {verifiedLabel}
           </p>
         )}
         {!isStore && city && <p className="mt-0.5 text-sm text-[#8A8678]">{city.name}</p>}

@@ -99,6 +99,8 @@ export function validatePrice(
   category: CatalogCategory,
   values: ListingFormValues,
   mode: ListingMode,
+  // A certificate lifts the cap, or can still be added to this draft
+  capLifted = false,
 ): FormIssue[] {
   if (category.pricing_mode !== "fixed") return [];
 
@@ -107,7 +109,8 @@ export function validatePrice(
   if (!values.price.trim()) issues.push({ name: "price", message: t("priceRequired") });
   else if (!Number.isFinite(price) || price <= 0) issues.push({ name: "price", message: t("pricePositive") });
 
-  const cap = mode === "personal" ? category.market_rule?.max_price_individual : null;
+  const cap =
+    mode === "personal" && !capLifted ? category.market_rule?.max_price_individual : null;
   if (cap && Number.isFinite(price) && price > cap.amount) {
     issues.push({ name: "price", message: t("priceCap", { max: cap.formatted }) });
   }

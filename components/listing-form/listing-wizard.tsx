@@ -26,7 +26,8 @@ import PhotosStep from "./photos-step";
 import PriceStep from "./price-step";
 import ReviewStep from "./review-step";
 import { Progress } from "./step-header";
-import { alertClass, primaryButton, secondaryButton } from "./styles";
+import { primaryButton, secondaryButton } from "./styles";
+import SubmitError, { type SubmitFailure } from "./submit-error";
 import { useStepCheck } from "./use-step-check";
 
 const MAKING_KEYS = new Set(["making_charge_type", "making_charge_value"]);
@@ -62,7 +63,7 @@ export default function ListingWizard({
   const topRef = useRef<HTMLDivElement>(null);
   const [listing, setListing] = useState<Listing | null>(saved);
   const [step, setStep] = useState<ListingStep>(saved ? "details" : "category");
-  const [formError, setFormError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<SubmitFailure | null>(null);
   const [photosError, setPhotosError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -118,7 +119,7 @@ export default function ListingWizard({
         });
         const earliest = LISTING_STEPS.find((s) => steps.includes(s));
         if (earliest && earliest !== step) goTo(earliest);
-        setFormError(result.message);
+        setFormError(result);
         return;
       }
       setListing(result.data.listing);
@@ -131,7 +132,7 @@ export default function ListingWizard({
     startTransition(async () => {
       const result = await publishListing(mode, listing.id);
       if (!result.ok) {
-        setFormError(result.message);
+        setFormError(result);
         return;
       }
       if (result.data.message) toast.success(result.data.message);
@@ -186,11 +187,7 @@ export default function ListingWizard({
             {step === "photos" && <PhotosStep error={photosError} />}
             {step === "review" && <ReviewStep />}
 
-            {formError && (
-              <p role="alert" className={`${alertClass} mt-6`}>
-                {formError}
-              </p>
-            )}
+            {formError && <SubmitError failure={formError} onAddCertificate={() => goTo("photos")} />}
 
             <div className="mt-8 flex gap-3">
               <button type="button" onClick={back} disabled={isPending} className={secondaryButton}>

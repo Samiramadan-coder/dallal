@@ -7,6 +7,7 @@ import { mediaUrl } from "@/lib/listing-media";
 import type { Listing, ListingMode, ListingStatus } from "@/types/listing";
 import { reasonParts } from "@/lib/listing-status";
 import ListingActions from "./listing-actions";
+import MaterialChip from "@/components/reusable/listing-card/material-chip";
 import { SelectCheckbox } from "./bulk-selection";
 
 const STATUS_STYLES: Record<ListingStatus, string> = {
@@ -124,6 +125,13 @@ export default async function ListingCard({
           )}
         </p>
         <p className="mt-1 text-xs text-muted-foreground">{stats}</p>
+        {listing.material_status_label && (
+          <MaterialChip
+            status={listing.material_status}
+            label={listing.material_status_label}
+            className="mt-2 self-start"
+          />
+        )}
 
         {rejected && (
           <div className="mt-4 flex gap-2.5 rounded-xl bg-[#fde8e6] p-3 text-sm leading-relaxed text-[#8C1D18]">

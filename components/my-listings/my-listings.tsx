@@ -3,6 +3,8 @@ import { FileSpreadsheet, Plus } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { getMyListings } from "@/lib/api/listings";
+import { getMyMarket } from "@/lib/api/market";
+import LimitIndicator from "@/components/market/limit-indicator";
 import AccountPageHeader from "@/components/account/page-header";
 import Pagination from "@/components/reusable/pagination";
 import { isListingStatus, type ListingMode } from "@/types/listing";
@@ -49,9 +51,11 @@ export default async function MyListings({
   const status = isListingStatus(param) ? param : null;
   const page = Number(pageParam) > 1 ? Math.floor(Number(pageParam)) : 1;
   const q = typeof qParam === "string" ? qParam.trim() : "";
-  const [{ counts, data, meta }, t] = await Promise.all([
+  const [{ counts, data, meta }, t, market] = await Promise.all([
     getMyListings(mode, status ?? undefined, page, q || undefined),
     getTranslations("MyListings"),
+    // Personal listings are market listings, with a limit
+    mode === "personal" ? getMyMarket() : null,
   ]);
   const area = mode === "store" ? "store" : "personal";
 
@@ -74,6 +78,8 @@ export default async function MyListings({
           </div>
         )}
       </div>
+
+      {market && <LimitIndicator limit={market.limit} className="mb-5" />}
 
       <StatusTabs basePath={basePath} current={status} counts={counts} q={q || undefined} />
       <ListingSearch />

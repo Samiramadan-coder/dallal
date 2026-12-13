@@ -51,7 +51,7 @@ export default function PriceStep() {
       {live && hasMakingDefault && <p className={cn(noticeClass, "mb-6")}>{t("makingDefault")}</p>}
 
       <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
-        {!live && money("price", t("price"), cap ? t("cap", { max: cap.formatted }) : t("priceHint"), true)}
+        {!live && money("price", t("price"), cap ? t(category.material_status ? "capCertificate" : "cap", { max: cap.formatted }) : t("priceHint"), true)}
         {!live && money("min_price", t("minPrice"), t("minPriceHint"), false)}
         {shown.map((field) => (
           <div key={field.key} className={cn(field.type === "bool" && "sm:col-span-2")}>

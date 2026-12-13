@@ -138,6 +138,8 @@ export type Listing = {
   category_badge?: string | null;
   material_status?: string | null;
   material_status_label?: string | null;
+  // The seller's view: a lab certificate is uploaded (prayer beads)
+  has_material_certificate?: boolean;
   // Not sent yet; when it is, it replaces the badges worked out here
   badges?: ListingCardBadge[];
   seller_card?: SellerDetails;

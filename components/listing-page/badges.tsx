@@ -4,6 +4,7 @@ import { Radio, Sparkles, TrendingDown, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Listing } from "@/types/listing";
 import type { ListingCardBadge } from "@/types/search";
+import MaterialChip from "@/components/reusable/listing-card/material-chip";
 
 const green = "border-[#BFDFCB] bg-[#E4F2E9] text-[#17653F]";
 const gold = "border-[#E6CF8C] bg-[#FBF3DA] text-[#6B5210]";
@@ -43,12 +44,18 @@ export default async function Badges({ listing }: { listing: Listing }) {
   badges = badges.filter((badge) => STYLES[badge.key]);
 
   const held = listing.status !== "active";
-  if (!badges.length && !held) return null;
+  const material = listing.material_status_label;
+  if (!badges.length && !held && !material) return null;
 
   return (
     <ul className="flex flex-wrap items-center gap-2">
       {held && (
         <li className="rounded-full bg-[#F0EADB] px-3 py-1 text-xs font-bold">{listing.status_label}</li>
+      )}
+      {material && (
+        <li>
+          <MaterialChip status={listing.material_status} label={material} className="px-3 text-xs" />
+        </li>
       )}
       {badges.map((badge) => {
         const { icon: Icon, className } = STYLES[badge.key];

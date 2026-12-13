@@ -4,6 +4,8 @@ import { headingFont } from "@/constants/marketplace";
 import { getLocale, getTranslations } from "next-intl/server";
 import { isIdVerified } from "@/lib/kyc";
 import { getCurrentUser } from "@/lib/session";
+import { getMyMarket } from "@/lib/api/market";
+import LimitIndicator from "@/components/market/limit-indicator";
 import { redirect } from "@/i18n/server-navigation";
 import ListingFormLoader from "@/components/listing-form/listing-form-loader";
 
@@ -25,7 +27,7 @@ export default async function Page() {
     return redirect({ href: MARKET_PATH, locale });
   }
 
-  const t = await getTranslations("Market.new");
+  const [t, market] = await Promise.all([getTranslations("Market.new"), getMyMarket()]);
 
   return (
     <div className="min-h-screen bg-card-foreground">
@@ -46,6 +48,7 @@ export default async function Page() {
       </section>
 
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 md:py-10">
+        {market && <LimitIndicator limit={market.limit} className="mb-6" />}
         <ListingFormLoader mode="personal" doneHref={MY_LISTINGS} />
       </div>
     </div>

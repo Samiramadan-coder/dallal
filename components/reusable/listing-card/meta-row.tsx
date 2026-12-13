@@ -7,19 +7,22 @@ import type { ListingCard } from "@/types/search";
 export default function MetaRow({ listing }: { listing: ListingCard }) {
   const t = useTranslations("Listing");
   const { seller, city, distance_km: distance, badges } = listing;
+  const individual = seller.type === "individual";
   const verified =
     badges.find((b) => b.key === "verified_merchant")?.label ??
-    (seller.verified ? t("verifiedMerchant") : null);
+    (seller.verified ? t(individual ? "verifiedIndividual" : "verifiedMerchant") : null);
+  // Some individuals have no name: they still show as verified
+  const showSeller = !!seller.name || (individual && !!verified);
   const place = [city?.name, distance != null && `${distance} ${t("km")}`]
     .filter(Boolean)
     .join(" · ");
 
-  if (!seller.name && !place) return null;
+  if (!showSeller && !place) return null;
 
   return (
     <div className="mt-auto pt-3">
       <div className="flex flex-col gap-1.5 border-t border-[rgba(27,107,74,0.07)] pt-3">
-        {seller.name && (
+        {showSeller && (
           <div className="flex min-w-0 items-center gap-1.5 text-[11px]">
             <span className="truncate font-semibold text-foreground">
               {seller.name}

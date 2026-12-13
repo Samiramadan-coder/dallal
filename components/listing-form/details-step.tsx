@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { fieldsOfStep, isVisible, LONG_TEXT } from "@/lib/listing-form/fields";
 import type { CatalogField as Field } from "@/types/catalog";
+import BannedWordWarning from "./banned-word-warning";
 import CatalogField from "./catalog-field";
 import { useListingValues, useListingWizard } from "./context";
 import { StepHeading } from "./step-header";
@@ -48,6 +49,7 @@ export default function DetailsStep() {
           </div>
         ))}
       </div>
+      <BannedWordWarning className="mt-6" />
     </>
   );
 }

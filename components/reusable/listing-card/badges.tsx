@@ -19,7 +19,14 @@ const ON_PRICE: Record<string, { icon: typeof Zap; className: string }> = {
   above_market: { icon: TrendingUp, className: "text-[#B45309]" },
 };
 
-export function PhotoBadges({ badges }: { badges: ListingCardBadge[] }) {
+export function PhotoBadges({
+  badges,
+  children,
+}: {
+  badges: ListingCardBadge[];
+  // Extra chips under the badges
+  children?: React.ReactNode;
+}) {
   return (
     <div className="absolute top-3 inset-s-3 z-10 flex flex-col items-start gap-1.5">
       {badges.map(
@@ -36,6 +43,7 @@ export function PhotoBadges({ badges }: { badges: ListingCardBadge[] }) {
             </span>
           ),
       )}
+      {children}
     </div>
   );
 }
