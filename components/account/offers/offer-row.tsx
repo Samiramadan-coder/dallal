@@ -2,6 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { cardClass } from "@/components/account/profile/styles";
+import { StaggerItem } from "@/components/motion/stagger";
 import RequestPhoto from "@/components/sell-requests/photo";
 import { Link } from "@/i18n/navigation";
 import type { ListingOffer } from "@/types/listing-offer";
@@ -15,7 +16,7 @@ export default async function OfferRow({ offer }: { offer: ListingOffer }) {
   const left = offerTimeLeft(offer);
 
   return (
-    <li className={`${cardClass} flex flex-wrap items-start gap-4`}>
+    <StaggerItem className={`${cardClass} flex flex-wrap items-start gap-4`}>
       <RequestPhoto src={listing.cover_url ?? undefined} alt="" className="size-20" />
 
       <div className="min-w-0 flex-1">
@@ -58,6 +59,6 @@ export default async function OfferRow({ offer }: { offer: ListingOffer }) {
       </div>
 
       <OfferActions offer={offer} />
-    </li>
+    </StaggerItem>
   );
 }

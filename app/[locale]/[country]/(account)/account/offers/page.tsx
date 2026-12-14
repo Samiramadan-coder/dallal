@@ -5,6 +5,8 @@ import AccountLoadError from "@/components/account/load-error";
 import OfferRow from "@/components/account/offers/offer-row";
 import OfferStatusTabs, { OFFER_STATUSES } from "@/components/account/offers/status-tabs";
 import AccountPageHeader from "@/components/account/page-header";
+import Reveal from "@/components/motion/reveal";
+import { Stagger } from "@/components/motion/stagger";
 import Pagination from "@/components/reusable/pagination";
 import { Link } from "@/i18n/navigation";
 import { getMyOffers } from "@/lib/api/offers";
@@ -28,25 +30,35 @@ export default async function Page({ searchParams }: Props) {
 
   return (
     <div>
-      <AccountPageHeader title={tPage("title")} description={tPage("description")} />
-      <OfferStatusTabs current={status} />
+      <Reveal onMount>
+        <AccountPageHeader title={tPage("title")} description={tPage("description")} />
+      </Reveal>
+      <Reveal onMount delay={0.05}>
+        <OfferStatusTabs current={status} />
+      </Reveal>
 
       {!offers ? (
         <AccountLoadError message={t("loadError")} />
       ) : offers.data.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-12 text-center">
+        <Reveal
+          key={status ?? "all"}
+          onMount
+          delay={0.08}
+          className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-12 text-center"
+        >
           <p className="mb-4 text-sm text-muted-foreground">{t(status ? "emptyStatus" : "empty")}</p>
           <Link href="/browse" className="text-sm font-bold text-[#1B6B4A] hover:underline">
             {t("browse")}
           </Link>
-        </div>
+        </Reveal>
       ) : (
         <>
-          <ul className="flex flex-col gap-3">
+          {/* A new tab cascades its own list in */}
+          <Stagger key={status ?? "all"} className="flex flex-col gap-3">
             {offers.data.map((offer) => (
               <OfferRow key={offer.id} offer={offer} />
             ))}
-          </ul>
+          </Stagger>
           <Pagination page={offers.meta.current_page} lastPage={offers.meta.last_page} />
         </>
       )}

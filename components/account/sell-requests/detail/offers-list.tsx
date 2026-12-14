@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 
 import ConfirmDialog from "@/components/account/confirm-dialog";
-import { EASE } from "@/components/motion/reveal";
 import { Stagger } from "@/components/motion/stagger";
+import TabHighlight from "@/components/motion/tab-highlight";
 import { chooseSellOffer } from "@/lib/sell-request-actions";
 import { cn } from "@/lib/utils";
 import type { SellOffer } from "@/types/sell-request";
@@ -61,14 +60,7 @@ export default function OffersList({
                 )}
               >
                 {/* The highlight slides to the chosen order */}
-                {sort === item && (
-                  <motion.span
-                    layoutId={`offer-sort-${requestId}`}
-                    transition={{ duration: 0.3, ease: EASE }}
-                    className="absolute inset-0 rounded-lg bg-[#0F4A31]"
-                    aria-hidden
-                  />
-                )}
+                {sort === item && <TabHighlight group={`offer-sort-${requestId}`} />}
                 <span className="relative">{t(`sort.${item}`)}</span>
               </button>
             ))}
