@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { controlClass, submitClass, cancelClass } from "@/components/account/profile/styles";
 import { fieldA11yProps, LabeledField } from "@/components/form/input";
+import Appear from "@/components/motion/appear";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
@@ -60,7 +61,7 @@ export default function OfferForm({
   });
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       <LabeledField
         id="offer-amount"
         label={currency ? t("amountIn", { currency }) : t("amount")}
@@ -78,7 +79,9 @@ export default function OfferForm({
           inputMode="numeric"
           className={controlClass}
         />
-        {percent !== null && <p className="text-xs text-muted-foreground">{t("ofGoldValue", { percent })}</p>}
+        <Appear show={percent !== null}>
+          {percent !== null && <p className="text-xs text-muted-foreground">{t("ofGoldValue", { percent })}</p>}
+        </Appear>
       </LabeledField>
 
       <LabeledField id="offer-note" label={t("note")} error={errors.note}>
@@ -91,7 +94,7 @@ export default function OfferForm({
         />
       </LabeledField>
 
-      <div className="flex flex-wrap justify-end gap-3">
+      <div className="flex flex-wrap justify-end gap-3 pt-1">
         {onClose && (
           <Button type="button" variant="outline" onClick={onClose} disabled={pending} className={cancelClass}>
             {t("cancel")}

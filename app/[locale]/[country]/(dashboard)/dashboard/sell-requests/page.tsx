@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import AccountLoadError from "@/components/account/load-error";
 import AccountPageHeader from "@/components/account/page-header";
 import InboxRow from "@/components/dashboard/sell-requests/inbox-row";
+import Reveal from "@/components/motion/reveal";
 import { Stagger } from "@/components/motion/stagger";
 import Pagination from "@/components/reusable/pagination";
 import { Link } from "@/i18n/navigation";
@@ -35,12 +36,18 @@ export default async function Page({ searchParams }: Props) {
 
   return (
     <div>
-      <AccountPageHeader eyebrow={store.name} title={tp("title")} description={tp("description")} />
+      <Reveal onMount>
+        <AccountPageHeader eyebrow={store.name} title={tp("title")} description={tp("description")} />
+      </Reveal>
 
       {!inbox ? (
         <AccountLoadError message={t("loadError")} />
       ) : inbox.data.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-12 text-center text-sm text-muted-foreground">
+        <Reveal
+          onMount
+          delay={0.08}
+          className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-12 text-center text-sm text-muted-foreground"
+        >
           {buysGold === false ? (
             <>
               <p>{t(canEdit ? "notBuying" : "notBuyingViewer")}</p>
@@ -53,7 +60,7 @@ export default async function Page({ searchParams }: Props) {
           ) : (
             t("empty")
           )}
-        </div>
+        </Reveal>
       ) : (
         <>
           <Stagger className="flex flex-col gap-3">
