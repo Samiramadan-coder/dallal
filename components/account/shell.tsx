@@ -1,5 +1,6 @@
 import { getCountries } from "@/lib/api/global";
 import Header from "@/components/shared/header/header";
+import MotionProvider from "@/components/motion/motion-config";
 import type { AccountMode } from "@/hooks/use-account-mode";
 import AccountSidebar, { AccountMobileNav } from "./sidebar";
 import AccountModeSync from "./mode-sync";
@@ -28,7 +29,7 @@ export default async function AccountShell({
 
           <main className="flex-1 min-w-0">
             <AccountMobileNav mode={mode} />
-            {children}
+            <MotionProvider>{children}</MotionProvider>
           </main>
         </div>
       </div>

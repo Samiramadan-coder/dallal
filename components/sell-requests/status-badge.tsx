@@ -13,7 +13,19 @@ const COLORS: Record<SellRequestStatus, string> = {
 
 export default function StatusBadge({ status, label }: { status: SellRequestStatus; label: string }) {
   return (
-    <span className={cn("inline-flex rounded-full px-3 py-1 text-[11px] font-bold", COLORS[status] ?? COLORS.expired)}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold",
+        COLORS[status] ?? COLORS.expired,
+      )}
+    >
+      {/* Still with the stores: a quiet live dot */}
+      {status === "open" && (
+        <span className="relative flex size-1.5" aria-hidden>
+          <span className="absolute inset-0 rounded-full bg-[#1B6B4A] opacity-60 motion-safe:animate-ping" />
+          <span className="relative size-1.5 rounded-full bg-[#1B6B4A]" />
+        </span>
+      )}
       {label}
     </span>
   );

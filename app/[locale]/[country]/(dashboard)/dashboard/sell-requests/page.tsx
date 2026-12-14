@@ -4,9 +4,13 @@ import { getTranslations } from "next-intl/server";
 import AccountLoadError from "@/components/account/load-error";
 import AccountPageHeader from "@/components/account/page-header";
 import InboxRow from "@/components/dashboard/sell-requests/inbox-row";
+import { Stagger } from "@/components/motion/stagger";
 import Pagination from "@/components/reusable/pagination";
+import { Link } from "@/i18n/navigation";
+import { getMyStoreSettings } from "@/lib/api/my-store";
 import { getStoreInbox } from "@/lib/api/store-sell-requests";
 import { requireStore } from "@/lib/store-session";
+import { hasRole, STORE_EDITORS } from "@/types/my-store";
 
 type Props = { searchParams: Promise<{ page?: string }> };
 
@@ -24,6 +28,10 @@ export default async function Page({ searchParams }: Props) {
     getTranslations("Dashboard.sellRequests"),
     getStoreInbox(store.id, Number.isInteger(page) && page > 1 ? page : undefined),
   ]);
+  // Requests reach only stores that buy gold: say why the inbox stays empty
+  const buysGold =
+    inbox?.data.length === 0 ? (await getMyStoreSettings(store.id))?.buys_gold : undefined;
+  const canEdit = hasRole(store.role, STORE_EDITORS);
 
   return (
     <div>
@@ -33,15 +41,26 @@ export default async function Page({ searchParams }: Props) {
         <AccountLoadError message={t("loadError")} />
       ) : inbox.data.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-12 text-center text-sm text-muted-foreground">
-          {t("empty")}
+          {buysGold === false ? (
+            <>
+              <p>{t(canEdit ? "notBuying" : "notBuyingViewer")}</p>
+              {canEdit && (
+                <Link href="/dashboard/store" className="mt-2 inline-block font-bold text-[#1B6B4A] hover:underline">
+                  {t("turnOnBuying")}
+                </Link>
+              )}
+            </>
+          ) : (
+            t("empty")
+          )}
         </div>
       ) : (
         <>
-          <ul className="flex flex-col gap-3">
+          <Stagger className="flex flex-col gap-3">
             {inbox.data.map((request) => (
               <InboxRow key={request.id} request={request} />
             ))}
-          </ul>
+          </Stagger>
           {inbox.meta && <Pagination page={inbox.meta.current_page} lastPage={inbox.meta.last_page} />}
         </>
       )}

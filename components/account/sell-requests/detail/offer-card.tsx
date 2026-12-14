@@ -4,9 +4,10 @@ import { Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { cardClass, submitClass } from "@/components/account/profile/styles";
+import { StaggerItem } from "@/components/motion/stagger";
 import { Link } from "@/i18n/navigation";
 import type { SellOffer } from "@/types/sell-request";
-import RequestPhoto from "../photo";
+import RequestPhoto from "@/components/sell-requests/photo";
 
 export default function OfferCard({
   offer,
@@ -24,7 +25,7 @@ export default function OfferCard({
   const percent = goldValue ? Math.round((offer.amount.amount / goldValue) * 100) : null;
 
   return (
-    <li className={`${cardClass} flex flex-wrap items-start gap-4`}>
+    <StaggerItem layout className={`${cardClass} flex flex-wrap items-start gap-4`}>
       <RequestPhoto src={store.logo_url ?? undefined} alt="" className="size-11 rounded-full" />
 
       <div className="min-w-0 flex-1">
@@ -54,6 +55,6 @@ export default function OfferCard({
           </button>
         )}
       </div>
-    </li>
+    </StaggerItem>
   );
 }

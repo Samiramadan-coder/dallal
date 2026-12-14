@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import ConfirmDialog from "@/components/account/confirm-dialog";
+import { Stagger } from "@/components/motion/stagger";
 import { chooseSellOffer } from "@/lib/sell-request-actions";
 import { cn } from "@/lib/utils";
 import type { SellOffer } from "@/types/sell-request";
@@ -42,8 +43,8 @@ export default function OffersList({
 
   return (
     <section>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-foreground">{t("title", { count: offers.length })}</h2>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-bold text-foreground ltr:font-playfair">{t("title", { count: offers.length })}</h2>
         {offers.length > 1 && (
           <div className="flex gap-1 rounded-xl border border-[#e2d9c6] bg-white p-1">
             {SORTS.map((item) => (
@@ -53,8 +54,8 @@ export default function OffersList({
                 aria-pressed={sort === item}
                 onClick={() => setSort(item)}
                 className={cn(
-                  "cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold",
-                  sort === item ? "bg-[#0F4A31] text-white" : "text-muted-foreground",
+                  "cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors duration-200",
+                  sort === item ? "bg-[#0F4A31] text-white" : "text-muted-foreground hover:bg-[#f4f8f6] hover:text-foreground",
                 )}
               >
                 {t(`sort.${item}`)}
@@ -69,7 +70,7 @@ export default function OffersList({
           {t("empty")}
         </p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <Stagger className="flex flex-col gap-3">
           {sorted(offers, sort).map((offer) => (
             <OfferCard
               key={offer.id}
@@ -78,7 +79,7 @@ export default function OffersList({
               onAccept={open && offer.status === "active" ? () => setChosen(offer) : undefined}
             />
           ))}
-        </ul>
+        </Stagger>
       )}
 
       <ConfirmDialog

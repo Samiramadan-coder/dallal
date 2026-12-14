@@ -1,12 +1,14 @@
 import { ChevronRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import RequestPhoto from "@/components/account/sell-requests/photo";
-import StatusBadge from "@/components/account/sell-requests/status-badge";
-import { sellRequestTitle, timeLeft } from "@/components/account/sell-requests/summary";
+import RequestPhoto from "@/components/sell-requests/photo";
+import StatusBadge from "@/components/sell-requests/status-badge";
+import { sellRequestTitle, timeLeft } from "@/components/sell-requests/summary";
+import { StaggerItem } from "@/components/motion/stagger";
+import { rowChevronClass, rowClass, rowLinkClass } from "@/components/sell-requests/styles";
 import { Link } from "@/i18n/navigation";
 import type { SellInboxRequest } from "@/types/sell-request";
-import SellerBadge from "./seller-badge";
+import SellerBadge from "@/components/sell-requests/seller-badge";
 
 export default async function InboxRow({ request }: { request: SellInboxRequest }) {
   const [t, ts] = await Promise.all([
@@ -25,8 +27,8 @@ export default async function InboxRow({ request }: { request: SellInboxRequest 
     .join(" · ");
 
   return (
-    <li className="rounded-2xl border border-[#efe8db] bg-white">
-      <Link href={`/dashboard/sell-requests/${request.id}`} className="flex items-center gap-4 p-4 hover:bg-[#fdfbf6]">
+    <StaggerItem className={rowClass}>
+      <Link href={`/dashboard/sell-requests/${request.id}`} className={rowLinkClass}>
         <RequestPhoto src={request.photos[0]} alt={title} className="size-20" />
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2">
@@ -40,8 +42,8 @@ export default async function InboxRow({ request }: { request: SellInboxRequest 
           <span className="block text-xs text-muted-foreground">{line}</span>
           <SellerBadge seller={request.seller} />
         </span>
-        <ChevronRight className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden />
+        <ChevronRight className={rowChevronClass} aria-hidden />
       </Link>
-    </li>
+    </StaggerItem>
   );
 }

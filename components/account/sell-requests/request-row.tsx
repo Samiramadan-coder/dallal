@@ -1,11 +1,13 @@
 import { ChevronRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { StaggerItem } from "@/components/motion/stagger";
 import { Link } from "@/i18n/navigation";
 import type { SellRequest } from "@/types/sell-request";
-import RequestPhoto from "./photo";
-import StatusBadge from "./status-badge";
-import { sellRequestTitle, timeLeft } from "./summary";
+import RequestPhoto from "@/components/sell-requests/photo";
+import { rowChevronClass, rowClass, rowLinkClass } from "@/components/sell-requests/styles";
+import StatusBadge from "@/components/sell-requests/status-badge";
+import { sellRequestTitle, timeLeft } from "@/components/sell-requests/summary";
 
 export default async function RequestRow({ request }: { request: SellRequest }) {
   const t = await getTranslations("Account.sellRequests");
@@ -20,8 +22,8 @@ export default async function RequestRow({ request }: { request: SellRequest }) 
     .join(" · ");
 
   return (
-    <li className="rounded-2xl border border-[#efe8db] bg-white">
-      <Link href={`/account/sell-requests/${request.id}`} className="flex items-center gap-4 p-4 hover:bg-[#fdfbf6]">
+    <StaggerItem className={rowClass}>
+      <Link href={`/account/sell-requests/${request.id}`} className={rowLinkClass}>
         <RequestPhoto src={request.photos[0]} alt={title} className="size-20" />
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2">
@@ -34,7 +36,7 @@ export default async function RequestRow({ request }: { request: SellRequest }) 
             <span className="mt-1 block text-xs text-[#8C1D18]">{t("reason", { reason: request.reject_reason })}</span>
           )}
         </span>
-        <ChevronRight className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden />
+        <ChevronRight className={rowChevronClass} aria-hidden />
       </Link>
       {/* There's no repost endpoint: a new request is filled in again */}
       {request.status === "expired" && (
@@ -44,6 +46,6 @@ export default async function RequestRow({ request }: { request: SellRequest }) 
           </Link>
         </div>
       )}
-    </li>
+    </StaggerItem>
   );
 }

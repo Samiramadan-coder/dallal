@@ -6,6 +6,7 @@ import AccountLoadError from "@/components/account/load-error";
 import AccountPageHeader from "@/components/account/page-header";
 import RequestRow from "@/components/account/sell-requests/request-row";
 import GatedLink from "@/components/auth/gated-link";
+import { Stagger } from "@/components/motion/stagger";
 import Pagination from "@/components/reusable/pagination";
 import { getMySellRequests } from "@/lib/api/sell-requests";
 
@@ -49,14 +50,14 @@ export default async function Page({ searchParams }: Props) {
         </div>
       ) : (
         <>
-          <p className="mb-3 text-xs text-muted-foreground">
+          <p className="-mt-3 mb-4 text-xs text-muted-foreground">
             {t("usage", { active: requests.active, max: requests.max_active })}
           </p>
-          <ul className="flex flex-col gap-3">
+          <Stagger className="flex flex-col gap-3">
             {requests.data.map((request) => (
               <RequestRow key={request.id} request={request} />
             ))}
-          </ul>
+          </Stagger>
           {requests.meta && <Pagination page={requests.meta.current_page} lastPage={requests.meta.last_page} />}
         </>
       )}

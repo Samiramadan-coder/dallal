@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import OfferStatusBadge from "@/components/account/offers/status-badge";
 import { offerTimeLeft } from "@/components/account/offers/time-left";
 import { cardClass } from "@/components/account/profile/styles";
-import RequestPhoto from "@/components/account/sell-requests/photo";
+import RequestPhoto from "@/components/sell-requests/photo";
 import { Link } from "@/i18n/navigation";
 import type { ListingOffer } from "@/types/listing-offer";
 import StoreOfferActions from "./offer-actions";

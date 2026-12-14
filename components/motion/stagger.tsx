@@ -35,17 +35,21 @@ export function Stagger({
   );
 }
 
-// `lift` raises the card a little on hover
+// `lift` raises the card a little on hover; `layout` slides it to its new
+// place when the list is re-sorted
 export function StaggerItem({
   lift = false,
+  layout = false,
   children,
   className,
-}: Props & { lift?: boolean }) {
+}: Props & { lift?: boolean; layout?: boolean }) {
   return (
     <motion.li
       data-reveal
       className={className}
       variants={item}
+      layout={layout ? "position" : undefined}
+      transition={layout ? { layout: { duration: 0.35, ease: EASE } } : undefined}
       whileHover={lift ? { y: -4 } : undefined}
     >
       {children}

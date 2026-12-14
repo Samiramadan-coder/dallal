@@ -2871,6 +2871,9 @@
     "sellRequests": {
       "loadError": "We couldn't load the sell requests. Please try again in a moment.",
       "empty": "No sell requests for your store right now.",
+      "notBuying": "Sell requests only reach stores that buy gold from individuals. Turn it on in your store settings to start receiving them.",
+      "notBuyingViewer": "Sell requests only reach stores that buy gold from individuals. Ask the store owner to turn it on in the store settings.",
+      "turnOnBuying": "Open store settings",
       "new": "New",
       "asked": "Asked {price}",
       "back": "Sell requests",

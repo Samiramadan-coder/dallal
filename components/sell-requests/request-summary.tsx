@@ -3,9 +3,9 @@ import { getTranslations } from "next-intl/server";
 
 import { cardClass, labelClass } from "@/components/account/profile/styles";
 import { noticeClass } from "@/components/listing-form/styles";
-import SellerBadge from "@/components/dashboard/sell-requests/seller-badge";
+import SellerBadge from "./seller-badge";
 import type { SellInboxRequest, SellRequest } from "@/types/sell-request";
-import RequestPhoto from "../photo";
+import RequestPhoto from "./photo";
 
 type Props =
   | { audience?: "seller"; request: SellRequest }
@@ -27,18 +27,23 @@ export default async function RequestSummary(props: Props) {
   return (
     <section className={cardClass}>
       {request.photos.length > 0 && (
-        <ul className="mb-5 flex flex-wrap gap-3">
+        <ul className="mb-6 flex flex-wrap gap-3">
           {request.photos.map((src, index) => (
             <li key={src}>
-              <a href={src} target="_blank" rel="noreferrer">
-                <RequestPhoto src={src} alt={t("photo", { n: index + 1 })} className="size-20" />
+              <a
+                href={src}
+                target="_blank"
+                rel="noreferrer"
+                className="group block rounded-xl ring-[#C9A24D]/0 transition-shadow duration-300 hover:ring-2 hover:ring-[#C9A24D]/40 focus-visible:ring-2 focus-visible:ring-[#C9A24D] focus-visible:outline-none"
+              >
+                <RequestPhoto src={src} alt={t("photo", { n: index + 1 })} className="size-24 md:size-28" />
               </a>
             </li>
           ))}
         </ul>
       )}
 
-      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
         {details.map((detail) => (
           <div key={detail.key}>
             <dt className={labelClass}>{detail.label}</dt>
@@ -49,7 +54,7 @@ export default async function RequestSummary(props: Props) {
       {request.note && <p className="mt-4 text-sm text-muted-foreground">{request.note}</p>}
 
       {amounts.length > 0 && (
-        <dl className="mt-5 flex flex-wrap gap-8 border-t border-[#efe8db] pt-4">
+        <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-[#efe8db] pt-5">
           {amounts.map((item) => (
             <div key={item.label}>
               <dt className={labelClass}>{item.label}</dt>

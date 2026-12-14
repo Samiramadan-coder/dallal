@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import AccountLoadError from "@/components/account/load-error";
-import AccountPageHeader from "@/components/account/page-header";
 import CancelRequest from "@/components/account/sell-requests/detail/cancel-request";
-import DealCard from "@/components/account/sell-requests/detail/deal-card";
 import OffersList from "@/components/account/sell-requests/detail/offers-list";
-import RequestSummary from "@/components/account/sell-requests/detail/request-summary";
-import StatusBadge from "@/components/account/sell-requests/status-badge";
-import { sellRequestTitle, timeLeft } from "@/components/account/sell-requests/summary";
-import { Link } from "@/i18n/navigation";
+import RevealStack from "@/components/motion/reveal-stack";
+import DealCard from "@/components/sell-requests/deal-card";
+import RequestHeader from "@/components/sell-requests/request-header";
+import RequestSummary from "@/components/sell-requests/request-summary";
 import { getSellOffers, getSellRequest } from "@/lib/api/sell-requests";
 
 type Props = { params: Promise<{ id: string }> };
@@ -33,7 +30,6 @@ export default async function Page({ params }: Props) {
   if (request === null) notFound();
   if (!request) return <AccountLoadError message={t("loadError")} />;
 
-  const left = timeLeft(request);
   const cancellable =
     request.status === "under_review" ||
     request.status === "open" ||
@@ -43,23 +39,9 @@ export default async function Page({ params }: Props) {
 
   return (
     <div>
-      <Link
-        href="/account/sell-requests"
-        className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B6B4A] hover:underline"
-      >
-        <ArrowLeft className="size-3.5 rtl:rotate-180" />
-        {t("detail.back")}
-      </Link>
-      <div className="mb-2 flex flex-wrap items-center gap-2">
-        <StatusBadge status={request.status} label={request.status_label} />
-        {left && <span className="text-xs text-muted-foreground">{t("timeLeft", left)}</span>}
-      </div>
-      <AccountPageHeader
-        title={sellRequestTitle(request)}
-        description={`${request.category_name} · ${request.city.name}`}
-      />
+      <RequestHeader request={request} back={{ href: "/account/sell-requests", label: t("detail.back") }} />
 
-      <div className="flex flex-col gap-5">
+      <RevealStack className="flex flex-col gap-6">
         {request.status === "rejected" && request.reject_reason && (
           <AccountLoadError message={t("reason", { reason: request.reject_reason })} />
         )}
@@ -77,7 +59,7 @@ export default async function Page({ params }: Props) {
             <AccountLoadError message={t("offers.loadError")} />
           ))}
         {cancellable && <CancelRequest requestId={request.id} />}
-      </div>
+      </RevealStack>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { cardClass } from "@/components/account/profile/styles";
-import RequestPhoto from "@/components/account/sell-requests/photo";
+import RequestPhoto from "@/components/sell-requests/photo";
 import { Link } from "@/i18n/navigation";
 import type { ListingOffer } from "@/types/listing-offer";
 import OfferActions from "./offer-actions";
