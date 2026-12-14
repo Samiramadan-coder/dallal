@@ -70,9 +70,8 @@ export default function LocationSection({
             className={cn(controlClass, "h-auto py-3")}
           />
         </LabeledField>
-
-        {city && <CoverageNote city={city} category={category} />}
       </div>
+      {city && <CoverageNote city={city} category={category} />}
     </FormSection>
   );
 }

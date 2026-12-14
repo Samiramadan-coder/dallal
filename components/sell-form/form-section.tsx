@@ -13,8 +13,8 @@ export default function FormSection({
   return (
     <section className={cardClass}>
       <h2 className="text-lg font-bold text-foreground ltr:font-playfair">{title}</h2>
-      {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
-      <div className="mt-4">{children}</div>
+      {description && <p className="mt-1.5 text-sm text-muted-foreground">{description}</p>}
+      <div className="mt-5">{children}</div>
     </section>
   );
 }

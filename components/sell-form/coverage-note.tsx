@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
+import Appear from "@/components/motion/appear";
 import { getCityCoverage } from "@/lib/sell-request-actions";
 import { hintClass, noticeClass } from "@/components/listing-form/styles";
 import type { CityCoverage } from "@/types/sell-request";
@@ -24,11 +25,16 @@ export default function CoverageNote({ city, category }: { city: City; category:
   }, [city.id, category]);
 
   // Still loading, failed, or the answer is for the previous choice
-  if (!coverage || coverage.city.id !== city.id || coverage.category !== category) return null;
+  const current = coverage && coverage.city.id === city.id && coverage.category === category ? coverage : null;
 
-  return coverage.merchants > 0 ? (
-    <p className={hintClass}>{t("stores", { count: coverage.merchants, city: city.name })}</p>
-  ) : (
-    <p className={noticeClass}>{t("noStores", { city: city.name })}</p>
+  return (
+    <Appear show={!!current} className="pt-5">
+      {current &&
+        (current.merchants > 0 ? (
+          <p className={hintClass}>{t("stores", { count: current.merchants, city: city.name })}</p>
+        ) : (
+          <p className={noticeClass}>{t("noStores", { city: city.name })}</p>
+        ))}
+    </Appear>
   );
 }

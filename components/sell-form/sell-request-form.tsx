@@ -6,6 +6,9 @@ import { FormProvider, useForm, useWatch } from "react-hook-form";
 
 import ConfirmDialog from "@/components/account/confirm-dialog";
 import { alertClass, hintClass, primaryButton } from "@/components/listing-form/styles";
+import Appear from "@/components/motion/appear";
+import Reveal from "@/components/motion/reveal";
+import RevealStack from "@/components/motion/reveal-stack";
 import { Spinner } from "@/components/ui/spinner";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -77,38 +80,46 @@ export default function SellRequestForm({
           event.preventDefault();
           send();
         }}
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-6"
       >
-        <CategoryPicker categories={categories} value={key} onPick={pick} />
+        <Reveal onMount delay={0.2}>
+          <CategoryPicker categories={categories} value={key} onPick={pick} />
+        </Reveal>
 
+        {/* The sections fade up in turn once a category is picked; the details
+            replay on a new category, since they change with it */}
         {category && (
-          <>
+          <RevealStack start={0} step={0.06} className="flex flex-col gap-6">
             {category.types.length > 0 && <TypeSection category={category} />}
             {/* Remounts per category, so no field keeps another's state */}
             <DetailsSection key={category.key} fields={fields} cities={cities} />
             <PhotosSection photos={photos} onChange={setPhotos} error={photosError} />
             <LocationSection cities={cities} currency={currency} category={category.key} />
 
-            {usage && (
-              <p className={hintClass}>
-                {t("usage", { hours: MAX_ACTIVE_HOURS, active: usage.active, max: usage.max })}
-              </p>
-            )}
-            {error && (
-              <div role="alert" className={alertClass}>
-                <p>{error.message}</p>
-                {error.limit && (
-                  <Link href="/account/sell-requests" className="mt-1 inline-block font-bold underline">
-                    {t("myRequests")}
-                  </Link>
+            <div className="flex flex-col">
+              {usage && (
+                <p className={cn(hintClass, "mb-4")}>
+                  {t("usage", { hours: MAX_ACTIVE_HOURS, active: usage.active, max: usage.max })}
+                </p>
+              )}
+              <Appear show={!!error} className="pb-4">
+                {error && (
+                  <div role="alert" className={alertClass}>
+                    <p>{error.message}</p>
+                    {error.limit && (
+                      <Link href="/account/sell-requests" className="mt-1 inline-block font-bold underline">
+                        {t("myRequests")}
+                      </Link>
+                    )}
+                  </div>
                 )}
-              </div>
-            )}
-            <button type="submit" disabled={pending} className={cn(primaryButton, "flex-none")}>
-              {pending && <Spinner className="size-4" />}
-              {pending ? t("sending") : t("send")}
-            </button>
-          </>
+              </Appear>
+              <button type="submit" disabled={pending} className={cn(primaryButton, "flex-none")}>
+                {pending && <Spinner className="size-4" />}
+                {pending ? t("sending") : t("send")}
+              </button>
+            </div>
+          </RevealStack>
         )}
       </form>
 

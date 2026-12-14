@@ -11,6 +11,8 @@ import { getSelectedCountry } from "@/lib/api/selected-country";
 import { getMySellRequests } from "@/lib/api/sell-requests";
 import { SELL_CATEGORIES } from "@/lib/sell-form/fields";
 import AccountLoadError from "@/components/account/load-error";
+import MotionProvider from "@/components/motion/motion-config";
+import Reveal from "@/components/motion/reveal";
 import SellRequestForm from "@/components/sell-form/sell-request-form";
 
 const SELL_PATH = "/sell";
@@ -41,36 +43,42 @@ export default async function Page() {
   const categories = catalog.categories.filter((category) => SELL_CATEGORIES.has(category.key));
 
   return (
-    <div className="min-h-screen bg-card-foreground">
-      <section className="mt-30 bg-background text-card-foreground">
-        <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-14">
-          <h1
-            className={cn(
-              headingFont(locale),
-              "text-balance text-4xl font-bold leading-tight md:text-5xl",
-            )}
-          >
-            {t("title")}
-          </h1>
-          <p className="mt-3 text-pretty text-base leading-relaxed text-[#D9D1BD]">
-            {t("description")}
-          </p>
-        </div>
-      </section>
+    <MotionProvider>
+      <div className="min-h-screen bg-card-foreground">
+        <section className="mt-30 bg-background text-card-foreground">
+          <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-14">
+            <Reveal onMount>
+              <h1
+                className={cn(
+                  headingFont(locale),
+                  "text-balance text-4xl font-bold leading-tight md:text-5xl",
+                )}
+              >
+                {t("title")}
+              </h1>
+            </Reveal>
+            <Reveal onMount delay={0.1}>
+              <p className="mt-3 text-pretty text-base leading-relaxed text-[#D9D1BD]">
+                {t("description")}
+              </p>
+            </Reveal>
+          </div>
+        </section>
 
-      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 md:py-10">
-        {country && categories.length && cities.length ? (
-          <SellRequestForm
-            categories={categories}
-            commonFields={catalog.common_fields}
-            cities={cities}
-            currency={country.currency}
-            usage={requests ? { active: requests.active, max: requests.max_active } : null}
-          />
-        ) : (
-          <AccountLoadError message={t("loadError")} />
-        )}
+        <div className="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-6 md:pt-10 md:pb-20">
+          {country && categories.length && cities.length ? (
+            <SellRequestForm
+              categories={categories}
+              commonFields={catalog.common_fields}
+              cities={cities}
+              currency={country.currency}
+              usage={requests ? { active: requests.active, max: requests.max_active } : null}
+            />
+          ) : (
+            <AccountLoadError message={t("loadError")} />
+          )}
+        </div>
       </div>
-    </div>
+    </MotionProvider>
   );
 }

@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 
 import { hintClass } from "@/components/listing-form/styles";
+import Appear from "@/components/motion/appear";
+import { EASE } from "@/components/motion/reveal";
 import { toDraftInput } from "@/lib/listing-form/values";
 import { estimateSellRequest } from "@/lib/sell-request-actions";
 import { GOLD_ESTIMATE_CATEGORIES, type SellFormValues } from "@/lib/sell-form/fields";
@@ -40,15 +43,26 @@ export default function EstimateNote({ fields, values }: { fields: CatalogField[
 
   // The answer must be for what the form holds now
   const estimate = answer && answer.body === body ? answer.data : null;
-  if (!estimate?.estimate) return null;
 
   return (
-    <section aria-live="polite" className="mt-5 rounded-xl border border-[#dbe7e1] bg-[#f4f8f6] p-4">
-      <h3 className="mb-1 text-sm font-semibold text-[#4A4840]">{t("title")}</h3>
-      <p className="text-2xl font-bold text-[#0F4A31]" dir="ltr">
-        {estimate.estimate.formatted}
-      </p>
-      {estimate.note && <p className={`${hintClass} mt-2`}>{estimate.note}</p>}
-    </section>
+    <Appear show={!!estimate?.estimate} className="pt-5">
+      {estimate?.estimate && (
+        <section aria-live="polite" className="rounded-xl border border-[#dbe7e1] bg-[#f4f8f6] p-4">
+          <h3 className="mb-1 text-sm font-semibold text-[#4A4840]">{t("title")}</h3>
+          {/* A new value fades in over the old one */}
+          <motion.p
+            key={estimate.estimate.formatted}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className="text-2xl font-bold text-[#0F4A31]"
+            dir="ltr"
+          >
+            {estimate.estimate.formatted}
+          </motion.p>
+          {estimate.note && <p className={`${hintClass} mt-2`}>{estimate.note}</p>}
+        </section>
+      )}
+    </Appear>
   );
 }

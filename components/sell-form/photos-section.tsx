@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { Camera, Images, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -9,9 +10,20 @@ import { checkMediaFile } from "@/lib/listing-form/media";
 import { cn } from "@/lib/utils";
 import { MAX_SELL_PHOTOS } from "@/lib/sell-form/fields";
 import { alertClass, secondaryButton } from "@/components/listing-form/styles";
+import Appear from "@/components/motion/appear";
+import { EASE } from "@/components/motion/reveal";
 import FormSection from "./form-section";
 
 const PHOTO_ACCEPT = "image/jpeg,image/png,image/webp";
+
+// A key per picked file that lasts while it stays, so adding one doesn't
+// replay the others (preview URLs are made again on every change)
+const fileKeys = new WeakMap<File, number>();
+let nextKey = 0;
+function keyOf(file: File): number {
+  if (!fileKeys.has(file)) fileKeys.set(file, nextKey++);
+  return fileKeys.get(file)!;
+}
 
 // Photos stay in the browser until the request is sent with them
 export default function PhotosSection({
@@ -71,32 +83,44 @@ export default function PhotosSection({
 
       {photos.length > 0 && (
         <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5">
-          {photos.map((file, index) => (
-            <li key={previews[index]} className="relative aspect-square overflow-hidden rounded-xl border border-[#efe8db]">
-              {/* A local preview: next/image can't optimize a blob: URL */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={previews[index]} alt={file.name} className="size-full object-cover" />
-              <button
-                type="button"
-                onClick={() => onChange(photos.filter((_, i) => i !== index))}
-                aria-label={t("remove", { name: file.name })}
-                className="absolute end-1 top-1 flex size-7 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
+          <AnimatePresence initial={false} mode="popLayout">
+            {photos.map((file, index) => (
+              <motion.li
+                key={keyOf(file)}
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.25, ease: EASE }}
+                className="relative aspect-square overflow-hidden rounded-xl border border-[#efe8db]"
               >
-                <X className="size-4" aria-hidden />
-              </button>
-            </li>
-          ))}
+                {/* A local preview: next/image can't optimize a blob: URL */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={previews[index]} alt={file.name} className="size-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => onChange(photos.filter((_, i) => i !== index))}
+                  aria-label={t("remove", { name: file.name })}
+                  className="absolute end-1 top-1 flex size-7 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80"
+                >
+                  <X className="size-4" aria-hidden />
+                </button>
+              </motion.li>
+            ))}
+          </AnimatePresence>
         </ul>
       )}
 
       <p className="mt-3 text-xs text-[#8A8678]" aria-live="polite">
         {t("count", { count: photos.length, max: MAX_SELL_PHOTOS })}
       </p>
-      {error && (
-        <p role="alert" className={`${alertClass} mt-3`}>
-          {error}
-        </p>
-      )}
+      <Appear show={!!error} className="pt-3">
+        {error && (
+          <p role="alert" className={alertClass}>
+            {error}
+          </p>
+        )}
+      </Appear>
     </FormSection>
   );
 }
