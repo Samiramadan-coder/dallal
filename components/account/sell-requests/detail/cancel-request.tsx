@@ -5,12 +5,12 @@ import { useTranslations } from "next-intl";
 
 import ConfirmDialog from "@/components/account/confirm-dialog";
 import { cancelSellRequest } from "@/lib/sell-request-actions";
-import { useSellAction } from "./use-sell-action";
+import { useAccountAction } from "@/components/account/use-account-action";
 
 export default function CancelRequest({ requestId }: { requestId: number }) {
   const t = useTranslations("Account.sellRequests.cancel");
   const [open, setOpen] = useState(false);
-  const { pending, run } = useSellAction();
+  const { pending, run } = useAccountAction();
 
   return (
     <div>

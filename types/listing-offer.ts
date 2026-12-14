@@ -1,0 +1,40 @@
+// Offers on listings (/v1/my/offers and /v1/offers/{id}/*). Labels and texts
+// come back translated for the request's Accept-Language
+
+import type { Money } from "./catalog";
+import type { PageMeta } from "./listing";
+
+export type ListingOfferSide = "buyer" | "seller";
+
+export type ListingOffer = {
+  id: number;
+  you_are: ListingOfferSide;
+  listing: {
+    id: number;
+    title: string;
+    status: string;
+    price: Money | null;
+    cover_url: string | null;
+  };
+  amount: Money;
+  quantity: number;
+  note: string | null;
+  vs_price: { percent: number; text: string } | null;
+  // "pending" | "held" | "accepted" | "withdrawn" | …: badges only know some
+  status: string;
+  status_label: string;
+  turn: ListingOfferSide | null;
+  your_turn: boolean;
+  // How many counter offers each side has sent
+  counters: Record<ListingOfferSide, number>;
+  expires_at: string | null;
+  chat_thread_id: number | null;
+  deal_id: number | null;
+  seller: { type: string; id: number; name: string | null; logo_url: string | null } | null;
+  created_at: string;
+};
+
+export type ListingOfferList = {
+  data: ListingOffer[];
+  meta: PageMeta;
+};

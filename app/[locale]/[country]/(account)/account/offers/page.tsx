@@ -1,12 +1,55 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import SectionPlaceholder from "@/components/account/section-placeholder";
+
+import AccountLoadError from "@/components/account/load-error";
+import OfferRow from "@/components/account/offers/offer-row";
+import OfferStatusTabs, { OFFER_STATUSES } from "@/components/account/offers/status-tabs";
+import AccountPageHeader from "@/components/account/page-header";
+import Pagination from "@/components/reusable/pagination";
+import { Link } from "@/i18n/navigation";
+import { getMyOffers } from "@/lib/api/offers";
+
+type Props = { searchParams: Promise<{ page?: string; status?: string }> };
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Account.pages.offers");
   return { title: t("title") };
 }
 
-export default function Page() {
-  return <SectionPlaceholder section="offers" />;
+export default async function Page({ searchParams }: Props) {
+  const params = await searchParams;
+  const page = Number(params.page);
+  const status = OFFER_STATUSES.find((item) => item === params.status);
+  const [t, tPage, offers] = await Promise.all([
+    getTranslations("Account.offers"),
+    getTranslations("Account.pages.offers"),
+    getMyOffers({ status, page: Number.isInteger(page) && page > 1 ? page : undefined }),
+  ]);
+
+  return (
+    <div>
+      <AccountPageHeader title={tPage("title")} description={tPage("description")} />
+      <OfferStatusTabs current={status} />
+
+      {!offers ? (
+        <AccountLoadError message={t("loadError")} />
+      ) : offers.data.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-12 text-center">
+          <p className="mb-4 text-sm text-muted-foreground">{t(status ? "emptyStatus" : "empty")}</p>
+          <Link href="/browse" className="text-sm font-bold text-[#1B6B4A] hover:underline">
+            {t("browse")}
+          </Link>
+        </div>
+      ) : (
+        <>
+          <ul className="flex flex-col gap-3">
+            {offers.data.map((offer) => (
+              <OfferRow key={offer.id} offer={offer} />
+            ))}
+          </ul>
+          <Pagination page={offers.meta.current_page} lastPage={offers.meta.last_page} />
+        </>
+      )}
+    </div>
+  );
 }

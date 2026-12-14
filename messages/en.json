@@ -2181,6 +2181,56 @@
         "success": "Piece removed from your portfolio"
       }
     },
+    "offers": {
+      "tabs": {
+        "all": "All",
+        "pending": "Pending",
+        "held": "On hold",
+        "accepted": "Accepted",
+        "withdrawn": "Withdrawn"
+      },
+      "empty": "You haven't made an offer yet.",
+      "emptyStatus": "No offers with this status.",
+      "loadError": "We couldn't load your offers. Please try again in a moment.",
+      "browse": "Browse listings",
+      "timeLeft": "{hours}h {minutes}m left",
+      "asking": "Asking {price}",
+      "amount": "Your offer",
+      "theirAmount": "Seller's counter",
+      "yourTurn": "Your turn to answer",
+      "theirTurn": "Waiting for the seller",
+      "chat": "Open chat",
+      "actions": {
+        "accept": "Accept",
+        "counter": "Counter",
+        "reject": "Decline",
+        "withdraw": "Withdraw offer"
+      },
+      "confirm": {
+        "cancel": "Keep it",
+        "accept": {
+          "title": "Accept this counter?",
+          "body": "The piece will be reserved for you at {amount}."
+        },
+        "reject": {
+          "title": "Decline this counter?",
+          "body": "The offer of {amount} will be turned down."
+        },
+        "withdraw": {
+          "title": "Withdraw your offer?",
+          "body": "The seller won't be able to accept {amount} anymore."
+        }
+      },
+      "counter": {
+        "title": "Counter offer",
+        "body": "The seller asks {amount}. {remaining, plural, one {This is your last counter.} other {You have # counters left.}}",
+        "amount": "Your amount ({currency})",
+        "errorRequired": "Enter an amount.",
+        "errorWhole": "Enter a whole number.",
+        "cancel": "Cancel",
+        "submit": "Send"
+      }
+    },
     "sellRequests": {
       "title": "My sell requests",
       "description": "Requests are private. Only verified stores in your city can see them.",

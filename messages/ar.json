@@ -2181,6 +2181,56 @@
         "success": "تم حذف القطعة من محفظتك"
       }
     },
+    "offers": {
+      "tabs": {
+        "all": "الكل",
+        "pending": "بانتظار الرد",
+        "held": "معلّقة",
+        "accepted": "مقبولة",
+        "withdrawn": "مسحوبة"
+      },
+      "empty": "لم تقدّم أي عرض بعد.",
+      "emptyStatus": "لا توجد عروض بهذه الحالة.",
+      "loadError": "تعذّر تحميل عروضك. حاول مرة أخرى بعد قليل.",
+      "browse": "تصفّح الإعلانات",
+      "timeLeft": "متبقٍ {hours} س {minutes} د",
+      "asking": "السعر المطلوب {price}",
+      "amount": "عرضك",
+      "theirAmount": "العرض المضاد من البائع",
+      "yourTurn": "دورك في الرد",
+      "theirTurn": "بانتظار رد البائع",
+      "chat": "فتح المحادثة",
+      "actions": {
+        "accept": "قبول",
+        "counter": "عرض مضاد",
+        "reject": "رفض",
+        "withdraw": "سحب العرض"
+      },
+      "confirm": {
+        "cancel": "تراجع",
+        "accept": {
+          "title": "قبول العرض المضاد؟",
+          "body": "سيتم حجز القطعة لك بسعر {amount}."
+        },
+        "reject": {
+          "title": "رفض العرض المضاد؟",
+          "body": "سيتم رفض العرض بقيمة {amount}."
+        },
+        "withdraw": {
+          "title": "سحب عرضك؟",
+          "body": "لن يتمكن البائع من قبول {amount} بعد الآن."
+        }
+      },
+      "counter": {
+        "title": "عرض مضاد",
+        "body": "البائع يطلب {amount}. {remaining, plural, one {هذا آخر عرض مضاد لك.} two {متبقٍ لك عرضان مضادان.} few {متبقٍ لك # عروض مضادة.} other {متبقٍ لك # عرض مضاد.}}",
+        "amount": "عرضك ({currency})",
+        "errorRequired": "أدخل المبلغ.",
+        "errorWhole": "أدخل رقمًا صحيحًا.",
+        "cancel": "إلغاء",
+        "submit": "إرسال"
+      }
+    },
     "sellRequests": {
       "title": "طلبات البيع",
       "description": "طلباتك خاصة. المتاجر الموثّقة في مدينتك فقط تراها.",

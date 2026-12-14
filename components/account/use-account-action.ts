@@ -6,9 +6,9 @@ import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
 import type { ActionResult } from "@/lib/api/errors";
 
-// Runs a sell request action, shows the API's message and reloads the page.
-// A failure reloads too: the request may have changed meanwhile
-export function useSellAction() {
+// Runs an account action, shows the API's message and reloads the page.
+// A failure reloads too: things may have changed meanwhile
+export function useAccountAction() {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 

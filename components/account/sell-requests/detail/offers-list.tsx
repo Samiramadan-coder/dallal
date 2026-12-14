@@ -8,7 +8,7 @@ import { chooseSellOffer } from "@/lib/sell-request-actions";
 import { cn } from "@/lib/utils";
 import type { SellOffer } from "@/types/sell-request";
 import OfferCard from "./offer-card";
-import { useSellAction } from "./use-sell-action";
+import { useAccountAction } from "@/components/account/use-account-action";
 
 const SORTS = ["highest", "rated", "nearest"] as const;
 type Sort = (typeof SORTS)[number];
@@ -38,7 +38,7 @@ export default function OffersList({
   const t = useTranslations("Account.sellRequests.offers");
   const [sort, setSort] = useState<Sort>("highest");
   const [chosen, setChosen] = useState<SellOffer | null>(null);
-  const { pending, run } = useSellAction();
+  const { pending, run } = useAccountAction();
 
   return (
     <section>
