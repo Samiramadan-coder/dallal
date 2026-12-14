@@ -30,20 +30,3 @@ export async function sendOffer(
     return { message: res?.message ?? null };
   });
 }
-
-// Refused with 422 for your own listing, or one you already reported
-export async function reportListing(
-  listingId: number,
-  reason: string,
-  text: string,
-): Promise<ActionResult<{ message: string | null }>> {
-  return runAction(async () => {
-    const res = await api.post<Sent>("/v1/reports", {
-      target_type: "listing",
-      target_id: toListingId(listingId),
-      reason,
-      text: text.trim() || undefined,
-    });
-    return { message: res?.message ?? null };
-  });
-}

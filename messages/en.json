@@ -1879,6 +1879,7 @@
       "myAccount": "My account",
       "saved": "Saved",
       "myListings": "My market listings",
+      "myReports": "My reports",
       "myOffers": "My offers",
       "mySellRequests": "My sell requests",
       "searchAlerts": "Search alerts",
@@ -1961,6 +1962,7 @@
       "alerts": "Search alerts",
       "offers": "My offers",
       "sellRequests": "Sell requests",
+      "reports": "My reports",
       "messages": "Messages",
       "notifications": "Notifications",
       "portfolio": "Gold portfolio",
@@ -2059,6 +2061,10 @@
       "offers": {
         "title": "My offers",
         "description": "Offers you have sent to sellers"
+      },
+      "reports": {
+        "title": "My reports",
+        "description": "What you reported and what happened next"
       },
       "sellRequests": {
         "title": "Sell requests",
@@ -2230,6 +2236,22 @@
         "cancel": "Cancel",
         "submit": "Send"
       }
+    },
+    "reports": {
+      "tabs": {
+        "all": "All",
+        "open": "Received",
+        "in_review": "In review",
+        "confirmed": "Confirmed",
+        "dismissed": "Dismissed"
+      },
+      "empty": "You haven't reported anything.",
+      "emptyStatus": "No reports with this status.",
+      "loadError": "We couldn't load your reports. Please try again in a moment.",
+      "browse": "Browse listings",
+      "removed": "Removed",
+      "photos": "{count, plural, one {# photo} other {# photos}} attached",
+      "resolvedOn": "Closed on {date}"
     },
     "sellRequests": {
       "title": "My sell requests",
@@ -3412,6 +3434,18 @@
         "scam_price": "Misleading price or scam",
         "already_sold": "Already sold",
         "other": "Something else"
+      },
+      "viewMine": "View my reports",
+      "errors": {
+        "already_reported": "You already have an open report on this.",
+        "own_target": "You can't report your own listing."
+      },
+      "photos": {
+        "add": "Add photos (optional, up to {max})",
+        "remove": "Remove {name}",
+        "wrongType": "{name}: only JPEG, PNG or WebP photos",
+        "tooBig": "{name} is larger than 5 MB",
+        "tooMany": "You can add up to {max} photos"
       }
     },
     "safety": {

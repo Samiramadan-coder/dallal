@@ -13,7 +13,13 @@ import {
 } from "@/components/ui/dialog";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
-import { reportListing } from "@/lib/listing-contact-actions";
+import { useRouter } from "@/i18n/navigation";
+import { toFormData } from "@/lib/api/form-data";
+import { sendReport } from "@/lib/report-actions";
+import ReportPhotos from "./report-photos";
+
+// Refusals with their own wording
+const KNOWN_ERRORS = ["already_reported", "own_target"] as const;
 
 // The API's reason keys
 const REASONS = [
@@ -38,6 +44,8 @@ export default function ReportDialog({
   const t = useTranslations("ListingPage.report");
   const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
+  const [photos, setPhotos] = useState<File[]>([]);
+  const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [sending, startSending] = useTransition();
   // "Something else" has to say what
@@ -48,14 +56,28 @@ export default function ReportDialog({
     setError(null);
 
     startSending(async () => {
-      const result = await reportListing(listingId, reason, note);
+      const result = await sendReport(
+        toFormData({
+          target_type: "listing",
+          target_id: listingId,
+          reason,
+          text: note.trim() || undefined,
+          photos,
+        }),
+      );
       if (!result.ok) {
-        setError(Object.values(result.fieldErrors ?? {})[0] ?? result.message);
+        const known = KNOWN_ERRORS.find((code) => code === result.code);
+        setError(
+          known ? t(`errors.${known}`) : (Object.values(result.fieldErrors ?? {})[0] ?? result.message),
+        );
         return;
       }
-      toast.success(result.data.message ?? t("sent"));
+      toast.success(result.data.message ?? t("sent"), {
+        action: { label: t("viewMine"), onClick: () => router.push("/account/reports") },
+      });
       setReason("");
       setNote("");
+      setPhotos([]);
       onClose();
     });
   }
@@ -93,6 +115,7 @@ export default function ReportDialog({
             aria-label={t(needsNote ? "noteRequired" : "note")}
             placeholder={t(needsNote ? "noteRequired" : "note")}
           />
+          <ReportPhotos photos={photos} onChange={setPhotos} />
           {error && (
             <p role="alert" className="text-sm text-destructive">
               {error}

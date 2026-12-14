@@ -19,6 +19,7 @@ export const ACCOUNT_SECTIONS: readonly AccountSection[] = [
   { key: "alerts", href: "/account/alerts" },
   { key: "offers", href: "/account/offers" },
   { key: "sellRequests", href: "/account/sell-requests" },
+  { key: "reports", href: "/account/reports" },
   { key: "messages", href: "/account/messages", unread: "messages" },
   { key: "notifications", href: "/account/notifications", unread: "notifications" },
   { key: "portfolio", href: "/account/portfolio" },

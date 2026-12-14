@@ -1879,6 +1879,7 @@
       "myAccount": "حسابي",
       "saved": "المحفوظات",
       "myListings": "إعلاناتي في السوق",
+      "myReports": "بلاغاتي",
       "myOffers": "عروضي",
       "mySellRequests": "طلبات البيع الخاصة بي",
       "searchAlerts": "تنبيهات البحث",
@@ -1961,6 +1962,7 @@
       "alerts": "تنبيهات البحث",
       "offers": "عروضي",
       "sellRequests": "طلبات البيع",
+      "reports": "بلاغاتي",
       "messages": "الرسائل",
       "notifications": "الإشعارات",
       "portfolio": "محفظة الذهب",
@@ -2059,6 +2061,10 @@
       "offers": {
         "title": "عروضي",
         "description": "العروض التي أرسلتها للبائعين"
+      },
+      "reports": {
+        "title": "بلاغاتي",
+        "description": "ما أبلغت عنه وما تم بشأنه"
       },
       "sellRequests": {
         "title": "طلبات البيع",
@@ -2230,6 +2236,22 @@
         "cancel": "إلغاء",
         "submit": "إرسال"
       }
+    },
+    "reports": {
+      "tabs": {
+        "all": "الكل",
+        "open": "تم الاستلام",
+        "in_review": "قيد المراجعة",
+        "confirmed": "مؤكّدة",
+        "dismissed": "مرفوضة"
+      },
+      "empty": "لم تُبلغ عن أي شيء بعد.",
+      "emptyStatus": "لا توجد بلاغات بهذه الحالة.",
+      "loadError": "تعذّر تحميل بلاغاتك. حاول مرة أخرى بعد قليل.",
+      "browse": "تصفّح الإعلانات",
+      "removed": "تمت إزالته",
+      "photos": "{count, plural, one {صورة واحدة مرفقة} two {صورتان مرفقتان} few {# صور مرفقة} other {# صورة مرفقة}}",
+      "resolvedOn": "أُغلق في {date}"
     },
     "sellRequests": {
       "title": "طلبات البيع",
@@ -3412,6 +3434,18 @@
         "scam_price": "سعر مضلِّل أو احتيال",
         "already_sold": "بِيعت بالفعل",
         "other": "سبب آخر"
+      },
+      "viewMine": "عرض بلاغاتي",
+      "errors": {
+        "already_reported": "لديك بلاغ مفتوح على هذا بالفعل.",
+        "own_target": "لا يمكنك الإبلاغ عن إعلانك."
+      },
+      "photos": {
+        "add": "إضافة صور (اختياري، حتى {max})",
+        "remove": "إزالة {name}",
+        "wrongType": "{name}: الصور المسموحة JPEG أو PNG أو WebP فقط",
+        "tooBig": "حجم {name} أكبر من 5 ميجابايت",
+        "tooMany": "يمكنك إضافة {max} صور كحد أقصى"
       }
     },
     "safety": {

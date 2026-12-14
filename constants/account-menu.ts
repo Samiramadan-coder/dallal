@@ -17,6 +17,7 @@ export const PERSONAL_MENU: readonly AccountMenuItem[] = [
   { key: "searchAlerts", href: "/account/alerts" },
   { key: "mySellRequests", href: "/account/sell-requests" },
   { key: "myListings", href: "/account/listings" },
+  { key: "myReports", href: "/account/reports" },
   { key: "settings", href: "/account/settings" },
 ];
 
