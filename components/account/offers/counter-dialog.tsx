@@ -7,22 +7,24 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Spinner } from "@/components/ui/spinner";
 import type { Money } from "@/types/catalog";
 
-// A new amount in answer to the seller's counter. Mounted while open
+// A new amount in answer to the other side's. Mounted while open
 export default function CounterDialog({
   current,
   remaining,
   pending,
   onSubmit,
   onClose,
+  namespace = "Account.offers.counter",
 }: {
-  // The seller's amount being answered
+  // The other side's amount being answered
   current: Money;
   remaining: number;
   pending: boolean;
   onSubmit: (amount: number) => void;
   onClose: () => void;
+  namespace?: "Account.offers.counter" | "Dashboard.offers.counter";
 }) {
-  const t = useTranslations("Account.offers.counter");
+  const t = useTranslations(namespace);
   const [amount, setAmount] = useState("");
   const [error, setError] = useState<string | null>(null);
 

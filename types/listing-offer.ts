@@ -15,6 +15,7 @@ export type ListingOffer = {
     status: string;
     price: Money | null;
     cover_url: string | null;
+    pricing_mode?: string;
   };
   amount: Money;
   quantity: number;
@@ -31,6 +32,11 @@ export type ListingOffer = {
   chat_thread_id: number | null;
   deal_id: number | null;
   seller: { type: string; id: number; name: string | null; logo_url: string | null } | null;
+  // Sent with the offers a store received
+  buyer?: { id: number; name: string | null } | null;
+  // Who sent the current amount
+  last_by?: ListingOfferSide;
+  hold_hours?: number | null;
   created_at: string;
 };
 

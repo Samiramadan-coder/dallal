@@ -2821,6 +2821,48 @@
       "leaveConfirm": "You lose access to this store's dashboard.",
       "switcher": "Store you're managing"
     },
+    "offers": {
+      "loadError": "We couldn't load the offers. Please try again in a moment.",
+      "empty": "No offers on your store's pieces yet.",
+      "emptyStatus": "No offers with this status.",
+      "anonymousBuyer": "A buyer",
+      "timeLeft": "{hours}h {minutes}m left",
+      "asking": "Asking {price}",
+      "amount": "Buyer's offer",
+      "yourAmount": "Your counter",
+      "yourTurn": "Your turn to answer",
+      "theirTurn": "Waiting for the buyer",
+      "chat": "Open chat",
+      "actions": {
+        "accept": "Accept",
+        "counter": "Counter",
+        "reject": "Decline"
+      },
+      "confirm": {
+        "cancel": "Keep it",
+        "reject": {
+          "title": "Decline this offer?",
+          "body": "The offer of {amount} will be turned down."
+        }
+      },
+      "accept": {
+        "title": "Accept this offer?",
+        "body": "The piece will be reserved for the buyer at {amount}. Other offers on it wait meanwhile.",
+        "hours": "Keep it reserved for",
+        "option": "{hours, plural, one {# hour} other {# hours}}",
+        "cancel": "Cancel",
+        "submit": "Accept and reserve"
+      },
+      "counter": {
+        "title": "Counter offer",
+        "body": "The buyer offers {amount}. {remaining, plural, one {This is your last counter.} other {You have # counters left.}}",
+        "amount": "Your amount ({currency})",
+        "errorRequired": "Enter an amount.",
+        "errorWhole": "Enter a whole number.",
+        "cancel": "Cancel",
+        "submit": "Send"
+      }
+    },
     "sellRequests": {
       "loadError": "We couldn't load the sell requests. Please try again in a moment.",
       "empty": "No sell requests for your store right now.",

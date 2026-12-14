@@ -7,7 +7,13 @@ export const OFFER_STATUSES = ["pending", "held", "accepted", "withdrawn"] as co
 export type OfferStatusFilter = (typeof OFFER_STATUSES)[number];
 
 // Only sets ?status= in the URL: the API does the filtering
-export default async function OfferStatusTabs({ current }: { current?: OfferStatusFilter }) {
+export default async function OfferStatusTabs({
+  current,
+  basePath = "/account/offers",
+}: {
+  current?: OfferStatusFilter;
+  basePath?: "/account/offers" | "/dashboard/offers";
+}) {
   const t = await getTranslations("Account.offers.tabs");
 
   return (
@@ -15,7 +21,7 @@ export default async function OfferStatusTabs({ current }: { current?: OfferStat
       {[undefined, ...OFFER_STATUSES].map((status) => (
         <Link
           key={status ?? "all"}
-          href={status ? `/account/offers?status=${status}` : "/account/offers"}
+          href={status ? `${basePath}?status=${status}` : basePath}
           aria-current={current === status ? "page" : undefined}
           className={cn(
             "rounded-lg px-3 py-1.5 text-xs font-bold",

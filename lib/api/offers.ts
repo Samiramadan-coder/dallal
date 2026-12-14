@@ -29,3 +29,24 @@ export async function getMyOffers({
     return null;
   }
 }
+
+// The offers on the managed store's listings, as the seller
+export async function getStoreOffers({
+  status,
+  page,
+}: {
+  status?: string;
+  page?: number;
+}): Promise<ListingOfferList | null> {
+  try {
+    const res = await api.get<{ data: ListingOfferList }>("/v1/my/offers", {
+      headers: await readHeaders("store"),
+      query: { side: "received", status, page },
+    });
+    return res.data;
+  } catch (error) {
+    unstable_rethrow(error);
+    console.error("[offers] failed to load the store's offers", error);
+    return null;
+  }
+}
