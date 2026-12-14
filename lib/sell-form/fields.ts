@@ -14,6 +14,9 @@ export const SELL_CATEGORIES: ReadonlySet<string> = new Set([
   "gemstones_pearls",
 ]);
 
+// The categories POST /v1/sell-requests/estimate can value from today's price
+export const GOLD_ESTIMATE_CATEGORIES: ReadonlySet<string> = new Set(["gold_jewellery", "bullion_coins"]);
+
 export const MAX_SELL_PHOTOS = 10;
 export const MAX_ACTIVE_HOURS = 72;
 

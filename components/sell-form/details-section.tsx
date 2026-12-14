@@ -9,6 +9,7 @@ import type { SellFormValues } from "@/lib/sell-form/fields";
 import { cn } from "@/lib/utils";
 import type { CatalogField as Field } from "@/types/catalog";
 import type { City } from "@/types/global";
+import EstimateNote from "./estimate-note";
 import FormSection from "./form-section";
 
 // The category's catalog fields; those with show_if appear once it holds
@@ -34,6 +35,7 @@ export default function DetailsSection({ fields, cities }: { fields: Field[]; ci
             </div>
           ))}
       </div>
+      <EstimateNote fields={fields} values={values} />
     </FormSection>
   );
 }

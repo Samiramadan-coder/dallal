@@ -19,9 +19,14 @@ type Values = {
   slug: string;
   founded_year: string;
   delivers_in_country: boolean;
+  buys_gold: boolean;
 };
 
-// The store's names, page address, founding year and delivery. Only the
+const toggleClass =
+  "flex items-center justify-between gap-4 rounded-xl border border-[#efe8db] p-4";
+
+// The store's names, page address, founding year, delivery and whether it
+// buys gold (gets sell requests). Only the
 // changed fields are sent; the API checks them (422 per field)
 export default function ProfileForm({
   settings,
@@ -45,6 +50,7 @@ export default function ProfileForm({
       slug: settings.slug,
       founded_year: settings.founded_year ? String(settings.founded_year) : "",
       delivers_in_country: settings.delivers_in_country,
+      buys_gold: settings.buys_gold ?? false,
     },
   });
 
@@ -56,6 +62,7 @@ export default function ProfileForm({
       update.founded_year = values.founded_year ? Number(values.founded_year) : null;
     }
     if (dirtyFields.delivers_in_country) update.delivers_in_country = values.delivers_in_country;
+    if (dirtyFields.buys_gold) update.buys_gold = values.buys_gold;
 
     const ok = handle(await updateStore(update), (fieldErrors) => {
       for (const [field, message] of Object.entries(fieldErrors)) {
@@ -121,13 +128,27 @@ export default function ProfileForm({
           </LabeledField>
         </div>
 
-        <label className="mt-5 flex items-center justify-between gap-4 rounded-xl border border-[#efe8db] p-4">
+        <label className={`mt-5 ${toggleClass}`}>
           <span className="text-sm font-semibold text-foreground">
             {t("profile.delivers", { country: countryName })}
           </span>
           <Controller
             control={control}
             name="delivers_in_country"
+            render={({ field }) => (
+              <Switch checked={field.value} onCheckedChange={field.onChange} />
+            )}
+          />
+        </label>
+
+        <label className={`mt-3 ${toggleClass}`}>
+          <span className="flex flex-col gap-1">
+            <span className="text-sm font-semibold text-foreground">{t("profile.buysGold")}</span>
+            <span className="text-xs text-muted-foreground">{t("profile.buysGoldHint")}</span>
+          </span>
+          <Controller
+            control={control}
+            name="buys_gold"
             render={({ field }) => (
               <Switch checked={field.value} onCheckedChange={field.onChange} />
             )}

@@ -1803,7 +1803,10 @@
       },
       "details": {
         "title": "Item details",
-        "description": "Fields marked with an asterisk are required."
+        "description": "Fields marked with an asterisk are required.",
+        "estimate": {
+          "title": "Approximate value today"
+        }
       },
       "photos": {
         "title": "Photos",
@@ -2590,7 +2593,9 @@
         "slug": "Page address",
         "slugHint": "Lowercase English letters, numbers and dashes. Changing it changes your page's link.",
         "foundedYear": "Founded in",
-        "delivers": "We deliver anywhere in {country}"
+        "delivers": "We deliver anywhere in {country}",
+        "buysGold": "We buy gold from individuals",
+        "buysGoldHint": "Turn on to get sell requests from people in your branches' cities."
       },
       "about": {
         "title": "About the store",

@@ -142,6 +142,13 @@ export type SellInbox = {
   meta?: PageMeta;
 };
 
+// POST /v1/sell-requests/estimate: today's gold value, without the making
+export type SellEstimate = {
+  // null for a piece without gold to value
+  estimate: Money | null;
+  note: string;
+};
+
 export type CityCoverage = {
   city: { id: number; name: string };
   category: string;

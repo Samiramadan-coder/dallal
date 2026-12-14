@@ -70,6 +70,9 @@ export type ManagedCollection = {
 // GET /v1/my/stores/{id}: the page plus everything editable, in both
 // languages
 export type StoreSettings = StorePage & {
+  // Buys gold from individuals: only these stores get sell requests and
+  // show under the map's "Buys gold" filter
+  buys_gold?: boolean;
   // null until the owner writes one
   about_i18n: Translations | null;
   // [] when there are none (normalised to null by getMyStoreSettings)
@@ -100,6 +103,7 @@ export type StoreUpdate = Partial<{
   brands: string[];
   policies: Partial<Record<PolicyKey, Translations>>;
   delivers_in_country: boolean;
+  buys_gold: boolean;
 }>;
 
 // POST /v1/my/stores/{id}/branches (multipart for exterior_photo). In the
