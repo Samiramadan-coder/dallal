@@ -39,7 +39,7 @@ export async function getAlertSummaries(
       // Alerts made in the app, or older ones, may have no name
       const name = alert.name?.trim();
       const details = name ? parts.filter((part) => part !== name) : [];
-      const place = country ? `${country.flag} ${country.name}` : alert.country;
+      const place = country?.name ?? alert.country;
 
       return [
         alert.id,
