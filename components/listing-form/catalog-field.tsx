@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Controller, get, type FieldError } from "react-hook-form";
+import { Controller, get, useFormContext, type FieldError } from "react-hook-form";
 
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
@@ -12,8 +12,8 @@ import { controlClass, labelClass } from "@/components/account/profile/styles";
 import { isCityField, LONG_TEXT } from "@/lib/listing-form/fields";
 import type { FieldValue, UnitInput } from "@/lib/listing-form/values";
 import type { CatalogField as Field } from "@/types/catalog";
+import type { City } from "@/types/global";
 import { ChipsInput, SelectInput } from "./choice-inputs";
-import { useListingForm, useListingWizard } from "./context";
 import { hintClass } from "./styles";
 import UnitSwitch, { MAX_SWITCH_UNITS } from "./unit-switch";
 
@@ -21,16 +21,16 @@ import UnitSwitch, { MAX_SWITCH_UNITS } from "./unit-switch";
 // the page
 const idOf = (key: string) => `listing-${key}`;
 
-// One catalog field, bound to attributes.<key>. Its error clears as soon as
-// the value changes (the step checks again on Continue)
-export default function CatalogField({ field }: { field: Field }) {
+// One catalog field, bound to attributes.<key> of the surrounding form (the
+// listing form or the sell request form). Its error clears as soon as the
+// value changes (the form checks again on submit)
+export default function CatalogField({ field, cities }: { field: Field; cities: City[] }) {
   const t = useTranslations("ListingForm.fields");
-  const { cities } = useListingWizard();
   const {
     control,
     clearErrors,
     formState: { errors },
-  } = useListingForm();
+  } = useFormContext<{ attributes: Record<string, FieldValue> }>();
 
   const name = `attributes.${field.key}` as const;
   const id = idOf(field.key);

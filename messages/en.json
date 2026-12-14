@@ -1785,7 +1785,59 @@
     "new": {
       "title": "Sell your gold",
       "description": "Tell us about your gold and get offers from verified stores in your city",
-      "comingSoon": "The sell request form is coming soon."
+      "loadError": "We couldn't load the sell form. Please try again in a moment."
+    },
+    "form": {
+      "category": {
+        "title": "What are you selling?",
+        "description": "Pick one category. You can sell one kind of item per request."
+      },
+      "type": {
+        "title": "Type",
+        "choose": "Select",
+        "gold_jewellery": "Jewelry type",
+        "bullion_coins": "Coin or bar",
+        "diamonds": "Loose or set in jewelry",
+        "luxury_watches": "Watch style",
+        "gemstones_pearls": "Stone type"
+      },
+      "details": {
+        "title": "Item details",
+        "description": "Fields marked with an asterisk are required."
+      },
+      "photos": {
+        "title": "Photos",
+        "description": "Add 1 to 10 clear photos: front, back and any hallmark or stamp.",
+        "camera": "Take photo",
+        "gallery": "Choose from gallery",
+        "count": "{count} of {max} photos added",
+        "remove": "Remove {name}",
+        "wrongType": "{name}: only JPEG, PNG and WebP photos",
+        "tooMany": "You can add up to {max} photos"
+      },
+      "location": {
+        "title": "Where are you?",
+        "description": "Only stores with a branch in this city can see your request first.",
+        "city": "City",
+        "choose": "Choose",
+        "price": "Price I have in mind ({currency}), optional",
+        "note": "Note for the stores, optional",
+        "stores": "{count, plural, one {# store in {city} buys this.} other {# stores in {city} buy this.}}",
+        "noStores": "No store in {city} buys this yet. Your request will reach stores in nearby cities."
+      },
+      "errors": {
+        "city": "Choose a city",
+        "upload": "The request couldn't be sent. Check your connection and try again."
+      },
+      "noMerchants": {
+        "title": "No store in this city yet",
+        "cancel": "Go back",
+        "confirm": "Send anyway"
+      },
+      "usage": "Open for {hours} hours. {active} of {max} active requests used.",
+      "send": "Send request to stores",
+      "sending": "Sending…",
+      "myRequests": "See my sell requests"
     }
   },
   "Api": {
@@ -2127,6 +2179,77 @@
         "cancel": "Cancel",
         "confirm": "Remove",
         "success": "Piece removed from your portfolio"
+      }
+    },
+    "sellRequests": {
+      "title": "My sell requests",
+      "description": "Requests are private. Only verified stores in your city can see them.",
+      "new": "New request",
+      "empty": "You haven't sent a sell request yet.",
+      "loadError": "We couldn't load your sell requests. Please try again in a moment.",
+      "usage": "{active} of {max} active requests used",
+      "asked": "You asked {price}",
+      "timeLeft": "{days}d {hours}h left",
+      "reason": "Reason: {reason}",
+      "repost": "Repost",
+      "detail": {
+        "back": "My sell requests",
+        "type": "Type",
+        "goldValue": "Gold value today",
+        "asked": "You asked",
+        "photo": "Photo {n}",
+        "privacy": "Only verified stores in your city can see this request. Your name, phone number and serial numbers stay hidden until you accept an offer.",
+        "sellerAsked": "Seller asked"
+      },
+      "offers": {
+        "title": "Offers ({count})",
+        "empty": "No offers yet. Stores in your city can still send one.",
+        "loadError": "We couldn't load the offers. Please try again in a moment.",
+        "sort": {
+          "highest": "Highest",
+          "rated": "Best rated",
+          "nearest": "Nearest"
+        },
+        "keeps": "Keeps {rate}% of offers",
+        "away": "{km} km away",
+        "ofGoldValue": "{percent}% of gold value",
+        "accept": "Accept",
+        "confirm": {
+          "title": "Accept this offer?",
+          "body": "{store} offers {amount}. The other offers will be turned down and the store will see your name.",
+          "cancel": "Not yet",
+          "accept": "Accept offer"
+        }
+      },
+      "deal": {
+        "title": "Your deal with {store}",
+        "accepted": "Offer accepted: {amount}",
+        "final": "Final price: {amount}",
+        "chat": "Open chat",
+        "priceChange": "The store proposed a different price after checking your item",
+        "steps": {
+          "visit": "Visit the store",
+          "price": "Price confirmed",
+          "pay": "Store pays you",
+          "confirm": "You confirm payment"
+        },
+        "storeTitle": "Deal with {seller}",
+        "seller": "the seller",
+        "appointment": "Appointment:",
+        "storePriceChange": "You proposed a different price after checking the item",
+        "storeSteps": {
+          "visit": "Seller visits",
+          "price": "Price confirmed",
+          "pay": "You pay the seller",
+          "confirm": "Seller confirms payment"
+        }
+      },
+      "cancel": {
+        "button": "Cancel request",
+        "title": "Cancel this request?",
+        "body": "Stores will no longer see it and you won't be able to choose an offer.",
+        "keep": "Keep it",
+        "confirm": "Cancel request"
       }
     }
   },
@@ -2625,6 +2748,49 @@
       "leaveTitle": "Leave {store}?",
       "leaveConfirm": "You lose access to this store's dashboard.",
       "switcher": "Store you're managing"
+    },
+    "sellRequests": {
+      "loadError": "We couldn't load the sell requests. Please try again in a moment.",
+      "empty": "No sell requests for your store right now.",
+      "new": "New",
+      "asked": "Asked {price}",
+      "back": "Sell requests",
+      "offersCount": "{count, plural, =0 {No offers yet} one {# offer} other {# offers}}",
+      "seller": {
+        "verified": {
+          "individual": "Verified individual",
+          "other": "Verified seller"
+        },
+        "unverified": {
+          "individual": "Individual",
+          "other": "Seller"
+        }
+      },
+      "offer": {
+        "title": "Make an offer",
+        "mine": "Your offer",
+        "amount": "Offer amount",
+        "amountIn": "Offer amount ({currency})",
+        "amountInvalid": "Enter a whole number above zero",
+        "ofGoldValue": "{percent}% of gold value",
+        "note": "Note to the seller (optional)",
+        "notePlaceholder": "e.g. Final price after checking and weighing in the store",
+        "send": "Send offer",
+        "save": "Save offer",
+        "cancel": "Cancel",
+        "change": "Change offer",
+        "sent": "Sent {date}",
+        "updated": "Updated {date}",
+        "closed": "This request is no longer taking offers.",
+        "viewer": "Your role can view requests but not send offers.",
+        "withdraw": {
+          "button": "Withdraw offer",
+          "title": "Withdraw this offer?",
+          "body": "The seller will no longer see it.",
+          "keep": "Keep it",
+          "confirm": "Withdraw"
+        }
+      }
     }
   },
   "StoreProfile": {

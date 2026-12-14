@@ -5,6 +5,13 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { isIdVerified } from "@/lib/kyc";
 import { getCurrentUser } from "@/lib/session";
 import { redirect } from "@/i18n/server-navigation";
+import { getCatalog } from "@/lib/api/catalog";
+import { getCities } from "@/lib/api/global";
+import { getSelectedCountry } from "@/lib/api/selected-country";
+import { getMySellRequests } from "@/lib/api/sell-requests";
+import { SELL_CATEGORIES } from "@/lib/sell-form/fields";
+import AccountLoadError from "@/components/account/load-error";
+import SellRequestForm from "@/components/sell-form/sell-request-form";
 
 const SELL_PATH = "/sell";
 
@@ -24,12 +31,19 @@ export default async function Page() {
     return redirect({ href: SELL_PATH, locale });
   }
 
-  const t = await getTranslations("Sell.new");
+  const [t, catalog, country, requests] = await Promise.all([
+    getTranslations("Sell.new"),
+    getCatalog(),
+    getSelectedCountry(),
+    getMySellRequests(),
+  ]);
+  const cities = country ? await getCities(country.code) : [];
+  const categories = catalog.categories.filter((category) => SELL_CATEGORIES.has(category.key));
 
   return (
     <div className="min-h-screen bg-card-foreground">
       <section className="mt-30 bg-background text-card-foreground">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14">
+        <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-14">
           <h1
             className={cn(
               headingFont(locale),
@@ -44,11 +58,18 @@ export default async function Page() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-10">
-        {/* Until the listing form is designed */}
-        <div className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-16 text-center text-sm text-muted-foreground">
-          {t("comingSoon")}
-        </div>
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 md:py-10">
+        {country && categories.length && cities.length ? (
+          <SellRequestForm
+            categories={categories}
+            commonFields={catalog.common_fields}
+            cities={cities}
+            currency={country.currency}
+            usage={requests ? { active: requests.active, max: requests.max_active } : null}
+          />
+        ) : (
+          <AccountLoadError message={t("loadError")} />
+        )}
       </div>
     </div>
   );

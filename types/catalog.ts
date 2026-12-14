@@ -64,7 +64,7 @@ export type CatalogCategory = {
   market_rule: CatalogMarketRule | null;
 };
 
-type Money = { amount: number; currency: string; formatted: string };
+export type Money = { amount: number; currency: string; formatted: string };
 
 export type CatalogMarketRule = {
   country: string;

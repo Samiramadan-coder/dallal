@@ -1,0 +1,111 @@
+import { Check, MessageCircle } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+
+import { cardClass } from "@/components/account/profile/styles";
+import { noticeClass } from "@/components/listing-form/styles";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import type { SellDeal } from "@/types/sell-request";
+import AppointmentTime from "./appointment-time";
+
+// The chosen offer and how far the sale has got
+export default async function DealCard({
+  deal,
+  side = "seller",
+}: {
+  deal: SellDeal;
+  side?: "seller" | "store";
+}) {
+  const t = await getTranslations("Account.sellRequests.deal");
+  const isStore = side === "store";
+  const { appointment } = deal;
+  const branch = appointment?.branch;
+  const steps = [
+    { key: "visit", done: !!appointment || !!deal.price_set_at },
+    { key: "price", done: !!deal.price_set_at },
+    { key: "pay", done: !!deal.purchased_at },
+    { key: "confirm", done: !!deal.completed_at },
+  ] as const;
+  const current = steps.findIndex((step) => !step.done);
+
+  return (
+    <section className={cardClass}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-bold text-foreground ltr:font-playfair">
+            {isStore
+              ? t("storeTitle", { seller: deal.seller?.name ?? t("seller") })
+              : t("title", { store: deal.store.name })}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            {t("accepted", { amount: deal.offer_amount.formatted })} · {deal.status_label}
+          </p>
+          {deal.final_amount && (
+            <p className="text-sm font-bold text-[#0F4A31]">{t("final", { amount: deal.final_amount.formatted })}</p>
+          )}
+        </div>
+        {deal.chat_thread_id && (
+          <Link
+            href={`/${isStore ? "dashboard" : "account"}/messages?thread=${deal.chat_thread_id}`}
+            className="inline-flex items-center gap-2 rounded-xl border border-[#d5e2dc] px-4 py-2 text-sm font-bold text-foreground hover:bg-[#f4f8f6]"
+          >
+            <MessageCircle className="size-4" aria-hidden />
+            {t("chat")}
+          </Link>
+        )}
+      </div>
+
+      {appointment && !deal.cancelled_at && (
+        <div className="mt-4 rounded-xl bg-[#f4f8f6] px-4 py-3 text-sm text-foreground">
+          <p className="font-bold">
+            {t("appointment")} <AppointmentTime at={appointment.at} />
+          </p>
+          {branch && (
+            <p className="text-muted-foreground">
+              {[branch.name, branch.address, branch.city?.name].filter(Boolean).join(" · ")}
+            </p>
+          )}
+          {appointment.note && <p className="mt-1 italic text-muted-foreground">“{appointment.note}”</p>}
+        </div>
+      )}
+
+      {!deal.cancelled_at && (
+        <ol className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          {steps.map((step, index) => (
+            <li
+              key={step.key}
+              aria-current={index === current ? "step" : undefined}
+              className={cn(
+                "flex items-center gap-2 text-xs font-semibold",
+                step.done || index === current ? "text-[#0F4A31]" : "text-muted-foreground",
+              )}
+            >
+              <span
+                className={cn(
+                  "flex size-4 items-center justify-center rounded-full border",
+                  step.done
+                    ? "border-[#0F4A31] bg-[#0F4A31] text-white"
+                    : index === current
+                      ? "border-[#C9A24D]"
+                      : "border-[#c9c4b6]",
+                )}
+              >
+                {step.done && <Check className="size-3" aria-hidden />}
+              </span>
+              {t(`${isStore ? "storeSteps" : "steps"}.${step.key}`)}
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {/* Answering a new price needs the deals endpoints, not wired yet */}
+      {deal.price_change && !deal.completed_at && (
+        <div className={`${noticeClass} mt-4`}>
+          <p className="font-bold">{t(isStore ? "storePriceChange" : "priceChange")}</p>
+          {deal.price_change.reason && <p>{deal.price_change.reason}</p>}
+          {deal.price_change.amount && <p className="font-bold">{deal.price_change.amount.formatted}</p>}
+        </div>
+      )}
+    </section>
+  );
+}

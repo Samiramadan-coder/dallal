@@ -24,7 +24,7 @@ function isWide(field: Field): boolean {
 // them. Fields with show_if appear once their condition holds
 export default function DetailsStep() {
   const t = useTranslations("ListingForm.details");
-  const { category, fields } = useListingWizard();
+  const { category, fields, cities } = useListingWizard();
   const values = useListingValues();
   const shown = fieldsOfStep(fields, "details").filter((field) => isVisible(field, values));
 
@@ -45,7 +45,7 @@ export default function DetailsStep() {
             key={field.key}
             className={cn(isWide(field) && "sm:col-span-2", field.type === "bool" && "sm:self-end")}
           >
-            <CatalogField field={field} />
+            <CatalogField field={field} cities={cities} />
           </div>
         ))}
       </div>

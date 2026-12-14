@@ -18,7 +18,7 @@ import { hintClass, noticeClass } from "./styles";
 // lowest price to accept offers from
 export default function PriceStep() {
   const t = useTranslations("ListingForm.price");
-  const { mode, category, fields, hasMakingDefault } = useListingWizard();
+  const { mode, category, fields, cities, hasMakingDefault } = useListingWizard();
   const values = useListingValues();
   const {
     register,
@@ -55,7 +55,7 @@ export default function PriceStep() {
         {!live && money("min_price", t("minPrice"), t("minPriceHint"), false)}
         {shown.map((field) => (
           <div key={field.key} className={cn(field.type === "bool" && "sm:col-span-2")}>
-            <CatalogField field={field} />
+            <CatalogField field={field} cities={cities} />
           </div>
         ))}
       </div>
