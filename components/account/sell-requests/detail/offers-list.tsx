@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 
 import ConfirmDialog from "@/components/account/confirm-dialog";
+import { EASE } from "@/components/motion/reveal";
 import { Stagger } from "@/components/motion/stagger";
 import { chooseSellOffer } from "@/lib/sell-request-actions";
 import { cn } from "@/lib/utils";
@@ -54,11 +56,20 @@ export default function OffersList({
                 aria-pressed={sort === item}
                 onClick={() => setSort(item)}
                 className={cn(
-                  "cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors duration-200",
-                  sort === item ? "bg-[#0F4A31] text-white" : "text-muted-foreground hover:bg-[#f4f8f6] hover:text-foreground",
+                  "relative cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors duration-200",
+                  sort === item ? "text-white" : "text-muted-foreground hover:bg-[#f4f8f6] hover:text-foreground",
                 )}
               >
-                {t(`sort.${item}`)}
+                {/* The highlight slides to the chosen order */}
+                {sort === item && (
+                  <motion.span
+                    layoutId={`offer-sort-${requestId}`}
+                    transition={{ duration: 0.3, ease: EASE }}
+                    className="absolute inset-0 rounded-lg bg-[#0F4A31]"
+                    aria-hidden
+                  />
+                )}
+                <span className="relative">{t(`sort.${item}`)}</span>
               </button>
             ))}
           </div>
@@ -66,7 +77,7 @@ export default function OffersList({
       </div>
 
       {offers.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-10 text-center text-sm text-muted-foreground">
+        <p className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-12 text-center text-sm text-muted-foreground">
           {t("empty")}
         </p>
       ) : (
