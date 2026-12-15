@@ -7,6 +7,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 const tabs = [
   { key: "terms", href: "/legal/terms" },
   { key: "privacy", href: "/legal/privacy" },
+  { key: "prohibited", href: "/legal/prohibited" },
 ] as const;
 
 export default function LegalTabs() {

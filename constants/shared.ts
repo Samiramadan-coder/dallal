@@ -33,7 +33,7 @@ export const footerColumns = [
       { key: "support", href: "/support" },
       { key: "terms", href: "/legal/terms" },
       { key: "privacy", href: "/legal/privacy" },
-      { key: "prohibited", href: "/legal/terms#prohibited-items" },
+      { key: "prohibited", href: "/legal/prohibited" },
     ],
   },
 ] as const;

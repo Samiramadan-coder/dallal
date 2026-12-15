@@ -628,59 +628,6 @@
       "denied": "Allow location access to see what's nearest."
     }
   },
-  "About": {
-    "hero": {
-      "eyebrow": "About",
-      "title": "Where trust meets treasure",
-      "description": "Dallal Hoolee is a marketplace where verified stores list gold, diamonds and watches at live market prices, and individuals sell their gold to stores safely."
-    },
-    "notDo": {
-      "title": "What we don't do",
-      "items": {
-        "payments": "No payments",
-        "commission": "No commission",
-        "shipping": "No shipping"
-      },
-      "note": "Buyers and sellers agree the price and complete the deal in person. We are not a party to any sale."
-    },
-    "audiences": {
-      "title": "How each person uses it",
-      "buyers": {
-        "title": "Buyers",
-        "body": "Browse items priced from the live metal rate, message the store, make an offer and reserve at the offer price. You pay and collect in the store."
-      },
-      "sellers": {
-        "title": "Individuals selling gold",
-        "body": "Photograph your gold with the in-app camera. Your request stays open for 72 hours, and verified stores send offers during that time. Pick one and complete the sale in the store."
-      },
-      "stores": {
-        "title": "Stores",
-        "body": "Verify your trade licence, list at live prices and answer offers. Stores choose a subscription plan and start with a 14-day trial."
-      }
-    },
-    "trust": {
-      "title": "Trust",
-      "camera": {
-        "title": "Camera verification for everyone",
-        "body": "Documents and faces are captured live, so we know they are real and belong to you."
-      },
-      "licence": {
-        "title": "Trade licence for stores",
-        "body": "A store is verified only after its licence and owner are checked."
-      },
-      "reviews": {
-        "title": "Reviews after confirmed deals",
-        "body": "Only people who completed a deal with a store can review it."
-      },
-      "link": "How verification works"
-    },
-    "countries": {
-      "title": "Countries",
-      "soon": "Coming soon",
-      "questions": "Questions?",
-      "support": "Contact support"
-    }
-  },
   "GetVerified": {
     "hero": {
       "eyebrow": "Verification Programme",
@@ -789,466 +736,7 @@
     },
     "faq": {
       "eyebrow": "FAQ",
-      "title": "Questions about verification",
-      "items": {
-        "duration": {
-          "question": "How long does verification take?",
-          "answer": "Most applications are reviewed within 24 hours. Complex shop applications requiring additional document checks may take up to 48 hours. You will receive an email at every stage — submitted, under review, approved, or if further information is needed."
-        },
-        "rejected": {
-          "question": "What happens if my application is rejected?",
-          "answer": "If we are unable to verify your documents, you will receive a clear explanation by email. You can resubmit with corrected documents at any time — there is no additional fee for resubmission within 30 days of the original application."
-        },
-        "upgrade": {
-          "question": "Can I upgrade from Individual to Verified Shop later?",
-          "answer": "Yes. If you register a trade license after getting Individual Verified, you can apply for Verified Shop by paying the difference (AED 70) rather than the full AED 99. Simply open a support ticket from your dashboard."
-        },
-        "refund": {
-          "question": "Is the verification fee refundable?",
-          "answer": "The fee covers the manual review process conducted by our team. If your application is approved, the fee is non-refundable. If your application is declined and you believe it was in error, contact us within 7 days for a review — if the error was ours, you will be refunded in full."
-        },
-        "documents": {
-          "question": "Will buyers see what documents I submitted?",
-          "answer": "No. Buyers only see your verification badge and the tier (Individual or Shop). The specific documents you submitted are never displayed publicly and are deleted from our systems after verification is complete."
-        },
-        "expiry": {
-          "question": "Does verification expire?",
-          "answer": "Individual Verified badges do not expire. Verified Shop badges remain active as long as your trade license is valid. We send renewal reminders 60 days before your license expiry date. Renewing is free if the rest of your information is unchanged."
-        }
-      }
-    }
-  },
-  "ForSellers": {
-    "hero": {
-      "eyebrow": "Plans & Pricing",
-      "title": "Choose Your",
-      "titleHighlight": "Plan",
-      "description": "Whether you're selling one piece or running a full jewellery business, there's a plan built for you."
-    },
-    "pricing": {
-      "billing": {
-        "monthly": "Monthly",
-        "annual": "Annual",
-        "save": "Save 20%"
-      },
-      "currency": "AED",
-      "month": "mo",
-      "billedAnnually": "Billed AED {price}/yr — save 20%",
-      "popular": "Most Popular",
-      "bestValue": "Best Value",
-      "plans": {
-        "free": {
-          "name": "Free",
-          "description": "Individuals selling one-off pieces",
-          "cta": "Get Started Free",
-          "features": {
-            "1": {
-              "label": "Active listings",
-              "included": "true",
-              "highlight": "Up to 3"
-            },
-            "2": {
-              "label": "Photo uploads per listing",
-              "included": "true",
-              "highlight": "3 photos"
-            },
-            "3": {
-              "label": "Basic listing page",
-              "included": "true",
-              "highlight": ""
-            },
-            "4": {
-              "label": "Chat with buyers",
-              "included": "true",
-              "highlight": ""
-            },
-            "5": {
-              "label": "Auto gold price calculator",
-              "included": "true",
-              "highlight": ""
-            },
-            "6": {
-              "label": "Verified badge",
-              "included": "false",
-              "highlight": ""
-            },
-            "7": {
-              "label": "Featured in search",
-              "included": "false",
-              "highlight": ""
-            },
-            "8": {
-              "label": "Analytics dashboard",
-              "included": "false",
-              "highlight": ""
-            },
-            "9": {
-              "label": "Priority support",
-              "included": "false",
-              "highlight": ""
-            },
-            "10": {
-              "label": "Shop profile page",
-              "included": "false",
-              "highlight": ""
-            },
-            "11": {
-              "label": "Bulk listing tools",
-              "included": "false",
-              "highlight": ""
-            }
-          }
-        },
-        "silver": {
-          "name": "Silver",
-          "description": "Hobbyists & occasional traders",
-          "cta": "Start Silver Plan",
-          "features": {
-            "1": {
-              "label": "Active listings",
-              "included": "true",
-              "highlight": "Up to 20"
-            },
-            "2": {
-              "label": "Photo uploads per listing",
-              "included": "true",
-              "highlight": "8 photos"
-            },
-            "3": {
-              "label": "Basic listing page",
-              "included": "true",
-              "highlight": ""
-            },
-            "4": {
-              "label": "Chat with buyers",
-              "included": "true",
-              "highlight": ""
-            },
-            "5": {
-              "label": "Auto gold price calculator",
-              "included": "true",
-              "highlight": ""
-            },
-            "6": {
-              "label": "Verified badge",
-              "included": "true",
-              "highlight": ""
-            },
-            "7": {
-              "label": "Featured in search",
-              "included": "false",
-              "highlight": ""
-            },
-            "8": {
-              "label": "Analytics dashboard",
-              "included": "false",
-              "highlight": ""
-            },
-            "9": {
-              "label": "Priority support",
-              "included": "false",
-              "highlight": ""
-            },
-            "10": {
-              "label": "Shop profile page",
-              "included": "false",
-              "highlight": ""
-            },
-            "11": {
-              "label": "Bulk listing tools",
-              "included": "false",
-              "highlight": ""
-            }
-          }
-        },
-        "gold": {
-          "name": "Gold",
-          "description": "Active traders & small shops",
-          "cta": "Start Gold Plan",
-          "features": {
-            "1": {
-              "label": "Active listings",
-              "included": "true",
-              "highlight": "Up to 60"
-            },
-            "2": {
-              "label": "Photo uploads per listing",
-              "included": "true",
-              "highlight": "12 photos"
-            },
-            "3": {
-              "label": "Basic listing page",
-              "included": "true",
-              "highlight": ""
-            },
-            "4": {
-              "label": "Chat with buyers",
-              "included": "true",
-              "highlight": ""
-            },
-            "5": {
-              "label": "Auto gold price calculator",
-              "included": "true",
-              "highlight": ""
-            },
-            "6": {
-              "label": "Verified badge",
-              "included": "true",
-              "highlight": ""
-            },
-            "7": {
-              "label": "Featured in search",
-              "included": "true",
-              "highlight": "2 / month"
-            },
-            "8": {
-              "label": "Analytics dashboard",
-              "included": "true",
-              "highlight": ""
-            },
-            "9": {
-              "label": "Priority support",
-              "included": "true",
-              "highlight": ""
-            },
-            "10": {
-              "label": "Shop profile page",
-              "included": "true",
-              "highlight": ""
-            },
-            "11": {
-              "label": "Bulk listing tools",
-              "included": "false",
-              "highlight": ""
-            }
-          }
-        },
-        "diamond": {
-          "name": "Diamond VIP",
-          "description": "Jewellery shops & large traders",
-          "cta": "Contact Sales",
-          "features": {
-            "1": {
-              "label": "Active listings",
-              "included": "true",
-              "highlight": "Unlimited"
-            },
-            "2": {
-              "label": "Photo uploads per listing",
-              "included": "true",
-              "highlight": "20 photos"
-            },
-            "3": {
-              "label": "Basic listing page",
-              "included": "true",
-              "highlight": ""
-            },
-            "4": {
-              "label": "Chat with buyers",
-              "included": "true",
-              "highlight": ""
-            },
-            "5": {
-              "label": "Auto gold price calculator",
-              "included": "true",
-              "highlight": ""
-            },
-            "6": {
-              "label": "Verified badge",
-              "included": "true",
-              "highlight": ""
-            },
-            "7": {
-              "label": "Featured in search",
-              "included": "true",
-              "highlight": "Unlimited"
-            },
-            "8": {
-              "label": "Analytics dashboard",
-              "included": "true",
-              "highlight": ""
-            },
-            "9": {
-              "label": "Priority support",
-              "included": "true",
-              "highlight": "Dedicated manager"
-            },
-            "10": {
-              "label": "Shop profile page",
-              "included": "true",
-              "highlight": ""
-            },
-            "11": {
-              "label": "Bulk listing tools",
-              "included": "true",
-              "highlight": ""
-            }
-          }
-        }
-      }
-    },
-    "comparison": {
-      "eyebrow": "Full Breakdown",
-      "title": "Compare All Plans",
-      "feature": "Feature",
-      "plans": {
-        "free": {
-          "name": "Free",
-          "cta": "Start Free"
-        },
-        "silver": {
-          "name": "Silver",
-          "cta": "Start Silver"
-        },
-        "gold": {
-          "name": "Gold",
-          "cta": "Start Gold"
-        },
-        "diamond": {
-          "name": "Diamond VIP",
-          "cta": "Contact Sales"
-        }
-      },
-      "rows": {
-        "activeListings": {
-          "label": "Active listings",
-          "free": "3",
-          "silver": "20",
-          "gold": "60",
-          "diamond": "Unlimited"
-        },
-        "photos": {
-          "label": "Photos per listing",
-          "free": "3",
-          "silver": "8",
-          "gold": "12",
-          "diamond": "20"
-        },
-        "chat": {
-          "label": "Chat with buyers"
-        },
-        "calculator": {
-          "label": "Gold price calculator"
-        },
-        "verified": {
-          "label": "Verified badge"
-        },
-        "shopProfile": {
-          "label": "Shop profile page"
-        },
-        "featured": {
-          "label": "Featured in search",
-          "gold": "2 / month",
-          "diamond": "Unlimited"
-        },
-        "analytics": {
-          "label": "Analytics dashboard"
-        },
-        "boostCredits": {
-          "label": "Boost credits / month",
-          "silver": "1 credit",
-          "gold": "3 credits",
-          "diamond": "10 credits"
-        },
-        "support": {
-          "label": "Priority support",
-          "diamond": "Dedicated manager"
-        },
-        "bulkTools": {
-          "label": "Bulk listing tools"
-        },
-        "api": {
-          "label": "API & data export"
-        },
-        "banner": {
-          "label": "Custom shop banner"
-        },
-        "offers": {
-          "label": "Offer & negotiation tools"
-        }
-      }
-    },
-    "boosts": {
-      "eyebrow": "Pay-Per-Boost",
-      "title": "Boost a Single Listing",
-      "description": "No subscription needed. Buy a one-time boost for any listing and get instant visibility with no strings attached.",
-      "currency": "AED",
-      "oneTime": "One-time payment",
-      "bestValue": "Best Value",
-      "items": {
-        "featured": {
-          "title": "Featured",
-          "duration": "Active for 7 days",
-          "description": "Your listing appears at the top of search results and in the Featured section on the homepage.",
-          "price": "49",
-          "cta": "Buy Featured Boost"
-        },
-        "bump": {
-          "title": "Bump",
-          "duration": "Active for 24 hours",
-          "description": "Re-sorts your listing to the top of its category, as if it was just posted today.",
-          "price": "19",
-          "cta": "Buy Bump Boost"
-        },
-        "pinned": {
-          "title": "Pinned",
-          "duration": "Active for 14 days",
-          "description": "Pins your listing to the top of category pages with a gold border and 'Pinned' badge.",
-          "price": "89",
-          "cta": "Buy Pinned Boost"
-        }
-      },
-      "footer": "Boosts are applied immediately after purchase. All prices include VAT."
-    },
-    "guarantees": {
-      "moneyBack": {
-        "title": "7-Day Money Back",
-        "description": "Not happy in the first week? We'll refund you in full — no questions asked."
-      },
-      "cancel": {
-        "title": "Cancel Anytime",
-        "description": "No lock-in contracts. Cancel your plan from your dashboard in one click."
-      },
-      "payment": {
-        "title": "Secure Payment",
-        "description": "All transactions are processed via 256-bit SSL encryption. Your card data is never stored."
-      }
-    },
-    "faq": {
-      "eyebrow": "FAQ",
-      "title": "Frequently Asked Questions",
-      "items": {
-        "cancel": {
-          "question": "Can I cancel my subscription at any time?",
-          "answer": "Yes — you can cancel from your dashboard settings with one click. Your plan stays active until the end of the current billing period, and you won't be charged again."
-        },
-        "trial": {
-          "question": "Is there a free trial for paid plans?",
-          "answer": "We offer a 7-day money-back guarantee on all paid plans. If you're not satisfied within the first week, contact us for a full refund — no questions asked."
-        },
-        "downgrade": {
-          "question": "What happens to my listings if I downgrade?",
-          "answer": "Your active listings are preserved. If you have more listings than your new plan allows, excess listings are paused (not deleted) until you either upgrade again or remove some."
-        },
-        "annual": {
-          "question": "How does the Annual billing discount work?",
-          "answer": "Choosing annual billing locks in a 20% discount for 12 months, billed as a single payment. You save the equivalent of 2.4 months compared to monthly billing."
-        },
-        "boosts": {
-          "question": "Do boost purchases count toward my plan quota?",
-          "answer": "No — boosts are one-time purchases that work independently of your subscription. You can boost any active listing regardless of which plan you're on."
-        },
-        "business": {
-          "question": "Can businesses get custom pricing or invoicing?",
-          "answer": "Yes. Diamond VIP plan holders can request custom invoicing and volume pricing. Contact our business team through the dashboard or email us at business@dallalhoolee.com."
-        }
-      }
-    },
-    "cta": {
-      "title": "Ready to start selling?",
-      "description": "Join thousands of trusted sellers on Dallal Hoolee. Start for free — upgrade whenever you need more.",
-      "primary": "Get Started Free",
-      "secondary": "Browse Listings"
+      "title": "Questions about verification"
     }
   },
   "Profile": {
@@ -1654,33 +1142,7 @@
     },
     "faq": {
       "eyebrow": "FAQ",
-      "title": "Plans and billing questions",
-      "items": {
-        "q1": {
-          "q": "Can I cancel anytime?",
-          "a": "Yes. Cancel from your billing page and your plan stays active until the end of the period you already paid for."
-        },
-        "q2": {
-          "q": "What happens after the free trial?",
-          "a": "Every verified store gets a 14-day Gold trial. When it ends, choose a plan to keep your Gold features. If you do not, the store returns to a personal account and listings over the free limit are paused, not deleted."
-        },
-        "q3": {
-          "q": "What happens if I downgrade?",
-          "a": "Listings over the new plan's limit are paused, oldest first. Nothing is deleted, and you get a 7-day grace period before they are paused. Upgrade again and they go live straight away."
-        },
-        "q4": {
-          "q": "Is there a money-back guarantee?",
-          "a": "Yes. Your first paid subscription is covered by a 7-day money-back guarantee. It does not apply to renewals or plan changes."
-        },
-        "q5": {
-          "q": "Can I get a refund on a boost?",
-          "a": "No. Boosts are non-refundable once they have started."
-        },
-        "q6": {
-          "q": "Do prices include VAT?",
-          "a": "Prices are set per country and shown in local currency. They include VAT where it applies, and your invoice shows the VAT amount separately."
-        }
-      }
+      "title": "Plans and billing questions"
     },
     "cta": {
       "title": "Ready to start selling?",
@@ -1841,6 +1303,10 @@
       "send": "Send request to stores",
       "sending": "Sending…",
       "myRequests": "See my sell requests"
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Selling your gold, answered"
     }
   },
   "Api": {
@@ -1862,7 +1328,9 @@
     "sections": "{count} sections",
     "termsIntro": "Please read these Terms carefully before using Dallal Hoolee. By creating an account or posting a listing, you agree to be bound by these Terms.",
     "privacyIntro": "This Privacy Policy explains how Dallal Hoolee collects, uses, and protects your personal information. We are committed to handling your data responsibly and transparently.",
-    "contact": "For questions about this document, contact us at"
+    "contact": "For questions about this document, contact us at",
+    "prohibited": "Prohibited items",
+    "prohibitedIntro": "These items can never be listed or sold on Dallal Hoolee, by stores or individuals. Listings are removed and accounts may be suspended or reported to the authorities."
   },
   "AuthGate": {
     "title": "Create a free account to continue",
@@ -1971,7 +1439,8 @@
       "portfolio": "Gold portfolio",
       "listings": "My listings",
       "profile": "Profile",
-      "settings": "Settings"
+      "settings": "Settings",
+      "support": "Support"
     },
     "overview": {
       "title": "My account",
@@ -2096,6 +1565,10 @@
       "settings": {
         "title": "Settings",
         "description": "Language, browse country, password and your data"
+      },
+      "support": {
+        "title": "Support tickets",
+        "description": "Your questions to our team and their replies"
       }
     },
     "portfolio": {
@@ -3657,5 +3130,108 @@
   },
   "UI": {
     "close": "Close"
+  },
+  "Support": {
+    "meta": {
+      "title": "Support",
+      "description": "Answers about buying, selling your gold, stores, verification and payments on Dallal Hoolee, and a way to reach our support team."
+    },
+    "hero": {
+      "eyebrow": "Support",
+      "title": "How can we help?"
+    },
+    "search": {
+      "label": "Search help articles",
+      "placeholder": "Search help articles",
+      "clear": "Clear search",
+      "noResults": "No questions match “{query}”. Try other words or contact us below."
+    },
+    "faq": {
+      "title": "Common questions",
+      "topics": "Help topics",
+      "allTopics": "All",
+      "empty": "No articles in this topic yet.",
+      "readArticle": "Read the full article",
+      "none": "No help articles yet.",
+      "unavailable": "The help center couldn't be loaded. Please try again in a moment.",
+      "seeAll": "All questions in the help center"
+    },
+    "contact": {
+      "title": "Contact us",
+      "description": "We reply within 24 hours — priority for Gold and Diamond VIP stores.",
+      "topic": "Topic",
+      "topicPlaceholder": "Choose a topic",
+      "categories": {
+        "account": "Account",
+        "verification": "Verification",
+        "payments": "Payments & plans",
+        "listing": "A listing",
+        "report_follow_up": "Following up on a report",
+        "other": "Something else"
+      },
+      "store": "On behalf of",
+      "storePersonal": "Myself",
+      "storeHint": "Writing for your store gives its plan's priority.",
+      "subject": "Subject",
+      "subjectPlaceholder": "In a few words",
+      "message": "Message",
+      "messagePlaceholder": "Tell us what happened and what you need",
+      "send": "Send message",
+      "sent": "Message sent. We'll reply within 24 hours.",
+      "viewTicket": "View ticket",
+      "errors": {
+        "required": "Fill in the topic, subject and message.",
+        "too_many_tickets": "You have 5 tickets still open. Close one, or write in an existing ticket."
+      }
+    },
+    "tickets": {
+      "title": "My tickets",
+      "signIn": "Sign in to see your tickets.",
+      "signInLink": "Sign in",
+      "empty": "You haven't opened any tickets yet.",
+      "emptyStatus": "No tickets here.",
+      "loadError": "Your tickets couldn't be loaded. Try again in a moment.",
+      "viewAll": "View all tickets",
+      "tabs": {
+        "all": "All",
+        "open": "Waiting for support",
+        "answered": "Answered",
+        "closed": "Closed"
+      }
+    },
+    "ticket": {
+      "back": "All tickets",
+      "priority": "{label} priority",
+      "replyDue": "We'll reply by {date}",
+      "openedOn": "Opened {date}",
+      "closedOn": "Closed {date}",
+      "you": "You",
+      "support": "Dallal Hoolee support",
+      "closedNote": "This ticket is closed. Open a new one from the support page if you need more help.",
+      "newTicket": "Contact support",
+      "reply": {
+        "label": "Your reply",
+        "placeholder": "Write a reply",
+        "send": "Send",
+        "sent": "Reply sent."
+      },
+      "close": {
+        "button": "Close ticket",
+        "title": "Close this ticket?",
+        "body": "Close it if your question is solved. You won't be able to reply to it afterwards.",
+        "cancel": "Keep open",
+        "confirm": "Close ticket",
+        "done": "Ticket closed."
+      },
+      "errors": {
+        "ticket_closed": "This ticket is closed, so it can't take new replies."
+      }
+    },
+    "article": {
+      "back": "Back to the help center",
+      "updated": "Updated {date}",
+      "stillNeedHelp": "Still need help? Our team replies within 24 hours.",
+      "contact": "Contact support"
+    }
   }
 }

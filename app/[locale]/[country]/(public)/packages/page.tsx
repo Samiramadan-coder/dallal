@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
-import { ChevronDown, Dot } from "lucide-react";
+import { Dot } from "lucide-react";
+import TopicFaq from "@/components/reusable/topic-faq";
 import Boosts from "@/components/packages/boosts";
 import Pricing from "@/components/packages/pricing";
 import { headingFont } from "@/constants/marketplace";
@@ -12,8 +13,6 @@ import { getCurrentUser } from "@/lib/session";
 import { BILLING_HREF, type CurrentPlan } from "@/lib/plan-change";
 import { OPEN_STORE_HREF } from "@/lib/store-application";
 import GatedLink from "@/components/auth/gated-link";
-
-const faqs = ["q1", "q2", "q3", "q4", "q5", "q6"] as const;
 
 const primaryCta =
   "rounded-xl bg-primary px-8 py-3.5 text-sm font-bold tracking-wide text-background shadow-[0_4px_24px_color-mix(in_srgb,var(--primary)_35%,transparent)] transition-all duration-200 hover:bg-[#E8D5A0]";
@@ -69,34 +68,13 @@ export default async function Page() {
       {plans.length > 0 && <CompareTable plans={plans} current={current} />}
       <Boosts />
 
-      {/* FAQ */}
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-3xl px-6">
-          <div className="mb-12 text-center">
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#1B6B4A]">
-              {t("faq.eyebrow")}
-            </p>
-            <h2
-              className={cn(font, "text-balance text-3xl font-bold text-foreground")}
-            >
-              {t("faq.title")}
-            </h2>
-          </div>
-          <div className="flex flex-col divide-y divide-[rgba(27,107,74,0.1)]">
-            {faqs.map((id) => (
-              <details key={id} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-start font-semibold text-foreground [&::-webkit-details-marker]:hidden">
-                  {t(`faq.items.${id}.q`)}
-                  <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-[#4A4840]">
-                  {t(`faq.items.${id}.a`)}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* The help center's "payments" questions */}
+      <TopicFaq
+        topic="payments"
+        eyebrow={t("faq.eyebrow")}
+        title={t("faq.title")}
+        className="lg:py-20"
+      />
 
       {/* CTA */}
       <section className="bg-background py-16">

@@ -14,6 +14,8 @@ export type GatedAction =
   | { type: "make-offer"; listingId: string }
   | { type: "report-listing"; listingId: string }
   | { type: "save-search" }
+  // Sending the support page's contact form
+  | { type: "contact-support" }
   // Opening a page that needs an account (Sell, Post listing)
   | { type: "navigate"; href: string };
 

@@ -1,15 +1,21 @@
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus, ArrowRight } from "lucide-react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import { Link } from "@/i18n/navigation";
 import { AccordionItem, AccordionContent } from "../ui/accordion";
 
+// href + more: a link under the answer (e.g. to the full help article)
 export default function FaqQuestion({
   value,
   question,
   answer,
+  href,
+  more,
 }: {
   value: string;
   question: string;
   answer: string;
+  href?: string;
+  more?: string;
 }) {
   return (
     <AccordionItem value={value} className="border-border/70">
@@ -85,6 +91,15 @@ export default function FaqQuestion({
 
       <AccordionContent className="max-w-162.5 pb-6 pe-12 text-sm leading-relaxed text-muted-foreground">
         {answer}
+        {href && more && (
+          <Link
+            href={href}
+            className="mt-2 flex w-fit items-center gap-1 text-[13px] font-semibold text-accent hover:underline"
+          >
+            {more}
+            <ArrowRight aria-hidden className="size-3.5 rtl:rotate-180" />
+          </Link>
+        )}
       </AccordionContent>
     </AccordionItem>
   );
