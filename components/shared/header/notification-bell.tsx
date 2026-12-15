@@ -59,7 +59,7 @@ export default function NotificationBell() {
       <DropdownMenuTrigger
         aria-label={label}
         title={label}
-        className="relative flex size-9 items-center justify-center rounded-full text-[rgba(245,240,232,0.75)] outline-none transition-colors hover:bg-[rgba(201,164,69,0.08)] hover:text-[#C9A445] focus-visible:ring-2 focus-visible:ring-[#C9A445]/50 data-[state=open]:text-[#C9A445]"
+        className="relative flex size-9 items-center justify-center rounded-full text-[rgba(245,240,232,0.75)] outline-none hover:bg-[rgba(201,164,69,0.08)] hover:text-[#C9A445] focus-visible:ring-2 focus-visible:ring-[#C9A445]/50 data-[state=open]:text-[#C9A445]"
       >
         <Bell className="size-4.5" />
         {unread > 0 && (

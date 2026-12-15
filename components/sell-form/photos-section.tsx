@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { Camera, Images, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { checkMediaFile } from "@/lib/listing-form/media";
 import { cn } from "@/lib/utils";
@@ -140,7 +140,7 @@ export default function PhotosSection({
                   type="button"
                   onClick={() => onChange(photos.filter((_, i) => i !== index))}
                   aria-label={t("remove", { name: file.name })}
-                  className="absolute inset-e-1 top-1 flex size-7 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80"
+                  className="absolute inset-e-1 top-1 flex size-7 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
                 >
                   <X className="size-4" aria-hidden />
                 </button>

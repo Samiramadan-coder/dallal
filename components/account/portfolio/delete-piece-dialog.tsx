@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -67,7 +67,7 @@ export default function DeletePieceDialog({
         <div className="mt-2 grid grid-cols-2 gap-3">
           <DialogClose
             disabled={pending}
-            className="h-11 rounded-xl border border-[rgba(27,107,74,0.18)] text-sm font-bold text-foreground transition-colors hover:bg-[#F5F0E8] disabled:opacity-50"
+            className="h-11 rounded-xl border border-[rgba(27,107,74,0.18)] text-sm font-bold text-foreground hover:bg-[#F5F0E8] disabled:opacity-50"
           >
             {t("cancel")}
           </DialogClose>
@@ -75,7 +75,7 @@ export default function DeletePieceDialog({
             type="button"
             onClick={onDelete}
             disabled={pending}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-destructive text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-destructive text-sm font-bold text-white hover:opacity-90 disabled:opacity-60"
           >
             {pending && <Spinner className="size-3.5" />}
             {t("confirm")}

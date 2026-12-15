@@ -8,11 +8,12 @@ import { RotateCw } from "lucide-react";
 import type { MapView as View } from "@/lib/map-query";
 import type { MapBranch } from "@/types/map";
 import { toPins } from "./to-pins";
+import Pulse from "@/components/motion/pulse";
 
 // Leaflet needs `window`: load the map in the browser only
 const StoresMap = dynamic(() => import("./stores-map"), {
   ssr: false,
-  loading: () => <div className="size-full animate-pulse bg-[#F2EEE6]" />,
+  loading: () => <Pulse className="size-full bg-[#F2EEE6]" />,
 });
 
 export default function MapView({

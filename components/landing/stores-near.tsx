@@ -46,7 +46,7 @@ export default async function StoresNear() {
               <li key={store.id}>
                 <Link
                   href={`/store/${store.slug}`}
-                  className="flex items-center gap-4 rounded-2xl border border-primary/20 bg-card p-4 transition-colors hover:border-primary/50"
+                  className="flex items-center gap-4 rounded-2xl border border-primary/20 bg-card p-4 hover:border-primary/50"
                 >
                   <Image
                     src={store.logo}

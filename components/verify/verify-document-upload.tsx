@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import { FileUp } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "@/i18n/navigation";
@@ -53,7 +53,7 @@ export default function VerifyDocumentUpload() {
 
   return (
     <div className="mt-4">
-      <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-[#d9d3c4] bg-white px-4 py-6 text-center text-sm text-[#4A4840] transition-colors hover:bg-[#f7f4ee]">
+      <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-[#d9d3c4] bg-white px-4 py-6 text-center text-sm text-[#4A4840] hover:bg-[#f7f4ee]">
         <FileUp className="size-6 text-[#1B6B4A]" aria-hidden />
         <span className="font-semibold text-[#1A1A14]">
           {file ? file.name : t("choose")}
@@ -78,7 +78,7 @@ export default function VerifyDocumentUpload() {
         type="button"
         onClick={submit}
         disabled={!file || isPending}
-        className="mt-4 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white transition-colors hover:bg-[#145C3C] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-4 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white hover:bg-[#145C3C] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isPending && <Spinner className="size-4" />}
         {t("send")}

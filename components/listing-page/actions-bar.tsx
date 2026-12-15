@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { Handshake, MessageCircle, Phone } from "lucide-react";
 
 import { trackContact } from "@/lib/track-contact";
@@ -17,7 +17,7 @@ import WhatsAppIcon from "./whatsapp-icon";
 
 const outline =
   "inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#D9D1BD] bg-white text-sm font-semibold hover:border-[#1B6B4A]";
-const solid = "inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl text-sm font-bold transition-colors";
+const solid = "inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl text-sm font-bold";
 const noop = () => () => {};
 
 // What a buyer can do with the listing. `contact` is false once it can't be

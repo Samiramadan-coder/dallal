@@ -25,7 +25,7 @@ export default async function OfferStatusTabs({
           href={status ? `${basePath}?status=${status}` : basePath}
           aria-current={current === status ? "page" : undefined}
           className={cn(
-            "relative rounded-lg px-3 py-1.5 text-xs font-bold transition-colors duration-200",
+            "relative rounded-lg px-3 py-1.5 text-xs font-bold",
             current === status ? "text-white" : "text-muted-foreground hover:bg-[#f4f8f6] hover:text-foreground",
           )}
         >

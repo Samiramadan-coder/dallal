@@ -38,7 +38,7 @@ export default function StarRating({
             />
             <Star
               aria-hidden
-              className={cn("size-6 transition-colors", star <= value ? "fill-primary text-primary" : "text-[#D8D2C2]")}
+              className={cn("size-6", star <= value ? "fill-primary text-primary" : "text-[#D8D2C2]")}
             />
           </label>
         ))}

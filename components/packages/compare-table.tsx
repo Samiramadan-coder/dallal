@@ -153,7 +153,7 @@ export default function CompareTable({ plans, current }: Props) {
                 >
                   {col.cta(
                     cn(
-                      "block w-full rounded-lg py-2.5 text-center text-xs font-bold tracking-wide transition-all duration-200",
+                      "block w-full rounded-lg py-2.5 text-center text-xs font-bold tracking-wide",
                       col.style.highlight
                         ? "bg-primary text-background hover:bg-[#E8D5A0]"
                         : "border border-[rgba(27,107,74,0.25)] text-[#1B6B4A] hover:bg-[rgba(27,107,74,0.05)]",

@@ -55,7 +55,7 @@ export default function OffersList({
                 aria-pressed={sort === item}
                 onClick={() => setSort(item)}
                 className={cn(
-                  "relative cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors duration-200",
+                  "relative cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold",
                   sort === item ? "text-white" : "text-muted-foreground hover:bg-[#f4f8f6] hover:text-foreground",
                 )}
               >

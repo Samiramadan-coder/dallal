@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
@@ -65,7 +65,7 @@ export default function ReplyForm({ ticketId }: { ticketId: number }) {
       <button
         type="submit"
         disabled={sending || !body.trim()}
-        className="mt-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#0F4A31] px-5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#0F4A31] px-5 text-sm font-bold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {sending && <Spinner className="size-3.5" />}
         {t("reply.send")}

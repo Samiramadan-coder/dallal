@@ -3,7 +3,8 @@ import "@/assets/css/globals.css";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { getCurrentUser } from "@/lib/session";
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster";
+import MotionProvider from "@/components/motion/motion-config";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -78,6 +79,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       className={`${inter.variable} ${playfair.variable} ${plexArabic.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <MotionProvider>
         <UserProvider initialUser={user}>
           <NuqsAdapter>
             <NextIntlClientProvider>
@@ -91,7 +93,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                     {children}
                   </SavedListingsProvider>
                 </IdentityGateProvider>
-                <Toaster richColors position="top-center" />
+                <Toaster />
                 {/* Web push (FCM) for the signed-in user */}
                 {user && (
                   <PushListener
@@ -102,6 +104,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             </NextIntlClientProvider>
           </NuqsAdapter>
         </UserProvider>
+        </MotionProvider>
       </body>
     </html>
   );

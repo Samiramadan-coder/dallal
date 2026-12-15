@@ -22,7 +22,7 @@ export default async function StoreShopCard({ shop }: { shop: HomeShop }) {
     <Link
       href={`/store/${shop.slug}`}
       className={cn(
-        "flex h-full flex-col gap-4 rounded-2xl border bg-card p-5 transition-colors hover:border-primary/60",
+        "flex h-full flex-col gap-4 rounded-2xl border bg-card p-5 hover:border-primary/60",
         plan ? "border-primary/55" : "border-primary/20",
       )}
     >

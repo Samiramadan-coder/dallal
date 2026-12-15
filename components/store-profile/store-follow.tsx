@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useLocale } from "next-intl";
 import { createContext, useContext, useState, useTransition } from "react";
 import { setStoreFollow } from "@/lib/store-follow-actions";

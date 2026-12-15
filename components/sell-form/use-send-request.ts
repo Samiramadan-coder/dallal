@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import type { FieldPath, UseFormReturn } from "react-hook-form";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { useRouter } from "@/i18n/navigation";
 import { validateFields, type FormIssue } from "@/lib/listing-form/validate";

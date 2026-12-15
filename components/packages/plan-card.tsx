@@ -93,7 +93,7 @@ export default function PlanCard({ plan, plans, cycle, featured: dark, current }
           cycle={cycle}
           current={current}
           className={cn(
-            "mt-6 block w-full rounded-xl py-3 text-center text-sm font-bold transition-colors data-current:opacity-60",
+            "mt-6 block w-full rounded-xl py-3 text-center text-sm font-bold data-current:opacity-60",
             dark
               ? "bg-primary text-background hover:bg-[#E8D5A0]"
               : "bg-[#1B6B4A] text-white hover:bg-card",

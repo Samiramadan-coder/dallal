@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { useRouter } from "@/i18n/navigation";
 import { pushSupported } from "@/lib/firebase";

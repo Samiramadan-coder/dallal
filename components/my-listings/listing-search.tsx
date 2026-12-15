@@ -1,12 +1,13 @@
 "use client";
 
 import { useTransition } from "react";
-import { Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { debounce, parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import { fieldClass } from "@/components/store-profile/store-product-filters";
+import Spin from "@/components/motion/spin";
 
 const params = {
   q: parseAsString.withDefault(""),
@@ -40,7 +41,7 @@ export default function ListingSearch() {
         className={cn(fieldClass, "h-11 w-full ps-9 pe-9")}
       />
       {pending && (
-        <Loader2 className="absolute top-1/2 inset-e-3 size-4 -translate-y-1/2 animate-spin text-muted-foreground" aria-hidden />
+        <Spin className="absolute top-1/2 inset-e-3 size-4 -translate-y-1/2 text-muted-foreground" />
       )}
     </label>
   );

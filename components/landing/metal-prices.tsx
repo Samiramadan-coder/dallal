@@ -48,7 +48,7 @@ export default function MetalPrices() {
                   aria-selected={metal === m}
                   onClick={() => setMetal(m)}
                   className={cn(
-                    "rounded-full px-4 py-1.5 text-xs font-semibold transition-colors",
+                    "rounded-full px-4 py-1.5 text-xs font-semibold",
                     metal === m
                       ? "bg-primary text-background"
                       : "text-[#B9B5A6] hover:text-card-foreground",

@@ -3,15 +3,26 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { Dialog as DialogPrimitive } from "radix-ui";
+import { AnimatePresence, motion } from "motion/react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { XIcon } from "lucide-react";
+import { OpenProvider, useIsOpen, useOpenRoot } from "@/components/ui/open-state";
+import { EASE } from "@/components/motion/reveal";
 
 function Dialog({
+  open,
+  defaultOpen,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Root>) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />;
+  const root = useOpenRoot({ open, defaultOpen, onOpenChange });
+  return (
+    <OpenProvider value={root.open}>
+      <DialogPrimitive.Root data-slot="dialog" {...root} {...props} />
+    </OpenProvider>
+  );
 }
 
 function DialogTrigger({
@@ -34,17 +45,23 @@ function DialogClose({
 
 function DialogOverlay({
   className,
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
+}: {
+  className?: string;
+}) {
   return (
-    <DialogPrimitive.Overlay
-      data-slot="dialog-overlay"
-      className={cn(
-        "fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
-        className,
-      )}
-      {...props}
-    />
+    <DialogPrimitive.Overlay asChild forceMount>
+      <motion.div
+        data-slot="dialog-overlay"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.15 }}
+        className={cn(
+          "fixed inset-0 isolate z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs",
+          className,
+        )}
+      />
+    </DialogPrimitive.Overlay>
   );
 }
 
@@ -59,17 +76,30 @@ function DialogContent({
   overlayClassName?: string;
 }) {
   const t = useTranslations("UI");
+  const open = useIsOpen();
 
   return (
-    <DialogPortal>
-      <DialogOverlay className={overlayClassName} />
+    <DialogPortal forceMount>
+      <AnimatePresence>
+        {open && <DialogOverlay key="overlay" className={overlayClassName} />}
+        {open && (
       <DialogPrimitive.Content
+        key="content"
+        asChild
+        forceMount
+        {...props}
+      >
+      <motion.div
         data-slot="dialog-content"
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.95 }}
+        // Dialogs that reset their form on close wait 150ms for this
+        transition={{ duration: 0.15, ease: EASE }}
         className={cn(
-          "fixed top-1/2 inset-s-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "fixed top-1/2 inset-s-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 outline-none sm:max-w-sm",
           className,
         )}
-        {...props}
       >
         {children}
         {showCloseButton && (
@@ -84,7 +114,10 @@ function DialogContent({
             </Button>
           </DialogPrimitive.Close>
         )}
+      </motion.div>
       </DialogPrimitive.Content>
+        )}
+      </AnimatePresence>
     </DialogPortal>
   );
 }

@@ -35,7 +35,7 @@ export default function UnitSwitch({
           <label
             key={unit.value}
             className={cn(
-              "flex min-w-12 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-semibold transition-colors has-focus-visible:ring-2 has-focus-visible:ring-[#1B6B4A]/30",
+              "flex min-w-12 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-semibold has-focus-visible:ring-2 has-focus-visible:ring-[#1B6B4A]/30",
               checked ? "bg-white text-[#0F4A31] shadow-sm" : "text-[#4A4840] hover:text-[#1A1A14]",
             )}
           >

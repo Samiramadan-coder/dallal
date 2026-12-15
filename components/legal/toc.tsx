@@ -45,7 +45,7 @@ export default function LegalToc({
               <a
                 href={`#${item.id}`}
                 className={cn(
-                  "group flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition-all duration-150",
+                  "group flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px]",
                   active
                     ? "bg-[rgba(27,107,74,0.1)] font-semibold text-[#1B6B4A]"
                     : "text-[#4A4840] hover:bg-[rgba(27,107,74,0.05)] hover:text-[#1B6B4A]",
@@ -53,7 +53,7 @@ export default function LegalToc({
               >
                 <span
                   className={cn(
-                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10px] font-bold transition-colors",
+                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10px] font-bold",
                     active
                       ? "bg-[#1B6B4A] text-card-foreground"
                       : "bg-[rgba(27,107,74,0.08)] text-muted-foreground group-hover:bg-[rgba(27,107,74,0.15)] group-hover:text-[#1B6B4A]",

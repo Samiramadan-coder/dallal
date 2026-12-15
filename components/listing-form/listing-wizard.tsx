@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "@/i18n/navigation";
@@ -29,6 +29,7 @@ import { Progress } from "./step-header";
 import { primaryButton, secondaryButton } from "./styles";
 import SubmitError, { type SubmitFailure } from "./submit-error";
 import { useStepCheck } from "./use-step-check";
+import { scrollPageTo } from "@/lib/scroll-to";
 
 const MAKING_KEYS = new Set(["making_charge_type", "making_charge_value"]);
 // Statuses Publish applies to; the others are changed from the listings page
@@ -93,7 +94,7 @@ export default function ListingWizard({
   function goTo(next: ListingStep) {
     setStep(next);
     setFormError(null);
-    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollPageTo(topRef.current);
   }
 
   function pickCategory(key: string) {

@@ -1,5 +1,6 @@
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Spin from "@/components/motion/spin";
 
 export type PaymentState = "success" | "failure" | "pending";
 
@@ -29,7 +30,7 @@ export default function PaymentResult({ state, title, body, children, actions }:
       className="flex flex-col items-center gap-4 rounded-2xl border border-[#e2d9c6] bg-white p-8 text-center"
     >
       <span className={cn("flex size-14 items-center justify-center rounded-full", tone)}>
-        <Icon className={cn("size-7", state === "pending" && "animate-spin")} aria-hidden />
+        {state === "pending" ? <Spin className="size-7" /> : <Icon className="size-7" aria-hidden />}
       </span>
       <h1 className="text-2xl font-bold text-foreground">{title}</h1>
       <p className="max-w-md text-sm text-[#4A4840]">{body}</p>

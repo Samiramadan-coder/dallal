@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { loadSavedIds, setListingSaved } from "@/lib/saved-actions";
 import { useUser } from "@/providers/user-data";

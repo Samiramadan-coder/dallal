@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { Check } from "lucide-react";
 import { useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";

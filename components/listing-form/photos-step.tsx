@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import { ImagePlus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { cn } from "@/lib/utils";
 import { Spinner } from "@/components/ui/spinner";
@@ -105,7 +105,7 @@ export default function PhotosStep({ error }: { error: string | null }) {
       <ul
         {...drag.grid}
         className={cn(
-          "grid grid-cols-2 gap-3 rounded-2xl transition-shadow sm:grid-cols-4",
+          "grid grid-cols-2 gap-3 rounded-2xl sm:grid-cols-4",
           drag.dropping && "ring-2 ring-[#1B6B4A]/40 ring-offset-4",
         )}
         aria-label={t("title")}
@@ -131,7 +131,7 @@ export default function PhotosStep({ error }: { error: string | null }) {
             onClick={() => inputRef.current?.click()}
             disabled={uploading > 0}
             className={cn(
-              "flex size-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed bg-[#faf7ef] text-sm font-semibold text-[#4A4840] transition-colors hover:bg-[#f5efe1] disabled:cursor-wait",
+              "flex size-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed bg-[#faf7ef] text-sm font-semibold text-[#4A4840] hover:bg-[#f5efe1] disabled:cursor-wait",
               error ? "border-[#B3261E]" : "border-[#d9d3c4]",
             )}
           >

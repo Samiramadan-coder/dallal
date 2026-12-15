@@ -92,7 +92,7 @@ export default function OpenStore({
       <button
         type="button"
         onClick={() => requireIdentity(() => setStarted(true), "store")}
-        className="mt-6 inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-[#0F4A31] px-10 text-sm font-bold text-white transition-colors hover:bg-[#145C3C] sm:w-auto sm:min-w-80"
+        className="mt-6 inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-[#0F4A31] px-10 text-sm font-bold text-white hover:bg-[#145C3C] sm:w-auto sm:min-w-80"
       >
         {t("start")}
       </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useTranslations } from "next-intl";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm, type FieldErrors } from "react-hook-form";
@@ -30,11 +30,12 @@ import LicenceStep from "./wizard/licence-step";
 import AuthorisationStep from "./wizard/authorisation-step";
 import LocationStep from "./wizard/location-step";
 import ReviewStep from "./wizard/review-step";
+import { scrollPageTo } from "@/lib/scroll-to";
 
 const primaryButton =
-  "inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white transition-colors hover:bg-[#145C3C] disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white hover:bg-[#145C3C] disabled:cursor-not-allowed disabled:opacity-60";
 const secondaryButton =
-  "inline-flex h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border border-[#d5e2dc] bg-white px-4 text-sm font-bold text-[#1A1A14] transition-colors hover:bg-[#f4f8f6] disabled:opacity-60";
+  "inline-flex h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border border-[#d5e2dc] bg-white px-4 text-sm font-bold text-[#1A1A14] hover:bg-[#f4f8f6] disabled:opacity-60";
 
 // The five steps of POST /v1/stores/applications (each in ./wizard). Files
 // can't survive a reload, so everything stays in memory until it's sent
@@ -77,7 +78,7 @@ export default function ApplicationWizard({
   function goTo(next: Step) {
     setStep(next);
     setFormError(null);
-    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollPageTo(topRef.current);
   }
 
   // Validates the step's fields; shows the first problem
@@ -132,7 +133,7 @@ export default function ApplicationWizard({
 
       if (result.data.message) toast.success(result.data.message);
       // The page now shows the application's status, at the top
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollPageTo();
       router.refresh();
     });
   }

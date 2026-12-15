@@ -103,7 +103,7 @@ export default async function ApplicationStatus({
       {approved && (
         <Link
           href={STORE_HOME}
-          className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white transition-colors hover:bg-[#145C3C]"
+          className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white hover:bg-[#145C3C]"
         >
           {t("status.goToStore")}
         </Link>

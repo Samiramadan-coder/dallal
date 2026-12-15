@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import EnablePush from "@/components/account/notifications/enable-push";
 import { Switch } from "@/components/ui/switch";

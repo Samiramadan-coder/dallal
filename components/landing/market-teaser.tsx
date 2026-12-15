@@ -46,7 +46,7 @@ export default async function MarketTeaser() {
             <StaggerItem key={category.key}>
               <Link
                 href={`/market/${category.key}`}
-                className="flex h-full flex-col items-start gap-3 rounded-2xl border border-primary/20 bg-card p-5 transition-colors hover:border-primary/50"
+                className="flex h-full flex-col items-start gap-3 rounded-2xl border border-primary/20 bg-card p-5 hover:border-primary/50"
               >
                 <span className="flex size-10 items-center justify-center rounded-xl bg-primary/12 text-primary">
                   <CategoryIcon icon={category.icon} className="size-5" />

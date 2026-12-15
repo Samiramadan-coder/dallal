@@ -42,7 +42,7 @@ export default function ActiveFilters() {
                   type="button"
                   onClick={chip.clear}
                   aria-label={t("active.remove", { label: chip.label })}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(27,107,74,0.2)] bg-white px-3 py-1 text-xs font-semibold text-[#1B6B4A] transition-colors hover:border-[#1B6B4A]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(27,107,74,0.2)] bg-white px-3 py-1 text-xs font-semibold text-[#1B6B4A] hover:border-[#1B6B4A]"
                 >
                   {chip.label}
                   <X className="size-3" />

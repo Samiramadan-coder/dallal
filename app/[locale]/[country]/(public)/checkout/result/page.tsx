@@ -63,7 +63,7 @@ export default async function Page({
   const name = planName(tPlans, planKey, plans.find((p) => p.key === planKey)?.name ?? planKey);
 
   const primary =
-    "inline-flex items-center rounded-xl bg-primary px-6 py-3 text-sm font-bold text-background transition-colors hover:bg-[#E8D5A0]";
+    "inline-flex items-center rounded-xl bg-primary px-6 py-3 text-sm font-bold text-background hover:bg-[#E8D5A0]";
   const secondary =
     "inline-flex items-center rounded-xl border border-[#e2d9c6] px-6 py-3 text-sm font-semibold text-foreground hover:border-primary/50";
   const toBilling = (className: string) => (

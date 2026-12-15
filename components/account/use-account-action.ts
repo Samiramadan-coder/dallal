@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { useRouter } from "@/i18n/navigation";
 import type { ActionResult } from "@/lib/api/errors";

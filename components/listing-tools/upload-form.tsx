@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { Download, FileSpreadsheet, FolderArchive } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { cn } from "@/lib/utils";
 import { Spinner } from "@/components/ui/spinner";

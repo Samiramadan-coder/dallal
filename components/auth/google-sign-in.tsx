@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import {
@@ -160,7 +160,7 @@ export default function GoogleSignIn({
           disabled={pending}
           // No client id (or the script failed): nothing to sign in with yet
           onClick={() => toast.info(t("googleUnavailable"))}
-          className="h-11.5 w-full flex items-center justify-center gap-3 py-3 rounded-xl border border-[rgba(27,107,74,0.18)] bg-white hover:bg-card-foreground text-sm font-semibold transition-all duration-200 hover:border-[rgba(27,107,74,0.35)] shadow-sm"
+          className="h-11.5 w-full flex items-center justify-center gap-3 py-3 rounded-xl border border-[rgba(27,107,74,0.18)] bg-white hover:bg-card-foreground text-sm font-semibold hover:border-[rgba(27,107,74,0.35)] shadow-sm"
         >
           {pending ? <Spinner /> : <GoogleIcon />}
           {t("continueWithGoogle")}

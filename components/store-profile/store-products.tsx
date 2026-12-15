@@ -13,7 +13,7 @@ import StoreProductFilters from "./store-product-filters";
 
 function chipClass(active: boolean) {
   return cn(
-    "shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors",
+    "shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold",
     active ? "bg-[#1B6B4A] text-white" : "bg-[#F5EFE0] text-foreground hover:bg-[#EDE4CF]",
   );
 }
@@ -85,7 +85,7 @@ export default function StoreProducts({
         <ul
           aria-busy={isPending}
           className={cn(
-            "grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+            "grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
             isPending && "opacity-60",
           )}
         >

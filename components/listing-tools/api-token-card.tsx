@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { Check, Copy, KeyRound } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
@@ -14,7 +14,7 @@ import { noticeClass } from "@/components/listing-form/styles";
 import { createListingsApiToken, revokeListingsApiToken } from "@/lib/listing-bulk-actions";
 
 const button =
-  "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60";
 
 // A token for the store's own system to manage its listings (Diamond VIP
 // owners). There's no way to read the current one: it's shown once, when

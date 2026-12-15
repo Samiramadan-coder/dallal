@@ -64,7 +64,7 @@ export default function CategoryTabs() {
                 selectCategory(tab.key || null);
               }}
               className={cn(
-                "relative flex items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold tracking-wide transition-colors duration-150",
+                "relative flex items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold tracking-wide",
                 active
                   ? "text-card-foreground"
                   : "text-[#4A4840] hover:bg-[rgba(27,107,74,0.06)] hover:text-[#1B6B4A]",

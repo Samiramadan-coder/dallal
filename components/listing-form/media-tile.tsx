@@ -9,7 +9,7 @@ import { mediaUrl } from "@/lib/listing-media";
 import type { ListingMedia } from "@/types/listing";
 
 const iconButton =
-  "inline-flex size-8 cursor-pointer items-center justify-center rounded-lg bg-white/90 text-[#1A1A14] shadow-sm transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex size-8 cursor-pointer items-center justify-center rounded-lg bg-white/90 text-[#1A1A14] shadow-sm hover:bg-white disabled:cursor-not-allowed disabled:opacity-40";
 
 type DragProps = {
   draggable: boolean;
@@ -55,7 +55,7 @@ export default function MediaTile({
       {...drag}
       title={drag ? t("drag") : undefined}
       className={cn(
-        "group relative aspect-square overflow-hidden rounded-xl border bg-[#faf7ef] transition",
+        "group relative aspect-square overflow-hidden rounded-xl border bg-[#faf7ef]",
         drag && "cursor-grab active:cursor-grabbing",
         dragState === "dragged" && "opacity-40",
         dragState === "over" ? "border-[#1B6B4A] ring-2 ring-[#1B6B4A]/30" : "border-[#e8e2d6]",

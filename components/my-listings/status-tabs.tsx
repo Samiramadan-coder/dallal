@@ -40,7 +40,7 @@ export default async function StatusTabs({
                 }}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
+                  "inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-semibold",
                   active
                     ? "border-[#1B6B4A] bg-[#1B6B4A] text-white"
                     : "border-[#e2d9c6] bg-white text-[#4A4840] hover:bg-[#f7f4ee]",

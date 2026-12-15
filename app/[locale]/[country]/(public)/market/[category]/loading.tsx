@@ -1,3 +1,4 @@
+import Pulse from "@/components/motion/pulse";
 const bar = "rounded bg-[#F0EBE0]";
 
 // Same layout as the page, so nothing jumps when it loads
@@ -6,15 +7,15 @@ export default function Loading() {
     <div className="min-h-screen bg-card-foreground">
       {/* Category header */}
       <div className="mt-30 bg-background">
-        <div className="mx-auto max-w-7xl animate-pulse space-y-3 px-4 py-8 sm:px-6">
+        <Pulse className="mx-auto max-w-7xl space-y-3 px-4 py-8 sm:px-6">
           <div className="h-3 w-32 rounded bg-white/10" />
           <div className="h-9 w-64 rounded bg-white/10" />
-        </div>
+        </Pulse>
       </div>
 
-      <div
+      <Pulse
         aria-busy="true"
-        className="mx-auto flex max-w-7xl animate-pulse items-start gap-8 px-4 py-8 sm:px-6 md:py-10"
+        className="mx-auto flex max-w-7xl items-start gap-8 px-4 py-8 sm:px-6 md:py-10"
       >
         {/* Filters sidebar */}
         <div className="hidden w-72 shrink-0 space-y-6 rounded-2xl border border-[rgba(27,107,74,0.1)] bg-white px-5 py-5 lg:block">
@@ -48,7 +49,7 @@ export default function Loading() {
             ))}
           </div>
         </div>
-      </div>
+      </Pulse>
     </div>
   );
 }

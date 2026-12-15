@@ -64,7 +64,7 @@ export default function BranchHours({
   return (
     <details className="group mt-3" open={open}>
       <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-xs font-semibold text-[#1B6B4A] [&::-webkit-details-marker]:hidden">
-        <ChevronDown className="size-3.5 -rotate-90 transition-transform group-open:rotate-0 rtl:rotate-90 rtl:group-open:rotate-0" />
+        <ChevronDown className="size-3.5 -rotate-90 group-open:rotate-0 rtl:rotate-90 rtl:group-open:rotate-0" />
         {t("hours")}
       </summary>
       <Table containerClassName="mt-2 max-w-xs" className="text-xs">

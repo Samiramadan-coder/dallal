@@ -1,7 +1,7 @@
 "use client";
 
 import { changeTrend, cn } from "@/lib/utils";
-import Marquee from "react-fast-marquee";
+import Marquee from "@/components/motion/marquee";
 import { useLocale, useTranslations } from "next-intl";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { useCurrency } from "@/hook/use-currency";
@@ -62,12 +62,7 @@ export default function PriceTicker() {
       >
         <Marquee
           speed={40}
-          pauseOnHover
-          gradient={false}
           direction={locale === "ar" ? "right" : "left"}
-          // The library sets only overflow-x: hidden, so overflow-y becomes
-          // auto; the Arabic font's taller lines then showed a scrollbar
-          className="w-full overflow-y-hidden"
         >
           <div
             className="flex items-center gap-8 px-6"

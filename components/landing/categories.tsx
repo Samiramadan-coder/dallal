@@ -48,7 +48,7 @@ export default async function Categories() {
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--background)_92%,transparent),color-mix(in_srgb,var(--background)_5%,transparent)_60%)]" />
                 <span

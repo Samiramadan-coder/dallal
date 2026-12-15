@@ -30,7 +30,7 @@ export default function RemoveSavedButton({
           if (await setSaved(listingId, false)) router.refresh();
         })
       }
-      className="inline-flex items-center gap-1 text-xs font-semibold text-[#8A8678] transition-colors hover:text-[#C0453B] disabled:opacity-50"
+      className="inline-flex items-center gap-1 text-xs font-semibold text-[#8A8678] hover:text-[#C0453B] disabled:opacity-50"
     >
       <BookmarkX className="size-3.5" aria-hidden />
       {t("remove")}

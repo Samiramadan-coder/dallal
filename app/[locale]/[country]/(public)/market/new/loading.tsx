@@ -1,9 +1,10 @@
+import Pulse from "@/components/motion/pulse";
 // Same layout as the page, so the market skeleton doesn't flash in its place
 export default function Loading() {
   return (
-    <div
+    <Pulse
       aria-busy="true"
-      className="min-h-screen animate-pulse bg-card-foreground"
+      className="min-h-screen bg-card-foreground"
     >
       <section className="mt-30 bg-background">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14">
@@ -15,6 +16,6 @@ export default function Loading() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-10">
         <div className="h-48 rounded-2xl bg-[#F0EBE0]" />
       </div>
-    </div>
+    </Pulse>
   );
 }

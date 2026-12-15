@@ -15,7 +15,7 @@ import { OPEN_STORE_HREF } from "@/lib/store-application";
 import GatedLink from "@/components/auth/gated-link";
 
 const primaryCta =
-  "rounded-xl bg-primary px-8 py-3.5 text-sm font-bold tracking-wide text-background shadow-[0_4px_24px_color-mix(in_srgb,var(--primary)_35%,transparent)] transition-all duration-200 hover:bg-[#E8D5A0]";
+  "rounded-xl bg-primary px-8 py-3.5 text-sm font-bold tracking-wide text-background shadow-[0_4px_24px_color-mix(in_srgb,var(--primary)_35%,transparent)] hover:bg-[#E8D5A0]";
 
 // The signed-in owner's store plan, so the buttons offer upgrade / downgrade
 // instead of opening a store; null for guests and individuals
@@ -102,7 +102,7 @@ export default async function Page() {
             )}
             <Link
               href="/browse"
-              className="rounded-xl border border-primary/25 px-8 py-3.5 text-sm font-medium tracking-wide text-[rgba(245,240,232,0.7)] transition-all duration-200 hover:border-primary/50 hover:text-primary"
+              className="rounded-xl border border-primary/25 px-8 py-3.5 text-sm font-medium tracking-wide text-[rgba(245,240,232,0.7)] hover:border-primary/50 hover:text-primary"
             >
               {t("cta.browse")}
             </Link>

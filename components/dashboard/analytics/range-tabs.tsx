@@ -19,7 +19,7 @@ export default async function RangeTabs({ current }: { current: AnalyticsRange }
           href={range === DEFAULT_RANGE ? BASE : `${BASE}?range=${range}`}
           aria-current={current === range ? "page" : undefined}
           className={cn(
-            "relative rounded-lg px-3 py-1.5 text-xs font-bold transition-colors duration-200",
+            "relative rounded-lg px-3 py-1.5 text-xs font-bold",
             current === range ? "text-white" : "text-muted-foreground hover:bg-[#f4f8f6] hover:text-foreground",
           )}
         >

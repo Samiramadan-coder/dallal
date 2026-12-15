@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import type { MapCard } from "@/types/map";
 
 const actionClass =
-  "inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D9D1BD] px-3 text-xs font-bold text-[#1B6B4A] transition-colors hover:border-[#1B6B4A]";
+  "inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D9D1BD] px-3 text-xs font-bold text-[#1B6B4A] hover:border-[#1B6B4A]";
 
 export default function CardActions({
   store,

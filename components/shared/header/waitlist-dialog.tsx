@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useTranslations } from "next-intl";
 import { AtSign, MapPin, Phone, Store, User } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";

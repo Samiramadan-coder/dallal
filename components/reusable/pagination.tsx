@@ -22,7 +22,7 @@ function pageWindow(current: number, last: number): (number | null)[] {
 }
 
 const item =
-  "inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm font-semibold transition-colors";
+  "inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm font-semibold";
 
 // Links to the other pages of a list, keeping the URL's other params (page 1
 // has no ?page=). Real links, so search engines follow them

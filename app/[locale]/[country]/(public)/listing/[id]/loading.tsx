@@ -1,3 +1,4 @@
+import Pulse from "@/components/motion/pulse";
 const bar = "rounded bg-[#F0EADB]";
 const box = "rounded-2xl bg-[#F0EADB]";
 
@@ -6,7 +7,7 @@ const box = "rounded-2xl bg-[#F0EADB]";
 export default function Loading() {
   return (
     <div className="min-h-screen bg-card-foreground text-foreground">
-      <div aria-busy="true" className="mx-auto mt-30 max-w-7xl animate-pulse px-4 pt-6 pb-28 sm:px-6 lg:pb-12">
+      <Pulse aria-busy="true" className="mx-auto mt-30 max-w-7xl px-4 pt-6 pb-28 sm:px-6 lg:pb-12">
         <div className={`h-3 w-64 ${bar}`} />
         <div className="mt-4 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="flex flex-col gap-6">
@@ -20,7 +21,7 @@ export default function Loading() {
             <div className={`h-56 ${box}`} />
           </div>
         </div>
-      </div>
+      </Pulse>
     </div>
   );
 }

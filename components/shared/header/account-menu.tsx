@@ -51,12 +51,12 @@ export default function AccountMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t("label")}
-        className="flex items-center gap-1 rounded-full pe-1 outline-none transition-colors hover:bg-[rgba(201,164,69,0.08)] focus-visible:ring-2 focus-visible:ring-[#C9A445]/50 data-[state=open]:[&>svg]:rotate-180"
+        className="flex items-center gap-1 rounded-full pe-1 outline-none hover:bg-[rgba(201,164,69,0.08)] focus-visible:ring-2 focus-visible:ring-[#C9A445]/50 data-[state=open]:[&>svg]:rotate-180"
       >
         <AccountAvatar />
         <ChevronDown
           size={11}
-          className="text-[rgba(245,240,232,0.6)] transition-transform"
+          className="text-[rgba(245,240,232,0.6)]"
         />
       </DropdownMenuTrigger>
 

@@ -23,13 +23,13 @@ export default async function NotFoundView() {
         <div className="flex flex-col justify-center gap-2 sm:flex-row">
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-lg bg-[#1B6B4A] px-5 py-2.5 text-sm font-semibold text-card-foreground transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-lg bg-[#1B6B4A] px-5 py-2.5 text-sm font-semibold text-card-foreground hover:opacity-90"
           >
             {t("home")}
           </Link>
           <Link
             href="/browse"
-            className="inline-flex items-center justify-center rounded-lg border border-[rgba(27,107,74,0.2)] px-5 py-2.5 text-sm font-semibold text-[#1B6B4A] transition-colors hover:border-[#1B6B4A]"
+            className="inline-flex items-center justify-center rounded-lg border border-[rgba(27,107,74,0.2)] px-5 py-2.5 text-sm font-semibold text-[#1B6B4A] hover:border-[#1B6B4A]"
           >
             {t("browse")}
           </Link>

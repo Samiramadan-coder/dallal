@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { BellRing } from "lucide-react";
 import { useState } from "react";
@@ -113,7 +113,7 @@ export default function PriceAlert() {
           />
           <button
             type="submit"
-            className="h-11 rounded-lg bg-[#1B6B4A] px-5 text-sm font-bold text-card-foreground transition-colors hover:bg-[#155A3D]"
+            className="h-11 rounded-lg bg-[#1B6B4A] px-5 text-sm font-bold text-card-foreground hover:bg-[#155A3D]"
           >
             {t("submit")}
           </button>

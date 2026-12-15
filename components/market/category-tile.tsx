@@ -16,7 +16,7 @@ export default async function CategoryTile({ category }: { category: MarketCateg
   return (
     <Link
       href={`/market/${category.key}`}
-      className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E1D0] bg-white transition-colors hover:border-[#1B6B4A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B6B4A]"
+      className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E1D0] bg-white hover:border-[#1B6B4A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B6B4A]"
     >
       {image && (
         <span className="relative block aspect-[16/9] bg-[#F0EADB]">

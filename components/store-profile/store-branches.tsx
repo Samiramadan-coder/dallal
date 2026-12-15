@@ -8,11 +8,12 @@ import { useTranslations } from "next-intl";
 import { Navigation, Phone } from "lucide-react";
 import type { StoreBranch } from "@/types/store-page";
 import BranchHours from "./branch-hours";
+import Pulse from "@/components/motion/pulse";
 
 // Leaflet needs `window`: load the map in the browser only
 const StoresMap = dynamic(() => import("@/components/nearby-stores/stores-map"), {
   ssr: false,
-  loading: () => <div className="size-full animate-pulse bg-[#F2EEE6]" />,
+  loading: () => <Pulse className="size-full bg-[#F2EEE6]" />,
 });
 
 const outline =
@@ -53,7 +54,7 @@ export default function StoreBranches({
               key={branch.id}
               onClick={() => setSelectedId(String(branch.id))}
               className={cn(
-                "rounded-xl border p-3.5 transition-colors",
+                "rounded-xl border p-3.5",
                 selected
                   ? "border-[#1B6B4A] bg-[rgba(27,107,74,0.04)]"
                   : "border-[rgba(27,107,74,0.12)]",

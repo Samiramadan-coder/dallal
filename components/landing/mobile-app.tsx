@@ -49,7 +49,7 @@ export default async function MobileApp() {
                   <button
                     key={badge.name}
                     type="button"
-                    className="flex items-center gap-3 rounded-xl bg-card-foreground px-5 py-3 font-medium text-background transition-all duration-200 hover:bg-white"
+                    className="flex items-center gap-3 rounded-xl bg-card-foreground px-5 py-3 font-medium text-background hover:bg-white"
                   >
                     {badge.icon}
                     <div className="text-start">

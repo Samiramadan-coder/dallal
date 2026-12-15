@@ -24,7 +24,7 @@ export default function LegalTabs() {
             href={tab.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "rounded-lg px-6 py-2.5 text-sm font-semibold tracking-wide transition-all duration-200",
+              "rounded-lg px-6 py-2.5 text-sm font-semibold tracking-wide",
               active
                 ? "bg-card text-card-foreground shadow-md"
                 : "text-[#4A4840] hover:text-[#1B6B4A]",

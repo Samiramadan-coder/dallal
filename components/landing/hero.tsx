@@ -53,7 +53,7 @@ export default async function Hero() {
       <div className="relative mx-auto flex max-w-4xl flex-col items-center px-6 pb-20 pt-44 text-center md:pb-28 md:pt-52">
         <Reveal onMount>
           {country && (
-            <p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
+            <p className="mb-5 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
               <Image
                 src={country.flag}
                 alt=""
@@ -131,7 +131,7 @@ export default async function Hero() {
         <Reveal onMount delay={0.3}>
           <Link
             href="/sell"
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/50 px-6 py-3 text-sm font-semibold text-card-foreground transition-colors hover:bg-primary/12"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/50 px-6 py-3 text-sm font-semibold text-card-foreground hover:bg-primary/12"
           >
             {t("sellGold")}
             <ArrowRight className="size-4 rtl:rotate-180" />

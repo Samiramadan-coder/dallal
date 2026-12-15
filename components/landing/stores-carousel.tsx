@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { headingFont } from "@/constants/marketplace";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { scrollElementBy } from "@/lib/scroll-to";
 
 // The section's heading and its sideways-scrolling list of store cards
 export default function StoresCarousel({
@@ -40,11 +41,11 @@ export default function StoresCarousel({
     const card = el?.querySelector("li");
     if (!el || !card) return;
     const step = card.getBoundingClientRect().width + 16; // card + gap-4
-    el.scrollBy({ left: dir * (isRtl ? -step : step), behavior: "smooth" });
+    scrollElementBy(el, dir * (isRtl ? -step : step));
   };
 
   const navBtn =
-    "flex size-10 items-center justify-center rounded-full border border-primary/30 text-card-foreground transition-colors hover:bg-primary/12 disabled:pointer-events-none disabled:opacity-35";
+    "flex size-10 items-center justify-center rounded-full border border-primary/30 text-card-foreground hover:bg-primary/12 disabled:pointer-events-none disabled:opacity-35";
 
   return (
     <section
@@ -87,7 +88,7 @@ export default function StoresCarousel({
         <ul
           ref={listRef}
           onScroll={updateEdges}
-          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth scrollbar-none [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
         >
           {children}
         </ul>

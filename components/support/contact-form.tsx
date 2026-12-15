@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
@@ -153,7 +153,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={sending}
-        className="inline-flex h-11 w-fit cursor-pointer items-center gap-2 rounded-full bg-[#0F4A31] px-6 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="inline-flex h-11 w-fit cursor-pointer items-center gap-2 rounded-full bg-[#0F4A31] px-6 text-sm font-bold text-white hover:opacity-90 disabled:opacity-60"
       >
         {sending && <Spinner className="size-3.5" />}
         {t("send")}

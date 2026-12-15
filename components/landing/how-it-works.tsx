@@ -48,7 +48,7 @@ export default function HowItWorks() {
                 aria-controls="how-panel"
                 onClick={() => setActive(tab.key)}
                 className={cn(
-                  "rounded-full px-5 py-2 text-sm font-semibold transition-colors",
+                  "rounded-full px-5 py-2 text-sm font-semibold",
                   active === tab.key
                     ? "bg-primary text-background"
                     : "text-[#B9B5A6] hover:text-card-foreground",

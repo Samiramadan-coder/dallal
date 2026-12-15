@@ -4,7 +4,6 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE } from "@/components/motion/reveal";
-import { cn } from "@/lib/utils";
 
 export default function Section({
   title,
@@ -26,12 +25,13 @@ export default function Section({
         <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-foreground">
           {title}
         </span>
-        <ChevronDown
-          className={cn(
-            "size-4 text-muted-foreground transition-transform",
-            open && "rotate-180",
-          )}
-        />
+        <motion.span
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={{ duration: 0.2, ease: EASE }}
+          className="flex"
+        >
+          <ChevronDown className="size-4 text-muted-foreground" />
+        </motion.span>
       </button>
       <AnimatePresence initial={false}>
         {open && (

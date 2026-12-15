@@ -33,7 +33,7 @@ export default async function HelpTopics({
             scroll={false}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors",
+              "rounded-full border px-3.5 py-1.5 text-xs font-bold",
               active
                 ? "border-[#0F4A31] bg-[#0F4A31] text-white"
                 : "border-[#e2d9c6] bg-white text-muted-foreground hover:text-[#1B6B4A]",

@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { trackContact } from "@/lib/track-contact";
 import { useTranslations } from "next-intl";
@@ -10,9 +10,9 @@ import { useAuthGate } from "@/providers/auth-gate";
 import { Check, MessageSquare, Navigation, Phone, Plus } from "lucide-react";
 
 const outline =
-  "inline-flex items-center gap-1.5 rounded-lg border border-[rgba(27,107,74,0.2)] bg-white px-3.5 py-2 text-sm font-semibold text-[#1B6B4A] transition-colors hover:bg-[rgba(27,107,74,0.06)]";
+  "inline-flex items-center gap-1.5 rounded-lg border border-[rgba(27,107,74,0.2)] bg-white px-3.5 py-2 text-sm font-semibold text-[#1B6B4A] hover:bg-[rgba(27,107,74,0.06)]";
 const solid =
-  "inline-flex items-center gap-1.5 rounded-lg bg-[#1B6B4A] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#165a3e]";
+  "inline-flex items-center gap-1.5 rounded-lg bg-[#1B6B4A] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#165a3e]";
 
 // Chat, call and directions for the main branch; follow and share.
 // Chat and follow need an account (not a verified ID)

@@ -34,7 +34,7 @@ export default async function RequestSummary(props: Props) {
                 href={src}
                 target="_blank"
                 rel="noreferrer"
-                className="group block rounded-xl ring-[#C9A24D]/0 transition-shadow duration-300 hover:ring-2 hover:ring-[#C9A24D]/40 focus-visible:ring-2 focus-visible:ring-[#C9A24D] focus-visible:outline-none"
+                className="group block rounded-xl ring-[#C9A24D]/0 hover:ring-2 hover:ring-[#C9A24D]/40 focus-visible:ring-2 focus-visible:ring-[#C9A24D] focus-visible:outline-none"
               >
                 <RequestPhoto src={src} alt={t("photo", { n: index + 1 })} className="size-24 md:size-28" />
               </a>

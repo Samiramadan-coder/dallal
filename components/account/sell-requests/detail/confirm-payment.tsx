@@ -19,7 +19,7 @@ export default function ConfirmPayment({ dealId, amount }: { dealId: number; amo
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="h-10 cursor-pointer rounded-xl bg-[#1B6B4A] px-5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+        className="h-10 cursor-pointer rounded-xl bg-[#1B6B4A] px-5 text-sm font-bold text-white hover:opacity-90"
       >
         {t("button")}
       </button>

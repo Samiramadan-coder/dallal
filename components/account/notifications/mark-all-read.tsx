@@ -3,7 +3,7 @@
 import { CheckCheck } from "lucide-react";
 import { useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "@/i18n/navigation";

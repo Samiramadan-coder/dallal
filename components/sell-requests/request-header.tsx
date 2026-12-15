@@ -31,7 +31,7 @@ export default async function RequestHeader({
         className="group mb-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B6B4A] hover:underline"
       >
         <ArrowLeft
-          className="size-3.5 transition-transform duration-300 group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5"
+          className="size-3.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5"
           aria-hidden
         />
         {back.label}

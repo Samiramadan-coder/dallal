@@ -32,7 +32,7 @@ export default async function ViewAsBanner() {
         <form action={exitViewAs}>
           <button
             type="submit"
-            className="flex cursor-pointer items-center gap-1.5 rounded-md border border-primary-foreground/30 px-2.5 py-1 text-xs font-semibold transition-colors hover:bg-primary-foreground/10 focus-visible:ring-2 focus-visible:ring-primary-foreground/50 focus-visible:outline-none"
+            className="flex cursor-pointer items-center gap-1.5 rounded-md border border-primary-foreground/30 px-2.5 py-1 text-xs font-semibold hover:bg-primary-foreground/10 focus-visible:ring-2 focus-visible:ring-primary-foreground/50 focus-visible:outline-none"
           >
             <LogOutIcon aria-hidden className="size-3.5" />
             {t("exit")}

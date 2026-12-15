@@ -2,12 +2,12 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Loader2 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useRouter } from "@/i18n/navigation";
 import { subscribe } from "@/lib/billing-actions";
 import { BILLING_HREF } from "@/lib/plan-change";
 import type { BillingCycle } from "@/types/plans";
+import Spin from "@/components/motion/spin";
 
 type Props = { plan: string; cycle: BillingCycle; label: string };
 
@@ -40,9 +40,9 @@ export default function ConfirmCheckout({ plan, cycle, label }: Props) {
         type="button"
         onClick={submit}
         disabled={pending}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-background transition-colors hover:bg-[#E8D5A0] disabled:opacity-50"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-background hover:bg-[#E8D5A0] disabled:opacity-50"
       >
-        {pending && <Loader2 className="size-4 animate-spin" />}
+        {pending && <Spin className="size-4" />}
         {label}
       </button>
     </div>

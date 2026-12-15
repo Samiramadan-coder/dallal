@@ -20,7 +20,7 @@ import MarkSoldDialog from "./mark-sold-dialog";
 import { useListingResult } from "./use-listing-result";
 
 const small =
-  "inline-flex h-9 cursor-pointer items-center rounded-lg border border-[#e2d9c6] bg-white px-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-[#f7f4ee] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex h-9 cursor-pointer items-center rounded-lg border border-[#e2d9c6] bg-white px-3.5 text-sm font-semibold text-foreground hover:bg-[#f7f4ee] disabled:cursor-not-allowed disabled:opacity-50";
 
 // Until the boosts API is out, Boost shows the boost options and prices
 const BOOST_HREF = "/packages#boosts";

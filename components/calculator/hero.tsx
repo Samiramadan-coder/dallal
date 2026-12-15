@@ -7,6 +7,7 @@ import { getCountryCode, getSelectedCountry } from "@/lib/api/selected-country";
 import { currencyLabel } from "@/lib/currency";
 import { toMetalRates } from "@/lib/metal-rates";
 import UpdatedAt from "./updated-at";
+import Pulse from "@/components/motion/pulse";
 
 export default async function Hero() {
   const locale = await getLocale();
@@ -138,7 +139,7 @@ export default async function Hero() {
         </div>
 
         <div className="mt-8 flex items-center gap-2">
-          <div className="size-1.5 animate-pulse rounded-full bg-[#6DD98A]" />
+          <Pulse className="size-1.5 rounded-full bg-[#6DD98A]" />
           <span className="text-[10px] text-[rgba(245,240,232,0.35)]">
             <UpdatedAt />
           </span>

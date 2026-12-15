@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import ConfirmDialog from "@/components/account/confirm-dialog";
 import { useRouter } from "@/i18n/navigation";
@@ -32,7 +32,7 @@ export default function CloseTicketButton({ ticketId }: { ticketId: number }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="h-10 cursor-pointer rounded-full border border-[#e2d9c6] bg-white px-5 text-sm font-bold text-foreground transition-colors hover:bg-[#f3ede1]"
+        className="h-10 cursor-pointer rounded-full border border-[#e2d9c6] bg-white px-5 text-sm font-bold text-foreground hover:bg-[#f3ede1]"
       >
         {t("button")}
       </button>

@@ -3,7 +3,7 @@
 import { BellRing } from "lucide-react";
 import { useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { usePush } from "@/components/notifications/use-push";
 import { Spinner } from "@/components/ui/spinner";

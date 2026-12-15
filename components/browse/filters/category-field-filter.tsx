@@ -98,7 +98,7 @@ export default function CategoryFieldFilter({ field }: { field: CatalogField }) 
                       })
                     }
                     className={cn(
-                      "rounded-md px-3 py-1 text-xs font-semibold transition-colors",
+                      "rounded-md px-3 py-1 text-xs font-semibold",
                       active
                         ? "bg-[#1B6B4A] text-card-foreground shadow-sm"
                         : "text-[#4A4840] hover:text-[#1B6B4A]",

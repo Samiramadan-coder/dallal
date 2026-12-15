@@ -95,7 +95,7 @@ export default function AuthGateDialog({
                   aria-selected={step.name === tab}
                   onClick={() => setStep({ name: tab })}
                   className={cn(
-                    "h-full rounded-xl text-sm font-semibold text-muted-foreground transition-all hover:text-[#4A4840]",
+                    "h-full rounded-xl text-sm font-semibold text-muted-foreground hover:text-[#4A4840]",
                     step.name === tab &&
                       "bg-white text-[#0F4A31] shadow-sm hover:text-[#0F4A31]",
                   )}

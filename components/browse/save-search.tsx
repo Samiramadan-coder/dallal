@@ -39,7 +39,7 @@ export default function SaveSearch() {
         onClick={() =>
           requireAuth({ type: "save-search" }, () => setOpen(true), "signIn")
         }
-        className="inline-flex items-center gap-2 rounded-lg border border-primary/50 bg-primary/10 px-3.5 py-2 text-sm font-semibold text-[#8B6914] transition-colors hover:bg-primary/18"
+        className="inline-flex items-center gap-2 rounded-lg border border-primary/50 bg-primary/10 px-3.5 py-2 text-sm font-semibold text-[#8B6914] hover:bg-primary/18"
       >
         <motion.span
           initial={false}

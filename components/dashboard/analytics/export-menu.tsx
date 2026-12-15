@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Download, Gem } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import {
   DropdownMenu,
@@ -19,7 +19,7 @@ import { parseDownloadName, saveBlob } from "@/lib/download";
 import { EXPORT_FORMATS, EXPORT_REPORTS, type AnalyticsRange } from "@/types/analytics";
 
 const button =
-  "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60";
 
 // The period's file (Diamond VIP). `upgrade`: the owner's plan is known
 // not to include it. Managers don't see the plan: the API answers 422

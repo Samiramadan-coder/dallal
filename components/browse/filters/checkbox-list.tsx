@@ -31,7 +31,7 @@ export default function CheckboxList({
           >
             <span
               className={cn(
-                "flex size-4 shrink-0 items-center justify-center rounded border transition-colors",
+                "flex size-4 shrink-0 items-center justify-center rounded border",
                 checked
                   ? "border-[#1B6B4A] bg-[#1B6B4A] text-white"
                   : "border-[rgba(27,107,74,0.3)] group-hover:border-[#1B6B4A]",

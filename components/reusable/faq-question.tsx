@@ -38,8 +38,6 @@ export default function FaqQuestion({
               text-sm
               font-semibold
               text-foreground
-              transition-colors
-              duration-200
               group-data-[state=open]:text-accent
             "
           >
@@ -57,8 +55,6 @@ export default function FaqQuestion({
               rounded-full
               bg-accent/8
               text-accent
-              transition-colors
-              duration-200
               group-data-[state=open]:bg-accent
               group-data-[state=open]:text-accent-foreground
             "
@@ -67,8 +63,6 @@ export default function FaqQuestion({
               className="
                 absolute
                 size-4
-                transition-opacity
-                duration-200
                 group-data-[state=open]:opacity-0
               "
               strokeWidth={1.8}
@@ -79,8 +73,6 @@ export default function FaqQuestion({
                 absolute
                 size-4
                 opacity-0
-                transition-opacity
-                duration-200
                 group-data-[state=open]:opacity-100
               "
               strokeWidth={1.8}

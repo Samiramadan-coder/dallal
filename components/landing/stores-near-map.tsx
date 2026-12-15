@@ -4,11 +4,12 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { mapStores } from "@/constants/nearby-stores";
+import Pulse from "@/components/motion/pulse";
 
 // Leaflet needs `window`: load the map in the browser only
 const StoresMap = dynamic(() => import("@/components/nearby-stores/stores-map"), {
   ssr: false,
-  loading: () => <div className="size-full animate-pulse bg-card" />,
+  loading: () => <Pulse className="size-full bg-card" />,
 });
 
 // The home page's map: same stores and markers as /nearby-stores; a marker

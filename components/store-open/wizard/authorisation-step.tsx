@@ -39,7 +39,7 @@ export default function AuthorisationStep() {
                   key={option}
                   htmlFor={`is_owner_${option}`}
                   className={cn(
-                    "flex cursor-pointer items-center justify-between gap-4 rounded-xl border px-4 py-3.5 transition-colors",
+                    "flex cursor-pointer items-center justify-between gap-4 rounded-xl border px-4 py-3.5",
                     checked
                       ? "border-[#1B6B4A] bg-[#eef5f1]"
                       : "border-[#e8e2d6] bg-white hover:bg-[#faf7ef]",

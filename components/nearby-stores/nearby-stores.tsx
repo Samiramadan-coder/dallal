@@ -104,7 +104,7 @@ export default function NearbyStores({
                   aria-pressed={active}
                   onClick={() => setParams({ view: option })}
                   className={cn(
-                    "inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-semibold transition-colors",
+                    "inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-semibold",
                     active
                       ? "bg-[#1B6B4A] text-white"
                       : "text-muted-foreground hover:text-[#1B6B4A]",
@@ -140,7 +140,7 @@ export default function NearbyStores({
         <p className="mb-4 text-xs text-muted-foreground">{t("truncated")}</p>
       )}
 
-      <div className={cn("transition-opacity", isPending && "opacity-60")}>
+      <div className={cn("", isPending && "opacity-60")}>
         {params.view === "map" ? (
           <MapView
             branches={stores}

@@ -45,7 +45,7 @@ export default async function NotificationFilterTabs({
           href={tab.href}
           aria-current={tab.active ? "page" : undefined}
           className={cn(
-            "relative rounded-lg px-3 py-1.5 text-xs font-bold transition-colors duration-200",
+            "relative rounded-lg px-3 py-1.5 text-xs font-bold",
             tab.active ? "text-white" : "text-muted-foreground hover:bg-[#f4f8f6] hover:text-foreground",
           )}
         >

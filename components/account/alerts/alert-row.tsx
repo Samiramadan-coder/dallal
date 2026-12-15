@@ -15,7 +15,7 @@ import { useAlertAction } from "./use-alert-action";
 const frequencies: AlertFrequency[] = ["instant", "daily"];
 
 const iconButton =
-  "flex size-9 items-center justify-center rounded-lg border border-[#e2d9c6] text-muted-foreground transition-colors hover:bg-[#f7f4ee]";
+  "flex size-9 items-center justify-center rounded-lg border border-[#e2d9c6] text-muted-foreground hover:bg-[#f7f4ee]";
 
 export default function AlertRow({
   alert,

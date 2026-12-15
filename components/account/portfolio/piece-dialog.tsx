@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -53,7 +53,7 @@ const FALLBACK_KARATS = ["24", "22", "21", "18"];
 const labelClass =
   "mb-2 block text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground rtl:tracking-normal";
 const inputClass =
-  "h-12 w-full rounded-xl border border-[rgba(27,107,74,0.18)] bg-white px-4 text-sm text-foreground outline-none transition-colors placeholder:text-[#B5B0A0] focus:border-[#1B6B4A] aria-invalid:border-destructive";
+  "h-12 w-full rounded-xl border border-[rgba(27,107,74,0.18)] bg-white px-4 text-sm text-foreground outline-none placeholder:text-[#B5B0A0] focus:border-[#1B6B4A] aria-invalid:border-destructive";
 
 function Field({
   id,
@@ -113,7 +113,7 @@ export default function PieceDialog({
           </DialogTitle>
           <DialogClose
             aria-label={t("close")}
-            className="rounded-md p-1 text-[rgba(245,240,232,0.6)] transition-colors hover:text-card-foreground"
+            className="rounded-md p-1 text-[rgba(245,240,232,0.6)] hover:text-card-foreground"
           >
             <X className="size-5" />
           </DialogClose>
@@ -382,7 +382,7 @@ function PieceForm({
         type="submit"
         disabled={isSubmitting}
         className={cn(
-          "inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1B6B4A] text-sm font-bold text-[#FAF6EF] transition-all hover:bg-[#15573C]",
+          "inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1B6B4A] text-sm font-bold text-[#FAF6EF] hover:bg-[#15573C]",
           (!ready || isSubmitting) && "opacity-50",
         )}
       >

@@ -3,13 +3,33 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { Dialog as SheetPrimitive } from "radix-ui";
+import { AnimatePresence, motion } from "motion/react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { XIcon } from "lucide-react";
+import { OpenProvider, useIsOpen, useOpenRoot } from "@/components/ui/open-state";
+import { EASE } from "@/components/motion/reveal";
 
-function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
-  return <SheetPrimitive.Root data-slot="sheet" {...props} />;
+const OFFSCREEN = {
+  top: { y: "-100%" },
+  bottom: { y: "100%" },
+  left: { x: "-100%" },
+  right: { x: "100%" },
+};
+
+function Sheet({
+  open,
+  defaultOpen,
+  onOpenChange,
+  ...props
+}: React.ComponentProps<typeof SheetPrimitive.Root>) {
+  const root = useOpenRoot({ open, defaultOpen, onOpenChange });
+  return (
+    <OpenProvider value={root.open}>
+      <SheetPrimitive.Root data-slot="sheet" {...root} {...props} />
+    </OpenProvider>
+  );
 }
 
 function SheetTrigger({
@@ -30,19 +50,21 @@ function SheetPortal({
   return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
 }
 
-function SheetOverlay({
-  className,
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Overlay>) {
+function SheetOverlay({ className }: { className?: string }) {
   return (
-    <SheetPrimitive.Overlay
-      data-slot="sheet-overlay"
-      className={cn(
-        "fixed inset-0 z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
-        className,
-      )}
-      {...props}
-    />
+    <SheetPrimitive.Overlay asChild forceMount>
+      <motion.div
+        data-slot="sheet-overlay"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.2 }}
+        className={cn(
+          "fixed inset-0 z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs",
+          className,
+        )}
+      />
+    </SheetPrimitive.Overlay>
   );
 }
 
@@ -57,18 +79,25 @@ function SheetContent({
   showCloseButton?: boolean;
 }) {
   const t = useTranslations("UI");
+  const open = useIsOpen();
 
   return (
-    <SheetPortal>
-      <SheetOverlay />
-      <SheetPrimitive.Content
+    <SheetPortal forceMount>
+      <AnimatePresence>
+        {open && <SheetOverlay key="overlay" />}
+        {open && (
+      <SheetPrimitive.Content key="content" asChild forceMount {...props}>
+      <motion.div
         data-slot="sheet-content"
         data-side={side}
+        initial={OFFSCREEN[side]}
+        animate={{ x: 0, y: 0 }}
+        exit={OFFSCREEN[side]}
+        transition={{ duration: 0.25, ease: EASE }}
         className={cn(
-          "fixed z-50 flex flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-e data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-s data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10",
+          "fixed z-50 flex flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-e data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-s data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
           className,
         )}
-        {...props}
       >
         {children}
         {showCloseButton && (
@@ -83,7 +112,10 @@ function SheetContent({
             </Button>
           </SheetPrimitive.Close>
         )}
+      </motion.div>
       </SheetPrimitive.Content>
+        )}
+      </AnimatePresence>
     </SheetPortal>
   );
 }

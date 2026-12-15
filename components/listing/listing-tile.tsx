@@ -33,7 +33,7 @@ export default function ListingTile({ listing }: { listing: Listing }) {
   ].filter(Boolean) as string[];
 
   return (
-    <article className="group relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.1)] bg-white transition-all duration-300 hover:border-[rgba(27,107,74,0.3)] hover:shadow-[0_12px_48px_rgba(27,107,74,0.14)]">
+    <article className="group relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.1)] bg-white hover:border-[rgba(27,107,74,0.3)] hover:shadow-[0_12px_48px_rgba(27,107,74,0.14)]">
       <Link href={`/listing/${listing.id}`} aria-label={listing.title} className="absolute inset-0 z-1" />
 
       <div className="relative aspect-4/3 overflow-hidden bg-[#F5F0E8]">
@@ -74,7 +74,7 @@ export default function ListingTile({ listing }: { listing: Listing }) {
         <h3
           className={cn(
             font,
-            "mt-1 line-clamp-2 text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-[#1B6B4A]",
+            "mt-1 line-clamp-2 text-sm font-semibold leading-snug text-foreground group-hover:text-[#1B6B4A]",
           )}
         >
           {listing.title}

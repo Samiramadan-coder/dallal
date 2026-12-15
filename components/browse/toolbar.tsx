@@ -8,7 +8,7 @@ import {
   SelectValue,
 } from "../ui/select";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useGeolocation } from "@/hook/use-geolocation";
 import { Spinner } from "@/components/ui/spinner";
 import AnimatedAmount from "@/components/landing/animated-amount";

@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, CircleAlert, Loader2 } from "lucide-react";
+import { CheckCircle2, CircleAlert } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { Spinner } from "@/components/ui/spinner";
 import { alertClass, noticeClass, primaryButton, secondaryButton } from "@/components/listing-form/styles";
 import type { BulkUpload, BulkUploadRowError } from "@/types/listing";
+import Spin from "@/components/motion/spin";
 
 const MAX_SHOWN = 200;
 
@@ -75,7 +76,7 @@ export default function UploadStatus({
   if (upload.status === "validating" || upload.status === "processing") {
     return (
       <div role="status" className="flex items-center gap-3 rounded-xl bg-[#faf7ef] p-5">
-        <Loader2 className="size-6 animate-spin text-[#1B6B4A]" aria-hidden />
+        <Spin className="size-6 text-[#1B6B4A]" />
         <div>
           <p className="font-semibold">{t(upload.status)}</p>
           <p className="text-sm text-muted-foreground">{t(slow ? "slow" : "keepOpen")}</p>

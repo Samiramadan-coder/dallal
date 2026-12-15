@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "@/i18n/navigation";
@@ -89,7 +89,7 @@ export default function DealReview({ dealId, title }: { dealId: number; title?: 
       <button
         type="submit"
         disabled={!ready || pending}
-        className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 self-end rounded-xl bg-[#1B6B4A] px-6 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 self-end rounded-xl bg-[#1B6B4A] px-6 text-sm font-bold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {pending && <Spinner className="size-3.5" />}
         {t("submit")}

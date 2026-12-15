@@ -34,7 +34,7 @@ export default function RegisterInterest({
             <button
               type="button"
               onClick={() => setCountry(item)}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-[#dbe7e1] px-3.5 text-sm font-semibold text-[#0F4A31] transition-colors hover:bg-[#f2f7f4]"
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-[#dbe7e1] px-3.5 text-sm font-semibold text-[#0F4A31] hover:bg-[#f2f7f4]"
             >
               {item.flag && (
                 <Image

@@ -32,9 +32,9 @@ type FilePickerProps = {
 const TYPES = { document: DOCUMENT_TYPES, photo: PHOTO_TYPES, image: IMAGE_TYPES };
 
 const secondaryButton =
-  "inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#d5e2dc] bg-white px-4 text-sm font-bold text-[#1A1A14] transition-colors hover:bg-[#f4f8f6]";
+  "inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#d5e2dc] bg-white px-4 text-sm font-bold text-[#1A1A14] hover:bg-[#f4f8f6]";
 const primaryButton =
-  "inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-[#0F4A31] px-4 text-sm font-bold text-white transition-colors hover:bg-[#145C3C]";
+  "inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-[#0F4A31] px-4 text-sm font-bold text-white hover:bg-[#145C3C]";
 
 // Object URL of a picked image, revoked when it changes
 function usePreview(file: File | null) {

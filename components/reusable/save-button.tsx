@@ -67,11 +67,11 @@ export default function SaveButton({
       className={cn(
         labels
           ? [
-              "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 font-medium transition-colors hover:bg-[#F0EADB]",
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 font-medium hover:bg-[#F0EADB]",
               saved ? "text-[#B3382E]" : "text-[#4A4840]",
             ]
           : [
-              "absolute top-3 inset-e-3 z-6 flex size-8 items-center justify-center rounded-full shadow-md backdrop-blur-sm transition-all duration-200",
+              "absolute top-3 inset-e-3 z-6 flex size-8 items-center justify-center rounded-full shadow-md backdrop-blur-sm",
               saved
                 ? "bg-white text-destructive"
                 : "bg-white/85 text-muted-foreground hover:bg-white hover:text-destructive",

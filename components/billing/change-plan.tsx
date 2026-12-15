@@ -19,7 +19,7 @@ export default function ChangePlan({ plans, current }: Props) {
   const [plan, setPlan] = useState(current?.plan ?? plans[0]?.key ?? "");
   const change = planChange(plans, current, plan, cycle);
   const button =
-    "mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-background transition-colors hover:bg-[#E8D5A0]";
+    "mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-background hover:bg-[#E8D5A0]";
 
   return (
     <section className="rounded-2xl border border-[#e2d9c6] bg-white p-6">
@@ -53,7 +53,7 @@ export default function ChangePlan({ plans, current }: Props) {
             aria-checked={plan === p.key}
             onClick={() => setPlan(p.key)}
             className={cn(
-              "rounded-xl border p-4 text-start transition-colors",
+              "rounded-xl border p-4 text-start",
               plan === p.key ? "border-primary bg-primary/5" : "border-[#e2d9c6] hover:border-primary/50",
             )}
           >

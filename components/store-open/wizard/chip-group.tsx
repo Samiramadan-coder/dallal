@@ -28,7 +28,7 @@ export default function ChipGroup({
             <label
               key={option.key}
               className={cn(
-                "inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors has-focus-visible:ring-2 has-focus-visible:ring-[#1B6B4A]/30",
+                "inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-semibold has-focus-visible:ring-2 has-focus-visible:ring-[#1B6B4A]/30",
                 checked
                   ? "border-[#1B6B4A] bg-[#eef5f1] text-[#0F4A31]"
                   : "border-[#dbe7e1] bg-white text-[#4A4840] hover:bg-[#f7f4ee]",

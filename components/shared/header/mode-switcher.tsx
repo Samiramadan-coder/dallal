@@ -50,7 +50,7 @@ export default function ModeSwitcher({
           aria-pressed={mode === option.id}
           onClick={() => select(option.id)}
           className={cn(
-            "max-w-37.5 truncate rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors",
+            "max-w-37.5 truncate rounded-full px-3 py-1.5 text-[11px] font-bold",
             mode === option.id
               ? "bg-[#C9A445] text-[#071E14]"
               : "text-[rgba(245,240,232,0.7)] hover:text-[#C9A445]",

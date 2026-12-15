@@ -18,7 +18,7 @@ import {
 } from "@/constants/account-menu";
 
 const itemClass =
-  "block w-full py-2 text-start text-sm text-[rgba(245,240,232,0.85)] transition-colors hover:text-[#C9A445] disabled:opacity-50";
+  "block w-full py-2 text-start text-sm text-[rgba(245,240,232,0.85)] hover:text-[#C9A445] disabled:opacity-50";
 
 // The avatar menu's items inside the mobile drawer
 export default function MobileAccountMenu({

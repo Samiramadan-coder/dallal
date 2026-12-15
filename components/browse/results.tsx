@@ -11,6 +11,7 @@ import Pagination from "@/components/reusable/pagination";
 import { useBrowseFilters } from "@/providers/browse-filters";
 import type { PageMeta } from "@/types/listing";
 import type { MapBranches } from "@/types/map";
+import Pulse from "@/components/motion/pulse";
 
 // Only downloaded when the map view is opened
 const StoresMapView = dynamic(() => import("./stores-map-view"), {
@@ -18,7 +19,7 @@ const StoresMapView = dynamic(() => import("./stores-map-view"), {
 });
 
 function MapSkeleton() {
-  return <div className="h-130 animate-pulse rounded-2xl bg-[#F2EEE6]" />;
+  return <Pulse className="h-130 rounded-2xl bg-[#F2EEE6]" />;
 }
 
 const cascade = { hidden: {}, shown: { transition: { staggerChildren: 0.06 } } };
@@ -93,7 +94,7 @@ export default function Results({
     <div
       aria-busy={isPending}
       className={cn(
-        "transition-[opacity,filter] duration-200",
+        "",
         isPending && "opacity-60 blur-[1px]",
       )}
     >

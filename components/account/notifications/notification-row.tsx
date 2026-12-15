@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useFormatter, useNow, useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { Link, useRouter } from "@/i18n/navigation";
 import { markNotificationsRead } from "@/lib/notification-actions";
@@ -37,7 +37,7 @@ export default function NotificationRow({
   return (
     <li
       className={cn(
-        "relative flex items-start gap-3 rounded-2xl border p-4 transition-colors",
+        "relative flex items-start gap-3 rounded-2xl border p-4",
         read ? "border-[#efe8db] bg-white" : "border-[rgba(27,107,74,0.18)] bg-[#f7fbf8]",
       )}
     >

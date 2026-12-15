@@ -40,7 +40,7 @@ export default function Pricing({ plans, current }: Props) {
                     aria-checked={cycle === c}
                     onClick={() => setCycle(c)}
                     className={cn(
-                      "flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                      "flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                       cycle === c
                         ? "bg-card text-card-foreground"
                         : "text-[#6B6858] hover:text-foreground",

@@ -15,6 +15,7 @@ import { useCountries } from "@/providers/countries";
 import { useSelectedCountry } from "@/hook/use-selected-country";
 import WaitlistDialog from "@/components/shared/header/waitlist-dialog";
 import type { Country } from "@/types/global";
+import { PulseDot } from "@/components/motion/dots";
 
 function LastUpdated() {
   const t = useTranslations("MetalPrices.hero");
@@ -39,12 +40,11 @@ function LastUpdated() {
               open ? "text-[#3DAF77]" : "text-[#F87171]",
             )}
           >
-            <span
-              className={cn(
-                "size-1.5 rounded-full",
-                open ? "animate-pulse bg-[#3DAF77]" : "bg-[#F87171]",
-              )}
-            />
+            {open ? (
+              <PulseDot className="size-1.5 rounded-full bg-[#3DAF77]" />
+            ) : (
+              <span className="size-1.5 rounded-full bg-[#F87171]" />
+            )}
             {t(open ? "marketOpen" : "marketClosed")}
           </p>
         )}
@@ -86,7 +86,7 @@ export default function Hero() {
           aria-label={t("hero.breadcrumb")}
           className="mb-5 flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[rgba(245,240,232,0.45)]"
         >
-          <Link href="/" className="transition-colors hover:text-primary">
+          <Link href="/" className="hover:text-primary">
             {t("hero.home")}
           </Link>
           <span>›</span>
@@ -107,7 +107,7 @@ export default function Hero() {
                 // Coming soon: "notify me" instead
                 onClick={() => (live ? select(c) : setWaitlist(c))}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-all",
+                  "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold",
                   !live && "opacity-45 hover:opacity-70",
                   active
                     ? "border-primary bg-primary text-background shadow-[0_2px_12px_color-mix(in_srgb,var(--primary)_40%,transparent)]"

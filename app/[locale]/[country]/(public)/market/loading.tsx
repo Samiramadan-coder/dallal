@@ -1,4 +1,5 @@
 import Hero from "@/components/market/hero";
+import Pulse from "@/components/motion/pulse";
 
 const bar = "rounded bg-[#F0EBE0]";
 
@@ -8,9 +9,9 @@ export default function Loading() {
     <div className="min-h-screen bg-card-foreground">
       <Hero />
 
-      <div
+      <Pulse
         aria-busy="true"
-        className="mx-auto flex max-w-7xl animate-pulse flex-col gap-10 px-4 py-8 sm:px-6 md:py-10"
+        className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-8 sm:px-6 md:py-10"
       >
         {/* Categories */}
         <div>
@@ -47,7 +48,7 @@ export default function Loading() {
             ))}
           </div>
         </div>
-      </div>
+      </Pulse>
     </div>
   );
 }

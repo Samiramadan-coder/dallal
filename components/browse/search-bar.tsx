@@ -95,10 +95,10 @@ export default function SearchBar({ stores = [] }: { stores?: SearchStore[] }) {
 
   return (
     <div className="group relative">
-      <div className="relative flex items-center overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.14)] bg-white shadow-sm transition-all duration-200 group-focus-within:border-[#1B6B4A] group-focus-within:shadow-[0_0_0_3px_rgba(27,107,74,0.1)]">
+      <div className="relative flex items-center overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.14)] bg-white shadow-sm group-focus-within:border-[#1B6B4A] group-focus-within:shadow-[0_0_0_3px_rgba(27,107,74,0.1)]">
         <Search
           aria-hidden
-          className="pointer-events-none absolute inset-s-5 size-4.25 text-muted-foreground transition-colors group-focus-within:text-[#1B6B4A]"
+          className="pointer-events-none absolute inset-s-5 size-4.25 text-muted-foreground group-focus-within:text-[#1B6B4A]"
         />
         <input
           ref={inputRef}
@@ -130,7 +130,7 @@ export default function SearchBar({ stores = [] }: { stores?: SearchStore[] }) {
               setFilters({ q: null });
               inputRef.current?.focus();
             }}
-            className="absolute inset-e-4 rounded-full p-1 text-muted-foreground transition-colors hover:bg-[rgba(27,107,74,0.06)] hover:text-foreground"
+            className="absolute inset-e-4 rounded-full p-1 text-muted-foreground hover:bg-[rgba(27,107,74,0.06)] hover:text-foreground"
           >
             <X className="size-4" />
           </button>

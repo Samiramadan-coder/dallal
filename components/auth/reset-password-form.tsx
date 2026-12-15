@@ -17,7 +17,7 @@ import {
   SubmitHandler,
   type FieldPath,
 } from "react-hook-form";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";

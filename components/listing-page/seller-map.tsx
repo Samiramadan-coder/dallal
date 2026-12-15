@@ -7,11 +7,12 @@ import { MapPin, Navigation } from "lucide-react";
 import { trackContact } from "@/lib/track-contact";
 import { cn } from "@/lib/utils";
 import type { ListingBranch } from "@/types/listing";
+import Pulse from "@/components/motion/pulse";
 
 // Leaflet needs `window`: load the map in the browser only
 const StoresMap = dynamic(() => import("@/components/nearby-stores/stores-map"), {
   ssr: false,
-  loading: () => <div className="size-full animate-pulse bg-[#F0EADB]" />,
+  loading: () => <Pulse className="size-full bg-[#F0EADB]" />,
 });
 
 // The store's branch on a small map, with directions

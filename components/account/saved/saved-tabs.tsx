@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export type SavedTab = "listings" | "stores";
 
 const pill =
-  "rounded-full border px-4 py-1.5 text-xs font-bold transition-colors";
+  "rounded-full border px-4 py-1.5 text-xs font-bold";
 const active = "border-transparent bg-[#071E14] text-[#C9A445]";
 const idle =
   "border-[rgba(27,107,74,0.15)] bg-white text-[#4A4840] hover:border-[rgba(27,107,74,0.4)]";

@@ -33,7 +33,7 @@ export default function ViewToggle() {
             aria-pressed={active}
             onClick={() => setFilters({ view: key === "grid" ? null : key })}
             className={cn(
-              "relative rounded-md p-2 transition-colors",
+              "relative rounded-md p-2",
               active
                 ? "text-card-foreground"
                 : "text-muted-foreground hover:text-[#1B6B4A]",

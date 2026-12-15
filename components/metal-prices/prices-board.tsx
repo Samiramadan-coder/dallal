@@ -94,7 +94,7 @@ function MetalTabs() {
           aria-selected={metal === m}
           onClick={() => setMetal(m === "gold" ? null : m)}
           className={cn(
-            "rounded-lg px-4 py-2 text-sm font-bold transition-colors",
+            "rounded-lg px-4 py-2 text-sm font-bold",
             metal === m
               ? "bg-[#1B6B4A] text-card-foreground shadow-sm"
               : "text-[#4A4840] hover:text-[#1B6B4A]",
@@ -247,7 +247,7 @@ function PriceChart() {
               aria-pressed={range === r}
               onClick={() => setRange(r)}
               className={cn(
-                "rounded-md px-3 py-1.5 text-xs font-bold transition-colors",
+                "rounded-md px-3 py-1.5 text-xs font-bold",
                 range === r
                   ? "bg-[#1B6B4A] text-card-foreground"
                   : "text-[#4A4840] hover:text-[#1B6B4A]",
@@ -262,7 +262,7 @@ function PriceChart() {
       <div
         aria-busy={loading}
         className={cn(
-          "relative h-56 transition-opacity",
+          "relative h-56",
           loading && "opacity-50",
         )}
       >

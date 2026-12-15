@@ -1,7 +1,6 @@
 "use client";
 
 import { useTransition } from "react";
-import { Loader2 } from "lucide-react";
 import { debounce, parseAsFloat, parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { useTranslations } from "next-intl";
 
@@ -9,6 +8,7 @@ import RangeInputs from "@/components/browse/filters/range-inputs";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { CatalogOption } from "@/types/catalog";
+import Spin from "@/components/motion/spin";
 
 // A category stores buy, with its karats (empty when it has none)
 export type InboxCategory = { key: string; name: string; karats: CatalogOption[] };
@@ -105,7 +105,7 @@ export default function InboxFilters({ categories }: { categories: InboxCategory
           {t("clear")}
         </Button>
       )}
-      {pending && <Loader2 className="mb-3 size-4 animate-spin text-muted-foreground" aria-hidden />}
+      {pending && <Spin className="mb-3 size-4 text-muted-foreground" />}
     </div>
   );
 }

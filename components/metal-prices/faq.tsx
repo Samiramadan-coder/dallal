@@ -54,7 +54,7 @@ export default function Faq() {
             <div
               key={id}
               className={cn(
-                "overflow-hidden rounded-2xl border bg-white transition-all duration-200",
+                "overflow-hidden rounded-2xl border bg-white",
                 isOpen
                   ? "border-[rgba(27,107,74,0.25)] shadow-[0_4px_20px_rgba(27,107,74,0.08)]"
                   : "border-[rgba(27,107,74,0.1)] hover:border-[rgba(27,107,74,0.2)]",
@@ -68,7 +68,7 @@ export default function Faq() {
               >
                 <span
                   className={cn(
-                    "text-sm font-semibold leading-snug transition-colors",
+                    "text-sm font-semibold leading-snug",
                     isOpen ? "text-[#1B6B4A]" : "text-foreground",
                   )}
                 >
@@ -76,7 +76,7 @@ export default function Faq() {
                 </span>
                 <span
                   className={cn(
-                    "flex size-7 shrink-0 items-center justify-center rounded-full transition-all duration-200",
+                    "flex size-7 shrink-0 items-center justify-center rounded-full",
                     isOpen
                       ? "rotate-180 bg-[#1B6B4A] text-white"
                       : "bg-[#F5F0E8] text-muted-foreground",

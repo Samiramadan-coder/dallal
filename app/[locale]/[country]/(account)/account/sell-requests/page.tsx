@@ -28,9 +28,9 @@ export default async function Page({ searchParams }: Props) {
   const newRequest = (
     <GatedLink
       href="/sell/new"
-      className="group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#C9A24D] px-4 py-2.5 text-sm font-bold text-[#1A1A14] transition-colors duration-200 hover:bg-[#d8b768]"
+      className="group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#C9A24D] px-4 py-2.5 text-sm font-bold text-[#1A1A14] hover:bg-[#d8b768]"
     >
-      <Plus className="size-4 transition-transform duration-300 group-hover:rotate-90" aria-hidden />
+      <Plus className="size-4" aria-hidden />
       {t("new")}
     </GatedLink>
   );

@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { SellRequestStatus } from "@/types/sell-request";
+import { PingDot } from "@/components/motion/dots";
 
 const COLORS: Record<SellRequestStatus, string> = {
   under_review: "bg-[#fdf3d7] text-[#6B5418]",
@@ -22,7 +23,7 @@ export default function StatusBadge({ status, label }: { status: SellRequestStat
       {/* Still with the stores: a quiet live dot */}
       {status === "open" && (
         <span className="relative flex size-1.5" aria-hidden>
-          <span className="absolute inset-0 rounded-full bg-[#1B6B4A] opacity-60 motion-safe:animate-ping" />
+          <PingDot className="absolute inset-0 rounded-full bg-[#1B6B4A]" />
           <span className="relative size-1.5 rounded-full bg-[#1B6B4A]" />
         </span>
       )}

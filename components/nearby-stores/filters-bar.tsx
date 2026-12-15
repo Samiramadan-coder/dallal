@@ -87,7 +87,7 @@ export default function FiltersBar({
           aria-pressed={params[key]}
           onClick={() => setParams({ [key]: params[key] ? null : true })}
           className={cn(
-            "h-9 rounded-full border px-3.5 text-xs font-semibold transition-colors",
+            "h-9 rounded-full border px-3.5 text-xs font-semibold",
             params[key]
               ? "border-[#1B6B4A] bg-[#1B6B4A] text-white"
               : "border-[rgba(27,107,74,0.2)] bg-white text-[#1B6B4A] hover:bg-[rgba(27,107,74,0.04)]",

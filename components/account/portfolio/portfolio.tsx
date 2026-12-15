@@ -94,7 +94,7 @@ function AddPieceButton({ className }: { className?: string }) {
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-background transition-colors hover:bg-[#D8B556]",
+          "inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-background hover:bg-[#D8B556]",
           className,
         )}
       >
@@ -111,7 +111,7 @@ function RowActions({ item, name }: { item: PortfolioItem; name: string }) {
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const iconBtn =
-    "inline-flex size-8 items-center justify-center rounded-lg text-[#A39C8C] transition-colors hover:bg-[#F5F0E8] hover:text-foreground";
+    "inline-flex size-8 items-center justify-center rounded-lg text-[#A39C8C] hover:bg-[#F5F0E8] hover:text-foreground";
   return (
     <div className="flex items-center justify-end gap-1">
       <button
@@ -140,7 +140,7 @@ function RowActions({ item, name }: { item: PortfolioItem; name: string }) {
 
       <Link
         href="/sell"
-        className="ms-2 inline-flex items-center gap-1 rounded-lg border border-primary/40 px-3 py-1.5 text-xs font-bold text-foreground transition-colors hover:bg-primary/12"
+        className="ms-2 inline-flex items-center gap-1 rounded-lg border border-primary/40 px-3 py-1.5 text-xs font-bold text-foreground hover:bg-primary/12"
       >
         {t("sell")}
         <ArrowUpRight className="size-3 rtl:-scale-x-100" />

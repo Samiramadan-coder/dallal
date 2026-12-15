@@ -20,7 +20,7 @@ export default function FollowButton({ storeSlug }: { storeSlug: string }) {
       onClick={() =>
         requireAuth({ type: "follow-store", storeSlug }, () => setFollowing(!following), "signIn")
       }
-      className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D9D1BD] px-3 text-xs font-bold transition-colors hover:border-[#1B6B4A]"
+      className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D9D1BD] px-3 text-xs font-bold hover:border-[#1B6B4A]"
     >
       {following ? <Check className="size-3.5" aria-hidden /> : <UserPlus className="size-3.5" aria-hidden />}
       {following ? t("following") : t("follow")}

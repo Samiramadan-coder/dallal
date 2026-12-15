@@ -1,5 +1,6 @@
 import Hero from "@/components/browse/hero";
 import { ListingCardSkeleton } from "@/components/reusable/listing-card";
+import Pulse from "@/components/motion/pulse";
 
 const bar = "rounded bg-[#F0EBE0]";
 
@@ -9,9 +10,9 @@ export default function Loading() {
     <div className="min-h-screen bg-card-foreground">
       <Hero />
 
-      <div
+      <Pulse
         aria-busy="true"
-        className="mx-auto max-w-7xl animate-pulse px-4 py-6 md:px-6 md:py-10"
+        className="mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-10"
       >
         {/* Search bar */}
         <div className="mb-5 h-13.5 rounded-2xl border border-[rgba(27,107,74,0.14)] bg-white" />
@@ -51,7 +52,7 @@ export default function Loading() {
             <div className={`mx-auto mt-6 h-9 w-48 ${bar}`} />
           </div>
         </div>
-      </div>
+      </Pulse>
     </div>
   );
 }

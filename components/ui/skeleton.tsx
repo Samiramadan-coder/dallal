@@ -1,11 +1,16 @@
+"use client"
+
+import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
+    <motion.div
       data-slot="skeleton"
-      className={cn("animate-pulse rounded-md bg-muted", className)}
-      {...props}
+      animate={{ opacity: [1, 0.5, 1] }}
+      transition={{ duration: 2, ease: "easeInOut", repeat: Infinity }}
+      className={cn("rounded-md bg-muted", className)}
+      {...(props as object)}
     />
   )
 }

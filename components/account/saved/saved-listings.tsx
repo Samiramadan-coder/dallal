@@ -25,7 +25,7 @@ export default async function SavedListings({ saved }: { saved: SavedPage | null
           <p className="mt-3 text-sm text-[#8A8678]">{t("empty")}</p>
           <Link
             href="/browse"
-            className="mt-4 rounded-xl bg-[#071E14] px-5 py-2 text-sm font-bold text-[#C9A445] transition-colors hover:bg-[#0D3525]"
+            className="mt-4 rounded-xl bg-[#071E14] px-5 py-2 text-sm font-bold text-[#C9A445] hover:bg-[#0D3525]"
           >
             {t("browse")}
           </Link>

@@ -9,11 +9,12 @@ import { cn } from "@/lib/utils";
 import { mediaUrl } from "@/lib/listing-media";
 import type { ListingMedia } from "@/types/listing";
 
+import Swap from "@/components/motion/swap";
 import Lightbox from "./lightbox";
 import { useSwipe } from "./use-swipe";
 
 const arrow =
-  "absolute top-1/2 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#FDFBF6]/92 text-[#1A1A14] shadow-md transition-opacity hover:bg-[#FDFBF6] sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100";
+  "absolute top-1/2 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#FDFBF6]/92 text-[#1A1A14] shadow-md hover:bg-[#FDFBF6] sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100";
 
 // The listing's photos and video: a large one with arrows and a full-screen
 // view, and thumbnails to switch. The cover (first photo) is shown first
@@ -44,6 +45,7 @@ export default function Gallery({ media, title }: { media: ListingMedia[]; title
         {...swipe}
         className="group relative aspect-4/3 touch-pan-y overflow-hidden rounded-2xl border border-[#E8E1D0] bg-[#F0EADB]"
       >
+        <Swap id={String(current.id)} className="size-full">
         {current.kind === "video" ? (
           <video
             key={current.id}
@@ -67,6 +69,7 @@ export default function Gallery({ media, title }: { media: ListingMedia[]; title
             />
           </button>
         )}
+        </Swap>
 
         {many && (
           <>
@@ -106,7 +109,7 @@ export default function Gallery({ media, title }: { media: ListingMedia[]; title
                   aria-current={i === index}
                   aria-label={label(i)}
                   className={cn(
-                    "relative flex h-16 w-20 cursor-pointer items-center justify-center overflow-hidden rounded-lg border-2 bg-[#F0EADB] transition-colors",
+                    "relative flex h-16 w-20 cursor-pointer items-center justify-center overflow-hidden rounded-lg border-2 bg-[#F0EADB]",
                     i === index ? "border-[#1B6B4A]" : "border-transparent hover:border-[#C9A445]",
                   )}
                 >

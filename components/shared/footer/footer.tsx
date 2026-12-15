@@ -59,7 +59,7 @@ export default function Footer() {
                     <li key={link.key}>
                       <LinkComponent
                         href={link.href}
-                        className="cursor-pointer text-sm text-[#B9B5A6] transition-colors hover:text-card-foreground"
+                        className="cursor-pointer text-sm text-[#B9B5A6] hover:text-card-foreground"
                       >
                         {t(`${column.key}.${link.key}`)}
                       </LinkComponent>

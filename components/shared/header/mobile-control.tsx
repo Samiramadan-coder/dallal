@@ -97,7 +97,7 @@ export default function MobileMenu({ countries }: { countries: Country[] }) {
                 >
                   <DrawerClose asChild>
                     <Link href="/auth?action=sign-in">
-                      <span className="whitespace-nowrap text-[11px] tracking-[0.08em] text-[rgba(245,240,232,0.7)] hover:text-primary transition-colors px-3 py-2 uppercase font-semibold">
+                      <span className="whitespace-nowrap text-[11px] tracking-[0.08em] text-[rgba(245,240,232,0.7)] hover:text-primary px-3 py-2 uppercase font-semibold">
                         {t("signIn")}
                       </span>
                     </Link>
@@ -107,7 +107,7 @@ export default function MobileMenu({ countries }: { countries: Country[] }) {
 
               <Button
                 asChild
-                className="h-9.5 px-4 py-2.5 rounded bg-primary hover:bg-[#E8D5A0] transition-all duration-200 shadow-[0_4px_16px_color-mix(in_srgb,var(--primary)_28%,transparent)]"
+                className="h-9.5 px-4 py-2.5 rounded bg-primary hover:bg-[#E8D5A0] shadow-[0_4px_16px_color-mix(in_srgb,var(--primary)_28%,transparent)]"
               >
                 <DrawerClose asChild>
                   <GatedLink href="/sell">

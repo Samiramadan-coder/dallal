@@ -32,6 +32,7 @@ import { Link, useCountryParam } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useCalculation } from "@/hook/use-calculation";
 import type { CalculatorUnit, MakingType } from "@/types/calculator";
+import Pulse from "@/components/motion/pulse";
 
 type Mode = "value" | "sell" | "compare" | "converter";
 type Unit = "g" | "tola" | "oz" | "kg";
@@ -153,7 +154,7 @@ function PurityPicker({
               aria-pressed={active}
               onClick={() => onChange(rate.label)}
               className={cn(
-                "relative rounded-2xl p-4 text-center transition-all duration-200",
+                "relative rounded-2xl p-4 text-center",
                 active
                   ? "bg-background shadow-[0_8px_28px_color-mix(in_srgb,var(--background)_30%,transparent)]"
                   : "border-2 border-[rgba(27,107,74,0.12)] bg-white hover:border-[rgba(27,107,74,0.35)] hover:shadow-[0_4px_16px_rgba(27,107,74,0.08)]",
@@ -218,7 +219,7 @@ function WeightInput({
               aria-pressed={unit === u}
               onClick={() => onUnit(u)}
               className={cn(
-                "rounded-full px-3 py-1.5 text-[10px] font-black uppercase tracking-wider transition-all duration-200",
+                "rounded-full px-3 py-1.5 text-[10px] font-black uppercase tracking-wider",
                 unit === u
                   ? "bg-[#1B6B4A] text-white shadow-sm"
                   : "text-muted-foreground hover:text-[#1B6B4A]",
@@ -237,7 +238,7 @@ function WeightInput({
             type="button"
             onClick={() => onChange(String(w))}
             className={cn(
-              "rounded-lg border px-3 py-1.5 text-[10px] font-bold transition-all duration-150",
+              "rounded-lg border px-3 py-1.5 text-[10px] font-bold",
               value === String(w)
                 ? "border-[#1B6B4A] bg-[#1B6B4A] text-white"
                 : "border-[rgba(27,107,74,0.15)] bg-white text-[#4A4840] hover:border-[rgba(27,107,74,0.35)]",
@@ -262,7 +263,7 @@ function WeightInput({
             metal: t(`metals.${metal}`),
             unit: t(`form.units.${unit}`),
           })}
-          className="w-full rounded-2xl border-2 border-[rgba(27,107,74,0.15)] bg-white px-5 py-4 pe-20 text-3xl font-bold text-foreground shadow-[0_2px_8px_rgba(0,0,0,0.04)] outline-none transition-all duration-200 placeholder:text-[#C4BFB6] focus:border-[#1B6B4A]"
+          className="w-full rounded-2xl border-2 border-[rgba(27,107,74,0.15)] bg-white px-5 py-4 pe-20 text-3xl font-bold text-foreground shadow-[0_2px_8px_rgba(0,0,0,0.04)] outline-none placeholder:text-[#C4BFB6] focus:border-[#1B6B4A]"
         />
         <span className="absolute inset-e-5 top-1/2 -translate-y-1/2 text-sm font-black uppercase tracking-wider text-muted-foreground">
           {t(`form.unitShort.${unit}`)}
@@ -312,7 +313,7 @@ function MakingInput({
               aria-pressed={type === m}
               onClick={() => onType(m)}
               className={cn(
-                "rounded-full px-3 py-1.5 text-[10px] font-black uppercase tracking-wider transition-all duration-200",
+                "rounded-full px-3 py-1.5 text-[10px] font-black uppercase tracking-wider",
                 type === m
                   ? "bg-[#1B6B4A] text-white shadow-sm"
                   : "text-muted-foreground hover:text-[#1B6B4A]",
@@ -339,7 +340,7 @@ function MakingInput({
               onChange={(e) => onAmount(e.target.value)}
               placeholder="0"
               aria-labelledby="calc-making-label"
-              className="w-full rounded-2xl border-2 border-[rgba(27,107,74,0.15)] bg-white px-5 py-3 pe-28 text-2xl font-bold text-foreground outline-none transition-all duration-200 placeholder:text-[#C4BFB6] focus:border-[#1B6B4A]"
+              className="w-full rounded-2xl border-2 border-[rgba(27,107,74,0.15)] bg-white px-5 py-3 pe-28 text-2xl font-bold text-foreground outline-none placeholder:text-[#C4BFB6] focus:border-[#1B6B4A]"
             />
             <span className="absolute inset-e-5 top-1/2 -translate-y-1/2 text-xs font-black uppercase tracking-wider text-muted-foreground">
               {type === "per_gram"
@@ -426,7 +427,7 @@ function VatToggle({
       aria-checked={value}
       onClick={() => onChange(!value)}
       className={cn(
-        "flex w-full items-center justify-between rounded-2xl border-[1.5px] p-5 transition-all duration-200",
+        "flex w-full items-center justify-between rounded-2xl border-[1.5px] p-5",
         value
           ? "border-[rgba(27,107,74,0.35)] bg-[rgba(27,107,74,0.04)]"
           : "border-[rgba(27,107,74,0.1)] bg-white",
@@ -442,13 +443,13 @@ function VatToggle({
       </div>
       <div
         className={cn(
-          "relative h-6 w-12 rounded-full transition-all duration-300",
+          "relative h-6 w-12 rounded-full",
           value ? "bg-[#1B6B4A]" : "bg-[#D4D0C8]",
         )}
       >
         <div
           className={cn(
-            "absolute top-1 size-4 rounded-full bg-white shadow-sm transition-all duration-300",
+            "absolute top-1 size-4 rounded-full bg-white shadow-sm",
             value ? "inset-s-7" : "inset-s-1",
           )}
         />
@@ -483,7 +484,7 @@ function ResultCard({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-3xl border border-primary/20 transition-all duration-500",
+        "overflow-hidden rounded-3xl border border-primary/20",
         dim
           ? "opacity-70 shadow-[0_8px_24px_color-mix(in_srgb,var(--background)_8%,transparent)]"
           : "shadow-[0_16px_48px_color-mix(in_srgb,var(--background)_16%,transparent)]",
@@ -510,7 +511,7 @@ function ResultCard({
           {amount ? (
             <span
               className={cn(
-                "text-[#E8D5A0] transition-opacity",
+                "text-[#E8D5A0]",
                 pending && "opacity-50",
               )}
             >
@@ -554,9 +555,9 @@ function Row({
 }
 
 const primaryBtn =
-  "flex w-full items-center justify-center gap-2 rounded-xl px-5 py-4 text-[11px] font-black uppercase tracking-widest text-white shadow-[0_4px_20px_rgba(27,107,74,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(27,107,74,0.4)] bg-[linear-gradient(135deg,#1B6B4A_0%,#0F4A31_100%)]";
+  "flex w-full items-center justify-center gap-2 rounded-xl px-5 py-4 text-[11px] font-black uppercase tracking-widest text-white shadow-[0_4px_20px_rgba(27,107,74,0.3)] hover:shadow-[0_8px_32px_rgba(27,107,74,0.4)] bg-[linear-gradient(135deg,#1B6B4A_0%,#0F4A31_100%)]";
 const secondaryBtn =
-  "flex w-full items-center justify-center gap-2 rounded-xl border-[1.5px] border-[rgba(27,107,74,0.3)] px-5 py-4 text-[11px] font-black uppercase tracking-widest text-[#1B6B4A] transition-all duration-200 hover:bg-[rgba(27,107,74,0.05)]";
+  "flex w-full items-center justify-center gap-2 rounded-xl border-[1.5px] border-[rgba(27,107,74,0.3)] px-5 py-4 text-[11px] font-black uppercase tracking-widest text-[#1B6B4A] hover:bg-[rgba(27,107,74,0.05)]";
 
 /* ----------------------------------- Modes --------------------------------- */
 
@@ -844,7 +845,7 @@ function CompareMode(s: Shared) {
               value={asking}
               onChange={(e) => setAsking(e.target.value)}
               placeholder={t("form.askingPlaceholder")}
-              className="w-full rounded-2xl border-2 border-[rgba(27,107,74,0.15)] bg-white px-5 py-4 pe-20 text-3xl font-bold text-foreground outline-none transition-all duration-200 placeholder:text-[#C4BFB6] focus:border-[#1B6B4A]"
+              className="w-full rounded-2xl border-2 border-[rgba(27,107,74,0.15)] bg-white px-5 py-4 pe-20 text-3xl font-bold text-foreground outline-none placeholder:text-[#C4BFB6] focus:border-[#1B6B4A]"
             />
             <span className="absolute inset-e-5 top-1/2 -translate-y-1/2 text-sm font-black uppercase tracking-wider text-muted-foreground">
               {currency}
@@ -856,7 +857,7 @@ function CompareMode(s: Shared) {
       <div className="lg:sticky lg:top-37">
         <div
           className={cn(
-            "overflow-hidden rounded-3xl border border-primary/20 bg-white transition-all duration-500",
+            "overflow-hidden rounded-3xl border border-primary/20 bg-white",
             verdict
               ? "shadow-[0_16px_48px_color-mix(in_srgb,var(--background)_16%,transparent)]"
               : "opacity-70 shadow-[0_8px_24px_color-mix(in_srgb,var(--background)_8%,transparent)]",
@@ -895,7 +896,7 @@ function CompareMode(s: Shared) {
               <div className="relative h-2 rounded-full bg-[linear-gradient(to_right,#15803D,#6DD98A_40%,#E8C35A_70%,var(--destructive))] rtl:bg-[linear-gradient(to_left,#15803D,#6DD98A_40%,#E8C35A_70%,var(--destructive))]">
                 <span
                   className={cn(
-                    "absolute top-1/2 size-4 -translate-y-1/2 rounded-full border-2 border-background bg-white shadow transition-all duration-500 ltr:-translate-x-1/2 rtl:translate-x-1/2",
+                    "absolute top-1/2 size-4 -translate-y-1/2 rounded-full border-2 border-background bg-white shadow ltr:-translate-x-1/2 rtl:translate-x-1/2",
                     !verdict && "opacity-0",
                   )}
                   style={{ insetInlineStart: `${marker}%` }}
@@ -1200,7 +1201,7 @@ export default function Calculator() {
                 setPurity(metalRates[m][0]?.label ?? "");
               }}
               className={cn(
-                "rounded-lg px-4 py-2 text-sm font-bold transition-colors",
+                "rounded-lg px-4 py-2 text-sm font-bold",
                 metal === m
                   ? "bg-[#1B6B4A] text-card-foreground shadow-sm"
                   : "text-[#4A4840] hover:text-[#1B6B4A]",
@@ -1226,7 +1227,7 @@ export default function Calculator() {
               aria-selected={active}
               onClick={() => setMode(key)}
               className={cn(
-                "group relative rounded-2xl p-5 text-start transition-all duration-300",
+                "group relative rounded-2xl p-5 text-start",
                 active
                   ? "bg-background shadow-[0_12px_40px_color-mix(in_srgb,var(--background)_25%,transparent)]"
                   : "border border-[rgba(27,107,74,0.12)] bg-white hover:border-[rgba(27,107,74,0.3)] hover:shadow-[0_8px_24px_rgba(27,107,74,0.08)]",
@@ -1238,7 +1239,7 @@ export default function Calculator() {
               <div className="flex items-start gap-4">
                 <div
                   className={cn(
-                    "flex size-12 shrink-0 items-center justify-center rounded-2xl transition-all duration-300",
+                    "flex size-12 shrink-0 items-center justify-center rounded-2xl",
                     active
                       ? "bg-primary text-background shadow-[0_4px_20px_color-mix(in_srgb,var(--primary)_40%,transparent)]"
                       : "border border-[rgba(27,107,74,0.12)] bg-[rgba(27,107,74,0.07)] text-[#1B6B4A] group-hover:bg-[rgba(27,107,74,0.12)]",
@@ -1285,7 +1286,7 @@ export default function Calculator() {
       <div className="overflow-hidden rounded-3xl border border-primary/12 shadow-[0_20px_60px_color-mix(in_srgb,var(--background)_12%,transparent)]">
         <div className="flex items-center justify-between bg-card px-8 py-4">
           <div className="flex items-center gap-3">
-            <div className="size-2 animate-pulse rounded-full bg-primary" />
+            <Pulse className="size-2 rounded-full bg-primary" />
             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[rgba(232,213,160,0.7)]">
               {t(`panel.${mode}`)}
             </span>

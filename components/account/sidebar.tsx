@@ -138,7 +138,7 @@ export default function AccountSidebar({ mode }: { mode: AccountMode }) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-3 px-5 h-10 text-sm font-medium border-e-2 border-transparent text-card-foreground/75 transition-colors hover:text-card-foreground hover:bg-white/4",
+                    "flex items-center gap-3 px-5 h-10 text-sm font-medium border-e-2 border-transparent text-card-foreground/75 hover:text-card-foreground hover:bg-white/4",
                     active &&
                       "text-primary bg-white/5 border-primary hover:text-primary",
                   )}
@@ -162,7 +162,7 @@ export default function AccountSidebar({ mode }: { mode: AccountMode }) {
           type="button"
           onClick={() => startTransition(() => signOut())}
           disabled={loading}
-          className="flex items-center gap-2 text-xs text-card-foreground/60 hover:text-card-foreground transition-colors disabled:opacity-60"
+          className="flex items-center gap-2 text-xs text-card-foreground/60 hover:text-card-foreground disabled:opacity-60"
         >
           {loading ? (
             <Spinner className="size-3.5" />
@@ -201,7 +201,7 @@ export function AccountMobileNav({ mode }: { mode: AccountMode }) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-2 h-9 px-3.5 rounded-full border text-[13px] font-medium whitespace-nowrap transition-colors",
+                    "flex items-center gap-2 h-9 px-3.5 rounded-full border text-[13px] font-medium whitespace-nowrap",
                     active
                       ? "bg-background text-primary border-background"
                       : "bg-white text-foreground border-[#ebe4d6] hover:border-primary/50",

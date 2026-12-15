@@ -11,6 +11,7 @@ import CardGoldPrices from "./card-gold-prices";
 import CardHeader from "./card-header";
 import CardProducts from "./card-products";
 import CardStats from "./card-stats";
+import Pulse from "@/components/motion/pulse";
 
 type State =
   | { status: "loading" }
@@ -61,7 +62,7 @@ export default function StorePanel({
       </button>
 
       {state.status === "loading" && (
-        <div className="animate-pulse space-y-3">
+        <Pulse className="space-y-3">
           <div className="flex gap-3">
             <div className="size-12 rounded-full bg-[#F0EBE0]" />
             <div className="flex-1 space-y-2 pt-1">
@@ -71,7 +72,7 @@ export default function StorePanel({
           </div>
           <div className="h-16 rounded-lg bg-[#F0EBE0]" />
           <div className="h-24 rounded-lg bg-[#F0EBE0]" />
-        </div>
+        </Pulse>
       )}
       {(state.status === "gone" || state.status === "error") && (
         <p role="status" className="pe-6 text-sm text-muted-foreground">

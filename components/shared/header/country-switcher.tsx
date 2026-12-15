@@ -53,11 +53,11 @@ export function CountryDropdown({ countries }: { countries: Country[] }) {
         <DropdownMenuTrigger asChild>
           <button
             type="button"
-            className="group flex h-8 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/7 px-2.5 text-[11px] font-bold text-[rgba(245,240,232,0.9)] transition-colors hover:border-primary/50 data-[state=open]:border-primary/60"
+            className="group flex h-8 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/7 px-2.5 text-[11px] font-bold text-[rgba(245,240,232,0.9)] hover:border-primary/50 data-[state=open]:border-primary/60"
           >
             <CountryFlag country={selected} />
             <span>{selected.currency}</span>
-            <ChevronDown className="size-3 transition-transform group-data-[state=open]:rotate-180" />
+            <ChevronDown className="size-3 group-data-[state=open]:rotate-180" />
           </button>
         </DropdownMenuTrigger>
 
@@ -89,7 +89,7 @@ export function CountryDropdown({ countries }: { countries: Country[] }) {
                   className={cn(
                     "flex min-w-0 flex-1 items-center gap-3",
                     !live &&
-                      "opacity-45 transition-opacity group-focus/item:opacity-70",
+                      "opacity-45 group-focus/item:opacity-70",
                   )}
                 >
                   <CountryFlag country={country} />
@@ -151,7 +151,7 @@ export function CountryGrid({ countries }: { countries: Country[] }) {
               // Coming soon: open the "notify me" waitlist instead
               onClick={() => (live ? select(country) : setWaitlist(country))}
               className={cn(
-                "flex items-center gap-2 rounded-lg border px-3 py-2.5 text-start transition-colors",
+                "flex items-center gap-2 rounded-lg border px-3 py-2.5 text-start",
                 active
                   ? "border-primary bg-primary/10"
                   : "border-white/8 hover:border-primary/40",

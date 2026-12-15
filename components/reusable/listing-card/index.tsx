@@ -15,6 +15,7 @@ import SaveButton from "../save-button";
 import { PhotoBadges, PriceBadges } from "./badges";
 import MaterialChip from "./material-chip";
 import MetaRow from "./meta-row";
+import Pulse from "@/components/motion/pulse";
 
 export default function ListingCard({
   listing,
@@ -45,7 +46,7 @@ export default function ListingCard({
   return (
     <article
       className={cn(
-        "group relative flex overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.1)] bg-white transition-all duration-300 hover:border-[rgba(27,107,74,0.3)] hover:shadow-[0_12px_48px_rgba(27,107,74,0.14)]",
+        "group relative flex overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.1)] bg-white hover:border-[rgba(27,107,74,0.3)] hover:shadow-[0_12px_48px_rgba(27,107,74,0.14)]",
         isList ? "flex-col sm:flex-row" : "flex-col",
       )}
     >
@@ -118,7 +119,7 @@ export default function ListingCard({
         <h3
           className={cn(
             font,
-            "mt-1 line-clamp-2 font-semibold leading-snug text-foreground transition-colors group-hover:text-[#1B6B4A]",
+            "mt-1 line-clamp-2 font-semibold leading-snug text-foreground group-hover:text-[#1B6B4A]",
             isList ? "text-base" : "text-sm",
           )}
         >
@@ -157,7 +158,7 @@ export default function ListingCard({
 
 export function ListingCardSkeleton() {
   return (
-    <div className="animate-pulse overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.08)] bg-white">
+    <Pulse className="overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.08)] bg-white">
       <div className="aspect-4/3 bg-[#F0EBE0]" />
       <div className="flex-1 space-y-3 p-4">
         <div className="h-3 w-1/3 rounded bg-[#F0EBE0]" />
@@ -165,6 +166,6 @@ export function ListingCardSkeleton() {
         <div className="h-3 w-1/2 rounded bg-[#F0EBE0]" />
         <div className="h-6 w-2/5 rounded bg-[#F0EBE0]" />
       </div>
-    </div>
+    </Pulse>
   );
 }

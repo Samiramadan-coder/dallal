@@ -44,7 +44,7 @@ export default function VerifyIdentityDialog({
         <Link
           href={VERIFY_IDENTITY_HREF}
           onClick={() => onOpenChange(false)}
-          className="mt-6 inline-flex h-12 items-center justify-center rounded-xl bg-[#0F4A31] text-sm font-bold text-white transition-colors hover:bg-[#145C3C]"
+          className="mt-6 inline-flex h-12 items-center justify-center rounded-xl bg-[#0F4A31] text-sm font-bold text-white hover:bg-[#145C3C]"
         >
           {t("verifyNow")}
         </Link>

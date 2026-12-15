@@ -13,7 +13,7 @@ export default async function TicketRow({ ticket }: { ticket: SupportTicket }) {
     <li>
       <Link
         href={supportTicketHref(ticket.id)}
-        className="flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-[#faf7f1] md:px-5"
+        className="flex items-center gap-4 px-4 py-3.5 hover:bg-[#faf7f1] md:px-5"
       >
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-foreground">{ticket.subject}</p>

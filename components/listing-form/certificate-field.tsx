@@ -3,7 +3,7 @@
 import { useRef, useTransition } from "react";
 import { FileCheck2, Upload } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { Spinner } from "@/components/ui/spinner";
 import { addMaterialCertificate, removeMaterialCertificate } from "@/lib/listing-actions";

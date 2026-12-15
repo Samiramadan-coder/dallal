@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowLeft } from "lucide-react";

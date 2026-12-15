@@ -10,11 +10,12 @@ import { useMapEvents } from "@/components/nearby-stores/use-map-events";
 import { Link } from "@/i18n/navigation";
 import { useBrowseFilters } from "@/providers/browse-filters";
 import type { MapBranches } from "@/types/map";
+import Pulse from "@/components/motion/pulse";
 
 // Leaflet needs `window`: load the map in the browser only
 const StoresMap = dynamic(() => import("@/components/nearby-stores/stores-map"), {
   ssr: false,
-  loading: () => <div className="size-full animate-pulse bg-[#F2EEE6]" />,
+  loading: () => <Pulse className="size-full bg-[#F2EEE6]" />,
 });
 
 // The browse page's map view: the stores matching the category and city, on

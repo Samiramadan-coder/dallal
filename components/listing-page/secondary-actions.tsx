@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { Flag, Share2 } from "lucide-react";
 
 import SaveButton from "@/components/reusable/save-button";
@@ -9,7 +9,7 @@ import SaveButton from "@/components/reusable/save-button";
 import WhatsAppIcon from "./whatsapp-icon";
 
 const item =
-  "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 font-medium text-[#4A4840] transition-colors hover:bg-[#F0EADB]";
+  "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 font-medium text-[#4A4840] hover:bg-[#F0EADB]";
 
 // Save, copy the link, share on WhatsApp and report
 export default function SecondaryActions({

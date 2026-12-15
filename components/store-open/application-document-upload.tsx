@@ -3,13 +3,14 @@
 import { useRef, useState, useTransition } from "react";
 import { FileUp } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useRouter } from "@/i18n/navigation";
 import { sendStoreApplicationDocuments } from "@/lib/store-actions";
 import { DOCUMENT_TYPES, MAX_FILE_BYTES } from "@/lib/store-application";
+import { scrollPageTo } from "@/lib/scroll-to";
 
 const MAX_FILES = 5;
 
@@ -65,14 +66,14 @@ export default function ApplicationDocumentUpload({
       }
       if (result.data.message) toast.success(result.data.message);
       // Back to under_review: the page says so, at the top
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollPageTo();
       router.refresh();
     });
   }
 
   return (
     <div className="mt-4 space-y-4">
-      <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-[#d9d3c4] bg-white px-4 py-6 text-center text-sm text-[#4A4840] transition-colors hover:bg-[#f7f4ee] has-focus-visible:ring-2 has-focus-visible:ring-[#1B6B4A]/30">
+      <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-[#d9d3c4] bg-white px-4 py-6 text-center text-sm text-[#4A4840] hover:bg-[#f7f4ee] has-focus-visible:ring-2 has-focus-visible:ring-[#1B6B4A]/30">
         <FileUp className="size-6 text-[#1B6B4A]" aria-hidden />
         <span className="font-semibold text-[#1A1A14]">
           {files.length
@@ -116,7 +117,7 @@ export default function ApplicationDocumentUpload({
         type="button"
         onClick={submit}
         disabled={!files.length || isPending}
-        className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white transition-colors hover:bg-[#145C3C] disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white hover:bg-[#145C3C] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isPending && <Spinner className="size-4" />}
         {t("document.send")}

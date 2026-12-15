@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { sectionCard } from "@/components/store-profile/section";
+import Pulse from "@/components/motion/pulse";
 
 const bar = "rounded bg-[#F0EBE0]";
 
@@ -8,9 +9,9 @@ const bar = "rounded bg-[#F0EBE0]";
 export default function Loading() {
   return (
     <div className="min-h-screen bg-card-foreground text-foreground">
-      <div
+      <Pulse
         aria-busy="true"
-        className="mx-auto mt-30 flex max-w-7xl animate-pulse flex-col gap-5 px-4 py-6 sm:px-6 md:py-8"
+        className="mx-auto mt-30 flex max-w-7xl flex-col gap-5 px-4 py-6 sm:px-6 md:py-8"
       >
         {/* Header: cover, logo, name */}
         <div className={cn(sectionCard, "overflow-hidden")}>
@@ -66,7 +67,7 @@ export default function Loading() {
             ))}
           </div>
         </div>
-      </div>
+      </Pulse>
     </div>
   );
 }

@@ -24,7 +24,7 @@ import {
 } from "react-hook-form";
 
 import Image from "next/image";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useState } from "react";
 import { Input } from "../ui/input";
 import { FieldError } from "../ui/field";

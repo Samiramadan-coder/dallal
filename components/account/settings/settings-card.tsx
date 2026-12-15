@@ -28,7 +28,7 @@ export default function SettingsCard({
 
 // Pill-style option used by the language and country pickers
 export const optionClass =
-  "flex h-11 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed";
+  "flex h-11 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold disabled:cursor-not-allowed";
 export const optionActiveClass =
   "border-[#1B6B4A] bg-[#e8f2ec] text-[#1B6B4A]";
 export const optionIdleClass =

@@ -7,7 +7,7 @@ import {
   type FieldPath,
 } from "react-hook-form";
 
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import CodeBoxes, { CodeError } from "./code-boxes";

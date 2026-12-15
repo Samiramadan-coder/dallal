@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { updateAvatar } from "@/lib/profile";
 import { useUser } from "@/providers/user-data";
 import { Button } from "@/components/ui/button";

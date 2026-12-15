@@ -26,7 +26,7 @@ export default function SettingsTabs() {
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors",
+                  "inline-flex h-10 items-center rounded-full px-4 text-sm font-semibold",
                   active
                     ? "bg-[#1B6B4A] text-white"
                     : "bg-white text-foreground ring-1 ring-[rgba(27,107,74,0.15)] hover:text-[#1B6B4A] hover:ring-[#1B6B4A]",

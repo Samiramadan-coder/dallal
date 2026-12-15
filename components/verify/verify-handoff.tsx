@@ -9,7 +9,7 @@ import {
 } from "react";
 import { ExternalLink, FlaskConical, QrCode, Smartphone } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "@/i18n/navigation";
@@ -164,7 +164,7 @@ export default function VerifyHandoff({
                   onClick={() => setIdType(type.key)}
                   disabled={isStarting}
                   className={cn(
-                    "h-11 cursor-pointer rounded-xl border px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed",
+                    "h-11 cursor-pointer rounded-xl border px-4 text-sm font-semibold disabled:cursor-not-allowed",
                     active
                       ? "border-[#1B6B4A] bg-[#e8f2ec] text-[#0F4A31]"
                       : "border-[#d9d3c4] bg-white text-[#4A4840] hover:bg-[#f7f4ee]",
@@ -180,7 +180,7 @@ export default function VerifyHandoff({
           type="button"
           onClick={start}
           disabled={isStarting || noAttempts}
-          className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white transition-colors hover:bg-[#145C3C] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white hover:bg-[#145C3C] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isStarting && <Spinner className="size-4" />}
           {retry ? t("retry") : t("start")}
@@ -226,7 +226,7 @@ export default function VerifyHandoff({
             href={session.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#d9d3c4] bg-white px-4 text-sm font-semibold text-[#1A1A14] transition-colors hover:bg-[#f7f4ee]"
+            className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#d9d3c4] bg-white px-4 text-sm font-semibold text-[#1A1A14] hover:bg-[#f7f4ee]"
           >
             {t("phone.useComputer")}
             <ExternalLink className="size-4 rtl:-scale-x-100" aria-hidden />
@@ -257,7 +257,7 @@ export default function VerifyHandoff({
                 type="button"
                 onClick={() => finishDemo(outcome)}
                 disabled={isFinishing}
-                className="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-[#d9d3c4] bg-white px-3 text-sm font-semibold text-[#1A1A14] transition-colors hover:bg-[#f7f4ee] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-[#d9d3c4] bg-white px-3 text-sm font-semibold text-[#1A1A14] hover:bg-[#f7f4ee] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {t(`demo.${outcome}`)}
               </button>

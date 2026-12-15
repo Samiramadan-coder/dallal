@@ -46,7 +46,7 @@ export default function LanguageSwitcher({ className }: { className?: string }) 
             aria-pressed={active}
             onClick={() => switchTo(option.locale)}
             className={cn(
-              "min-w-8 rounded-md px-2 py-1 text-[11px] font-bold leading-none transition-colors",
+              "min-w-8 rounded-md px-2 py-1 text-[11px] font-bold leading-none",
               active
                 ? "bg-primary text-primary-foreground"
                 : "text-[rgba(245,240,232,0.75)] hover:text-primary",

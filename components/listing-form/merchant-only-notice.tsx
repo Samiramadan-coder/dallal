@@ -24,7 +24,7 @@ export default function MerchantOnlyNotice() {
       </div>
       <Link
         href={SELL_TO_MERCHANTS}
-        className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white transition-colors hover:bg-[#145C3C]"
+        className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0F4A31] px-4 text-sm font-bold text-white hover:bg-[#145C3C]"
       >
         {t("cta")}
         <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden />

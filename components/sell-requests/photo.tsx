@@ -16,7 +16,7 @@ export default function RequestPhoto({ src, alt, className }: { src?: string; al
           fill
           unoptimized
           sizes="112px"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="object-cover"
         />
       ) : (
         <ImageOff className="size-5 text-[#a9a99f]" aria-hidden />

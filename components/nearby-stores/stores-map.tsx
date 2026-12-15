@@ -97,6 +97,10 @@ export default function StoresMap({
       zoom: DEFAULT_ZOOM,
       zoomControl: false,
       scrollWheelZoom: false,
+      // Motion is the only animation on the site
+      zoomAnimation: false,
+      fadeAnimation: false,
+      markerZoomAnimation: false,
     });
     L.control
       .zoom({ position: "bottomright", zoomInTitle: zoomInLabel, zoomOutTitle: zoomOutLabel })
@@ -182,7 +186,7 @@ export default function StoresMap({
           keyboard: true,
         })
           .on("click", () =>
-            map.fitBounds(bounds.pad(0.5), { maxZoom: map.getZoom() + 3 }),
+            map.fitBounds(bounds.pad(0.5), { maxZoom: map.getZoom() + 3, animate: false }),
           )
           .addTo(layer);
       }

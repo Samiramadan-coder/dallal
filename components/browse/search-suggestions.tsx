@@ -66,7 +66,7 @@ export default function SearchSuggestions({
             </p>
             {group.map(({ item, index }) => {
               const className = cn(
-                "flex w-full items-center gap-3 px-5 py-2 text-start text-sm text-foreground transition-colors hover:bg-[rgba(27,107,74,0.06)]",
+                "flex w-full items-center gap-3 px-5 py-2 text-start text-sm text-foreground hover:bg-[rgba(27,107,74,0.06)]",
                 index === activeIndex && "bg-[rgba(27,107,74,0.06)]",
               );
               const content = (
