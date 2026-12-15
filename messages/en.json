@@ -1508,7 +1508,11 @@
         "unavailable": "Unavailable",
         "priceDown": "▼ {percent}% since you saved",
         "priceUp": "▲ {percent}% since you saved",
-        "feed": "New from stores you follow"
+        "feed": "New from stores you follow",
+        "tabStores": "Followed stores",
+        "savedAgo": "Saved {time}",
+        "remove": "Remove",
+        "removeListing": "Remove {title} from saved"
       },
       "alerts": {
         "title": "Search alerts",

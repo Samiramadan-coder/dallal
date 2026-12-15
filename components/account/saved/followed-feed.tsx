@@ -14,7 +14,7 @@ export default async function FollowedFeed() {
 
   return (
     <section aria-labelledby="followed-feed-title">
-      <h2 id="followed-feed-title" className="mb-3 text-lg font-bold text-foreground">
+      <h2 id="followed-feed-title" className="mb-4 text-lg font-bold text-[#1A1A14] ltr:font-playfair">
         {t("feed")}
       </h2>
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

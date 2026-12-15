@@ -1,6 +1,7 @@
 "use client";
 
 import { toast } from "sonner";
+import { UserMinus } from "lucide-react";
 import { useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
@@ -34,8 +35,9 @@ export default function UnfollowButton({
           router.refresh();
         })
       }
-      className="shrink-0 rounded-lg border border-[rgba(27,107,74,0.2)] px-3 py-1.5 text-xs font-semibold text-[#1B6B4A] transition-colors hover:bg-[rgba(27,107,74,0.06)] disabled:opacity-50"
+      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[rgba(27,107,74,0.18)] bg-white px-4 py-2 text-sm font-semibold text-[#4A4840] transition-colors hover:border-[rgba(27,107,74,0.4)] hover:text-[#1B6B4A] disabled:opacity-50"
     >
+      <UserMinus className="size-4" aria-hidden />
       {t("unfollow")}
     </button>
   );

@@ -1,9 +1,11 @@
 import Image from "next/image";
-import { Store } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { MapPin, Store } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
 
+import { headingFont } from "@/constants/marketplace";
 import { Link } from "@/i18n/navigation";
 import { getCountries } from "@/lib/api/global";
+import { cn } from "@/lib/utils";
 import type { FollowedStore } from "@/types/store-page";
 
 import UnfollowButton from "./unfollow-button";
@@ -11,75 +13,78 @@ import UnfollowButton from "./unfollow-button";
 // The stores the user follows (GET /v1/my/followed-stores). Each links to
 // its page in its own country, which can differ from the one browsed
 export default async function FollowedStores({ stores }: { stores: FollowedStore[] }) {
-  const [t, countries] = await Promise.all([
+  const [t, countries, locale] = await Promise.all([
     getTranslations("Account.pages.saved.following"),
     getCountries(),
+    getLocale(),
   ]);
+  const font = headingFont(locale);
   const countryName = (code: string) =>
     countries.find((c) => c.code.toUpperCase() === code.toUpperCase())?.name ?? code;
 
   return (
     <section aria-labelledby="following-title">
-      <h2 id="following-title" className="text-lg font-bold text-foreground">
+      <h2 id="following-title" className="sr-only">
         {t("title")}
-        <span className="ms-2 text-sm font-normal text-muted-foreground">
-          {t("count", { count: stores.length })}
-        </span>
       </h2>
 
       {stores.length === 0 ? (
-        <div className="mt-3 flex flex-col items-center rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-12 text-center">
-          <Store className="size-8 text-[#C9A24D]" aria-hidden />
-          <p className="mt-3 text-sm text-muted-foreground">{t("empty")}</p>
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-[rgba(27,107,74,0.2)] bg-white px-6 py-14 text-center">
+          <Store className="size-8 text-[#C9A445]" aria-hidden />
+          <p className="mt-3 text-sm text-[#8A8678]">{t("empty")}</p>
           <Link
             href="/nearby-stores"
-            className="mt-4 rounded-lg bg-[#1B6B4A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#165a3e]"
+            className="mt-4 rounded-xl bg-[#071E14] px-5 py-2 text-sm font-bold text-[#C9A445] transition-colors hover:bg-[#0D3525]"
           >
             {t("browse")}
           </Link>
         </div>
       ) : (
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-4 md:grid-cols-2">
           {stores.map((store) => (
             <li
               key={store.id}
-              className="flex items-center gap-3 rounded-2xl border border-[rgba(27,107,74,0.1)] bg-white p-3.5"
+              className="flex items-center gap-4 rounded-2xl border border-[rgba(27,107,74,0.1)] bg-white p-4 shadow-[0_2px_12px_rgba(27,107,74,0.04)]"
             >
-              <Link
-                href={`/store/${store.slug}`}
-                country={store.country.toLowerCase()}
-                className="flex min-w-0 flex-1 items-center gap-3"
-              >
-                {store.logo_url ? (
-                  <Image
-                    src={store.logo_url}
-                    alt=""
-                    width={48}
-                    height={48}
-                    className="size-12 shrink-0 rounded-full object-cover"
-                  />
-                ) : (
-                  <span
-                    aria-hidden
-                    className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#0D3525] text-lg font-bold text-[#C9A445]"
-                  >
-                    {store.name.trim()[0]?.toUpperCase()}
+              {store.logo_url ? (
+                <Image
+                  src={store.logo_url}
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="size-14 shrink-0 rounded-xl object-cover"
+                />
+              ) : (
+                <span
+                  aria-hidden
+                  className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-[#0D3525] text-xl font-bold text-[#C9A445]"
+                >
+                  {store.name.trim()[0]?.toUpperCase()}
+                </span>
+              )}
+
+              <div className="min-w-0 flex-1">
+                <Link
+                  href={`/store/${store.slug}`}
+                  country={store.country.toLowerCase()}
+                  className={cn(
+                    font,
+                    "block truncate text-base font-bold text-[#1A1A14] hover:text-[#1B6B4A]",
+                  )}
+                >
+                  {store.name}
+                </Link>
+                <p className="mt-0.5 flex items-center gap-1 text-xs text-[#8A8678]">
+                  <MapPin className="size-3 text-[#C9A445]" aria-hidden />
+                  {countryName(store.country)}
+                </p>
+                {!store.available && (
+                  <span className="mt-2 inline-block rounded-full bg-[#F5F0E8] px-2 py-0.5 text-[11px] font-semibold text-[#8A8678]">
+                    {t("unavailable")}
                   </span>
                 )}
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-foreground">
-                    {store.name}
-                  </span>
-                  <span className="block text-xs text-muted-foreground">
-                    {countryName(store.country)}
-                    {!store.available && (
-                      <span className="ms-2 rounded-full bg-black/5 px-2 py-0.5 text-[11px]">
-                        {t("unavailable")}
-                      </span>
-                    )}
-                  </span>
-                </span>
-              </Link>
+              </div>
+
               <UnfollowButton storeId={store.id} storeName={store.name} />
             </li>
           ))}

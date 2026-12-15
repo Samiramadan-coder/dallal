@@ -1508,7 +1508,11 @@
         "unavailable": "غير متاح",
         "priceDown": "▼ {percent}% منذ أن حفظته",
         "priceUp": "▲ {percent}% منذ أن حفظته",
-        "feed": "الجديد من المتاجر التي تتابعها"
+        "feed": "الجديد من المتاجر التي تتابعها",
+        "tabStores": "المتاجر المتابَعة",
+        "savedAgo": "حُفظ {time}",
+        "remove": "إزالة",
+        "removeListing": "إزالة {title} من المحفوظات"
       },
       "alerts": {
         "title": "تنبيهات البحث",
