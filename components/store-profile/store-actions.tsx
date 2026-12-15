@@ -2,6 +2,7 @@
 
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { trackContact } from "@/lib/track-contact";
 import { useTranslations } from "next-intl";
 import ShareStore from "./share-store";
 import { useStoreFollow } from "./store-follow";
@@ -19,6 +20,7 @@ export default function StoreActions({
   store,
 }: {
   store: {
+    id: number;
     slug: string;
     name: string;
     // The main branch's
@@ -52,7 +54,11 @@ export default function StoreActions({
           {t("chat")}
         </button>
         {store.phone && (
-          <a href={`tel:${store.phone}`} className={outline}>
+          <a
+            href={`tel:${store.phone}`}
+            onClick={() => trackContact("call_click", { store_id: store.id })}
+            className={outline}
+          >
             <Phone className="size-4" />
             {t("call")}
           </a>
@@ -62,6 +68,7 @@ export default function StoreActions({
             href={`https://www.google.com/maps/dir/?api=1&destination=${store.location.lat},${store.location.lng}`}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackContact("directions_click", { store_id: store.id })}
             className={outline}
           >
             <Navigation className="size-4 rtl:-scale-x-100" />

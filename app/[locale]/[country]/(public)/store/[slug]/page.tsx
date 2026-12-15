@@ -144,6 +144,7 @@ export default async function Page({ params, searchParams }: Props) {
         <div className={cn(sectionCard, "p-3.5")}>
           <StoreActions
             store={{
+              id: store.id,
               slug: store.slug,
               name: store.name,
               phone: main?.phone ?? null,

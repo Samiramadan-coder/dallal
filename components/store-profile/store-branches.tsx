@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { trackContact } from "@/lib/track-contact";
 import { useTranslations } from "next-intl";
 import { Navigation, Phone } from "lucide-react";
 import type { StoreBranch } from "@/types/store-page";
@@ -90,7 +91,12 @@ export default function StoreBranches({
 
               <div className="mt-3 flex flex-wrap gap-2">
                 {branch.phone && (
-                  <a href={`tel:${branch.phone}`} dir="ltr" className={outline}>
+                  <a
+                    href={`tel:${branch.phone}`}
+                    dir="ltr"
+                    onClick={() => trackContact("call_click", { branch_id: branch.id })}
+                    className={outline}
+                  >
                     <Phone className="size-3.5" />
                     {branch.phone}
                   </a>
@@ -99,6 +105,7 @@ export default function StoreBranches({
                   href={`https://www.google.com/maps/dir/?api=1&destination=${branch.lat},${branch.lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackContact("directions_click", { branch_id: branch.id })}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[#1B6B4A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#165a3e]"
                 >
                   <Navigation className="size-3.5 rtl:-scale-x-100" />

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Handshake, MessageCircle, Phone } from "lucide-react";
 
+import { trackContact } from "@/lib/track-contact";
 import { useAuthGate, useResumeAction } from "@/providers/auth-gate";
 import type { Money } from "@/types/plans";
 
@@ -81,7 +82,11 @@ export default function ActionsBar({
           </button>
           {phone && (
             <div className="grid grid-cols-2 gap-3">
-              <a href={`tel:${phone}`} className={outline}>
+              <a
+                href={`tel:${phone}`}
+                onClick={() => trackContact("call_click", { listing_id: listingId })}
+                className={outline}
+              >
                 <Phone className="size-4" aria-hidden />
                 {t("call")}
               </a>
@@ -89,6 +94,7 @@ export default function ActionsBar({
                 href={`https://wa.me/${phone.replace(/\D/g, "")}?text=${message}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackContact("whatsapp_click", { listing_id: listingId })}
                 className={outline}
               >
                 <WhatsAppIcon className="size-4" />

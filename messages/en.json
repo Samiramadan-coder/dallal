@@ -1369,6 +1369,7 @@
       "storePage": "Store page",
       "storeSettings": "Store settings",
       "storeTeam": "Team",
+      "storeAnalytics": "Analytics",
       "planBilling": "Plan & billing"
     }
   },
@@ -2105,7 +2106,8 @@
       "messages": "Store messages",
       "store": "Store settings",
       "team": "Team",
-      "billing": "Plan & billing"
+      "billing": "Plan & billing",
+      "analytics": "Analytics"
     },
     "pages": {
       "overview": {
@@ -2139,6 +2141,77 @@
       "team": {
         "title": "Team",
         "description": "People who help run your store"
+      },
+      "analytics": {
+        "title": "Analytics",
+        "description": "Visits, contacts and sales for your store"
+      }
+    },
+    "analytics": {
+      "loadError": "We couldn't load your store's analytics. Please try again in a moment.",
+      "range": {
+        "label": "Period",
+        "7d": "7 days",
+        "30d": "30 days",
+        "90d": "90 days",
+        "this_month": "This month",
+        "last_month": "Last month"
+      },
+      "period": "{from} – {to}",
+      "followers": "{count, plural, =0 {No followers yet} one {# follower in total} other {# followers in total}}",
+      "live": "Counted nightly, plus today so far",
+      "change": "vs previous period",
+      "noPrevious": "Nothing to compare yet",
+      "previous": "Previous: {value}",
+      "sections": {
+        "traffic": "Visits & map",
+        "contacts": "Contacts & engagement",
+        "sales": "Sales"
+      },
+      "chart": {
+        "summary": "{label}: {total} in this period",
+        "date": "Day",
+        "value": "Value"
+      },
+      "sales": {
+        "description": "Pieces you marked sold, and gold you bought from individuals.",
+        "loadError": "We couldn't load the sales report.",
+        "sales": "Declared sales",
+        "revenue": "Revenue",
+        "averageSale": "Average sale",
+        "dealsCompleted": "Confirmed by buyers",
+        "purchases": "Bought from individuals",
+        "dailyRevenue": "Revenue by day"
+      },
+      "topListings": {
+        "title": "Top listings",
+        "description": "Your best pieces in this period.",
+        "listing": "Listing",
+        "views": "Views",
+        "offers": "Offers",
+        "sold": "Sold",
+        "revenue": "Revenue",
+        "empty": "No listing activity in this period."
+      },
+      "deals": {
+        "title": "Deals",
+        "description": "Newest first.",
+        "listing": "Listing",
+        "quantity": "Qty",
+        "amount": "Amount",
+        "status": "Status",
+        "soldAt": "Sold on",
+        "empty": "No sales in this period."
+      },
+      "export": {
+        "button": "Export",
+        "analytics": "Daily analytics",
+        "sales": "Sales & deals",
+        "xlsx": "Excel (.xlsx)",
+        "csv": "CSV",
+        "diamondOnly": "Exporting is part of the Diamond VIP plan.",
+        "upgrade": "Upgrade",
+        "failed": "We couldn't prepare the file. Please try again."
       }
     },
     "storeSettings": {

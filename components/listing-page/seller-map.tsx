@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { MapPin, Navigation } from "lucide-react";
 
+import { trackContact } from "@/lib/track-contact";
 import { cn } from "@/lib/utils";
 import type { ListingBranch } from "@/types/listing";
 
@@ -69,6 +70,7 @@ export default function SellerMap({
         href={`https://www.google.com/maps/dir/?api=1&destination=${branch.lat},${branch.lng}`}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackContact("directions_click", { branch_id: branch.id })}
         className="mt-3 flex h-10 items-center justify-center gap-2 rounded-xl border border-[#D9D1BD] text-sm font-semibold hover:border-[#1B6B4A]"
       >
         <Navigation className="size-4 rtl:-scale-x-100" aria-hidden />

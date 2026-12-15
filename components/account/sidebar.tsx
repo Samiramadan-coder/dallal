@@ -4,6 +4,7 @@ import { useTransition } from "react";
 import { useTranslations } from "next-intl";
 import {
   BellRing,
+  ChartColumn,
   Bell,
   BookmarkCheck,
   Coins,
@@ -52,6 +53,7 @@ const ICONS: Record<string, LucideIcon> = {
   billing: CreditCard,
   store: Store,
   team: Users,
+  analytics: ChartColumn,
 };
 
 // What the sidebar shows in each mode: the person or their store
