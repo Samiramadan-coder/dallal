@@ -550,7 +550,13 @@
       "categories": "Categories",
       "stores": "Stores",
       "popular": "Popular searches",
-      "popularTerms": ["22K necklace", "21K bangles", "Gold bar 100g", "Rolex", "Solitaire ring"]
+      "popularTerms": [
+        "22K necklace",
+        "21K bangles",
+        "Gold bar 100g",
+        "Rolex",
+        "Solitaire ring"
+      ]
     },
     "categoriesLabel": "Categories",
     "all": "All",
@@ -1468,7 +1474,8 @@
       "activity": {
         "title": "Recent activity",
         "all": "All notifications",
-        "empty": "No activity yet."
+        "empty": "No activity yet.",
+        "loadError": "We couldn't load your notifications."
       },
       "cta": {
         "text": "Track offers you have sent and requests to sell your gold.",
@@ -1876,6 +1883,13 @@
       "description": "We'll email a copy of your account data to {email}.",
       "button": "Request a copy of my data",
       "requested": "Copy requested. It will arrive in your email."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Choose what reaches you, and where.",
+      "category": "Type",
+      "locked": "Always on for your account's security",
+      "loadError": "We couldn't load your notification settings. Please try again."
     }
   },
   "StoreOpen": {
@@ -3360,5 +3374,29 @@
       "stillNeedHelp": "Still need help? Our team replies within 24 hours.",
       "contact": "Contact support"
     }
+  },
+  "Notifications": {
+    "all": "All",
+    "unread": "Unread",
+    "unreadDot": "Unread",
+    "markRead": "Mark as read",
+    "markAllRead": "Mark all read",
+    "empty": "No notifications yet.",
+    "emptyUnread": "You're all caught up.",
+    "emptyCategory": "No notifications here yet.",
+    "loadError": "We couldn't load your notifications. Please try again.",
+    "new": "New notification",
+    "open": "Open",
+    "push": {
+      "title": "Get notified on this device",
+      "description": "Messages, offers and price drops, even when the site is closed.",
+      "blocked": "Notifications are blocked for this site. Allow them in your browser's site settings.",
+      "enable": "Turn on",
+      "enabled": "Notifications are on for this device.",
+      "failed": "We couldn't turn on notifications. Please try again."
+    },
+    "bell": "Notifications",
+    "bellUnread": "Notifications, {count} unread",
+    "seeAll": "See all"
   }
 }

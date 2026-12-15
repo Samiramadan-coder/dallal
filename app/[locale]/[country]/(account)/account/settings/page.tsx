@@ -4,6 +4,8 @@ import { getCountries } from "@/lib/api/global";
 import AccountPageHeader from "@/components/account/page-header";
 import LanguageSetting from "@/components/account/settings/language-setting";
 import BrowseCountrySetting from "@/components/account/settings/browse-country-setting";
+import NotificationPreferences from "@/components/account/settings/notification-preferences";
+import { getNotificationPreferences } from "@/lib/api/notifications";
 import DataExport from "@/components/account/settings/data-export";
 import ChangePassword from "@/components/account/profile/change-password";
 import DeleteAccount from "@/components/account/profile/delete-account";
@@ -13,11 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-// TODO: notification preferences, once the API has an endpoint for them
 export default async function Page() {
-  const [t, countries] = await Promise.all([
+  const [t, countries, notificationPreferences] = await Promise.all([
     getTranslations("Account.pages.settings"),
     getCountries(),
+    getNotificationPreferences(),
   ]);
 
   return (
@@ -27,6 +29,7 @@ export default async function Page() {
       <div className="space-y-5 md:space-y-6">
         <LanguageSetting />
         <BrowseCountrySetting countries={countries} />
+        <NotificationPreferences initial={notificationPreferences} />
         <ChangePassword />
         <DataExport />
         <DeleteAccount />

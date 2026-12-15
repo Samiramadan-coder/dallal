@@ -17,6 +17,7 @@ import {
 import { getCountryCode } from "@/lib/api/selected-country";
 import { getCountries } from "@/lib/api/global";
 import { COUNTRY_COOKIE } from "@/lib/country";
+import { unregisterPushDevice } from "@/lib/push-device";
 import type { ForgotPasswordFormData } from "@/types/forgot-password";
 import { parseOTPChannel } from "@/types/otp-verify";
 import type { OTPChannel, OTPVerifyFormData } from "@/types/otp-verify";
@@ -385,6 +386,9 @@ export async function resetPassword(
 // re-rendering the current (protected) page without a token, which would
 // bounce to sign-in
 export async function signOut(): Promise<void> {
+  // While the token still works: this browser stops getting the push
+  await unregisterPushDevice();
+
   try {
     // The empty body matters: a POST without Content-Length is downgraded
     // to GET before it reaches the API, which then answers 405

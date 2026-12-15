@@ -1,0 +1,32 @@
+import { unstable_rethrow } from "next/navigation";
+
+import { redirect } from "@/i18n/server-navigation";
+import { api } from "@/lib/api/client";
+import { resolveLocale } from "@/lib/api/locale";
+import { notificationHref } from "@/lib/notification-link";
+
+type Props = {
+  searchParams: Promise<{ screen?: string; id?: string; n?: string }>;
+};
+
+// Where a clicked push lands (see public/firebase-messaging-sw.js): marks
+// that notification read, then opens the page it is about
+export default async function Page({ searchParams }: Props) {
+  const { screen, id, n } = await searchParams;
+
+  const notificationId = Number(n);
+  if (Number.isInteger(notificationId) && notificationId > 0) {
+    try {
+      await api.post("/v1/notifications/read", { ids: [notificationId] });
+    } catch (error) {
+      // Opening the page matters more than the read mark
+      unstable_rethrow(error);
+      console.error("[notifications] marking the push read failed", error);
+    }
+  }
+
+  return redirect({
+    href: notificationHref(screen ? { screen, id: id ?? null } : null),
+    locale: await resolveLocale(),
+  });
+}

@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { Country } from "@/types/global";
 import AccountMenu from "./account-menu";
 import ModeSwitcher from "./mode-switcher";
+import NotificationBell from "./notification-bell";
 import { useTranslations } from "next-intl";
 import { useUser } from "@/providers/user-data";
 import LanguageSwitcher from "./language-switcher";
@@ -24,6 +25,7 @@ export function DesktopControl({ countries }: { countries: Country[] }) {
       {user ? (
         <>
           <ModeSwitcher className="me-1" />
+          <NotificationBell />
           <AccountMenu />
         </>
       ) : (

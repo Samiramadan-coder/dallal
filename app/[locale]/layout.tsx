@@ -13,6 +13,8 @@ import { IdentityGateProvider } from "@/providers/identity-gate";
 import { notFound } from "next/navigation";
 import { DirectionProvider } from "@/components/ui/direction";
 import ViewAsBanner from "@/components/view-as/view-as-banner";
+import PushListener from "@/components/notifications/push-listener";
+import { getRegisteredPushDevice } from "@/lib/push-device";
 import {
   Inter,
   Playfair_Display,
@@ -64,7 +66,10 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale);
   const dir = locale === "ar" ? "rtl" : "ltr";
 
-  const user = await getCurrentUser();
+  const [user, pushDevice] = await Promise.all([
+    getCurrentUser(),
+    getRegisteredPushDevice(),
+  ]);
 
   return (
     <html
@@ -87,6 +92,12 @@ export default async function LocaleLayout({ children, params }: Props) {
                   </SavedListingsProvider>
                 </IdentityGateProvider>
                 <Toaster richColors position="top-center" />
+                {/* Web push (FCM) for the signed-in user */}
+                {user && (
+                  <PushListener
+                    registeredToken={pushDevice?.userId === user.id ? pushDevice.token : null}
+                  />
+                )}
               </DirectionProvider>
             </NextIntlClientProvider>
           </NuqsAdapter>

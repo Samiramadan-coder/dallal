@@ -12,6 +12,7 @@ import { NavLink } from "./nav-link";
 import Logo from "../../reusable/logo";
 import PriceTicker from "./price-ticker";
 import MobileMenu from "./mobile-control";
+import NotificationBell from "./notification-bell";
 import { links } from "@/constants/shared";
 import { useTranslations } from "next-intl";
 import { DesktopControl } from "./desktop-control";
@@ -60,7 +61,8 @@ export default function Header({
           <DesktopControl countries={countries} />
         </div>
 
-        <div className="lg:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
+          <NotificationBell />
           <MobileMenu countries={countries} />
         </div>
       </div>
