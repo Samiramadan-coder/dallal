@@ -76,7 +76,8 @@ export default function StoresMapView({
           />
         </div>
 
-        <div className="max-h-150 min-w-0 overflow-y-auto xl:col-span-2">
+        {/* The padding keeps the cards' shadows and the scrollbar apart */}
+        <div className="scrollbar-soft -m-1 max-h-152 min-w-0 overflow-y-auto p-1 pe-2.5 xl:col-span-2">
           {selectedId === null ? (
             <BranchList
               branches={stores}

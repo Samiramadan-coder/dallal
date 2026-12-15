@@ -9,6 +9,7 @@ import {
 } from "@/lib/api/selected-country";
 import { getCountries } from "@/lib/api/global";
 import { getMapBranches } from "@/lib/api/map";
+import { getHome } from "@/lib/api/home";
 import { getLocation } from "@/lib/api/location";
 import { searchListings } from "@/lib/api/listings";
 import Results from "@/components/browse/results";
@@ -82,7 +83,7 @@ export default async function Page({ searchParams }: Props) {
     location,
   });
   // The stores are only asked for when the map is open
-  const [listings, branches] = await Promise.all([
+  const [listings, branches, home] = await Promise.all([
     searchListings(query),
     rawParams.view === "map"
       ? getCountryCode().then((code) =>
@@ -95,7 +96,11 @@ export default async function Page({ searchParams }: Props) {
           }),
         )
       : undefined,
+    // Cached and shared with the home page: its verified stores feed the
+    // search field's suggestions. null = none to suggest
+    getHome(),
   ]);
+  const stores = (home?.verified_shops ?? []).map(({ name, slug }) => ({ name, slug }));
 
   return (
     <div className="min-h-screen bg-card-foreground">
@@ -112,7 +117,7 @@ export default async function Page({ searchParams }: Props) {
           resultsKey={JSON.stringify(query)}
         >
           <div className="mb-5">
-            <SearchBar />
+            <SearchBar stores={stores} />
           </div>
 
           <div className="mb-5">

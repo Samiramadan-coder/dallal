@@ -3,6 +3,7 @@
 import { actingAs } from "@/lib/active-store";
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
+import { getServerMessages } from "@/lib/api/messages";
 import { toId } from "@/lib/listing-mode";
 import { requireStore } from "@/lib/store-session";
 import { OFFER_MAKERS } from "@/types/my-store";
@@ -27,10 +28,14 @@ export async function setAppointment(
   branchId: number | null,
   note: string,
 ): Promise<Result> {
+  // Action arguments come from the client. A past time is likely a form left
+  // open, so it gets a clear message rather than the generic one
+  const time = Date.parse(at);
+  if (!Number.isFinite(time) || time <= Date.now()) {
+    const { Account } = await getServerMessages();
+    return { ok: false, code: "appointment_past", message: Account.sellRequests.deal.storeActions.appointment.past };
+  }
   return runAction(async () => {
-    // Action arguments come from the client
-    const time = Date.parse(at);
-    if (!Number.isFinite(time) || time <= Date.now()) throw new Error("Invalid time");
     if (branchId !== null && (!Number.isInteger(branchId) || branchId <= 0)) throw new Error("Invalid branch");
     const text = typeof note === "string" ? note.trim() : "";
 

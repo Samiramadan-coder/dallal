@@ -154,7 +154,7 @@ export default function NearbyStores({
             onSearchArea={(bbox) => setParams({ bbox, distance: null })}
           >
             {panel && (
-              <div className="absolute inset-x-3 bottom-3 z-1000 max-h-[calc(100%-1.5rem)] overflow-y-auto rounded-2xl sm:inset-x-auto sm:bottom-auto sm:inset-e-3 sm:top-3 sm:w-80">
+              <div className="absolute inset-x-3 bottom-3 z-1000 scrollbar-soft max-h-[calc(100%-1.5rem)] overflow-y-auto rounded-2xl sm:inset-x-auto sm:bottom-auto sm:inset-e-3 sm:top-3 sm:w-80">
                 {panel}
               </div>
             )}

@@ -39,11 +39,15 @@ export default function AppointmentForm({
   const [at, setAt] = useState(appointment ? toLocalInput(new Date(appointment.at)) : "");
   const [branch, setBranch] = useState(String(appointment?.branch?.id ?? (branches.length === 1 ? branches[0].id : "")));
   const [note, setNote] = useState(appointment?.note ?? "");
-  // When the form opened; the action checks the time again
-  const [now] = useState(() => Date.now());
+  // When the form opened, moved on at each submit: a form left open can
+  // hold a time that has since passed. The action checks it again
+  const [now, setNow] = useState(() => Date.now());
+  // The API's message for the time, e.g. outside the branch's hours
+  const [atError, setAtError] = useState<string | null>(null);
   const time = at ? new Date(at).getTime() : NaN;
   const past = Number.isFinite(time) && time <= now;
   const valid = Number.isFinite(time) && !past;
+  const error = past ? t("past") : atError;
 
   if (!open) {
     return (
@@ -55,10 +59,13 @@ export default function AppointmentForm({
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!valid) return;
+    const current = Date.now();
+    setNow(current);
+    if (!valid || time <= current) return;
     const branchId = branch ? Number(branch) : null;
     run(() => setAppointment(dealId, new Date(at).toISOString(), branchId, note), {
       done: () => setOpen(false),
+      onFieldErrors: (errors) => setAtError(errors.at ?? null),
     });
   }
 
@@ -74,13 +81,21 @@ export default function AppointmentForm({
         type="datetime-local"
         value={at}
         min={toLocalInput(new Date(now))}
-        onChange={(event) => setAt(event.target.value)}
-        aria-invalid={past || undefined}
+        onChange={(event) => {
+          setAt(event.target.value);
+          setAtError(null);
+        }}
+        aria-invalid={Boolean(error) || undefined}
+        aria-describedby={error ? `appointment-at-error-${dealId}` : undefined}
         // Local time: the server renders it in its own time zone
         suppressHydrationWarning
         className={controlClass}
       />
-      {past && <p className="text-xs text-destructive">{t("past")}</p>}
+      {error && (
+        <p id={`appointment-at-error-${dealId}`} className="text-xs text-destructive">
+          {error}
+        </p>
+      )}
 
       {branches.length > 0 && (
         <Select value={branch} onValueChange={setBranch}>

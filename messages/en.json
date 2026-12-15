@@ -544,7 +544,13 @@
     },
     "search": {
       "label": "Search listings",
-      "placeholder": "Search — e.g. 22K necklace, Rolex Datejust, diamond solitaire…"
+      "placeholder": "Search — e.g. 22K necklace, Rolex Datejust, diamond solitaire…",
+      "clear": "Clear search",
+      "suggestions": "Search suggestions",
+      "categories": "Categories",
+      "stores": "Stores",
+      "popular": "Popular searches",
+      "popularTerms": ["22K necklace", "21K bangles", "Gold bar 100g", "Rolex", "Solitaire ring"]
     },
     "categoriesLabel": "Categories",
     "all": "All",
