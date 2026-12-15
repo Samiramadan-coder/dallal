@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import ConfirmDialog from "@/components/store-team/confirm-dialog";
 import { deleteAlert, updateAlert } from "@/lib/saved-search-actions";
@@ -65,21 +66,27 @@ export default function AlertRow({
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <select
-          aria-label={t("frequency")}
+        <Select
           value={alert.frequency}
           disabled={pending}
-          onChange={(e) =>
-            run(() => updateAlert(alert.id, { frequency: e.target.value as AlertFrequency }))
+          onValueChange={(frequency) =>
+            run(() => updateAlert(alert.id, { frequency: frequency as AlertFrequency }))
           }
-          className="h-9 rounded-lg border border-[#e2d9c6] bg-white px-3 text-sm"
         >
-          {frequencies.map((frequency) => (
-            <option key={frequency} value={frequency}>
-              {t(frequency)}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger
+            aria-label={t("frequency")}
+            className="h-9 rounded-lg border-[#e2d9c6] bg-white px-3 text-sm data-[size=default]:h-9"
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent position="popper">
+            {frequencies.map((frequency) => (
+              <SelectItem key={frequency} value={frequency}>
+                {t(frequency)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Link href={href} className="text-sm font-semibold text-[#1B6B4A] hover:underline">
           {t("view")}
         </Link>

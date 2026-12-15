@@ -2,11 +2,14 @@ import { Check, MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { cardClass } from "@/components/account/profile/styles";
-import { noticeClass } from "@/components/listing-form/styles";
+import ConfirmPayment from "@/components/account/sell-requests/detail/confirm-payment";
+import DealReview from "@/components/account/sell-requests/detail/deal-review";
+import DealSteps from "@/components/dashboard/sell-requests/deal-steps";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import type { SellDeal } from "@/types/sell-request";
 import AppointmentTime from "./appointment-time";
+import PriceChange from "./price-change";
 
 // The chosen offer and how far the sale has got
 export default async function DealCard({
@@ -98,13 +101,23 @@ export default async function DealCard({
         </ol>
       )}
 
-      {/* Answering a new price needs the deals endpoints, not wired yet */}
-      {deal.price_change && !deal.completed_at && (
-        <div className={`${noticeClass} mt-4`}>
-          <p className="font-bold">{t(isStore ? "storePriceChange" : "priceChange")}</p>
-          {deal.price_change.reason && <p>{deal.price_change.reason}</p>}
-          {deal.price_change.amount && <p className="font-bold">{deal.price_change.amount.formatted}</p>}
-        </div>
+      {!deal.cancelled_at && <PriceChange change={deal.price_change} isStore={isStore} />}
+
+      {/* The seller's last steps: confirm the money, then rate the store */}
+      {!isStore && !deal.cancelled_at && deal.purchased_at && !deal.completed_at && (
+        <ConfirmPayment dealId={deal.id} amount={(deal.final_amount ?? deal.offer_amount).formatted} />
+      )}
+      {!isStore && deal.completed_at && <DealReview dealId={deal.id} />}
+
+      {/* The store's steps, until it has paid */}
+      {isStore && !deal.cancelled_at && !deal.purchased_at && (
+        <DealSteps
+          dealId={deal.id}
+          offerAmount={deal.offer_amount.amount}
+          finalAmount={deal.price_set_at ? (deal.final_amount?.amount ?? null) : null}
+          savedReason={deal.price_change?.reason ?? null}
+          amountLabel={deal.offer_amount.currency}
+        />
       )}
     </section>
   );

@@ -2317,6 +2317,42 @@
           "price": "Price confirmed",
           "pay": "You pay the seller",
           "confirm": "Seller confirms payment"
+        },
+        "priceReason": "Reason: {reason}",
+        "pricePercent": "{percent}%",
+        "confirm": {
+          "hint": "Did you receive {amount} from the store?",
+          "button": "Confirm payment received",
+          "title": "Confirm you received the money?",
+          "body": "Only confirm once you have received the full {amount}. The deal is then completed and this can't be undone.",
+          "cancel": "Not yet",
+          "submit": "Yes, I received it"
+        },
+        "review": {
+          "title": "Rate your deal with the store",
+          "accuracy": "Description accuracy",
+          "response": "Response speed",
+          "fair_price": "Price fairness",
+          "text": "Comment (optional)",
+          "placeholder": "How was your experience?",
+          "submit": "Send review",
+          "done": "Thanks, your review was sent."
+        },
+        "storeActions": {
+          "finalPrice": "Final price after checking ({currency})",
+          "reason": "Why the price is lower",
+          "reasons": {
+            "weight_lower": "Lower weight",
+            "different_karat": "Different karat",
+            "stones_not_genuine": "Stones not genuine"
+          },
+          "setPrice": "Confirm price",
+          "changePrice": "Change price",
+          "payHint": "Once you've paid the seller, record the purchase.",
+          "purchased": "I paid the seller",
+          "purchasedTitle": "Did you pay the seller?",
+          "purchasedBody": "The seller will be asked to confirm they got the money, and can no longer cancel the request.",
+          "cancel": "Not yet"
         }
       },
       "cancel": {

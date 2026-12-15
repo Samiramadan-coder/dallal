@@ -94,6 +94,28 @@ export type SellAppointment = {
   branch: { id: number; name: string | null; address: string | null; city: { id: number; name: string } | null } | null;
 };
 
+// Why a store pays less than it offered
+export const PRICE_REASONS = ["weight_lower", "different_karat", "stones_not_genuine"] as const;
+export type PriceReason = (typeof PRICE_REASONS)[number];
+
+// Always there: lowered false, difference 0 while the price is unchanged
+export type SellPriceChange = {
+  lowered: boolean;
+  // Negative when lowered
+  difference: Money;
+  percent: number;
+  reason: PriceReason | null;
+  reason_label: string | null;
+};
+
+// POST /v1/deals/{id}/review: three axes 1–5 and an optional text
+export type SellReviewInput = {
+  accuracy: number;
+  response: number;
+  fair_price: number;
+  text: string;
+};
+
 export type SellDeal = {
   id: number;
   status: string;
@@ -102,9 +124,8 @@ export type SellDeal = {
   chat_thread_id: number | null;
   offer_amount: Money;
   final_amount: Money | null;
-  // Set when the store proposes another price after checking the piece; its
-  // shape isn't documented yet
-  price_change: { amount?: Money; reason?: string | null } | null;
+  // The final price against the offer, once the store checked the piece
+  price_change: SellPriceChange | null;
   appointment: SellAppointment | null;
   store: SellStore;
   // Only the chosen store learns the name
