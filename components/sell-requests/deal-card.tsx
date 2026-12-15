@@ -1,4 +1,4 @@
-import { Check, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { cardClass } from "@/components/account/profile/styles";
@@ -7,10 +7,10 @@ import DealReview from "@/components/account/sell-requests/detail/deal-review";
 import AppointmentForm, { type AppointmentBranch } from "@/components/dashboard/sell-requests/appointment-form";
 import DealSteps from "@/components/dashboard/sell-requests/deal-steps";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import type { SellDeal } from "@/types/sell-request";
 import AppointmentTime from "./appointment-time";
 import PriceChange from "./price-change";
+import StepList from "./step-list";
 
 // The chosen offer and how far the sale has got
 export default async function DealCard({
@@ -36,7 +36,6 @@ export default async function DealCard({
     { key: "pay", done: !!deal.purchased_at },
     { key: "confirm", done: !!deal.completed_at },
   ] as const;
-  const current = steps.findIndex((step) => !step.done);
 
   return (
     <section className={cardClass}>
@@ -80,32 +79,10 @@ export default async function DealCard({
       )}
 
       {!deal.cancelled_at && (
-        <ol className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-          {steps.map((step, index) => (
-            <li
-              key={step.key}
-              aria-current={index === current ? "step" : undefined}
-              className={cn(
-                "flex items-center gap-2 text-xs font-semibold",
-                step.done || index === current ? "text-[#0F4A31]" : "text-muted-foreground",
-              )}
-            >
-              <span
-                className={cn(
-                  "flex size-4 items-center justify-center rounded-full border",
-                  step.done
-                    ? "border-[#0F4A31] bg-[#0F4A31] text-white"
-                    : index === current
-                      ? "border-[#C9A24D]"
-                      : "border-[#c9c4b6]",
-                )}
-              >
-                {step.done && <Check className="size-3" aria-hidden />}
-              </span>
-              {t(`${isStore ? "storeSteps" : "steps"}.${step.key}`)}
-            </li>
-          ))}
-        </ol>
+        <StepList
+          className="mt-4"
+          steps={steps.map((step) => ({ ...step, label: t(`${isStore ? "storeSteps" : "steps"}.${step.key}`) }))}
+        />
       )}
 
       {!deal.cancelled_at && <PriceChange change={deal.price_change} isStore={isStore} />}

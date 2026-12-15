@@ -9,7 +9,8 @@ import Reveal from "@/components/motion/reveal";
 import { Stagger } from "@/components/motion/stagger";
 import Pagination from "@/components/reusable/pagination";
 import { Link } from "@/i18n/navigation";
-import { getMyOffers } from "@/lib/api/offers";
+import { getListingDeals } from "@/lib/api/deals";
+import { dealIds, getMyOffers } from "@/lib/api/offers";
 
 type Props = { searchParams: Promise<{ page?: string; status?: string }> };
 
@@ -27,6 +28,8 @@ export default async function Page({ searchParams }: Props) {
     getTranslations("Account.pages.offers"),
     getMyOffers({ status, page: Number.isInteger(page) && page > 1 ? page : undefined }),
   ]);
+  // The accepted offers' deals: reserved, sold, confirmed
+  const deals = await getListingDeals("personal", dealIds(offers?.data));
 
   return (
     <div>
@@ -56,7 +59,7 @@ export default async function Page({ searchParams }: Props) {
           {/* A new tab cascades its own list in */}
           <Stagger key={status ?? "all"} className="flex flex-col gap-3">
             {offers.data.map((offer) => (
-              <OfferRow key={offer.id} offer={offer} />
+              <OfferRow key={offer.id} offer={offer} deal={offer.deal_id ? deals.get(offer.deal_id) : undefined} />
             ))}
           </Stagger>
           <Pagination page={offers.meta.current_page} lastPage={offers.meta.last_page} />

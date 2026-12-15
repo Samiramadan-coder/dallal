@@ -16,14 +16,22 @@ const MAX_TEXT = 1000;
 
 // Rating the store once the deal is completed. The deal doesn't say whether
 // it was reviewed already: an already_reviewed answer shows the thanks too
-export default function DealReview({ dealId }: { dealId: number }) {
+// title: who is rated, when not a store (a listing's individual seller)
+export default function DealReview({ dealId, title }: { dealId: number; title?: string }) {
   const t = useTranslations("Account.sellRequests.deal.review");
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [scores, setScores] = useState<Record<Axis, number>>({ accuracy: 0, response: 0, fair_price: 0 });
   const [text, setText] = useState("");
   const [done, setDone] = useState(false);
+  // The API's reason when this user can't rate the seller (self_review:
+  // their own store, the same verified ID or the same device)
+  const [blocked, setBlocked] = useState<string | null>(null);
   const ready = AXES.every((key) => scores[key] > 0);
+
+  if (blocked) {
+    return <p className="mt-4 rounded-xl bg-[#f4f8f6] px-4 py-3 text-sm text-muted-foreground">{blocked}</p>;
+  }
 
   if (done) {
     return (
@@ -44,6 +52,8 @@ export default function DealReview({ dealId }: { dealId: number }) {
         setDone(true);
       } else if (result.code === "already_reviewed") {
         setDone(true);
+      } else if (result.code === "self_review") {
+        setBlocked(result.message);
       } else {
         toast.error(result.message);
       }
@@ -53,7 +63,7 @@ export default function DealReview({ dealId }: { dealId: number }) {
 
   return (
     <form onSubmit={submit} className="mt-4 flex flex-col gap-3 rounded-xl border border-[#d5e2dc] px-4 py-4">
-      <h3 className="text-sm font-bold text-foreground">{t("title")}</h3>
+      <h3 className="text-sm font-bold text-foreground">{title ?? t("title")}</h3>
       {AXES.map((key) => (
         <StarRating
           key={key}

@@ -8,7 +8,8 @@ import Reveal from "@/components/motion/reveal";
 import { Stagger } from "@/components/motion/stagger";
 import StoreOfferRow from "@/components/dashboard/offers/offer-row";
 import Pagination from "@/components/reusable/pagination";
-import { getStoreOffers } from "@/lib/api/offers";
+import { getListingDeals } from "@/lib/api/deals";
+import { dealIds, getStoreOffers } from "@/lib/api/offers";
 import { requireStore } from "@/lib/store-session";
 import { hasRole, LISTING_EDITORS } from "@/types/my-store";
 
@@ -29,6 +30,8 @@ export default async function Page({ searchParams }: Props) {
     getTranslations("Dashboard.offers"),
     getStoreOffers({ status, page: Number.isInteger(page) && page > 1 ? page : undefined }),
   ]);
+  // The accepted offers' deals: reserved, sold, confirmed
+  const deals = await getListingDeals("store", dealIds(offers?.data));
   // Viewers only read; the actions check it again
   const canAct = hasRole(store.role, LISTING_EDITORS);
 
@@ -57,7 +60,12 @@ export default async function Page({ searchParams }: Props) {
           {/* A new tab cascades its own list in */}
           <Stagger key={status ?? "all"} className="flex flex-col gap-3">
             {offers.data.map((offer) => (
-              <StoreOfferRow key={offer.id} offer={offer} canAct={canAct} />
+              <StoreOfferRow
+                key={offer.id}
+                offer={offer}
+                deal={offer.deal_id ? deals.get(offer.deal_id) : undefined}
+                canAct={canAct}
+              />
             ))}
           </Stagger>
           <Pagination page={offers.meta.current_page} lastPage={offers.meta.last_page} />

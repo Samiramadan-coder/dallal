@@ -3,9 +3,14 @@ import "server-only";
 import { unstable_rethrow } from "next/navigation";
 
 import { readHeaders } from "@/lib/listing-mode";
-import type { ListingOfferList } from "@/types/listing-offer";
+import type { ListingOffer, ListingOfferList } from "@/types/listing-offer";
 
 import { api } from "./client";
+
+// The deals behind a page of offers, once accepted
+export function dealIds(offers: ListingOffer[] | undefined): number[] {
+  return (offers ?? []).flatMap((offer) => (offer.deal_id ? [offer.deal_id] : []));
+}
 
 // The offers the signed-in user sent as a buyer. Per user, never cached.
 // null = couldn't be loaded, never shown as an empty list

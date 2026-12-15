@@ -5,12 +5,15 @@ import { cardClass } from "@/components/account/profile/styles";
 import { StaggerItem } from "@/components/motion/stagger";
 import RequestPhoto from "@/components/sell-requests/photo";
 import { Link } from "@/i18n/navigation";
+import type { ListingDeal } from "@/types/deal";
 import type { ListingOffer } from "@/types/listing-offer";
+import DealPanel from "./deal-panel";
 import OfferActions from "./offer-actions";
 import OfferStatusBadge from "./status-badge";
 import { offerTimeLeft } from "./time-left";
 
-export default async function OfferRow({ offer }: { offer: ListingOffer }) {
+// deal: once the offer was accepted, when it could be loaded
+export default async function OfferRow({ offer, deal }: { offer: ListingOffer; deal?: ListingDeal }) {
   const t = await getTranslations("Account.offers");
   const { listing, seller } = offer;
   const left = offerTimeLeft(offer);
@@ -59,6 +62,7 @@ export default async function OfferRow({ offer }: { offer: ListingOffer }) {
       </div>
 
       <OfferActions offer={offer} />
+      {deal && <DealPanel deal={deal} side="buyer" />}
     </StaggerItem>
   );
 }

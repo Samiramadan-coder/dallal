@@ -62,7 +62,8 @@ export default function CounterDialog({
                 setError(null);
               }}
               aria-invalid={Boolean(error)}
-              className="h-12 rounded-xl border border-[#ddd2ba] bg-white px-4 text-lg font-bold outline-none [appearance:textfield] focus:border-[#1B6B4A] aria-invalid:border-destructive rtl:text-right [&::-webkit-inner-spin-button]:appearance-none"
+              // min-w-0: an input's own width would push the dialog wider
+              className="h-12 w-full min-w-0 rounded-xl border border-[#ddd2ba] bg-white px-4 text-lg font-bold outline-none [appearance:textfield] focus:border-[#1B6B4A] aria-invalid:border-destructive rtl:text-right [&::-webkit-inner-spin-button]:appearance-none"
             />
           </label>
 

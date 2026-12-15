@@ -2052,6 +2052,50 @@
       "decisionHint": "Approved or not, we'll let you know here."
     }
   },
+  "ListingDeal": {
+    "steps": {
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "completed": "Buyer confirmed"
+    },
+    "reservedUntil": "Reserved until",
+    "confirmBy": "Buyer confirms by",
+    "cancelled": "The reservation was cancelled",
+    "seller": {
+      "hint": "Meet the buyer and hand over the piece, then mark it sold.",
+      "waiting": "Waiting for the buyer to confirm. If they don't, the deal closes on its own.",
+      "markSold": "Mark as sold",
+      "cancel": "Cancel reservation",
+      "soldDialog": {
+        "title": "Mark this piece as sold?",
+        "body": "Do this once you've handed it over for {amount}. The buyer is then asked to confirm.",
+        "keep": "Not yet"
+      },
+      "cancelDialog": {
+        "title": "Cancel the reservation?",
+        "body": "The piece goes back on sale and the other offers on it wait for your answer again. The buyer sees your reason in the chat.",
+        "reason": "Reason",
+        "placeholder": "For example: the buyer didn't come",
+        "required": "Write a reason for the buyer.",
+        "keep": "Keep it reserved",
+        "submit": "Cancel reservation"
+      }
+    },
+    "buyer": {
+      "hint": "The piece is reserved for you. Arrange the handover with the seller in the chat.",
+      "confirm": {
+        "hint": "Did you receive the piece? Confirm to complete the deal.",
+        "button": "I received it",
+        "title": "Confirm you received it?",
+        "body": "This completes the deal for {title}. Only confirm once the piece is in your hands.",
+        "keep": "Not yet",
+        "submit": "Confirm"
+      },
+      "reviewStore": "Rate your deal with the store",
+      "reviewSeller": "Rate your deal with the seller",
+      "ownStore": "This piece is from a store you're part of, so you can't rate this deal."
+    }
+  },
   "Dashboard": {
     "nav": {
       "overview": "Overview",

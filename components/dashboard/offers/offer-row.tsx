@@ -2,15 +2,26 @@ import { MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import OfferStatusBadge from "@/components/account/offers/status-badge";
+import DealPanel from "@/components/account/offers/deal-panel";
 import { offerTimeLeft } from "@/components/account/offers/time-left";
 import { cardClass } from "@/components/account/profile/styles";
 import { StaggerItem } from "@/components/motion/stagger";
 import RequestPhoto from "@/components/sell-requests/photo";
 import { Link } from "@/i18n/navigation";
+import type { ListingDeal } from "@/types/deal";
 import type { ListingOffer } from "@/types/listing-offer";
 import StoreOfferActions from "./offer-actions";
 
-export default async function StoreOfferRow({ offer, canAct }: { offer: ListingOffer; canAct: boolean }) {
+// deal: once the offer was accepted, when it could be loaded
+export default async function StoreOfferRow({
+  offer,
+  deal,
+  canAct,
+}: {
+  offer: ListingOffer;
+  deal?: ListingDeal;
+  canAct: boolean;
+}) {
   const t = await getTranslations("Dashboard.offers");
   const { listing, buyer } = offer;
   const left = offerTimeLeft(offer);
@@ -60,6 +71,7 @@ export default async function StoreOfferRow({ offer, canAct }: { offer: ListingO
       </div>
 
       {canAct && <StoreOfferActions offer={offer} />}
+      {deal && <DealPanel deal={deal} side="seller" canAct={canAct} />}
     </StaggerItem>
   );
 }
