@@ -25,7 +25,9 @@ export default function SavedCard({ listing }: { listing: SavedListing }) {
   const down = moved?.direction === "down";
   // A paused or removed listing has no page; a sold one does
   const href =
-    listing.available || listing.status === "sold" ? `/listing/${listing.id}` : null;
+    listing.available || listing.status === "sold"
+      ? `/listing/${listing.id}`
+      : null;
 
   const photo = (
     <>
@@ -38,16 +40,21 @@ export default function SavedCard({ listing }: { listing: SavedListing }) {
           className="object-cover"
         />
       ) : (
-        <ImageOff aria-hidden className="absolute inset-0 m-auto size-8 text-[#8A8678]" />
+        <ImageOff
+          aria-hidden
+          className="absolute inset-0 m-auto size-8 text-[#8A8678]"
+        />
       )}
       {moved && (
         <span
           className={cn(
-            "absolute start-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold text-white",
+            "absolute inset-s-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold text-white",
             down ? "bg-[#15803D]" : "bg-[#C0453B]",
           )}
         >
-          {t(down ? "priceDown" : "priceUp", { percent: Math.abs(moved.percent) })}
+          {t(down ? "priceDown" : "priceUp", {
+            percent: Math.abs(moved.percent),
+          })}
         </span>
       )}
       {!listing.available && (
@@ -63,7 +70,11 @@ export default function SavedCard({ listing }: { listing: SavedListing }) {
   return (
     <li className="flex flex-col overflow-hidden rounded-2xl border border-[rgba(27,107,74,0.1)] bg-white shadow-[0_2px_12px_rgba(27,107,74,0.04)]">
       {href ? (
-        <Link href={href} tabIndex={-1} className="relative block aspect-4/3 bg-[#F5F0E8]">
+        <Link
+          href={href}
+          tabIndex={-1}
+          className="relative block aspect-4/3 bg-[#F5F0E8]"
+        >
           {photo}
         </Link>
       ) : (
@@ -101,7 +112,9 @@ export default function SavedCard({ listing }: { listing: SavedListing }) {
           )}
         </div>
         <p className="mt-1 text-xs text-[#8A8678]">
-          {t("savedAgo", { time: format.relativeTime(new Date(listing.saved_at), now) })}
+          {t("savedAgo", {
+            time: format.relativeTime(new Date(listing.saved_at), now),
+          })}
         </p>
 
         <div className="mt-auto pt-3">
