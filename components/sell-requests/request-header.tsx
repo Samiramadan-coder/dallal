@@ -13,10 +13,13 @@ export default async function RequestHeader({
   request,
   back,
   eyebrow,
+  badge,
 }: {
   request: SellRequestBase;
   back: { href: string; label: string };
   eyebrow?: string;
+  // Shown after the status, e.g. the store's early access
+  badge?: React.ReactNode;
 }) {
   const t = await getTranslations("Account.sellRequests");
   const left = timeLeft(request);
@@ -35,6 +38,7 @@ export default async function RequestHeader({
       </Link>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <StatusBadge status={request.status} label={request.status_label} />
+        {badge}
         {left && <span className="text-xs text-muted-foreground">{t("timeLeft", left)}</span>}
       </div>
       <AccountPageHeader

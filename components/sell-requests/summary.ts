@@ -19,6 +19,14 @@ export function sellRequestTitle(request: SellRequestBase): string {
   return parts.length ? parts.join(" · ") : request.category_name;
 }
 
+// Still in the head start the store's plan gives (Diamond VIP sees requests
+// before Gold). The API sends no flag, so it's worked out from opened_at
+export function earlyAccess(request: SellRequestBase, headStartMinutes: number | undefined): boolean {
+  if (!headStartMinutes || headStartMinutes <= 0) return false;
+  if (request.status !== "open" || !request.opened_at) return false;
+  return Date.now() < new Date(request.opened_at).getTime() + headStartMinutes * 60_000;
+}
+
 // Whole days and hours until the request closes; null when it isn't open
 export function timeLeft(request: SellRequestBase): { days: number; hours: number } | null {
   if (request.status !== "open" || !request.expires_at) return null;

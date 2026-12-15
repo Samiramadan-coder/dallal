@@ -2352,7 +2352,19 @@
           "purchased": "I paid the seller",
           "purchasedTitle": "Did you pay the seller?",
           "purchasedBody": "The seller will be asked to confirm they got the money, and can no longer cancel the request.",
-          "cancel": "Not yet"
+          "cancel": "Not yet",
+          "appointment": {
+            "title": "Visit appointment",
+            "at": "Date and time",
+            "branch": "Branch",
+            "branchPlaceholder": "Choose a branch",
+            "note": "Note for the seller (optional)",
+            "set": "Set appointment",
+            "save": "Save changes",
+            "change": "Change appointment",
+            "close": "Keep it",
+            "past": "Pick a time in the future"
+          }
         }
       },
       "cancel": {
@@ -2910,7 +2922,26 @@
       "notBuying": "Sell requests only reach stores that buy gold from individuals. Turn it on in your store settings to start receiving them.",
       "notBuyingViewer": "Sell requests only reach stores that buy gold from individuals. Ask the store owner to turn it on in the store settings.",
       "turnOnBuying": "Open store settings",
+      "emptyFiltered": "No requests match these filters.",
       "new": "New",
+      "earlyAccess": "Early access",
+      "earlyAccessHint": "You see it an hour before Gold plan stores",
+      "quota": {
+        "limit": "{limit, plural, one {# offer} other {# offers}} a month on your plan",
+        "used": "{used} of {limit} offers used this month",
+        "unlimited": "Unlimited offers on your plan",
+        "upgrade": "Upgrade"
+      },
+      "filters": {
+        "category": "Category",
+        "allCategories": "All categories",
+        "karat": "Karat",
+        "allKarats": "Any karat",
+        "weight": "Weight (g)",
+        "weightMin": "Minimum weight in grams",
+        "weightMax": "Maximum weight in grams",
+        "clear": "Clear"
+      },
       "asked": "Asked {price}",
       "back": "Sell requests",
       "offersCount": "{count, plural, =0 {No offers yet} one {# offer} other {# offers}}",

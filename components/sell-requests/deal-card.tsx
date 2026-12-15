@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { cardClass } from "@/components/account/profile/styles";
 import ConfirmPayment from "@/components/account/sell-requests/detail/confirm-payment";
 import DealReview from "@/components/account/sell-requests/detail/deal-review";
+import AppointmentForm, { type AppointmentBranch } from "@/components/dashboard/sell-requests/appointment-form";
 import DealSteps from "@/components/dashboard/sell-requests/deal-steps";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -15,9 +16,15 @@ import PriceChange from "./price-change";
 export default async function DealCard({
   deal,
   side = "seller",
+  canAct = true,
+  branches = [],
 }: {
   deal: SellDeal;
   side?: "seller" | "store";
+  // Store viewers only read
+  canAct?: boolean;
+  // The store's approved branches, for the appointment
+  branches?: AppointmentBranch[];
 }) {
   const t = await getTranslations("Account.sellRequests.deal");
   const isStore = side === "store";
@@ -109,8 +116,11 @@ export default async function DealCard({
       )}
       {!isStore && deal.completed_at && <DealReview dealId={deal.id} />}
 
-      {/* The store's steps, until it has paid */}
-      {isStore && !deal.cancelled_at && !deal.purchased_at && (
+      {/* The store's steps: the visit until the final price, then paying */}
+      {isStore && canAct && !deal.cancelled_at && !deal.price_set_at && (
+        <AppointmentForm dealId={deal.id} appointment={appointment} branches={branches} />
+      )}
+      {isStore && canAct && !deal.cancelled_at && !deal.purchased_at && (
         <DealSteps
           dealId={deal.id}
           offerAmount={deal.offer_amount.amount}

@@ -10,11 +10,20 @@ import { NotFoundError } from "./errors";
 
 // The sell requests sent to the managed store. Per store, never cached
 
-export async function getStoreInbox(storeId: number, page?: number): Promise<SellInbox | null> {
+// The inbox filters. Not in the API docs yet: sent so the backend can read them
+export type InboxQuery = {
+  page?: number;
+  category?: string;
+  karat?: string;
+  weight_min?: number;
+  weight_max?: number;
+};
+
+export async function getStoreInbox(storeId: number, query: InboxQuery = {}): Promise<SellInbox | null> {
   try {
     const res = await api.get<{ data: SellInbox }>(`/v1/my/stores/${storeId}/sell-requests`, {
       headers: actingAs(storeId),
-      query: { page },
+      query,
       cache: "no-store",
     });
     return res.data;

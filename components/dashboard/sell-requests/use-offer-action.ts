@@ -9,8 +9,8 @@ import type { ActionResult, FieldErrors } from "@/lib/api/errors";
 
 type Result = ActionResult<{ message: string | null }>;
 
-// The request or the offer changed meanwhile, so the page is stale
-const STALE = ["sell_request_closed", "offer_exists", "offer_not_active"];
+// The request, the offer or the deal changed meanwhile, so the page is stale
+const STALE = ["sell_request_closed", "offer_exists", "offer_not_active", "deal_step"];
 
 // Runs an offer action and shows the API's message, with an upgrade button
 // when the plan's monthly offers are used up

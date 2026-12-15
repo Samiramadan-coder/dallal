@@ -9,8 +9,16 @@ import { rowChevronClass, rowClass, rowLinkClass } from "@/components/sell-reque
 import { Link } from "@/i18n/navigation";
 import type { SellInboxRequest } from "@/types/sell-request";
 import SellerBadge from "@/components/sell-requests/seller-badge";
+import EarlyAccessBadge from "./early-access-badge";
 
-export default async function InboxRow({ request }: { request: SellInboxRequest }) {
+export default async function InboxRow({
+  request,
+  headStart,
+}: {
+  request: SellInboxRequest;
+  // The plan's head start in minutes, for the early-access badge
+  headStart?: number;
+}) {
   const [t, ts] = await Promise.all([
     getTranslations("Dashboard.sellRequests"),
     getTranslations("Account.sellRequests"),
@@ -35,6 +43,7 @@ export default async function InboxRow({ request }: { request: SellInboxRequest 
             {request.is_new && (
               <span className="rounded-full bg-[#C9A24D] px-3 py-1 text-[11px] font-bold text-[#1A1A14]">{t("new")}</span>
             )}
+            <EarlyAccessBadge request={request} headStart={headStart} />
             <StatusBadge status={request.status} label={request.status_label} />
             {left && <span className="text-xs text-muted-foreground">{ts("timeLeft", left)}</span>}
           </span>

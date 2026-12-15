@@ -159,6 +159,8 @@ export type SellInboxRequest = SellRequestBase & {
 };
 
 export type SellInbox = {
+  // Offers the store sent this month. Not sent by the API yet
+  offers_used?: number;
   data: SellInboxRequest[];
   meta?: PageMeta;
 };

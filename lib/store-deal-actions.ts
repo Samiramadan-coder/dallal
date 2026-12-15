@@ -19,6 +19,28 @@ async function dealUrl(dealId: number, step: string) {
   return { url: `/v1/deals/${toId(dealId, "deal")}/${step}`, headers: actingAs(store.id) };
 }
 
+// The visit: in the future, at one of the store's approved branches.
+// Changeable until the final price (422 deal_step after)
+export async function setAppointment(
+  dealId: number,
+  at: string,
+  branchId: number | null,
+  note: string,
+): Promise<Result> {
+  return runAction(async () => {
+    // Action arguments come from the client
+    const time = Date.parse(at);
+    if (!Number.isFinite(time) || time <= Date.now()) throw new Error("Invalid time");
+    if (branchId !== null && (!Number.isInteger(branchId) || branchId <= 0)) throw new Error("Invalid branch");
+    const text = typeof note === "string" ? note.trim() : "";
+
+    const { url, headers } = await dealUrl(dealId, "appointment");
+    const body = { at: new Date(time).toISOString(), ...(branchId && { branch_id: branchId }), ...(text && { note: text }) };
+    const res = await api.post<Response>(url, body, { headers });
+    return { message: res.message ?? null };
+  });
+}
+
 // Can be set again until purchased. Lower than the offer needs a reason
 export async function setFinalPrice(dealId: number, amount: number, reason: PriceReason | null): Promise<Result> {
   return runAction(async () => {
