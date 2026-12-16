@@ -373,8 +373,8 @@ function ConversionTable() {
       </p>
 
       <Table
-        containerClassName="-mx-5 mt-5 w-auto px-5 md:-mx-6 md:px-6"
-        className="min-w-120"
+        containerClassName="mt-5 overflow-x-auto"
+        className="text-xs sm:text-sm"
       >
         <TableHeader>
           <TableRow className="border-[rgba(27,107,74,0.1)] hover:bg-transparent">
@@ -434,11 +434,11 @@ export default function PricesBoard() {
         <RateCards />
       </section>
 
-      <section className="grid gap-5 pb-10 lg:grid-cols-5">
-        <div className="lg:col-span-3">
+      <section className="grid gap-5 pb-10 lg:grid-cols-2">
+        <div className="flex *:flex-1">
           <PriceChart />
         </div>
-        <div className="lg:col-span-2">
+        <div className="flex *:flex-1">
           <ConversionTable />
         </div>
       </section>

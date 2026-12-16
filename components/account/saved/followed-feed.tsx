@@ -19,7 +19,7 @@ export default async function FollowedFeed() {
       </h2>
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {feed.data.map((listing) => (
-          <li key={listing.id} className="flex flex-col">
+          <li key={listing.id} className="flex flex-col *:flex-1">
             <ListingCard listing={listing} />
           </li>
         ))}

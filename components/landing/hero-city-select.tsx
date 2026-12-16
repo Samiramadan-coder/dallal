@@ -11,7 +11,7 @@ export default function HeroCitySelect({
 }) {
   return (
     <Select
-      name="city"
+      name="city_id"
       onValueChange={(city) => {
         document.cookie = `${CITY_COOKIE}=${encodeURIComponent(city)}; path=/; max-age=2592000; samesite=lax`;
       }}

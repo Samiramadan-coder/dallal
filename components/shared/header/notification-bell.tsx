@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { Bell } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -30,6 +30,23 @@ export default function NotificationBell() {
   const [listUnread, setListUnread] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
   const [loading, startLoading] = useTransition();
+  const userId = user?.id;
+
+  // /me's count can lag behind the notifications list, so ask the list for
+  // the real count as soon as the bell mounts, not only when it opens
+  useEffect(() => {
+    if (!userId) return;
+    let ignore = false;
+    getLatestNotifications().then((result) => {
+      if (ignore || !result.ok) return;
+      setList(result.data.notifications);
+      setListUnread(result.data.unreadCount);
+    });
+    return () => {
+      ignore = true;
+    };
+  }, [userId]);
+
   if (!user) return null;
 
   const unread = listUnread ?? user.unread_counts?.notifications ?? 0;
