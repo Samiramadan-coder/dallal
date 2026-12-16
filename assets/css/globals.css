@@ -171,6 +171,22 @@ html[lang="ar"] :is(.font-playfair, .font-serif, .font-heading) {
   font-family: var(--font-plex-arabic);
 }
 
+/* <Reveal onMount>: a CSS fade-up, so the hero shows without waiting for JS */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.reveal-on-mount {
+  animation: reveal-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-mount {
+    animation: none;
+  }
+}
+
 .gold-text {
   -webkit-text-fill-color: transparent;
   background: linear-gradient(

@@ -42,6 +42,9 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-plex-arabic",
   subsets: ["arabic", "latin"],
   weight: ["300", "400", "500", "600", "700"],
+  // 10 files (5 weights × 2 subsets): preloading them on every page held
+  // back the hero image. Text shows in the fallback font until they arrive
+  preload: false,
 });
 
 export const metadata: Metadata = {

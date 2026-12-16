@@ -14,7 +14,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Country } from "@/types/global";
 import { useTranslations } from "next-intl";
-import WaitlistDialog from "./waitlist-dialog";
+import WaitlistDialog from "./lazy-waitlist-dialog";
 import { Bell, Check, ChevronDown } from "lucide-react";
 import { useSelectedCountry } from "@/hook/use-selected-country";
 

@@ -85,14 +85,14 @@ export default function Footer() {
                 )}
               >
                 {c.flag && (
-                <Image
-                  src={c.flag}
-                  alt=""
-                  width={20}
-                  height={14}
-                  className="h-3.5 w-5 rounded-xs object-cover"
-                />
-              )}
+                  <Image
+                    src={c.flag}
+                    alt=""
+                    width={20}
+                    height={14}
+                    className="h-3.5 w-5 rounded-xs object-cover"
+                  />
+                )}
                 {c.name}
                 {c.status !== "live" && (
                   <span className="rounded-full bg-primary/12 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
@@ -102,7 +102,9 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-muted-foreground">{t("disclaimer")}</p>
+          <p className="mt-6 text-sm text-muted-foreground">
+            {t("disclaimer")}
+          </p>
         </div>
       </div>
     </footer>

@@ -21,7 +21,13 @@ import { Country } from "@/types/global";
 import { useRouter } from "@/i18n/navigation";
 import { useUser } from "@/providers/user-data";
 import { useIdentityGate } from "@/providers/identity-gate";
-import AuthGateDialog from "@/components/auth/auth-gate-dialog";
+import dynamic from "next/dynamic";
+
+// The forms (and zod, react-hook-form…) load the first time the modal opens,
+// not with every page
+const AuthGateDialog = dynamic(() => import("@/components/auth/auth-gate-dialog"), {
+  ssr: false,
+});
 
 // Runs `run` for a signed-in user: straight away for "signIn", after the
 // ID check for "id"
@@ -104,14 +110,16 @@ export function AuthGateProvider({
   return (
     <AuthGateContext.Provider value={{ enabled: true, requireAuth }}>
       {children}
-      <AuthGateDialog
-        key={session}
-        open={open}
-        onOpenChange={handleOpenChange}
-        onAuthenticated={handleAuthenticated}
-        countries={countries}
-        defaultCountryId={defaultCountryId}
-      />
+      {session > 0 && (
+        <AuthGateDialog
+          key={session}
+          open={open}
+          onOpenChange={handleOpenChange}
+          onAuthenticated={handleAuthenticated}
+          countries={countries}
+          defaultCountryId={defaultCountryId}
+        />
+      )}
     </AuthGateContext.Provider>
   );
 }

@@ -13,7 +13,7 @@ import Image from "next/image";
 import { headingFont } from "@/constants/marketplace";
 import { useCountries } from "@/providers/countries";
 import { useSelectedCountry } from "@/hook/use-selected-country";
-import WaitlistDialog from "@/components/shared/header/waitlist-dialog";
+import WaitlistDialog from "@/components/shared/header/lazy-waitlist-dialog";
 import type { Country } from "@/types/global";
 import { PulseDot } from "@/components/motion/dots";
 

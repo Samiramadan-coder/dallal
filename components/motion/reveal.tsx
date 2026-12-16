@@ -19,18 +19,26 @@ export default function Reveal({
   onMount?: boolean;
   className?: string;
 }) {
+  // Plays from the server HTML (see .reveal-on-mount), not after hydration
+  if (onMount) {
+    return (
+      <div
+        className={className ? `reveal-on-mount ${className}` : "reveal-on-mount"}
+        style={delay ? { animationDelay: `${delay}s` } : undefined}
+      >
+        {children}
+      </div>
+    );
+  }
+
   return (
     <motion.div
       data-reveal
       className={className}
       initial={hidden}
-      {...(onMount
-        ? { animate: shown }
-        : // "some": a tall section on a phone never gets 20% on screen
-          {
-            whileInView: shown,
-            viewport: { once: true, amount: "some", margin: "0px 0px -80px 0px" },
-          })}
+      whileInView={shown}
+      // "some": a tall section on a phone never gets 20% on screen
+      viewport={{ once: true, amount: "some", margin: "0px 0px -80px 0px" }}
       transition={{ duration: 0.5, delay, ease: EASE }}
     >
       {children}

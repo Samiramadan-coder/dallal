@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-import WaitlistDialog from "@/components/shared/header/waitlist-dialog";
+import WaitlistDialog from "@/components/shared/header/lazy-waitlist-dialog";
 import type { Country } from "@/types/global";
 
 // Coming-soon countries have no pages yet: a merchant there registers
