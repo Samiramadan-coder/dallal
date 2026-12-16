@@ -12,7 +12,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Spinner } from "@/components/ui/spinner";
 import { Link, useRouter } from "@/i18n/navigation";
-import { getLatestNotifications, markNotificationsRead } from "@/lib/notification-actions";
+import {
+  getLatestNotifications,
+  markNotificationsRead,
+} from "@/lib/notification-actions";
 import { NOTIFICATIONS_PATH } from "@/lib/notification-link";
 import { useUser } from "@/providers/user-data";
 import type { AppNotification } from "@/types/notifications";
@@ -67,7 +70,12 @@ export default function NotificationBell() {
   function opened(notification: AppNotification) {
     if (notification.read) return;
     markNotificationsRead([notification.id]).then(() => router.refresh());
-    setList((current) => current?.map((n) => (n.id === notification.id ? { ...n, read: true } : n)) ?? null);
+    setList(
+      (current) =>
+        current?.map((n) =>
+          n.id === notification.id ? { ...n, read: true } : n,
+        ) ?? null,
+    );
     setListUnread((count) => (count ? count - 1 : count));
   }
 
@@ -80,7 +88,7 @@ export default function NotificationBell() {
       >
         <Bell className="size-4.5" />
         {unread > 0 && (
-          <span className="absolute -top-0.5 -end-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C9A445] px-1 text-[10px] font-bold leading-none text-[#0D3525]">
+          <span className="absolute -top-0.5 -inset-e-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C9A445] px-1 text-[10px] font-bold leading-none text-[#0D3525]">
             {unread > 99 ? "99+" : unread}
           </span>
         )}
@@ -100,12 +108,20 @@ export default function NotificationBell() {
             <Spinner />
           </div>
         ) : failed && !list ? (
-          <p className="px-4 py-8 text-center text-sm text-[rgba(245,240,232,0.6)]">{t("loadError")}</p>
+          <p className="px-4 py-8 text-center text-sm text-[rgba(245,240,232,0.6)]">
+            {t("loadError")}
+          </p>
         ) : !list?.length ? (
-          <p className="px-4 py-8 text-center text-sm text-[rgba(245,240,232,0.6)]">{t("empty")}</p>
+          <p className="px-4 py-8 text-center text-sm text-[rgba(245,240,232,0.6)]">
+            {t("empty")}
+          </p>
         ) : (
           list.map((notification) => (
-            <BellItem key={notification.id} notification={notification} onOpen={opened} />
+            <BellItem
+              key={notification.id}
+              notification={notification}
+              onOpen={opened}
+            />
           ))
         )}
 
