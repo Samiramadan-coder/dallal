@@ -138,7 +138,7 @@ export default function AccountSidebar({ mode }: { mode: AccountMode }) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-3 px-5 h-10 text-sm font-medium border-e-2 border-transparent text-card-foreground/75 hover:text-card-foreground hover:bg-white/4",
+                    "flex items-center gap-3 px-5 h-10 text-sm font-medium border-s-2 border-transparent text-card-foreground/75 hover:text-card-foreground hover:bg-white/4",
                     active &&
                       "text-primary bg-white/5 border-primary hover:text-primary",
                   )}
