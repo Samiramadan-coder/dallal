@@ -6,6 +6,7 @@ import { toast } from "@/lib/toast";
 
 import { useRouter } from "@/i18n/navigation";
 import { pushSupported } from "@/lib/firebase";
+import { NOTIFICATIONS_ARRIVED_EVENT } from "@/lib/notification-link";
 
 import { syncPushToken } from "./use-push";
 
@@ -46,7 +47,8 @@ export default function PushListener({
         description: body,
         action: { label: t("open"), onClick: () => router.push(url) },
       });
-      // The bell counts and any open list pick it up
+      // The bell re-reads its own count, and the page's data refreshes
+      window.dispatchEvent(new Event(NOTIFICATIONS_ARRIVED_EVENT));
       router.refresh();
     }
 

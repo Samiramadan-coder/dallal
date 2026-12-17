@@ -16,7 +16,10 @@ import {
   getLatestNotifications,
   markNotificationsRead,
 } from "@/lib/notification-actions";
-import { NOTIFICATIONS_PATH } from "@/lib/notification-link";
+import {
+  NOTIFICATIONS_ARRIVED_EVENT,
+  NOTIFICATIONS_PATH,
+} from "@/lib/notification-link";
 import { useUser } from "@/providers/user-data";
 import type { AppNotification } from "@/types/notifications";
 
@@ -40,13 +43,19 @@ export default function NotificationBell() {
   useEffect(() => {
     if (!userId) return;
     let ignore = false;
-    getLatestNotifications().then((result) => {
-      if (ignore || !result.ok) return;
-      setList(result.data.notifications);
-      setListUnread(result.data.unreadCount);
-    });
+    function refresh() {
+      getLatestNotifications().then((result) => {
+        if (ignore || !result.ok) return;
+        setList(result.data.notifications);
+        setListUnread(result.data.unreadCount);
+      });
+    }
+    refresh();
+    // A push arrived: the count held here would otherwise stay stale
+    window.addEventListener(NOTIFICATIONS_ARRIVED_EVENT, refresh);
     return () => {
       ignore = true;
+      window.removeEventListener(NOTIFICATIONS_ARRIVED_EVENT, refresh);
     };
   }, [userId]);
 

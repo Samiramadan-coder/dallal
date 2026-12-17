@@ -10,7 +10,13 @@ export default function Logo({
 }) {
   return (
     <Link href="/">
-      <Image src="/logo.png" alt="Logo" width={width} height={height} />
+      <Image
+        src="/logo.png"
+        alt="Logo"
+        width={width}
+        height={height}
+        style={{ width, height: "auto" }}
+      />
     </Link>
   );
 }

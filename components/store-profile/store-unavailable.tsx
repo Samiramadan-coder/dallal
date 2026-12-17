@@ -24,16 +24,14 @@ async function otherListings(storeId: number) {
   }
 }
 
-// A paused or suspended store: say so (with the API's status label), and
-// offer other stores' listings instead
+// A paused or suspended store (also a suspended owner's, DH-150): the same
+// "currently unavailable" for all, never why, and other stores' listings
 export default async function StoreUnavailable({
   storeId,
   name,
-  statusLabel,
 }: {
   storeId: number;
   name: string;
-  statusLabel: string;
 }) {
   const [locale, t] = await Promise.all([
     getLocale(),
@@ -55,7 +53,7 @@ export default async function StoreUnavailable({
           id="unavailable-title"
           className={cn(font, "mt-4 text-2xl font-bold text-foreground")}
         >
-          {statusLabel || t("title")}
+          {t("title")}
         </h2>
         <p className="mt-2 max-w-md text-sm text-muted-foreground">
           {t("body", { name })}

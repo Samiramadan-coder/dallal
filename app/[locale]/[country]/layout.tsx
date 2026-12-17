@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { getCountries } from "@/lib/api/global";
-import { DEFAULT_COUNTRY } from "@/lib/country";
+import { DEFAULT_COUNTRY, isCountrySegment } from "@/lib/country";
 import { localizePath, PATHNAME_HEADER, splitPath } from "@/lib/auth-routes";
 import CountrySuggestion from "@/components/shared/country-suggestion";
 import { CountriesProvider } from "@/providers/countries";
@@ -58,6 +58,8 @@ export async function generateMetadata({
 
 export default async function CountryLayout({ children, params }: Props) {
   const { country } = await params;
+  // Stray requests (e.g. /.well-known/...) land here as a "country"
+  if (!isCountrySegment(country)) notFound();
   const [countries, metalPrices] = await Promise.all([
     getCountries(),
     getMetalPrices(country),

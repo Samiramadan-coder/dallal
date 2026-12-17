@@ -110,7 +110,7 @@ export default async function Page({ params, searchParams }: Props) {
 
   if (!store.available) {
     return page(
-      <StoreUnavailable storeId={store.id} name={store.name} statusLabel={store.status_label} />,
+      <StoreUnavailable storeId={store.id} name={store.name} />,
     );
   }
 

@@ -14,6 +14,9 @@ export const SIGN_IN_PATH = "/auth";
 export const SIGN_UP_HREF = `${SIGN_IN_PATH}?action=sign-up`;
 export const FORGOT_PASSWORD_PATH = "/auth/forgot-password";
 export const OTP_VERIFY_PATH = "/auth/otp-verify";
+// A suspended or banned account's sign-in lands here, and appeals from it
+export const ACCOUNT_HOLD_PATH = "/auth/suspended";
+export const APPEAL_PATH = "/auth/suspended/appeal";
 export const HOME_PATH = "/";
 // The signed-in user's account page
 export const ACCOUNT_PATH = "/account";

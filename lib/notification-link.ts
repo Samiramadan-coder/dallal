@@ -2,6 +2,9 @@ import type { NotificationLink } from "@/types/notifications";
 
 export const NOTIFICATIONS_PATH = "/account/notifications";
 
+// Fired on window when a push arrives, so the bell re-reads its count
+export const NOTIFICATIONS_ARRIVED_EVENT = "notifications:arrived";
+
 // dallal://<screen>/<id> (the app's deep link) → the website's page, without
 // locale or country (Link and the proxy add them). Apidog shows chat and
 // listing; the others are the pages that match their category, and an

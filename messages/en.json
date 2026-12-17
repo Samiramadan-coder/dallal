@@ -207,6 +207,46 @@
         "good": "Good",
         "strong": "Strong"
       }
+    },
+    "Hold": {
+      "metaTitle": "Account suspended",
+      "suspended": {
+        "title": "Your account is suspended",
+        "body": "You can't use your account until the suspension ends, and your store is hidden from buyers meanwhile."
+      },
+      "banned": {
+        "title": "Your account is banned",
+        "body": "Your Dallal Hoolee account has been closed and can't be used, and your store is hidden from buyers."
+      },
+      "reason": "Reason",
+      "noReason": "No reason was given.",
+      "until": "Suspension ends",
+      "noEnd": "Until further notice",
+      "appealButton": "Appeal the decision",
+      "noAppeal": "An appeal can't be opened right now. Sign in again later.",
+      "home": "Back to home",
+      "expired": {
+        "title": "Your appeal session has ended",
+        "body": "Your appeal session has expired. Sign in with your account again to follow your appeal.",
+        "signIn": "Sign in"
+      },
+      "appeal": {
+        "title": "Appeal the decision",
+        "againTitle": "New appeal",
+        "back": "Suspension details",
+        "intro": "Explain why you think the decision is wrong. Support reviews your appeal and replies here.",
+        "category": "Category:",
+        "categoryValue": "Appeal",
+        "message": "Your message",
+        "placeholder": "Describe your appeal",
+        "submit": "Send appeal",
+        "sent": "Your appeal was sent.",
+        "tooShort": "Write at least {min} characters.",
+        "subject": "Appeal of the account suspension",
+        "loadError": "Your appeal couldn't be loaded. Try again.",
+        "waitingNote": "Support is reviewing your appeal. Replies show up here.",
+        "closedNote": "This appeal is closed."
+      }
     }
   },
   "Home": {

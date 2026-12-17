@@ -11,8 +11,15 @@ import { useRouter } from "@/i18n/navigation";
 import { replyToTicket } from "@/lib/support-actions";
 import { cn } from "@/lib/utils";
 
-// Writing in an open or answered ticket sends it back to support
-export default function ReplyForm({ ticketId }: { ticketId: number }) {
+// Writing in an open or answered ticket sends it back to support.
+// `send`: the appeal of a suspended account writes with its support token
+export default function ReplyForm({
+  ticketId,
+  send = replyToTicket,
+}: {
+  ticketId: number;
+  send?: typeof replyToTicket;
+}) {
   const t = useTranslations("Support.ticket");
   const router = useRouter();
   const [body, setBody] = useState("");
@@ -26,14 +33,17 @@ export default function ReplyForm({ ticketId }: { ticketId: number }) {
     setError(null);
 
     startSending(async () => {
-      const result = await replyToTicket(ticketId, text);
+      const result = await send(ticketId, text);
       if (!result.ok) {
         setError(
           result.code === "ticket_closed"
             ? t("errors.ticket_closed")
             : (result.fieldErrors?.body ?? result.message),
         );
-        if (result.code === "ticket_closed") router.refresh();
+        // The page shows the closed ticket (or, for an appeal, sign in again)
+        if (result.code === "ticket_closed" || result.code === "expired") {
+          router.refresh();
+        }
         return;
       }
       toast.success(result.data.message ?? t("reply.sent"));

@@ -9,6 +9,12 @@ import { ForbiddenError, runAction } from "@/lib/api/errors";
 import type { ActionResult } from "@/lib/api/errors";
 import { resolveLocale } from "@/lib/api/locale";
 import {
+  accountHoldFrom,
+  clearAccountHold,
+  setAccountHold,
+} from "@/lib/api/account-hold";
+import {
+  ACCOUNT_HOLD_PATH,
   ACCOUNT_PATH,
   HOME_PATH,
   localizePath,
@@ -48,6 +54,26 @@ async function startSession(res: TokenResponse): Promise<void> {
   const tokens = readSessionTokens(res.data);
   if (!tokens) throw new Error("The API answered without a token");
   await setSession(tokens);
+  // A lifted suspension: the appeal's support token isn't needed anymore
+  await clearAccountHold();
+}
+
+// A suspended or banned account (403 with data.status): keep the reason,
+// end date and support-only token for the hold page, and go there
+async function toAccountHold(
+  error: unknown,
+): Promise<{ status: "on-hold"; redirectTo: string } | undefined> {
+  const hold = accountHoldFrom(error);
+  if (!hold) return undefined;
+  await setAccountHold(hold);
+  return {
+    status: "on-hold",
+    redirectTo: localizePath(
+      ACCOUNT_HOLD_PATH,
+      await resolveLocale(),
+      await getCountryCode(),
+    ),
+  };
 }
 
 // The account's primary number as the API stored it ("+971501112233")
@@ -195,7 +221,9 @@ export type SignInResult =
   | { status: "signed-in"; message: string; redirectTo: string }
   // The phone isn't verified yet (the API answers 403 with the phone)
   // `message` says a code was sent, like after sign-up
-  | ({ status: "unverified"; phone: string } & OTPSent);
+  | ({ status: "unverified"; phone: string } & OTPSent)
+  // Suspended or banned: go to the hold page (redirectTo is localized)
+  | { status: "on-hold"; redirectTo: string };
 
 type UnverifiedBody = {
   data?: {
@@ -276,8 +304,10 @@ export async function signIn(
       if (account) {
         return toUnverified(account, (error as ForbiddenError).message);
       }
-      // runAction turns everything else (422, 429 lockout, suspended
-      // 403) into an ActionFailure carrying the API's message
+      const hold = await toAccountHold(error);
+      if (hold) return hold;
+      // runAction turns everything else (422, 429 lockout) into an
+      // ActionFailure carrying the API's message
       throw error;
     }
   });
@@ -288,7 +318,8 @@ export type GoogleSignInResult =
   // A new Google account: send the same request again with a number
   | { status: "needs-phone"; message: string }
   // The number was claimed and a code sent: verify it like after sign-up
-  | ({ status: "unverified"; phone: string } & OTPSent);
+  | ({ status: "unverified"; phone: string } & OTPSent)
+  | { status: "on-hold"; redirectTo: string };
 
 type GoogleResponse = {
   message: string;
@@ -313,18 +344,25 @@ export async function signInWithGoogle(
   phone?: { phone: string; country_id: number },
 ): Promise<ActionResult<GoogleSignInResult>> {
   return runAction(async (): Promise<GoogleSignInResult> => {
-    const res = await api.post<GoogleResponse>(
-      "/v1/auth/social/google",
-      {
-        id_token: String(idToken),
-        device_name: "web",
-        ...(phone && {
-          phone: String(phone.phone),
-          country_id: Number(phone.country_id),
-        }),
-      },
-      GUEST,
-    );
+    let res: GoogleResponse;
+    try {
+      res = await api.post<GoogleResponse>(
+        "/v1/auth/social/google",
+        {
+          id_token: String(idToken),
+          device_name: "web",
+          ...(phone && {
+            phone: String(phone.phone),
+            country_id: Number(phone.country_id),
+          }),
+        },
+        GUEST,
+      );
+    } catch (error) {
+      const hold = await toAccountHold(error);
+      if (hold) return hold;
+      throw error;
+    }
 
     if (readSessionTokens(res.data)) {
       await startSession(res);

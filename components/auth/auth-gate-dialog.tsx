@@ -119,10 +119,14 @@ export default function AuthGateDialog({
                 onUnverified={(phone, channel) =>
                   toOtp(phone, "sign-in", channel)
                 }
+                onLeave={() => onOpenChange(false)}
               />
             )}
 
-            <GoogleSignIn onSignedIn={onAuthenticated} />
+            <GoogleSignIn
+              onSignedIn={onAuthenticated}
+              onLeave={() => onOpenChange(false)}
+            />
           </>
         )}
       </DialogContent>

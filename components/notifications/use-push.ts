@@ -7,13 +7,33 @@ import { registerPushDevice } from "@/lib/notification-actions";
 
 export type PushState = "loading" | "unsupported" | "default" | "granted" | "denied";
 
-// Gets this browser's FCM token and registers it, unless the account
-// already has that very token. true = push is on
+// When this browser last registered its token. The backend can drop a
+// device (stale-token cleanup, an FCM error) without the site knowing, so
+// the cookie's "already registered" is trusted for a day at most
+const SYNCED_AT_KEY = "push_synced_at";
+const RESYNC_MS = 24 * 60 * 60 * 1000;
+
+function recentlySynced(): boolean {
+  try {
+    const at = Number(localStorage.getItem(SYNCED_AT_KEY));
+    return at > 0 && Date.now() - at < RESYNC_MS;
+  } catch {
+    return false;
+  }
+}
+
+// Gets this browser's FCM token and registers it, unless the account got
+// that very token within the last day. true = push is on
 export async function syncPushToken(registeredToken?: string | null): Promise<boolean> {
   const token = await getPushToken();
   if (!token) return false;
-  if (token === registeredToken) return true;
+  if (token === registeredToken && recentlySynced()) return true;
   const result = await registerPushDevice(token);
+  if (result.ok) {
+    try {
+      localStorage.setItem(SYNCED_AT_KEY, String(Date.now()));
+    } catch {}
+  }
   return result.ok;
 }
 

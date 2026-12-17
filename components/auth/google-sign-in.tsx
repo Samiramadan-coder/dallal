@@ -57,10 +57,13 @@ function loadGis(): Promise<GoogleId> {
 export default function GoogleSignIn({
   callbackUrl,
   onSignedIn,
+  onLeave,
 }: {
   callbackUrl?: string | null;
   // Modal mode (see AuthGateDialog): called instead of navigating
   onSignedIn?: () => void;
+  // Modal mode: called before going to the suspended account's page
+  onLeave?: () => void;
 }) {
   const t = useTranslations("Auth.Forms");
   const locale = useLocale();
@@ -89,6 +92,11 @@ export default function GoogleSignIn({
           toast.success(data.message);
           if (onSignedIn) onSignedIn();
           else router.push(data.redirectTo);
+          return;
+        case "on-hold":
+          // Suspended or banned: the hold page says why
+          onLeave?.();
+          router.push(data.redirectTo);
           return;
         case "unverified":
           // Only after a number was sent with the id_token; not reachable
