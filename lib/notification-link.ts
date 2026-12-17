@@ -9,9 +9,18 @@ export const NOTIFICATIONS_ARRIVED_EVENT = "notifications:arrived";
 // locale or country (Link and the proxy add them). Apidog shows chat and
 // listing; the others are the pages that match their category, and an
 // unknown screen opens the notifications list
-export function notificationHref(link: Pick<NotificationLink, "screen" | "id"> | null): string {
+export function notificationHref(
+  link: Pick<NotificationLink, "screen" | "id"> | null,
+  type?: string | null,
+): string {
   if (!link) return NOTIFICATIONS_PATH;
   const id = link.id != null && /^\d+$/.test(String(link.id)) ? String(link.id) : null;
+
+  // Store notifications share screens with personal ones (deal, chat), so the
+  // type decides: sell-request replies and offers on a store listing belong to
+  // the dashboard. Web chat doesn't exist yet, so offers go to the offers page
+  if (type?.startsWith("sell_request.")) return "/dashboard/sell-requests";
+  if (type === "offer.received" || type === "offer.countered") return "/dashboard/offers";
 
   switch (link.screen) {
     case "listing":
@@ -35,6 +44,7 @@ export function notificationHref(link: Pick<NotificationLink, "screen" | "id"> |
       return "/account/profile";
     case "ticket":
     case "support":
+    case "support_ticket":
       return id ? `/account/support/${id}` : "/support";
     default:
       return NOTIFICATIONS_PATH;

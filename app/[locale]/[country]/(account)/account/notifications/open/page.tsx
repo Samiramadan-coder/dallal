@@ -6,13 +6,13 @@ import { resolveLocale } from "@/lib/api/locale";
 import { notificationHref } from "@/lib/notification-link";
 
 type Props = {
-  searchParams: Promise<{ screen?: string; id?: string; n?: string }>;
+  searchParams: Promise<{ screen?: string; id?: string; n?: string; type?: string }>;
 };
 
 // Where a clicked push lands (see public/firebase-messaging-sw.js): marks
 // that notification read, then opens the page it is about
 export default async function Page({ searchParams }: Props) {
-  const { screen, id, n } = await searchParams;
+  const { screen, id, n, type } = await searchParams;
 
   const notificationId = Number(n);
   if (Number.isInteger(notificationId) && notificationId > 0) {
@@ -26,7 +26,7 @@ export default async function Page({ searchParams }: Props) {
   }
 
   return redirect({
-    href: notificationHref(screen ? { screen, id: id ?? null } : null),
+    href: notificationHref(screen ? { screen, id: id ?? null } : null, type),
     locale: await resolveLocale(),
   });
 }

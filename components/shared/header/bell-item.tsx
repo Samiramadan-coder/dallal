@@ -24,7 +24,7 @@ export default function BellItem({
       asChild
       className="cursor-pointer rounded-none border-b border-[rgba(201,164,69,0.1)] px-4 py-3 focus:bg-[rgba(201,164,69,0.08)]"
     >
-      <Link href={notificationHref(notification.link)} onClick={() => onOpen(notification)}>
+      <Link href={notificationHref(notification.link, notification.type)} onClick={() => onOpen(notification)}>
         <span className="flex w-full items-start gap-2.5">
           <span
             className={cn(

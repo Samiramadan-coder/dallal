@@ -44,7 +44,7 @@ export default function NotificationRow({
       <CategoryIcon category={notification.category} />
       <div className="min-w-0 flex-1">
         <Link
-          href={notificationHref(notification.link)}
+          href={notificationHref(notification.link, notification.type)}
           onClick={read ? undefined : markRead}
           className="flex items-center gap-2 text-sm font-semibold text-foreground after:absolute after:inset-0 hover:text-[#1B6B4A]"
         >

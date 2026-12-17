@@ -8,6 +8,7 @@ import { toast } from "@/lib/toast";
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "@/i18n/navigation";
 import { markNotificationsRead } from "@/lib/notification-actions";
+import { NOTIFICATIONS_ARRIVED_EVENT } from "@/lib/notification-link";
 
 export default function MarkAllRead() {
   const t = useTranslations("Notifications");
@@ -22,6 +23,7 @@ export default function MarkAllRead() {
         startTransition(async () => {
           const result = await markNotificationsRead();
           if (!result.ok) toast.error(result.message);
+          else window.dispatchEvent(new Event(NOTIFICATIONS_ARRIVED_EVENT));
           router.refresh();
         })
       }

@@ -45,6 +45,7 @@ function openUrl(data) {
     params.set("screen", link.screen);
     if (link.id) params.set("id", String(link.id));
   }
+  if (data && data.type) params.set("type", String(data.type));
   const id = data && (data.notification_id || data.id);
   if (id && /^\d+$/.test(String(id))) params.set("n", String(id));
   return `${OPEN_PATH}?${params}`;
