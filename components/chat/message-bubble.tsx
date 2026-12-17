@@ -31,18 +31,26 @@ export default function MessageBubble({
   }
 
   const { mine } = message;
-  const time = format.dateTime(new Date(message.created_at), { timeStyle: "short" });
+  const time = format.dateTime(new Date(message.created_at), {
+    timeStyle: "short",
+  });
 
   return (
-    <li className={cn("group flex flex-col", mine ? "items-end" : "items-start")}>
+    <li
+      className={cn("group flex flex-col", mine ? "items-end" : "items-start")}
+    >
       {/* A store member shows the name they chose for chats */}
       {message.sender.type === "store" && message.sender.name && (
-        <p className="mb-1 px-1 text-[11px] font-semibold text-muted-foreground">{message.sender.name}</p>
+        <p className="mb-1 px-1 text-[11px] font-semibold text-muted-foreground">
+          {message.sender.name}
+        </p>
       )}
       <div
         className={cn(
-          "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed break-words",
-          mine ? "rounded-ee-md bg-[#0F4A31] text-white" : "rounded-es-md border border-[#efe8db] bg-white text-foreground",
+          "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed wrap-break-word",
+          mine
+            ? "rounded-ee-md bg-[#0F4A31] text-white"
+            : "rounded-es-md border border-[#efe8db] bg-white text-foreground",
         )}
       >
         <MessageBody message={message} />
