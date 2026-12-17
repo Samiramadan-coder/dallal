@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "@/lib/toast";
 import { Handshake, MessageCircle, Phone } from "lucide-react";
 
 import ReportDialog from "@/components/report/report-dialog";
+import { useRouter } from "@/i18n/navigation";
+import { startChat } from "@/lib/chat-actions";
 import { trackContact } from "@/lib/track-contact";
 import { useAuthGate, useResumeAction } from "@/providers/auth-gate";
 import type { Money } from "@/types/plans";
@@ -44,6 +46,8 @@ export default function ActionsBar({
   const t = useTranslations("ListingPage.actions");
   const { requireAuth } = useAuthGate();
   const [dialog, setDialog] = useState<"offer" | "report" | null>(null);
+  const router = useRouter();
+  const [opening, startOpening] = useTransition();
   const url = useSyncExternalStore(
     noop,
     () => new URL(path, window.location.origin).toString(),
@@ -51,8 +55,20 @@ export default function ActionsBar({
   );
   const id = String(listingId);
   const message = encodeURIComponent(`${title}\n${url}`);
-  const soon = () => toast(t("chatSoon"));
-  const chat = () => requireAuth({ type: "chat-listing", listingId: id }, soon, "signIn");
+  // Opens the chat about this listing (or the one that exists), then goes to
+  // it. own_listing, listing_not_available and blocked come with the API's text
+  const openChat = () => {
+    if (opening) return;
+    startOpening(async () => {
+      const result = await startChat(listingId);
+      if (!result.ok) {
+        toast.error(result.message);
+        return;
+      }
+      router.push(`/account/messages?thread=${result.data.id}`);
+    });
+  };
+  const chat = () => requireAuth({ type: "chat-listing", listingId: id }, openChat, "signIn");
   const offer = () => requireAuth({ type: "make-offer", listingId: id }, () => setDialog("offer"));
 
   // A guest tapped one of these, then signed in: carry on
@@ -63,7 +79,7 @@ export default function ActionsBar({
         action.type === "report-listing") &&
       action.listingId === id,
     (action) => {
-      if (action.type === "chat-listing") soon();
+      if (action.type === "chat-listing") openChat();
       else setDialog(action.type === "make-offer" ? "offer" : "report");
     },
   );

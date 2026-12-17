@@ -18,7 +18,7 @@ export function notificationHref(
 
   // Store notifications share screens with personal ones (deal, chat), so the
   // type decides: sell-request replies and offers on a store listing belong to
-  // the dashboard. Web chat doesn't exist yet, so offers go to the offers page
+  // the dashboard
   if (type?.startsWith("sell_request.")) return "/dashboard/sell-requests";
   if (type === "offer.received" || type === "offer.countered") return "/dashboard/offers";
   // The outcome of a report the user sent (report.outcome)
@@ -29,7 +29,7 @@ export function notificationHref(
       return id ? `/listing/${id}` : "/account/listings";
     case "chat":
     case "messages":
-      return "/account/messages";
+      return id ? `/account/messages?thread=${id}` : "/account/messages";
     case "offer":
     case "offers":
     case "deal":
