@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Flag } from "lucide-react";
 
@@ -14,10 +15,13 @@ import MessageWarnings from "./message-warnings";
 export default function MessageBubble({
   message,
   onReport,
+  footer,
 }: {
   message: ChatMessage;
   // Only the other side's can be reported
   onReport?: (messageId: number) => void;
+  // Under the bubble: the latest offer's moves
+  footer?: ReactNode;
 }) {
   const t = useTranslations("Chat");
   const format = useFormatter();
@@ -56,6 +60,7 @@ export default function MessageBubble({
         <MessageBody message={message} />
       </div>
       <MessageWarnings warnings={message.warnings} />
+      {footer}
       <p className="mt-1 flex items-center gap-2 px-1 text-[11px] text-muted-foreground">
         <time dateTime={message.created_at}>{time}</time>
         {mine && message.read_at && <span>{t("read")}</span>}

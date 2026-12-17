@@ -10,9 +10,7 @@ import { acceptOffer, counterOffer, rejectOffer, withdrawOffer } from "@/lib/off
 import { cn } from "@/lib/utils";
 import type { ListingOffer } from "@/types/listing-offer";
 import CounterDialog from "./counter-dialog";
-
-// Counter offers each side can send on one offer
-const MAX_COUNTERS = 3;
+import { MAX_COUNTERS } from "./offer-rules";
 
 const CONFIRMS = { accept: acceptOffer, reject: rejectOffer, withdraw: withdrawOffer };
 type Move = keyof typeof CONFIRMS;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import { Spinner } from "@/components/ui/spinner";
@@ -17,12 +17,17 @@ export default function MessageList({
   loadingOlder,
   onLoadOlder,
   onReport,
+  offerId,
+  offerActions,
 }: {
   messages: ChatMessage[];
   hasMore: boolean;
   loadingOlder: boolean;
   onLoadOlder: () => Promise<void>;
   onReport: (messageId: number) => void;
+  // The open offer: its moves go under its latest card
+  offerId?: number;
+  offerActions?: ReactNode;
 }) {
   const t = useTranslations("Chat");
   const box = useRef<HTMLDivElement>(null);
@@ -30,6 +35,7 @@ export default function MessageList({
   const keepHeight = useRef<number | null>(null);
   const first = messages[0]?.id;
   const last = messages.at(-1);
+  const actionsOn = offerId ? messages.filter((message) => message.offer?.id === offerId).at(-1)?.id : undefined;
 
   useLayoutEffect(() => {
     const el = box.current;
@@ -69,7 +75,12 @@ export default function MessageList({
       )}
       <ol className="flex flex-col gap-3">
         {messages.map((message) => (
-          <MessageBubble key={message.id} message={message} onReport={onReport} />
+          <MessageBubble
+            key={message.id}
+            message={message}
+            onReport={onReport}
+            footer={message.id === actionsOn ? offerActions : undefined}
+          />
         ))}
       </ol>
     </div>

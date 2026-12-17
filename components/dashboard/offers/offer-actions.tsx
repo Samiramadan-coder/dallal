@@ -5,15 +5,13 @@ import { useTranslations } from "next-intl";
 
 import ConfirmDialog from "@/components/account/confirm-dialog";
 import CounterDialog from "@/components/account/offers/counter-dialog";
+import { MAX_COUNTERS } from "@/components/account/offers/offer-rules";
 import { cancelClass, submitClass } from "@/components/account/profile/styles";
 import { useAccountAction } from "@/components/account/use-account-action";
 import { acceptReceived, counterReceived, declineReceived } from "@/lib/store-offer-actions";
 import { cn } from "@/lib/utils";
 import type { ListingOffer } from "@/types/listing-offer";
 import AcceptDialog from "./accept-dialog";
-
-// Counter offers each side can send on one offer
-const MAX_COUNTERS = 3;
 
 const secondary = cn(cancelClass, "cursor-pointer border text-sm font-semibold");
 

@@ -4,6 +4,7 @@ import MotionProvider from "@/components/motion/motion-config";
 import type { AccountMode } from "@/hooks/use-account-mode";
 import AccountSidebar, { AccountMobileNav } from "./sidebar";
 import AccountModeSync from "./mode-sync";
+import AccountShellFrame from "./shell-frame";
 
 // The frame shared by /account (personal) and /dashboard (store): header,
 // sidebar and content. Each area keeps its own URLs; only the sections and
@@ -24,14 +25,9 @@ export default async function AccountShell({
 
       {/* mt-30 = header (h-21) + price ticker (h-9) */}
       <div className="mt-30 min-h-[calc(100vh-120px)] bg-card-foreground">
-        <div className="container max-w-350 flex items-start gap-8 py-8 lg:py-10">
-          <AccountSidebar mode={mode} />
-
-          <main className="flex-1 min-w-0">
-            <AccountMobileNav mode={mode} />
-            <MotionProvider>{children}</MotionProvider>
-          </main>
-        </div>
+        <AccountShellFrame sidebar={<AccountSidebar mode={mode} />} mobileNav={<AccountMobileNav mode={mode} />}>
+          <MotionProvider>{children}</MotionProvider>
+        </AccountShellFrame>
       </div>
     </>
   );

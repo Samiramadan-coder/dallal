@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import ReportDialog from "@/components/report/report-dialog";
 import type { ChatMessagePage, ChatMode } from "@/types/chat";
+import type { ListingOffer } from "@/types/listing-offer";
 
 import Composer from "./composer";
 import LockedNotice from "./locked-notice";
 import MessageList from "./message-list";
+import OfferCardActions from "./offer-card-actions";
 import ThreadHeader from "./thread-header";
 import ThreadNotices from "./thread-notices";
 import { useThreadMessages } from "./use-thread-messages";
@@ -19,6 +21,8 @@ export default function ThreadPanel({
   base,
   canSend,
   initial,
+  offer,
+  banner,
 }: {
   mode: ChatMode;
   // The list's path: where "back" goes
@@ -26,6 +30,9 @@ export default function ThreadPanel({
   // false for a viewer of the store
   canSend: boolean;
   initial: ChatMessagePage;
+  // The thread's offer and its deal banner, when it has them
+  offer: ListingOffer | null;
+  banner: ReactNode;
 }) {
   const t = useTranslations("Chat");
   const { thread, messages, hasMore, loadingOlder, loadOlder, add, sync } = useThreadMessages({ mode, initial });
@@ -39,8 +46,11 @@ export default function ThreadPanel({
   return (
     <section className="flex h-full min-h-0 flex-col overflow-hidden">
       <ThreadHeader thread={thread} mode={mode} name={name} base={base} canAct={canSend} onChanged={() => void sync()} />
+      {banner}
       <ThreadNotices thread={thread} />
       <MessageList
+        offerId={offer?.id}
+        offerActions={offer && <OfferCardActions offer={offer} mode={mode} canSend={canSend} />}
         messages={messages}
         hasMore={hasMore}
         loadingOlder={loadingOlder}

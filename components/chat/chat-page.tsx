@@ -1,7 +1,9 @@
+import { ChevronLeft } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import AccountPageHeader from "@/components/account/page-header";
 import Reveal from "@/components/motion/reveal";
+import { Link } from "@/i18n/navigation";
 import type { ChatMode } from "@/types/chat";
 
 import ChatInbox from "./chat-inbox";
@@ -25,13 +27,22 @@ export default async function ChatPage({
   searchParams: ChatSearchParams;
   canSend?: boolean;
 }) {
-  const [params, t] = await Promise.all([
+  const [params, t, tc] = await Promise.all([
     searchParams,
     getTranslations(mode === "store" ? "Dashboard.pages.messages" : "Account.pages.messages"),
+    getTranslations("Chat"),
   ]);
 
   return (
     <div>
+      {/* No sidebar on this page: the way back to the rest of the account */}
+      <Link
+        href={mode === "store" ? "/dashboard" : "/account"}
+        className="mb-3 inline-flex items-center gap-1 text-sm font-bold text-[#1B6B4A] hover:underline"
+      >
+        <ChevronLeft className="size-4 rtl:rotate-180" aria-hidden />
+        {tc(mode === "store" ? "backToDashboard" : "backToAccount")}
+      </Link>
       <Reveal onMount>
         <AccountPageHeader title={t("title")} description={t("description")} />
       </Reveal>

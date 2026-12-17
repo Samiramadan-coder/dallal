@@ -2152,6 +2152,14 @@
     "empty": "No conversations yet. Message a seller from a listing and it will show up here.",
     "emptyStore": "No customer conversations yet.",
     "pick": "Choose a conversation to read it.",
+    "backToAccount": "My account",
+    "backToDashboard": "Dashboard",
+    "deal": {
+      "countersLeft": "{count, plural, =0 {No counter-offers left} one {1 counter-offer left} other {# counter-offers left}}",
+      "reservedForYou": "Reserved for you until",
+      "reservedFor": "Reserved for {name} until",
+      "buyer": "the buyer"
+    },
     "noMatch": "No conversations match.",
     "search": "Search conversations",
     "filters": {

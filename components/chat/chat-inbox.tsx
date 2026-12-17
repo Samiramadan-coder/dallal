@@ -5,9 +5,11 @@ import AccountLoadError from "@/components/account/load-error";
 import Pagination from "@/components/reusable/pagination";
 import { Link } from "@/i18n/navigation";
 import { getChatMessages, getChats } from "@/lib/api/chats";
+import { getThreadDeal, type ThreadDeal } from "@/lib/api/thread-deal";
 import { cn } from "@/lib/utils";
 import type { ChatMode } from "@/types/chat";
 
+import DealBanner from "./deal-banner";
 import ListFilters, { type ChatFilter } from "./list-filters";
 import ThreadPanel from "./thread-panel";
 import ThreadRow from "./thread-row";
@@ -16,6 +18,8 @@ const PATHS: Record<ChatMode, string> = {
   personal: "/account/messages",
   store: "/dashboard/messages",
 };
+
+const NO_DEAL: ThreadDeal = { offer: null, deal: null };
 
 // One card: the conversations on one side, the open one on the other. On
 // phones they are two screens: the list, then the thread (?thread=id), with
@@ -42,6 +46,9 @@ export default async function ChatInbox({
     getChats(mode, { page, q, filter: filter === "all" ? undefined : filter }),
     threadId ? getChatMessages(mode, threadId) : null,
   ]);
+
+  // The thread's offer and deal: the moves on the card and the banner
+  const { offer, deal } = opened ? await getThreadDeal(mode, opened.thread, opened.data, opened.has_more) : NO_DEAL;
 
   if (!chats) return <AccountLoadError message={t("loadError")} />;
   const filtered = Boolean(q) || filter !== "all";
@@ -92,7 +99,15 @@ export default async function ChatInbox({
             </Link>
           </div>
         ) : (
-          <ThreadPanel key={opened.thread.id} mode={mode} base={base} canSend={canSend} initial={opened} />
+          <ThreadPanel
+            key={opened.thread.id}
+            mode={mode}
+            base={base}
+            canSend={canSend}
+            initial={opened}
+            offer={offer}
+            banner={deal && <DealBanner deal={deal} mode={mode} canSend={canSend} />}
+          />
         )}
       </div>
     </div>

@@ -37,14 +37,14 @@ export default async function ListFilters({ base, filter, q }: { base: string; f
         />
         {filter !== "all" && <input type="hidden" name="filter" value={filter} />}
       </form>
-      <ul className="flex flex-wrap gap-2">
+      <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 scrollbar-none">
         {CHAT_FILTERS.map((item) => (
-          <li key={item}>
+          <li key={item} className="shrink-0">
             <Link
               href={href(item)}
               aria-current={item === filter ? "true" : undefined}
               className={cn(
-                "inline-flex h-9 items-center rounded-full px-4 text-sm font-bold",
+                "inline-flex h-8 items-center rounded-full px-3 text-xs font-bold whitespace-nowrap",
                 item === filter ? "bg-[#1B6B4A] text-white" : "bg-[#efe8d8] text-[#4A4840] hover:bg-[#e7decb]",
               )}
             >

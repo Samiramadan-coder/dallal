@@ -10,7 +10,7 @@ import type { ListingOffer } from "@/types/listing-offer";
 import DealPanel from "./deal-panel";
 import OfferActions from "./offer-actions";
 import OfferStatusBadge from "./status-badge";
-import { offerTimeLeft } from "./time-left";
+import { offerTimeLeft } from "./offer-rules";
 
 // deal: once the offer was accepted, when it could be loaded
 export default async function OfferRow({ offer, deal }: { offer: ListingOffer; deal?: ListingDeal }) {

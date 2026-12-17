@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import OfferStatusBadge from "@/components/account/offers/status-badge";
 import DealPanel from "@/components/account/offers/deal-panel";
-import { offerTimeLeft } from "@/components/account/offers/time-left";
+import { offerTimeLeft } from "@/components/account/offers/offer-rules";
 import { cardClass } from "@/components/account/profile/styles";
 import { StaggerItem } from "@/components/motion/stagger";
 import RequestPhoto from "@/components/sell-requests/photo";
