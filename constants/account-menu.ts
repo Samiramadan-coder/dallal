@@ -31,6 +31,7 @@ export function storeMenu(store: { id: number; role: string }): readonly Account
     { key: "storeMessages", href: "/dashboard/messages" },
     // The page redirects /store/{id} to the store's slug
     { key: "storePage", href: `/store/${store.id}` },
+    { key: "storeReviews", href: "/dashboard/reviews" },
     { key: "storeSettings", href: "/dashboard/store", roles: STORE_EDITORS },
     { key: "storeAnalytics", href: "/dashboard/analytics", roles: STORE_EDITORS },
     { key: "storeTeam", href: "/dashboard/team", roles: STORE_EDITORS },

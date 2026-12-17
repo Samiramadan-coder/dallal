@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import ConfirmDialog from "@/components/account/confirm-dialog";
 import { useAccountAction } from "@/components/account/use-account-action";
 import { confirmDeal } from "@/lib/deal-actions";
+import { promptReview } from "@/lib/review-prompt";
 
 // The seller confirms they got the money, after the store marked it purchased
 export default function ConfirmPayment({ dealId, amount }: { dealId: number; amount: string }) {
@@ -31,7 +32,14 @@ export default function ConfirmPayment({ dealId, amount }: { dealId: number; amo
         cancel={t("cancel")}
         confirm={t("submit")}
         pending={pending}
-        onConfirm={() => run(() => confirmDeal(dealId), () => setOpen(false))}
+        onConfirm={() =>
+          run(async () => {
+            const result = await confirmDeal(dealId);
+            // The review dialog opens once the page reloads with the deal completed
+            if (result.ok) promptReview(dealId);
+            return result;
+          }, () => setOpen(false))
+        }
       />
     </div>
   );

@@ -1,28 +1,12 @@
-import { ShieldCheck, Star } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
+import Stars from "@/components/reviews/stars";
 import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
 import type { StoreReviewsSummary } from "@/types/store-page";
 
-const STARS = [1, 2, 3, 4, 5];
 const AXES = ["accuracy", "response", "fair_price"] as const;
-
-function Stars({ value }: { value: number }) {
-  return (
-    <span className="mt-1 inline-flex gap-0.5" aria-hidden>
-      {STARS.map((s) => (
-        <Star
-          key={s}
-          className={cn(
-            "size-3.5",
-            s <= Math.round(value) ? "fill-primary text-primary" : "text-[#D8D2C2]",
-          )}
-        />
-      ))}
-    </span>
-  );
-}
 
 // The reviews summary from the store API: average, count and the three
 // axes. The reviews themselves come with the reviews API (DH-95)
@@ -59,7 +43,7 @@ export default async function StoreReviews({
             <p className={cn(headingFont(locale), "text-5xl font-bold text-foreground")}>
               {decimal.format(reviews.average)}
             </p>
-            <Stars value={reviews.average} />
+            <Stars value={reviews.average} className="mt-1" />
             <span className="sr-only">{t("rated", { rating: reviews.average })}</span>
             <p className="mt-1 text-sm text-muted-foreground">
               {t("count", { count: reviews.count })}

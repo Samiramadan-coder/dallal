@@ -5,13 +5,13 @@ import { useTranslations } from "next-intl";
 import { toast } from "@/lib/toast";
 import { Handshake, MessageCircle, Phone } from "lucide-react";
 
+import ReportDialog from "@/components/report/report-dialog";
 import { trackContact } from "@/lib/track-contact";
 import { useAuthGate, useResumeAction } from "@/providers/auth-gate";
 import type { Money } from "@/types/plans";
 
 import MobileBar from "./mobile-bar";
 import OfferDialog from "./offer-dialog";
-import ReportDialog from "./report-dialog";
 import SecondaryActions from "./secondary-actions";
 import WhatsAppIcon from "./whatsapp-icon";
 
@@ -120,7 +120,12 @@ export default function ActionsBar({
         price={price}
         isStore={isStore}
       />
-      <ReportDialog listingId={listingId} open={dialog === "report"} onClose={() => setDialog(null)} />
+      <ReportDialog
+        targetType="listing"
+        targetId={listingId}
+        open={dialog === "report"}
+        onClose={() => setDialog(null)}
+      />
     </div>
   );
 }

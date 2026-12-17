@@ -5,6 +5,7 @@
 // only ask for an account (see useAuthGate)
 
 import type { IdentityReason } from "@/lib/kyc";
+import type { ReportTargetType } from "@/types/report";
 
 export type GatedAction =
   | { type: "save-listing"; listingId: string }
@@ -13,11 +14,21 @@ export type GatedAction =
   | { type: "chat-listing"; listingId: string }
   | { type: "make-offer"; listingId: string }
   | { type: "report-listing"; listingId: string }
+  | { type: "report-user"; userId: string }
+  | { type: "report-message"; messageId: string }
   | { type: "save-search" }
   // Sending the support page's contact form
   | { type: "contact-support" }
   // Opening a page that needs an account (Sell, Post listing)
   | { type: "navigate"; href: string };
+
+// The gated action of reporting a listing, a person or a chat message
+export function reportAction(targetType: ReportTargetType, targetId: number): GatedAction {
+  const id = String(targetId);
+  if (targetType === "user") return { type: "report-user", userId: id };
+  if (targetType === "message") return { type: "report-message", messageId: id };
+  return { type: "report-listing", listingId: id };
+}
 
 // What a gated action asks for: an account and a verified ID (the
 // default), or just an account

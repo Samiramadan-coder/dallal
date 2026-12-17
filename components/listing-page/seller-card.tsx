@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { headingFont } from "@/constants/marketplace";
 import type { ListingStore } from "@/lib/listing-page";
 import { mediaUrl } from "@/lib/listing-media";
+import ReportButton from "@/components/report/report-button";
 import { StoreFollowProvider } from "@/components/store-profile/store-follow";
 import type { Listing } from "@/types/listing";
 
@@ -135,7 +136,11 @@ export default async function SellerCard({
         />
       )}
       {!isStore && (
-        <p className="mt-4 border-t border-[#EFE9D8] pt-4 text-xs text-[#8A8678]">{t("meetSafely")}</p>
+        <div className="mt-4 flex flex-col gap-2 border-t border-[#EFE9D8] pt-4 text-xs text-[#8A8678]">
+          <p>{t("meetSafely")}</p>
+          {/* A person, not a store: their id is the user's (assumed, see Report) */}
+          <ReportButton targetType="user" targetId={seller.id} label={t("report")} className="w-fit" />
+        </div>
       )}
     </section>
   );

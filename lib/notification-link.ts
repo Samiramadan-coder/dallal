@@ -21,6 +21,8 @@ export function notificationHref(
   // the dashboard. Web chat doesn't exist yet, so offers go to the offers page
   if (type?.startsWith("sell_request.")) return "/dashboard/sell-requests";
   if (type === "offer.received" || type === "offer.countered") return "/dashboard/offers";
+  // The outcome of a report the user sent (report.outcome)
+  if (type?.startsWith("report.")) return "/account/reports";
 
   switch (link.screen) {
     case "listing":

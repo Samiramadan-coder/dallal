@@ -18,7 +18,7 @@ export default function ReportPhotos({
   photos: File[];
   onChange: (photos: File[]) => void;
 }) {
-  const t = useTranslations("ListingPage.report.photos");
+  const t = useTranslations("Report.photos");
   const inputRef = useRef<HTMLInputElement>(null);
 
   const previews = useMemo(() => photos.map((file) => URL.createObjectURL(file)), [photos]);

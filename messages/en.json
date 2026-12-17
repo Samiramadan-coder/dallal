@@ -1413,6 +1413,7 @@
       "sellRequests": "Sell requests",
       "storeMessages": "Store messages",
       "storePage": "Store page",
+      "storeReviews": "Reviews",
       "storeSettings": "Store settings",
       "storeTeam": "Team",
       "storeAnalytics": "Analytics",
@@ -1859,16 +1860,6 @@
           "cancel": "Not yet",
           "submit": "Yes, I received it"
         },
-        "review": {
-          "title": "Rate your deal with the store",
-          "accuracy": "Description accuracy",
-          "response": "Response speed",
-          "fair_price": "Price fairness",
-          "text": "Comment (optional)",
-          "placeholder": "How was your experience?",
-          "submit": "Send review",
-          "done": "Thanks, your review was sent."
-        },
         "storeActions": {
           "finalPrice": "Final price after checking ({currency})",
           "reason": "Why the price is lower",
@@ -2155,6 +2146,93 @@
       "ownStore": "This piece is from a store you're part of, so you can't rate this deal."
     }
   },
+  "Block": {
+    "title": "Block {name}?",
+    "body": "You won't be able to message {name} and they won't be able to message you. No new chats will open between you. You can unblock at any time.",
+    "cancel": "Cancel",
+    "confirm": "Block",
+    "blocked": "{name} was blocked.",
+    "undo": "Undo",
+    "unblocked": "{name} was unblocked."
+  },
+  "Report": {
+    "title": {
+      "listing": "Report this listing",
+      "user": "Report this seller",
+      "message": "Report this message"
+    },
+    "hint": "Tell us what is wrong.",
+    "note": "More details (optional)",
+    "submit": "Send report",
+    "noteRequired": "Tell us what is wrong",
+    "sent": "Your report was sent.",
+    "reasons": {
+      "fake_stolen": "Fake or stolen",
+      "wrong_karat_weight": "Wrong karat or weight",
+      "prohibited_item": "Prohibited item",
+      "scam_price": "Misleading price or scam",
+      "already_sold": "Already sold",
+      "other": "Something else"
+    },
+    "viewMine": "View my reports",
+    "errors": {
+      "already_reported": "You already have an open report on this.",
+      "own_target": "You can't report yourself or your own content."
+    },
+    "photos": {
+      "add": "Add photos (optional, up to {max})",
+      "remove": "Remove {name}",
+      "wrongType": "{name}: only JPEG, PNG or WebP photos",
+      "tooBig": "{name} is larger than 5 MB",
+      "tooMany": "You can add up to {max} photos"
+    }
+  },
+  "Reviews": {
+    "rateDeal": "Rate the deal",
+    "titles": {
+      "store": "Rate your deal with the store"
+    },
+    "dialog": {
+      "description": "Your review helps other buyers choose."
+    },
+    "axes": {
+      "accuracy": "Description accuracy",
+      "response": "Response speed",
+      "fair_price": "Price fairness"
+    },
+    "dashboard": {
+      "loadError": "We couldn't load your reviews. Try again.",
+      "empty": "No reviews yet. They appear here once buyers rate their confirmed deals.",
+      "summary": "Reviews summary",
+      "average": "{count, plural, one {Average of # review} other {Average of # reviews}}",
+      "rated": "Rated {rating} out of 5",
+      "byAxis": "Rating by axis",
+      "byStar": "Reviews per star",
+      "stars": "{count, plural, one {# star} other {# stars}}",
+      "repliedBy": "Reply from {store}",
+      "sort": {
+        "label": "Sort reviews",
+        "newest": "Newest",
+        "highest": "Highest rated",
+        "lowest": "Lowest rated"
+      },
+      "reply": {
+        "button": "Reply",
+        "label": "Your reply to the review",
+        "placeholder": "Write your reply to the review",
+        "once": "Your reply is public and can't be edited or followed by a second one.",
+        "cancel": "Cancel",
+        "send": "Send reply",
+        "sent": "Your reply was sent."
+      }
+    },
+    "form": {
+      "text": "Comment (optional)",
+      "placeholder": "How was your experience?",
+      "submit": "Send review",
+      "done": "Thanks, your review was sent."
+    }
+  },
   "Dashboard": {
     "nav": {
       "overview": "Overview",
@@ -2162,6 +2240,7 @@
       "offers": "Offers & reservations",
       "sellRequests": "Sell requests",
       "messages": "Store messages",
+      "reviews": "Reviews",
       "store": "Store settings",
       "team": "Team",
       "billing": "Plan & billing",
@@ -2187,6 +2266,10 @@
       "messages": {
         "title": "Store messages",
         "description": "Customer conversations with your store"
+      },
+      "reviews": {
+        "title": "Reviews",
+        "description": "What buyers say about your store"
       },
       "billing": {
         "title": "Plan & billing",
@@ -3134,6 +3217,7 @@
       "verifiedMerchant": "Verified merchant",
       "verifiedIndividual": "Verified individual",
       "meetSafely": "Meet in a public place and check the item before you pay.",
+      "report": "Report this seller",
       "reviews": "{count, plural, one {# review} other {# reviews}}",
       "replies": "{minutes, plural, one {Usually replies within # minute} other {Usually replies within # minutes}}",
       "offersKept": "Honoured {percent}% of accepted offers",
@@ -3190,34 +3274,6 @@
       "disclaimer": "An offer is not a commitment to buy. You agree the final price with the seller.",
       "errorWhole": "Enter a whole amount.",
       "sent": "Your offer was sent."
-    },
-    "report": {
-      "title": "Report this listing",
-      "hint": "Tell us what is wrong with it.",
-      "note": "More details (optional)",
-      "submit": "Send report",
-      "noteRequired": "Tell us what is wrong",
-      "sent": "Your report was sent.",
-      "reasons": {
-        "fake_stolen": "Fake or stolen",
-        "wrong_karat_weight": "Wrong karat or weight",
-        "prohibited_item": "Prohibited item",
-        "scam_price": "Misleading price or scam",
-        "already_sold": "Already sold",
-        "other": "Something else"
-      },
-      "viewMine": "View my reports",
-      "errors": {
-        "already_reported": "You already have an open report on this.",
-        "own_target": "You can't report your own listing."
-      },
-      "photos": {
-        "add": "Add photos (optional, up to {max})",
-        "remove": "Remove {name}",
-        "wrongType": "{name}: only JPEG, PNG or WebP photos",
-        "tooBig": "{name} is larger than 5 MB",
-        "tooMany": "You can add up to {max} photos"
-      }
     },
     "safety": {
       "title": "Buy safely",

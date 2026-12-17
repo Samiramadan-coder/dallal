@@ -3,22 +3,22 @@
 import { useState, useTransition } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "@/lib/toast";
 
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "@/i18n/navigation";
 import { reviewDeal } from "@/lib/deal-actions";
+import { toast } from "@/lib/toast";
 import StarRating from "./star-rating";
 
 const AXES = ["accuracy", "response", "fair_price"] as const;
 type Axis = (typeof AXES)[number];
 const MAX_TEXT = 1000;
 
-// Rating the store once the deal is completed. The deal doesn't say whether
-// it was reviewed already: an already_reviewed answer shows the thanks too
-// title: who is rated, when not a store (a listing's individual seller)
-export default function DealReview({ dealId, title }: { dealId: number; title?: string }) {
-  const t = useTranslations("Account.sellRequests.deal.review");
+// Three star rows and a comment for a completed deal. The deal doesn't say
+// whether it was reviewed already: an already_reviewed answer shows the thanks too
+export default function ReviewForm({ dealId }: { dealId: number }) {
+  const t = useTranslations("Reviews.form");
+  const ta = useTranslations("Reviews.axes");
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [scores, setScores] = useState<Record<Axis, number>>({ accuracy: 0, response: 0, fair_price: 0 });
@@ -30,12 +30,12 @@ export default function DealReview({ dealId, title }: { dealId: number; title?: 
   const ready = AXES.every((key) => scores[key] > 0);
 
   if (blocked) {
-    return <p className="mt-4 rounded-xl bg-[#f4f8f6] px-4 py-3 text-sm text-muted-foreground">{blocked}</p>;
+    return <p className="rounded-xl bg-[#f4f8f6] px-4 py-3 text-sm text-muted-foreground">{blocked}</p>;
   }
 
   if (done) {
     return (
-      <p className="mt-4 flex items-center gap-2 rounded-xl bg-[#f4f8f6] px-4 py-3 text-sm font-bold text-[#0F4A31]">
+      <p className="flex items-center gap-2 rounded-xl bg-[#f4f8f6] px-4 py-3 text-sm font-bold text-[#0F4A31]">
         <CheckCircle2 className="size-4" aria-hidden />
         {t("done")}
       </p>
@@ -62,13 +62,12 @@ export default function DealReview({ dealId, title }: { dealId: number; title?: 
   }
 
   return (
-    <form onSubmit={submit} className="mt-4 flex flex-col gap-3 rounded-xl border border-[#d5e2dc] px-4 py-4">
-      <h3 className="text-sm font-bold text-foreground">{title ?? t("title")}</h3>
+    <form onSubmit={submit} className="flex flex-col gap-3">
       {AXES.map((key) => (
         <StarRating
           key={key}
           name={`review-${dealId}-${key}`}
-          label={t(key)}
+          label={ta(key)}
           value={scores[key]}
           onChange={(value) => setScores((prev) => ({ ...prev, [key]: value }))}
           disabled={pending}

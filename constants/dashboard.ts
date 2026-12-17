@@ -10,6 +10,7 @@ export const DASHBOARD_SECTIONS: readonly AccountSection[] = [
   { key: "offers", href: "/dashboard/offers" },
   { key: "sellRequests", href: "/dashboard/sell-requests" },
   { key: "messages", href: "/dashboard/messages" },
+  { key: "reviews", href: "/dashboard/reviews" },
   { key: "store", href: "/dashboard/store", roles: STORE_EDITORS },
   { key: "analytics", href: "/dashboard/analytics", roles: STORE_EDITORS },
   { key: "team", href: "/dashboard/team", roles: STORE_EDITORS },

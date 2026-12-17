@@ -13,35 +13,26 @@ import {
 } from "@/components/ui/dialog";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
+import { REPORT_KNOWN_ERRORS, REPORT_REASONS } from "@/constants/report";
 import { useRouter } from "@/i18n/navigation";
 import { toFormData } from "@/lib/api/form-data";
 import { sendReport } from "@/lib/report-actions";
+import type { ReportTargetType } from "@/types/report";
 import ReportPhotos from "./report-photos";
 
-// Refusals with their own wording
-const KNOWN_ERRORS = ["already_reported", "own_target"] as const;
-
-// The API's reason keys
-const REASONS = [
-  "fake_stolen",
-  "wrong_karat_weight",
-  "prohibited_item",
-  "scam_price",
-  "already_sold",
-  "other",
-] as const;
-
-// Why this listing shouldn't be here
+// Why a listing, a person or a chat message shouldn't be here
 export default function ReportDialog({
-  listingId,
+  targetType,
+  targetId,
   open,
   onClose,
 }: {
-  listingId: number;
+  targetType: ReportTargetType;
+  targetId: number;
   open: boolean;
   onClose: () => void;
 }) {
-  const t = useTranslations("ListingPage.report");
+  const t = useTranslations("Report");
   const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
@@ -58,15 +49,15 @@ export default function ReportDialog({
     startSending(async () => {
       const result = await sendReport(
         toFormData({
-          target_type: "listing",
-          target_id: listingId,
+          target_type: targetType,
+          target_id: targetId,
           reason,
           text: note.trim() || undefined,
           photos,
         }),
       );
       if (!result.ok) {
-        const known = KNOWN_ERRORS.find((code) => code === result.code);
+        const known = REPORT_KNOWN_ERRORS.find((code) => code === result.code);
         setError(
           known ? t(`errors.${known}`) : (Object.values(result.fieldErrors ?? {})[0] ?? result.message),
         );
@@ -86,7 +77,7 @@ export default function ReportDialog({
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white text-foreground">
         <DialogHeader>
-          <DialogTitle>{t("title")}</DialogTitle>
+          <DialogTitle>{t(`title.${targetType}`)}</DialogTitle>
           <DialogDescription>{t("hint")}</DialogDescription>
         </DialogHeader>
 
@@ -97,9 +88,9 @@ export default function ReportDialog({
               setReason(value);
               setError(null);
             }}
-            aria-label={t("title")}
+            aria-label={t(`title.${targetType}`)}
           >
-            {REASONS.map((key) => (
+            {REPORT_REASONS[targetType].map((key) => (
               <label key={key} className="flex cursor-pointer items-center gap-2.5 text-sm">
                 <RadioGroupItem value={key} className="border-[#9bb5a8]" />
                 {t(`reasons.${key}`)}

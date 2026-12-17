@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
-import DealReview from "@/components/account/sell-requests/detail/deal-review";
 import DealSellerActions from "@/components/dashboard/offers/deal-seller-actions";
+import ReviewDealButton from "@/components/reviews/review-deal-button";
 import AppointmentTime from "@/components/sell-requests/appointment-time";
 import { getCurrentUser } from "@/lib/session";
 import StepList from "@/components/sell-requests/step-list";
@@ -76,7 +76,7 @@ export default async function DealPanel({
             </p>
           )}
           {side === "buyer" && completed && !ownStore && (
-            <DealReview dealId={deal.id} title={t(deal.store ? "buyer.reviewStore" : "buyer.reviewSeller")} />
+            <ReviewDealButton dealId={deal.id} title={t(deal.store ? "buyer.reviewStore" : "buyer.reviewSeller")} />
           )}
         </>
       )}
