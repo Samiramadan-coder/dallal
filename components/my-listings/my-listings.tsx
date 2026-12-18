@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 import { FileSpreadsheet, Plus } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
+import { getActiveBoosts, getBoostContext } from "@/lib/api/boosts";
 import { getMyListings } from "@/lib/api/listings";
+import { getCurrentUser } from "@/lib/session";
 import { getMyMarket } from "@/lib/api/market";
 import LimitIndicator from "@/components/market/limit-indicator";
 import AccountPageHeader from "@/components/account/page-header";
@@ -51,12 +53,17 @@ export default async function MyListings({
   const status = isListingStatus(param) ? param : null;
   const page = Number(pageParam) > 1 ? Math.floor(Number(pageParam)) : 1;
   const q = typeof qParam === "string" ? qParam.trim() : "";
-  const [{ counts, data, meta }, t, market] = await Promise.all([
+  const [{ counts, data, meta }, t, market, user] = await Promise.all([
     getMyListings(mode, status ?? undefined, page, q || undefined),
     getTranslations("MyListings"),
     // Personal listings are market listings, with a limit
     mode === "personal" ? getMyMarket() : null,
+    getCurrentUser(),
   ]);
+  // Boosting changes the listing, so viewers only look
+  const [boostContext, boosts] = canEdit
+    ? await Promise.all([getBoostContext(mode, user?.store?.id ?? null), getActiveBoosts(mode)])
+    : [null, []];
   const area = mode === "store" ? "store" : "personal";
 
   return (
@@ -108,6 +115,9 @@ export default async function MyListings({
                 basePath={basePath}
                 canEdit={canEdit}
                 selectable={!!bulkHref}
+                boostContext={boostContext}
+                // Newest first, so the first is the latest
+                activeBoost={boosts.find((boost) => boost.listing.id === listing.id)}
               />
             ))}
           </ul>

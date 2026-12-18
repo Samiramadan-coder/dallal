@@ -2895,7 +2895,7 @@
     "confirmDowngrade": "Confirm downgrade",
     "gatewayNote": "You'll pay on the payment gateway's secure page.",
     "back": "Back to plan & billing",
-    "unavailable": "Listing boosts aren't on sale yet.",
+    "unavailable": "This item isn't available.",
     "result": {
       "title": "Payment result",
       "success": {
@@ -2914,6 +2914,73 @@
       },
       "tryAgain": "Try again",
       "toDashboard": "Go to dashboard"
+    }
+  },
+  "Boost": {
+    "title": "Boost this listing",
+    "pickType": "Boost type",
+    "once": "One time",
+    "days": "{n, plural, one {# day} other {# days}}",
+    "credits": "{count, plural, one {# credit} other {# credits}}",
+    "balance": "Left this month: {boost} plan credits · {featured} free Featured",
+    "payWith": "Pay with",
+    "pay": {
+      "credits": "Plan credits ({count, plural, one {# credit} other {# credits}})",
+      "free_featured": "A free Featured",
+      "card": "Card"
+    },
+    "notEnough": "Not enough credits left this month.",
+    "noFreeLeft": "No free Featured left this month.",
+    "nonRefundable": "A boost can't be refunded once it has started.",
+    "cancel": "Cancel",
+    "confirm": "Start boost",
+    "continue": "Continue to payment",
+    "until": "until {date}",
+    "expiring": "ends soon",
+    "summary": {
+      "title": "Boost summary",
+      "boost": "Boost",
+      "listing": "Listing",
+      "duration": "Duration",
+      "price": "Price",
+      "freeFeatured": "Free Featured from your plan",
+      "freeUsed": "{count} used",
+      "vat": "VAT ({rate}%)",
+      "total": "Total today",
+      "endsOn": "Runs until {date}.",
+      "nonRefundable": "The boost fee can't be refunded once it has started."
+    },
+    "checkout": {
+      "title": "Payment",
+      "secure": "Payments are processed securely.",
+      "useFree": "Use a free Featured ({left} left this month)",
+      "payment": "Payment",
+      "included": "Nothing to pay. This boost is included in your plan.",
+      "gatewayNote": "You'll pay on the payment gateway's secure page.",
+      "agree": "I agree to the",
+      "terms": "Terms of Service.",
+      "confirm": "Confirm boost",
+      "pay": "Continue to payment",
+      "back": "Back to my listings",
+      "started": "The boost has started."
+    },
+    "result": {
+      "toListings": "Back to my listings",
+      "tryAgain": "Try again",
+      "success": {
+        "title": "Payment complete",
+        "body": "Your listing is now boosted: {boost}.",
+        "endsOn": "Runs until {date}"
+      },
+      "failure": {
+        "title": "Payment didn't go through",
+        "body": "Your listing hasn't been boosted. You can try again, or use another card."
+      },
+      "pending": {
+        "title": "Confirming your payment…",
+        "body": "We're confirming the payment with the payment gateway. This takes a few seconds.",
+        "slow": "We haven't received the confirmation yet. Once the payment completes, the boost shows on your listing within a few minutes."
+      }
     }
   },
   "ListingForm": {

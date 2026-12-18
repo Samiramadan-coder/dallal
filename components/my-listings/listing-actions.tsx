@@ -15,6 +15,8 @@ import {
 } from "@/lib/listing-actions";
 import { actionsFor, type ListingAction } from "@/lib/listing-status";
 import ConfirmDialog from "@/components/store-team/confirm-dialog";
+import BoostDialog from "@/components/boost/boost-dialog";
+import type { BoostContext } from "@/types/boost";
 import type { Listing, ListingMode } from "@/types/listing";
 import MarkSoldDialog from "./mark-sold-dialog";
 import { useListingResult } from "./use-listing-result";
@@ -22,25 +24,25 @@ import { useListingResult } from "./use-listing-result";
 const small =
   "inline-flex h-9 cursor-pointer items-center rounded-lg border border-[#e2d9c6] bg-white px-3.5 text-sm font-semibold text-foreground hover:bg-[#f7f4ee] disabled:cursor-not-allowed disabled:opacity-50";
 
-// Until the boosts API is out, Boost shows the boost options and prices
-const BOOST_HREF = "/packages#boosts";
-
 // The buttons that fit the listing's status. Deleting asks first; marking
-// sold asks how many when there's more than one
+// sold asks how many when there's more than one; Boost opens its options
 export default function ListingActions({
   listing,
   mode,
   basePath,
+  boost,
 }: {
   listing: Listing;
   mode: ListingMode;
   // The listings page; edit is {basePath}/{id}/edit
   basePath: string;
+  // Prices and credits for the Boost dialog; without them there's no Boost
+  boost: BoostContext | null;
 }) {
   const t = useTranslations("MyListings.actions");
   const handle = useListingResult(mode);
   const [pending, startTransition] = useTransition();
-  const [dialog, setDialog] = useState<"delete" | "markSold" | null>(null);
+  const [dialog, setDialog] = useState<"delete" | "markSold" | "boost" | null>(null);
 
   function run(action: () => ReturnType<typeof deleteListing>) {
     startTransition(async () => {
@@ -54,29 +56,37 @@ export default function ListingActions({
     resume: () => run(() => resumeListing(mode, listing.id)),
     renew: () => run(() => renewListing(mode, listing.id)),
     markSold: () => setDialog("markSold"),
+    boost: () => setDialog("boost"),
     delete: () => setDialog("delete"),
   };
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {actionsFor(listing.status).map((action) => {
-        // A rejected listing is edited to be sent again
-        const label = action === "edit" && listing.status === "rejected" ? t("resubmit") : t(action);
-        return action === "edit" || action === "boost" ? (
-          <Link
-            key={action}
-            href={action === "edit" ? `${basePath}/${listing.id}/edit` : BOOST_HREF}
-            className={cn(small, action === "boost" && "border-[#cfe3d7] text-[#1B6B4A]")}
-          >
-            {label}
-          </Link>
-        ) : (
-          <button key={action} type="button" disabled={pending} onClick={direct[action]} className={small}>
-            {label}
-          </button>
-        );
-      })}
+      {actionsFor(listing.status)
+        .filter((action) => action !== "boost" || boost)
+        .map((action) => {
+          // A rejected listing is edited to be sent again
+          const label = action === "edit" && listing.status === "rejected" ? t("resubmit") : t(action);
+          return action === "edit" ? (
+            <Link key={action} href={`${basePath}/${listing.id}/edit`} className={small}>
+              {label}
+            </Link>
+          ) : (
+            <button
+              key={action}
+              type="button"
+              disabled={pending}
+              onClick={direct[action]}
+              className={cn(small, action === "boost" && "border-[#cfe3d7] text-[#1B6B4A]")}
+            >
+              {label}
+            </button>
+          );
+        })}
 
+      {dialog === "boost" && boost && (
+        <BoostDialog listing={listing} mode={mode} context={boost} onClose={() => setDialog(null)} />
+      )}
       <ConfirmDialog
         open={dialog === "delete"}
         title={t("deleteTitle")}

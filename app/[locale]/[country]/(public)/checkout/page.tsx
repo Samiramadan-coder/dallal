@@ -7,6 +7,8 @@ import { getMySubscription } from "@/lib/api/billing";
 import { requireStore } from "@/lib/store-session";
 import { OWNER_ONLY } from "@/types/my-store";
 import { BILLING_HREF, changePays, planChange } from "@/lib/plan-change";
+import BoostCheckout from "@/components/boost/boost-checkout";
+import Shell from "@/components/checkout/shell";
 import OrderSummary from "@/components/checkout/order-summary";
 import ConfirmCheckout from "@/components/checkout/confirm-checkout";
 import type { BillingCycle } from "@/types/plans";
@@ -21,10 +23,13 @@ const CYCLES: readonly string[] = ["monthly", "yearly"];
 
 // /checkout?item=plan&plan=gold&cycle=monthly: the order summary before the
 // gateway's payment page, or the confirmation of a downgrade.
-// item=boost waits for the boosts API
+// item=boost&listing=12&type=featured&mode=store: one listing boost
 export default async function Page({ searchParams }: PageProps<"/[locale]/[country]/checkout">) {
+  const query = await searchParams;
+  if (query.item === "boost") return <BoostCheckout query={query} />;
+
   const { store } = await requireStore(OWNER_ONLY);
-  const { item, plan: planKey, cycle } = await searchParams;
+  const { item, plan: planKey, cycle } = query;
   const t = await getTranslations("Checkout");
 
   if (item !== "plan") {
@@ -72,28 +77,3 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/[count
   );
 }
 
-function Shell({
-  title,
-  eyebrow,
-  children,
-}: {
-  title: string;
-  eyebrow?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="min-h-screen bg-card-foreground text-foreground">
-      <div className="mx-auto mt-30 flex max-w-xl flex-col gap-5 px-4 py-10 sm:px-6 md:py-14">
-        <div>
-          {eyebrow && (
-            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-              {eyebrow}
-            </p>
-          )}
-          <h1 className="mt-1 text-2xl font-bold text-foreground">{title}</h1>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
-}

@@ -4,6 +4,8 @@ import { ImageOff, TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
 import { mediaUrl } from "@/lib/listing-media";
+import BoostBadge from "@/components/boost/boost-badge";
+import type { Boost, BoostContext } from "@/types/boost";
 import type { Listing, ListingMode, ListingStatus } from "@/types/listing";
 import { reasonParts } from "@/lib/listing-status";
 import ListingActions from "./listing-actions";
@@ -30,6 +32,8 @@ export default async function ListingCard({
   basePath,
   canEdit,
   selectable = false,
+  boostContext = null,
+  activeBoost,
 }: {
   listing: Listing;
   mode: ListingMode;
@@ -37,6 +41,10 @@ export default async function ListingCard({
   canEdit: boolean;
   // A checkbox for bulk actions (store mode)
   selectable?: boolean;
+  // The Boost dialog's prices and credits; null hides the Boost button
+  boostContext?: BoostContext | null;
+  // The boost running on this listing now
+  activeBoost?: Boost;
 }) {
   const [t, format, locale] = await Promise.all([getTranslations("MyListings"), getFormatter(), getLocale()]);
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: "medium" });
@@ -133,6 +141,8 @@ export default async function ListingCard({
           />
         )}
 
+        {activeBoost && <BoostBadge boost={activeBoost} />}
+
         {rejected && (
           <div className="mt-4 flex gap-2.5 rounded-xl bg-[#fde8e6] p-3 text-sm leading-relaxed text-[#8C1D18]">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -149,7 +159,7 @@ export default async function ListingCard({
 
         {canEdit && (
           <div className="mt-auto pt-5">
-            <ListingActions listing={listing} mode={mode} basePath={basePath} />
+            <ListingActions listing={listing} mode={mode} basePath={basePath} boost={boostContext} />
           </div>
         )}
       </div>

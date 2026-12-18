@@ -5,6 +5,7 @@ import { getPlans } from "@/lib/api/plans";
 import { getMySubscription } from "@/lib/api/billing";
 import { requireStore } from "@/lib/store-session";
 import { OWNER_ONLY } from "@/types/my-store";
+import BoostResult from "@/components/boost/boost-result";
 import { BILLING_HREF, checkoutHref } from "@/lib/plan-change";
 import { STORE_HOME } from "@/constants/account-menu";
 import { planName } from "@/components/packages/plan-name";
@@ -47,8 +48,10 @@ function paymentState(
 export default async function Page({
   searchParams,
 }: PageProps<"/[locale]/[country]/checkout/result">) {
-  const { store } = await requireStore(OWNER_ONLY);
   const query = await searchParams;
+  if (query.item === "boost") return <BoostResult query={query} />;
+
+  const { store } = await requireStore(OWNER_ONLY);
   const planKey = param(query.plan) ?? "";
   const cycle = (CYCLES.includes(param(query.cycle) ?? "") ? param(query.cycle) : "monthly") as BillingCycle;
 
