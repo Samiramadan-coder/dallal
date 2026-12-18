@@ -6,6 +6,11 @@
     "home": "العودة إلى الرئيسية",
     "browse": "تصفّح السوق"
   },
+  "ComingSoon": {
+    "title": "{country} قريبًا",
+    "description": "لم نفتح في {country} بعد. اترك بياناتك وسنخبرك فور الافتتاح.",
+    "notify": "أخبرني عند الافتتاح"
+  },
   "CountrySuggestion": {
     "title": "اقتراح الدولة",
     "message": "يبدو أنك في {country}. هل تريد التحويل إليها؟",

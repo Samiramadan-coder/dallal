@@ -6,6 +6,9 @@ import { routing } from "@/i18n/routing";
 import { getCountries } from "@/lib/api/global";
 import { DEFAULT_COUNTRY, isCountrySegment } from "@/lib/country";
 import { localizePath, PATHNAME_HEADER, splitPath } from "@/lib/auth-routes";
+import ComingSoonView from "@/components/shared/coming-soon-view";
+import Footer from "@/components/shared/footer/footer";
+import Header from "@/components/shared/header/header";
 import CountrySuggestion from "@/components/shared/country-suggestion";
 import { CountriesProvider } from "@/providers/countries";
 import { getMetalPrices } from "@/lib/api/prices";
@@ -70,7 +73,25 @@ export default async function CountryLayout({ children, params }: Props) {
   const isLive = countries.some(
     (c) => c.code.toLowerCase() === country && c.status === "live",
   );
-  if (countries.length > 0 && !isLive) notFound();
+  if (countries.length > 0 && !isLive) {
+    // A coming-soon country shows "coming soon" and the waitlist; anything
+    // else is not a country we know (DH-170)
+    const comingSoon = countries.find(
+      (c) => c.code.toLowerCase() === country && c.status === "coming_soon",
+    );
+    if (!comingSoon) notFound();
+    return (
+      <CountriesProvider countries={countries}>
+        <MetalPricesProvider prices={metalPrices}>
+          <Header actLikeIsScroll countries={countries} />
+          <main>
+            <ComingSoonView country={comingSoon} />
+          </main>
+          <Footer />
+        </MetalPricesProvider>
+      </CountriesProvider>
+    );
+  }
 
   return (
     <CountriesProvider countries={countries}>

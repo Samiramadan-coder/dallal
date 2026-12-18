@@ -2,6 +2,7 @@ import { Plus, Minus, ArrowRight } from "lucide-react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Link } from "@/i18n/navigation";
 import { AccordionItem, AccordionContent } from "../ui/accordion";
+import MarkdownInline from "./markdown-inline";
 
 // href + more: a link under the answer (e.g. to the full help article)
 export default function FaqQuestion({
@@ -82,7 +83,7 @@ export default function FaqQuestion({
       </AccordionPrimitive.Header>
 
       <AccordionContent className="max-w-162.5 pb-6 pe-12 text-sm leading-relaxed text-muted-foreground">
-        {answer}
+        <MarkdownInline text={answer} />
         {href && more && (
           <Link
             href={href}

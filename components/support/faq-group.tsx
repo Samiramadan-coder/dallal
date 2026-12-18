@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import MarkdownInline from "@/components/reusable/markdown-inline";
 import { Link } from "@/i18n/navigation";
 
 // href: a help article's page, linked below its excerpt (with the `more` label)
@@ -42,7 +43,7 @@ export default function FaqGroup({
               {item.question}
             </AccordionTrigger>
             <AccordionContent className="px-4 pb-4 leading-relaxed text-muted-foreground md:px-5">
-              {item.answer}
+              <MarkdownInline text={item.answer} />
               {item.href && more && (
                 <Link
                   href={item.href}

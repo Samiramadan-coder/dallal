@@ -18,7 +18,9 @@ export default async function PriceBox({ listing }: { listing: Listing }) {
   ]);
   const live = listing.pricing_mode === "live";
   const breakdown = live ? listing.price_breakdown : null;
-  const updated = listing.price_updated_at ?? breakdown?.updated_at;
+  // A live price is worked out from the latest metal price, so the time is
+  // that price's update, not when the seller last set the listing (DH-170)
+  const updated = breakdown?.updated_at ?? listing.price_updated_at;
   const notes = [
     listing.attributes.negotiable === true && t("negotiable"),
     Boolean(breakdown?.vat.amount) && t("includesVat"),

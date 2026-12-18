@@ -6,6 +6,11 @@
     "home": "Back to home",
     "browse": "Browse the market"
   },
+  "ComingSoon": {
+    "title": "{country} is coming soon",
+    "description": "We have not opened in {country} yet. Leave your details and we will let you know the moment we do.",
+    "notify": "Notify me when it opens"
+  },
   "CountrySuggestion": {
     "title": "Country suggestion",
     "message": "You seem to be in {country}. Switch to it?",
