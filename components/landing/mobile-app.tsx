@@ -9,10 +9,26 @@ export default async function MobileApp() {
   const locale = await getLocale();
   const t = await getTranslations("Home.mobileApp");
 
+  // Badges with no real store link look like phishing (DH-178): a badge shows
+  // only once its store URL is set, and the block hides until one is
   const badges = [
-    { icon: <Apple />, top: t("downloadOn"), name: t("appStore") },
-    { icon: <GooglePlay />, top: t("getItOn"), name: t("googlePlay") },
-  ];
+    {
+      href: process.env.NEXT_PUBLIC_APP_STORE_URL,
+      icon: <Apple />,
+      top: t("downloadOn"),
+      name: t("appStore"),
+    },
+    {
+      href: process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL,
+      icon: <GooglePlay />,
+      top: t("getItOn"),
+      name: t("googlePlay"),
+    },
+  ].filter((badge): badge is typeof badge & { href: string } =>
+    Boolean(badge.href),
+  );
+
+  if (badges.length === 0) return null;
 
   return (
     <section className="relative overflow-hidden bg-background py-24">
@@ -46,9 +62,11 @@ export default async function MobileApp() {
 
               <div className="flex flex-wrap gap-4">
                 {badges.map((badge) => (
-                  <button
+                  <a
                     key={badge.name}
-                    type="button"
+                    href={badge.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-3 rounded-xl bg-card-foreground px-5 py-3 font-medium text-background hover:bg-white"
                   >
                     {badge.icon}
@@ -60,7 +78,7 @@ export default async function MobileApp() {
                         {badge.name}
                       </div>
                     </div>
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>

@@ -254,6 +254,9 @@
       }
     }
   },
+  "TestEnv": {
+    "message": "Test environment — not the live Dallal Hoolee site. Do not enter real data."
+  },
   "Home": {
     "hero": {
       "title": "Gold, diamonds and watches from verified stores — at live market prices",
