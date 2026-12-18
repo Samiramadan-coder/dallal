@@ -16,6 +16,12 @@ export async function getServerMessages(locale?: Locale): Promise<Messages> {
   return messages[locale ?? (await resolveLocale())];
 }
 
+// "Too many attempts. Try again in N seconds."
+export async function getRateLimitMessage(seconds: number, locale?: Locale): Promise<string> {
+  const template = messages[locale ?? (await resolveLocale())].Api.rateLimited;
+  return template.replace("{seconds}", String(seconds));
+}
+
 export async function getGenericErrorMessage(locale?: Locale): Promise<string> {
   return messages[locale ?? (await resolveLocale())].Api.genericError;
 }

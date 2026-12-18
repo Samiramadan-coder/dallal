@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useTransition } from "react";
 import { Bell } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -12,10 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Spinner } from "@/components/ui/spinner";
 import { Link, useRouter } from "@/i18n/navigation";
-import {
-  getLatestNotifications,
-  markNotificationsRead,
-} from "@/lib/notification-actions";
+import { markNotificationsRead } from "@/lib/notification-actions";
 import {
   NOTIFICATIONS_ARRIVED_EVENT,
   NOTIFICATIONS_PATH,
@@ -24,17 +21,16 @@ import { useUser } from "@/providers/user-data";
 import type { AppNotification } from "@/types/notifications";
 
 import BellItem from "./bell-item";
+import { loadBellFor, markBellRead, refreshBell, useBellState } from "./bell-store";
 
 // The bell with the unread count, and a menu with the latest notifications,
-// loaded each time it opens. The count comes from /me until the menu has
-// loaded the list's own count
+// refreshed each time it opens. The count comes from /me until the list's
+// own count has loaded. Both header bells share one list (see bell-store)
 export default function NotificationBell() {
   const t = useTranslations("Notifications");
   const router = useRouter();
   const { user } = useUser();
-  const [list, setList] = useState<AppNotification[] | null>(null);
-  const [listUnread, setListUnread] = useState<number | null>(null);
-  const [failed, setFailed] = useState(false);
+  const { list, unread: listUnread, failed } = useBellState();
   const [loading, startLoading] = useTransition();
   const userId = user?.id;
 
@@ -42,21 +38,11 @@ export default function NotificationBell() {
   // the real count as soon as the bell mounts, not only when it opens
   useEffect(() => {
     if (!userId) return;
-    let ignore = false;
-    function refresh() {
-      getLatestNotifications().then((result) => {
-        if (ignore || !result.ok) return;
-        setList(result.data.notifications);
-        setListUnread(result.data.unreadCount);
-      });
-    }
-    refresh();
+    loadBellFor(userId);
     // A push arrived: the count held here would otherwise stay stale
+    const refresh = () => void refreshBell();
     window.addEventListener(NOTIFICATIONS_ARRIVED_EVENT, refresh);
-    return () => {
-      ignore = true;
-      window.removeEventListener(NOTIFICATIONS_ARRIVED_EVENT, refresh);
-    };
+    return () => window.removeEventListener(NOTIFICATIONS_ARRIVED_EVENT, refresh);
   }, [userId]);
 
   if (!user) return null;
@@ -65,27 +51,13 @@ export default function NotificationBell() {
   const label = unread > 0 ? t("bellUnread", { count: unread }) : t("bell");
 
   function load(open: boolean) {
-    if (!open) return;
-    startLoading(async () => {
-      const result = await getLatestNotifications();
-      setFailed(!result.ok);
-      if (result.ok) {
-        setList(result.data.notifications);
-        setListUnread(result.data.unreadCount);
-      }
-    });
+    if (open) startLoading(() => refreshBell());
   }
 
   function opened(notification: AppNotification) {
     if (notification.read) return;
     markNotificationsRead([notification.id]).then(() => router.refresh());
-    setList(
-      (current) =>
-        current?.map((n) =>
-          n.id === notification.id ? { ...n, read: true } : n,
-        ) ?? null,
-    );
-    setListUnread((count) => (count ? count - 1 : count));
+    markBellRead(notification.id);
   }
 
   return (

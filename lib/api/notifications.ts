@@ -28,17 +28,14 @@ async function read<T>(label: string, load: () => Promise<T>): Promise<T | null>
   }
 }
 
-// Newest first, 20 a page. The API does the filtering
+// Newest first, 20 a page. The API does the filtering. (Primitives rather
+// than an object, so cache() matches repeat calls in one request)
 export const getNotifications = cache(
-  async ({
-    unread,
-    category,
-    page,
-  }: {
-    unread?: boolean;
-    category?: NotificationCategory;
-    page?: number;
-  } = {}): Promise<NotificationPage | null> =>
+  async (
+    unread?: boolean,
+    category?: NotificationCategory,
+    page?: number,
+  ): Promise<NotificationPage | null> =>
     read("the notifications", async () => {
       const res = await api.get<Envelope<NotificationPage>>("/v1/notifications", {
         ...PRIVATE,

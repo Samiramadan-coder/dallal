@@ -30,7 +30,7 @@ export default async function Page({ searchParams }: Props) {
   const [t, tPage, notifications, preferences] = await Promise.all([
     getTranslations("Notifications"),
     getTranslations("Account.pages.notifications"),
-    getNotifications({ unread, category, page: Number.isInteger(page) ? page : undefined }),
+    getNotifications(unread, category, Number.isInteger(page) ? page : undefined),
     // Only for the category names on the tabs
     getNotificationPreferences(),
   ]);

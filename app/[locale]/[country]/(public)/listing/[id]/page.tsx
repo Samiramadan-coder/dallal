@@ -23,7 +23,6 @@ import Gallery from "@/components/listing-page/gallery";
 import ListingJsonLd from "@/components/listing-page/listing-json-ld";
 import MetaLine from "@/components/listing-page/meta-line";
 import PriceBox from "@/components/listing-page/price-box";
-import RecordView from "@/components/listing-page/record-view";
 import RelatedListings from "@/components/listing-page/related-listings";
 import SafetyTips from "@/components/listing-page/safety-tips";
 import SellerCard from "@/components/listing-page/seller-card";
@@ -117,7 +116,6 @@ export default async function Page({ params }: Props) {
         sellerReviews={store?.store?.reviews}
         unavailable={unavailable}
       />
-      <RecordView listingId={listing.id} />
       <div className="mx-auto mt-30 max-w-7xl px-4 pt-6 pb-28 sm:px-6 lg:pb-12">
         <Breadcrumbs listing={listing} merchant={merchant} />
 

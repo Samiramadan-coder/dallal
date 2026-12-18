@@ -1362,7 +1362,14 @@
     }
   },
   "Api": {
-    "genericError": "Something went wrong. Please try again."
+    "genericError": "Something went wrong. Please try again.",
+    "rateLimited": "Too many attempts. Try again in {seconds} seconds."
+  },
+  "RateLimit": {
+    "metaTitle": "Too many attempts",
+    "title": "Too many attempts",
+    "description": "You'll be taken back automatically in {seconds} seconds.",
+    "retry": "Try again"
   },
   "Legal": {
     "eyebrow": "Legal",

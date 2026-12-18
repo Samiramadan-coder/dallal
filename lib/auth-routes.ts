@@ -20,6 +20,8 @@ export const APPEAL_PATH = "/auth/suspended/appeal";
 export const HOME_PATH = "/";
 // The signed-in user's account page
 export const ACCOUNT_PATH = "/account";
+// "Too many requests": counts down, then reloads the page the visitor was on
+export const RATE_LIMITED_PATH = "/rate-limited";
 
 // Pages that need a signed-in user (the route and all of its sub-paths).
 // Guest-only routes are never protected

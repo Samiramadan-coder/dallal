@@ -30,6 +30,7 @@ import {
 } from "./lib/country";
 import { routing } from "./i18n/routing";
 import { suggestCountry } from "./lib/api/geo-suggest";
+import { clientIpFrom } from "./lib/client-ip";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -60,13 +61,6 @@ function forwardRequestHeader(
   if (!names.includes(name)) names.push(name);
   response.headers.set(OVERRIDE_HEADERS, names.join(","));
   response.headers.set(`${REQUEST_HEADER_PREFIX}${name}`, value);
-}
-
-// Visitor's IP as reported by the hosting proxy / CDN in front of Next
-function getClientIp(request: NextRequest): string | null {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim() || null;
-  return request.headers.get("x-real-ip");
 }
 
 // Arabic is the default for everyone: only the URL or the visitor's own
@@ -174,7 +168,7 @@ export default async function proxy(request: NextRequest) {
       const remembered = request.cookies.get(COUNTRY_COOKIE)?.value;
       let suggested: string | null = null;
       if (!country && !isCountrySegment(remembered)) {
-        suggested = await suggestCountry(getClientIp(request));
+        suggested = await suggestCountry(clientIpFrom(request.headers));
       }
 
       const target =

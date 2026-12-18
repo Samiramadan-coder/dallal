@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_rethrow } from "next/navigation";
 
 import { routing } from "@/i18n/routing";
+import { getAuthToken } from "@/lib/api/auth-token";
 import { getListing, getStoreListings } from "@/lib/api/listings";
 import { getLocation } from "@/lib/api/location";
 import { getStoreById, isFollowingStore } from "@/lib/api/stores";
@@ -12,12 +13,13 @@ import type { Listing } from "@/types/listing";
 const DESCRIPTION_LENGTH = 160;
 const MORE_FROM_STORE = 4;
 
-// The page's listing, from the URL's id
+// The page's listing, from the URL's id. Signed in, it's read with the token,
+// which also records the view
 export async function loadListing(id: string): Promise<Listing | null> {
   const listingId = Number(id);
   if (!Number.isInteger(listingId) || listingId <= 0) return null;
-  const location = await getLocation();
-  return getListing(listingId, location?.lat, location?.lng);
+  const [location, token] = await Promise.all([getLocation(), getAuthToken()]);
+  return getListing(listingId, location?.lat, location?.lng, Boolean(token));
 }
 
 // A listing lives in one country: a version per language, not per country

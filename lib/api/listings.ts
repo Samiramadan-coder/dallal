@@ -19,7 +19,7 @@ import type { SearchResult } from "@/types/search";
 import { STORE_EDITORS } from "@/types/my-store";
 
 import { api, type QueryParams, type RequestOptions } from "./client";
-import { NotFoundError, ValidationError } from "./errors";
+import { NotFoundError, UnauthorizedError, ValidationError } from "./errors";
 import { getCountryCode } from "./selected-country";
 
 // Tag of every public listing read (listing pages, store listings), to
@@ -59,12 +59,44 @@ export const getMyListings = cache(
   },
 );
 
-// What buyers see (active, reserved or sold, of an open store): public and
-// cached, for the listing page. With the visitor's location, `branch` is the
-// nearest one and carries its distance. null = not found or not visible.
-// (Numbers rather than an object, so cache() matches repeat calls)
+// What buyers see on the listing page
+const BUYER_VISIBLE: readonly ListingStatus[] = ["active", "reserved", "sold"];
+
+// The signed-in read: the same listing, and the API adds it to the user's
+// "Recently viewed", so no second request is needed for that. Its owner
+// gets their own view of any status: keep only what buyers would see.
+// null = fall back to the public read (signed out meanwhile)
+async function readSignedIn(listingId: number, lat?: number, lng?: number) {
+  try {
+    const res = await api.get<Envelope<Listing>>(`/v1/listings/${listingId}`, {
+      cache: "no-store",
+      skipAuthRedirect: true,
+      query: { lat, lng },
+    });
+    return BUYER_VISIBLE.includes(res.data.status) ? res.data : undefined;
+  } catch (error) {
+    if (error instanceof NotFoundError) return undefined;
+    if (error instanceof UnauthorizedError) return null;
+    throw error;
+  }
+}
+
+// What buyers see (active, reserved or sold, of an open store), for the
+// listing page: public and cached for guests. With the visitor's location,
+// `branch` is the nearest one and carries its distance. null = not found or
+// not visible. (Primitives rather than an object, so cache() matches repeat
+// calls: generateMetadata and the page share one request)
 export const getListing = cache(
-  async (listingId: number, lat?: number, lng?: number): Promise<Listing | null> => {
+  async (
+    listingId: number,
+    lat?: number,
+    lng?: number,
+    signedIn = false,
+  ): Promise<Listing | null> => {
+    if (signedIn) {
+      const listing = await readSignedIn(listingId, lat, lng);
+      if (listing !== null) return listing ?? null;
+    }
     try {
       const res = await api.get<Envelope<Listing>>(`/v1/listings/${listingId}`, {
         ...PUBLIC,
