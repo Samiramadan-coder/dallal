@@ -7,6 +7,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 const tabs = [
   { key: "terms", href: "/legal/terms" },
   { key: "privacy", href: "/legal/privacy" },
+  { key: "prohibited", href: "/legal/prohibited" },
 ] as const;
 
 export default function LegalTabs() {
@@ -23,7 +24,7 @@ export default function LegalTabs() {
             href={tab.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "rounded-lg px-6 py-2.5 text-sm font-semibold tracking-wide transition-all duration-200",
+              "rounded-lg px-6 py-2.5 text-sm font-semibold tracking-wide",
               active
                 ? "bg-card text-card-foreground shadow-md"
                 : "text-[#4A4840] hover:text-[#1B6B4A]",

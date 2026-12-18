@@ -1,17 +1,32 @@
-import Hero from "@/components/about/hero";
-import NotDo from "@/components/about/not-do";
-import Audiences from "@/components/about/audiences";
-import Trust from "@/components/about/trust";
-import Countries from "@/components/about/countries";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-export default function Page() {
+import Hero from "@/components/about/hero";
+import Story from "@/components/about/story";
+import { getStaticPage } from "@/lib/api/content";
+import { markdownExcerpt } from "@/lib/markdown";
+
+// The admin's About page for the URL country. Not published → 404,
+// couldn't be loaded → the error page
+async function loadAbout() {
+  const page = await getStaticPage("about");
+  if (page === undefined) throw new Error("The about page couldn't be loaded");
+  if (!page?.body.trim()) notFound();
+  return page;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await loadAbout();
+  return { title: page.title, description: markdownExcerpt(page.body) };
+}
+
+export default async function Page() {
+  const page = await loadAbout();
+
   return (
     <div className="bg-card-foreground">
-      <Hero />
-      <NotDo />
-      <Audiences />
-      <Trust />
-      <Countries />
+      <Hero title={page.title} />
+      <Story body={page.body} />
     </div>
   );
 }

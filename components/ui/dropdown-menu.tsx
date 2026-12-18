@@ -2,14 +2,31 @@
 
 import * as React from "react";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
+import { AnimatePresence, motion } from "motion/react";
 
 import { cn } from "@/lib/utils";
 import { CheckIcon, ChevronRightIcon } from "lucide-react";
+import { OpenProvider, useIsOpen, useOpenRoot } from "@/components/ui/open-state";
+
+const POP = {
+  initial: { opacity: 0, scale: 0.95 },
+  animate: { opacity: 1, scale: 1 },
+  exit: { opacity: 0, scale: 0.95 },
+  transition: { duration: 0.12 },
+};
 
 function DropdownMenu({
+  open,
+  defaultOpen,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
-  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
+  const root = useOpenRoot({ open, defaultOpen, onOpenChange });
+  return (
+    <OpenProvider value={root.open}>
+      <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...root} {...props} />
+    </OpenProvider>
+  );
 }
 
 function DropdownMenuPortal({
@@ -33,22 +50,37 @@ function DropdownMenuTrigger({
 
 function DropdownMenuContent({
   className,
+  children,
   align = "start",
   sideOffset = 4,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
+  const open = useIsOpen();
   return (
-    <DropdownMenuPrimitive.Portal>
-      <DropdownMenuPrimitive.Content
-        data-slot="dropdown-menu-content"
-        sideOffset={sideOffset}
-        align={align}
-        className={cn(
-          "z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) min-w-32 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:overflow-hidden data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
-          className,
+    <DropdownMenuPrimitive.Portal forceMount>
+      <AnimatePresence>
+        {open && (
+          <DropdownMenuPrimitive.Content
+            key="content"
+            asChild
+            forceMount
+            sideOffset={sideOffset}
+            align={align}
+            {...props}
+          >
+            <motion.div
+              data-slot="dropdown-menu-content"
+              {...POP}
+              className={cn(
+                "z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) min-w-32 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10",
+                className,
+              )}
+            >
+              {children}
+            </motion.div>
+          </DropdownMenuPrimitive.Content>
         )}
-        {...props}
-      />
+      </AnimatePresence>
     </DropdownMenuPrimitive.Portal>
   );
 }
@@ -209,9 +241,17 @@ function DropdownMenuShortcut({
 }
 
 function DropdownMenuSub({
+  open,
+  defaultOpen,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
-  return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props} />;
+  const root = useOpenRoot({ open, defaultOpen, onOpenChange });
+  return (
+    <OpenProvider value={root.open}>
+      <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...root} {...props} />
+    </OpenProvider>
+  );
 }
 
 function DropdownMenuSubTrigger({
@@ -240,17 +280,27 @@ function DropdownMenuSubTrigger({
 
 function DropdownMenuSubContent({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
+  const open = useIsOpen();
   return (
-    <DropdownMenuPrimitive.SubContent
-      data-slot="dropdown-menu-sub-content"
-      className={cn(
-        "z-50 min-w-24 origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
-        className,
+    <AnimatePresence>
+      {open && (
+        <DropdownMenuPrimitive.SubContent key="sub" asChild forceMount {...props}>
+          <motion.div
+            data-slot="dropdown-menu-sub-content"
+            {...POP}
+            className={cn(
+              "z-50 min-w-24 origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10",
+              className,
+            )}
+          >
+            {children}
+          </motion.div>
+        </DropdownMenuPrimitive.SubContent>
       )}
-      {...props}
-    />
+    </AnimatePresence>
   );
 }
 

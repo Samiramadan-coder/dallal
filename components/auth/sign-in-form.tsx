@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useState } from "react";
 import {
   InputGroup,
@@ -12,6 +12,7 @@ import { fieldA11yProps } from "../form/input";
 import AuthField from "./auth-field";
 import { signIn } from "@/lib/auth";
 import { otpVerifyHref } from "@/lib/auth-routes";
+import type { OTPChannel } from "@/types/otp-verify";
 import SubmitBtn from "./submit-btn";
 import { useTranslations } from "next-intl";
 import { useRouter as useNextRouter } from "next/navigation";
@@ -25,11 +26,14 @@ export default function SignIn({
   callbackUrl,
   onSignedIn,
   onUnverified,
+  onLeave,
 }: {
   callbackUrl?: string | null;
   // Modal mode (see AuthGateDialog): called instead of navigating
   onSignedIn?: () => void;
-  onUnverified?: (phone: string) => void;
+  onUnverified?: (phone: string, channel?: OTPChannel) => void;
+  // Modal mode: called before going to the suspended account's page
+  onLeave?: () => void;
 }) {
   const router = useRouter();
   // `redirectTo` is already localized, so it skips next-intl's router
@@ -51,13 +55,21 @@ export default function SignIn({
     const result = await signIn(data, callbackUrl);
 
     if (result.ok) {
+      // Suspended or banned: the hold page says why, also from the modal
+      if (result.data.status === "on-hold") {
+        onLeave?.();
+        nextRouter.push(result.data.redirectTo);
+        return;
+      }
       if (result.data.status === "unverified") {
         toast.info(result.data.message);
         if (onUnverified) {
-          onUnverified(result.data.phone);
+          onUnverified(result.data.phone, result.data.channel);
           return;
         }
-        router.push(otpVerifyHref(result.data.phone, callbackUrl));
+        router.push(
+          otpVerifyHref(result.data.phone, callbackUrl, result.data.channel),
+        );
         return;
       }
 

@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
@@ -9,7 +8,7 @@
   --color-foreground: var(--foreground);
   --font-inter: var(--font-inter);
   --font-playfair: var(--font-playfair);
-  --font-cairo: var(--font-cairo);
+  --font-arabic: var(--font-plex-arabic);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -128,7 +127,7 @@
     @apply font-inter;
   }
   html[lang="ar"] {
-    @apply font-cairo;
+    @apply font-arabic;
   }
 }
 
@@ -136,8 +135,56 @@
   @apply mx-auto px-4 sm:px-5;
 }
 
+/* A thin, rounded scrollbar in the brand green, without arrow buttons */
+@utility scrollbar-soft {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: rgb(27 107 74 / 0.22);
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgb(27 107 74 / 0.45);
+  }
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+  /* Firefox has no ::-webkit-scrollbar (and Chrome would let these two
+     override it) */
+  @supports (-moz-appearance: none) {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(27 107 74 / 0.3) transparent;
+  }
+}
+
 .font-playfair {
   font-family: var(--font-playfair);
+}
+
+/* Playfair and serif have no Arabic glyphs: Arabic headings use the Arabic font */
+html[lang="ar"] :is(.font-playfair, .font-serif, .font-heading) {
+  font-family: var(--font-plex-arabic);
+}
+
+/* <Reveal onMount>: a CSS fade-up, so the hero shows without waiting for JS */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.reveal-on-mount {
+  animation: reveal-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-mount {
+    animation: none;
+  }
 }
 
 .gold-text {

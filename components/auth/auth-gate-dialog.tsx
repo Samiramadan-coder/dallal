@@ -11,16 +11,18 @@ import { cn } from "@/lib/utils";
 import SignIn from "./sign-in-form";
 import SignUp from "./sign-up-form";
 import OTPVerify from "./otp-verify";
+import GoogleSignIn from "./google-sign-in";
 import { Country } from "@/types/global";
 import { useTranslations } from "next-intl";
 import { formatPhoneForDisplay } from "@/lib/phone";
+import type { OTPChannel } from "@/types/otp-verify";
 
 type Tab = "sign-up" | "sign-in";
 
 type Step =
   | { name: Tab }
   // `from` is where "Change number" goes back to
-  | { name: "otp"; phone: string; from: Tab };
+  | { name: "otp"; phone: string; from: Tab; channel?: OTPChannel };
 
 // Quick sign-up / sign-in over the current page, opened by useAuthGate.
 // Reuses the auth forms in modal mode, so nothing navigates away
@@ -42,8 +44,13 @@ export default function AuthGateDialog({
   const [step, setStep] = useState<Step>({ name: "sign-up" });
 
   // The forms return the phone with or without "+"
-  const toOtp = (phone: string, from: Tab) =>
-    setStep({ name: "otp", phone: phone.trim().replace(/^\+/, ""), from });
+  const toOtp = (phone: string, from: Tab, channel?: OTPChannel) =>
+    setStep({
+      name: "otp",
+      phone: phone.trim().replace(/^\+/, ""),
+      from,
+      channel,
+    });
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -60,6 +67,7 @@ export default function AuthGateDialog({
             <OTPVerify
               phone={step.phone}
               displayPhone={formatPhoneForDisplay(step.phone, countries)}
+              sentVia={step.channel}
               onVerified={onAuthenticated}
               onChangeNumber={() => setStep({ name: step.from })}
             />
@@ -87,7 +95,7 @@ export default function AuthGateDialog({
                   aria-selected={step.name === tab}
                   onClick={() => setStep({ name: tab })}
                   className={cn(
-                    "h-full rounded-xl text-sm font-semibold text-muted-foreground transition-all hover:text-[#4A4840]",
+                    "h-full rounded-xl text-sm font-semibold text-muted-foreground hover:text-[#4A4840]",
                     step.name === tab &&
                       "bg-white text-[#0F4A31] shadow-sm hover:text-[#0F4A31]",
                   )}
@@ -101,14 +109,24 @@ export default function AuthGateDialog({
               <SignUp
                 countries={countries}
                 defaultCountryId={defaultCountryId}
-                onSignedUp={(phone) => toOtp(phone, "sign-up")}
+                onSignedUp={(phone, channel) =>
+                  toOtp(phone, "sign-up", channel)
+                }
               />
             ) : (
               <SignIn
                 onSignedIn={onAuthenticated}
-                onUnverified={(phone) => toOtp(phone, "sign-in")}
+                onUnverified={(phone, channel) =>
+                  toOtp(phone, "sign-in", channel)
+                }
+                onLeave={() => onOpenChange(false)}
               />
             )}
+
+            <GoogleSignIn
+              onSignedIn={onAuthenticated}
+              onLeave={() => onOpenChange(false)}
+            />
           </>
         )}
       </DialogContent>

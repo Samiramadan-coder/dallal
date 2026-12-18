@@ -28,7 +28,7 @@ export default function PasswordStrength({ value }: { value: string }) {
           <span
             key={i}
             className={cn(
-              "h-1 flex-1 rounded-full transition-colors",
+              "h-1 flex-1 rounded-full",
               i < style.bars ? style.bar : "bg-[rgba(27,107,74,0.12)]",
             )}
           />

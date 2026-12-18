@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { useCurrency } from "@/hook/use-currency";
-import { MOCK_CURRENCY, convert, roundApprox } from "@/lib/currency";
+import { convert, roundApprox } from "@/lib/currency";
 
 // An amount in its listing country's currency. With `approx`, signed-in
 // users from another country also see it in their own currency underneath
@@ -10,7 +10,6 @@ import { MOCK_CURRENCY, convert, roundApprox } from "@/lib/currency";
 export default function Price({
   value,
   currency,
-  mock = false,
   approx = false,
   digits,
   className,
@@ -19,9 +18,6 @@ export default function Price({
   value: number;
   // Currency `value` is in; defaults to the browse country's
   currency?: string;
-  // `value` is a mock amount in dirhams: convert it to the browse currency.
-  // TODO: remove once the APIs return local amounts
-  mock?: boolean;
   approx?: boolean;
   digits?: number;
   className?: string;
@@ -29,17 +25,16 @@ export default function Price({
 }) {
   const { currency: browse, userCurrency, format } = useCurrency();
 
-  const code = mock ? browse : (currency ?? browse);
-  const amount = mock ? (convert(value, MOCK_CURRENCY, browse) ?? value) : value;
+  const code = currency ?? browse;
 
   const inUserCurrency =
     approx && userCurrency && userCurrency !== code
-      ? convert(amount, code, userCurrency)
+      ? convert(value, code, userCurrency)
       : null;
 
   return (
     <>
-      <span className={className}>{format(amount, code, digits)}</span>
+      <span className={className}>{format(value, code, digits)}</span>
       {inUserCurrency !== null && (
         <span
           className={cn(

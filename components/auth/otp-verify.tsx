@@ -7,7 +7,7 @@ import {
   type FieldPath,
 } from "react-hook-form";
 
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import CodeBoxes, { CodeError } from "./code-boxes";
@@ -18,9 +18,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { resendOTP, verifyOTP } from "@/lib/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MessageCircle, Smartphone } from "lucide-react";
-import { OTPVerifyFormData, otpVerifySchema } from "@/types/otp-verify";
-
-type Channel = "whatsapp" | "sms";
+import {
+  type OTPChannel,
+  OTPVerifyFormData,
+  otpVerifySchema,
+} from "@/types/otp-verify";
 
 const linkButtonClass =
   "font-semibold underline underline-offset-2 disabled:opacity-40";
@@ -29,6 +31,7 @@ export default function OTPVerify({
   phone,
   displayPhone,
   callbackUrl,
+  sentVia,
   onVerified,
   onChangeNumber,
 }: {
@@ -38,6 +41,9 @@ export default function OTPVerify({
   displayPhone: string;
   // Where to go once verified; verifyOTP drops it if unsafe
   callbackUrl?: string | null;
+  // The channel the API reported for the last send. The first send is
+  // SMS, so that's assumed when the API didn't say
+  sentVia?: OTPChannel;
   // Modal mode (see AuthGateDialog): called instead of navigating
   onVerified?: () => void;
   onChangeNumber?: () => void;
@@ -47,7 +53,7 @@ export default function OTPVerify({
   const t = useTranslations("Auth.OTP");
   // Verify and resend both take the number with its "+"
   const fullPhone = "+" + phone;
-  const [channel, setChannel] = useState<Channel>("whatsapp");
+  const [channel, setChannel] = useState<OTPChannel>(sentVia ?? "sms");
   const countdown = useResendCountdown();
   const [resending, setResending] = useState(false);
 
@@ -65,14 +71,15 @@ export default function OTPVerify({
     },
   });
 
-  // TODO: the API has no channel option yet; switching only changes the label
-  async function resendCode(nextChannel: Channel = channel) {
+  // Asks the API for `nextChannel`. The label changes only when the API
+  // reports the channel it used (it doesn't on resend yet)
+  async function resendCode(nextChannel: OTPChannel = channel) {
     setResending(true);
-    const result = await resendOTP(fullPhone);
+    const result = await resendOTP(fullPhone, nextChannel);
     setResending(false);
 
     if (result.ok) {
-      setChannel(nextChannel);
+      if (result.data.channel) setChannel(result.data.channel);
       countdown.restart();
       resetField("verification_code");
       toast.success(result.data.message);

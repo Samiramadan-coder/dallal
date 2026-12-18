@@ -1,17 +1,38 @@
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
-import { ChevronDown, Dot } from "lucide-react";
+import { Dot } from "lucide-react";
+import TopicFaq from "@/components/reusable/topic-faq";
 import Boosts from "@/components/packages/boosts";
 import Pricing from "@/components/packages/pricing";
 import { headingFont } from "@/constants/marketplace";
 import { getLocale, getTranslations } from "next-intl/server";
 import CompareTable from "@/components/packages/compare-table";
+import { getPlans } from "@/lib/api/plans";
+import { getMySubscription } from "@/lib/api/billing";
+import { getCurrentUser } from "@/lib/session";
+import { BILLING_HREF, type CurrentPlan } from "@/lib/plan-change";
+import { OPEN_STORE_HREF } from "@/lib/store-application";
+import GatedLink from "@/components/auth/gated-link";
 
-const faqs = ["q1", "q2", "q3", "q4", "q5", "q6"] as const;
+const primaryCta =
+  "rounded-xl bg-primary px-8 py-3.5 text-sm font-bold tracking-wide text-background shadow-[0_4px_24px_color-mix(in_srgb,var(--primary)_35%,transparent)] hover:bg-[#E8D5A0]";
+
+// The signed-in owner's store plan, so the buttons offer upgrade / downgrade
+// instead of opening a store; null for guests and individuals
+async function getCurrentPlan(): Promise<CurrentPlan | null> {
+  const user = await getCurrentUser();
+  if (!user?.ownedStore) return null;
+  const sub = await getMySubscription(user.ownedStore.id);
+  return sub && { plan: sub.plan, cycle: sub.cycle, status: sub.status };
+}
 
 export default async function Page() {
   const locale = await getLocale();
-  const t = await getTranslations("Packages");
+  const [t, plans, current] = await Promise.all([
+    getTranslations("Packages"),
+    getPlans(),
+    getCurrentPlan(),
+  ]);
   const font = headingFont(locale);
 
   return (
@@ -43,38 +64,17 @@ export default async function Page() {
         </div>
       </div>
 
-      <Pricing />
-      <CompareTable />
+      <Pricing plans={plans} current={current} />
+      {plans.length > 0 && <CompareTable plans={plans} current={current} />}
       <Boosts />
 
-      {/* FAQ */}
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-3xl px-6">
-          <div className="mb-12 text-center">
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#1B6B4A]">
-              {t("faq.eyebrow")}
-            </p>
-            <h2
-              className={cn(font, "text-balance text-3xl font-bold text-foreground")}
-            >
-              {t("faq.title")}
-            </h2>
-          </div>
-          <div className="flex flex-col divide-y divide-[rgba(27,107,74,0.1)]">
-            {faqs.map((id) => (
-              <details key={id} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-start font-semibold text-foreground [&::-webkit-details-marker]:hidden">
-                  {t(`faq.items.${id}.q`)}
-                  <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-[#4A4840]">
-                  {t(`faq.items.${id}.a`)}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* The help center's "payments" questions */}
+      <TopicFaq
+        topic="payments"
+        eyebrow={t("faq.eyebrow")}
+        title={t("faq.title")}
+        className="lg:py-20"
+      />
 
       {/* CTA */}
       <section className="bg-background py-16">
@@ -91,15 +91,18 @@ export default async function Page() {
             {t("cta.description")}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/store/open"
-              className="rounded-xl bg-primary px-8 py-3.5 text-sm font-bold tracking-wide text-background shadow-[0_4px_24px_color-mix(in_srgb,var(--primary)_35%,transparent)] transition-all duration-200 hover:bg-[#E8D5A0]"
-            >
-              {t("cta.open")}
-            </Link>
+            {current ? (
+              <Link href={BILLING_HREF} className={primaryCta}>
+                {t("planCta.manage")}
+              </Link>
+            ) : (
+              <GatedLink href={OPEN_STORE_HREF} className={primaryCta}>
+                {t("cta.open")}
+              </GatedLink>
+            )}
             <Link
               href="/browse"
-              className="rounded-xl border border-primary/25 px-8 py-3.5 text-sm font-medium tracking-wide text-[rgba(245,240,232,0.7)] transition-all duration-200 hover:border-primary/50 hover:text-primary"
+              className="rounded-xl border border-primary/25 px-8 py-3.5 text-sm font-medium tracking-wide text-[rgba(245,240,232,0.7)] hover:border-primary/50 hover:text-primary"
             >
               {t("cta.browse")}
             </Link>

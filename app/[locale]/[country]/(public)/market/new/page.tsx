@@ -2,6 +2,15 @@ import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
 import { getLocale, getTranslations } from "next-intl/server";
+import { isIdVerified } from "@/lib/kyc";
+import { getCurrentUser } from "@/lib/session";
+import { getMyMarket } from "@/lib/api/market";
+import LimitIndicator from "@/components/market/limit-indicator";
+import { redirect } from "@/i18n/server-navigation";
+import ListingFormLoader from "@/components/listing-form/listing-form-loader";
+
+const MARKET_PATH = "/market";
+const MY_LISTINGS = "/account/listings";
 
 // Private page: keep it out of search results
 export const metadata: Metadata = {
@@ -12,7 +21,13 @@ export const metadata: Metadata = {
 // (see PROTECTED_ROUTES in lib/auth-routes.ts)
 export default async function Page() {
   const locale = await getLocale();
-  const t = await getTranslations("Market.new");
+  // Posting needs a verified ID. The Post buttons ask for it first; this
+  // catches a typed URL or a stale link
+  if (!isIdVerified(await getCurrentUser())) {
+    return redirect({ href: MARKET_PATH, locale });
+  }
+
+  const [t, market] = await Promise.all([getTranslations("Market.new"), getMyMarket()]);
 
   return (
     <div className="min-h-screen bg-card-foreground">
@@ -32,11 +47,9 @@ export default async function Page() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-10">
-        {/* Until the listing form is designed */}
-        <div className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-16 text-center text-sm text-muted-foreground">
-          {t("comingSoon")}
-        </div>
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 md:py-10">
+        {market && <LimitIndicator limit={market.limit} className="mb-6" />}
+        <ListingFormLoader mode="personal" doneHref={MY_LISTINGS} />
       </div>
     </div>
   );

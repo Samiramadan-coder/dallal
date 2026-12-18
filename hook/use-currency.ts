@@ -7,7 +7,6 @@ import { useUser } from "@/providers/user-data";
 import { primaryCountry, resolveCountry } from "@/lib/country";
 import {
   MOCK_CURRENCY,
-  convert,
   currencyLabel,
   formatMoney,
 } from "@/lib/currency";
@@ -30,10 +29,6 @@ export function useCurrency() {
     label: currencyLabel(currency, locale),
     // The user's own currency, null for guests
     userCurrency,
-    // A mock amount (written in dirhams) in the browse currency.
-    // TODO: drop once the APIs return local amounts
-    fromMock: (value: number) =>
-      convert(value, MOCK_CURRENCY, currency) ?? value,
     // Formats an amount in `code` (the browse currency by default)
     format: (value: number, code = currency, digits?: number) =>
       formatMoney(value, code, locale, digits),

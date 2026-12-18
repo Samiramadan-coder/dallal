@@ -3,11 +3,18 @@
 import { cookies } from "next/headers";
 import { redirect } from "@/i18n/server-navigation";
 import { api } from "@/lib/api/client";
-import { clearAuthToken, setAuthToken } from "@/lib/api/auth-token";
+import { readSessionTokens } from "@/lib/api/auth-cookie";
+import { clearSession, setSession } from "@/lib/api/auth-token";
 import { ForbiddenError, runAction } from "@/lib/api/errors";
 import type { ActionResult } from "@/lib/api/errors";
 import { resolveLocale } from "@/lib/api/locale";
 import {
+  accountHoldFrom,
+  clearAccountHold,
+  setAccountHold,
+} from "@/lib/api/account-hold";
+import {
+  ACCOUNT_HOLD_PATH,
   ACCOUNT_PATH,
   HOME_PATH,
   localizePath,
@@ -16,14 +23,68 @@ import {
 import { getCountryCode } from "@/lib/api/selected-country";
 import { getCountries } from "@/lib/api/global";
 import { COUNTRY_COOKIE } from "@/lib/country";
+import { unregisterPushDevice } from "@/lib/push-device";
 import type { ForgotPasswordFormData } from "@/types/forgot-password";
-import type { OTPVerifyFormData } from "@/types/otp-verify";
+import { parseOTPChannel } from "@/types/otp-verify";
+import type { OTPChannel, OTPVerifyFormData } from "@/types/otp-verify";
 import type { ResetPasswordFormData } from "@/types/reset-password";
 import type { SignInFormData } from "@/types/sign-in";
 import type { SignUpFormData } from "@/types/sign-up";
 
 type MessageResponse = { message: string };
-type TokenResponse = { message: string; data: { token: string } };
+// Endpoints that send an OTP also say which channel they used
+type OTPSentResponse = {
+  message: string;
+  channel?: unknown;
+  data?: { channel?: unknown };
+};
+type OTPSent = { message: string; channel?: OTPChannel };
+
+function sentVia(res: OTPSentResponse): OTPChannel | undefined {
+  return parseOTPChannel(res.data?.channel ?? res.channel);
+}
+
+// Login, Verify code, Refresh and social sign-in answer with an access
+// token (60 min) and a refresh token (30 days) in `data` (DH-20)
+type TokenResponse = { message: string; data?: unknown };
+
+// Stores the session from a token response. A 2xx without a token is an
+// API bug, shown as the generic error
+async function startSession(res: TokenResponse): Promise<void> {
+  const tokens = readSessionTokens(res.data);
+  if (!tokens) throw new Error("The API answered without a token");
+  await setSession(tokens);
+  // A lifted suspension: the appeal's support token isn't needed anymore
+  await clearAccountHold();
+}
+
+// A suspended or banned account (403 with data.status): keep the reason,
+// end date and support-only token for the hold page, and go there
+async function toAccountHold(
+  error: unknown,
+): Promise<{ status: "on-hold"; redirectTo: string } | undefined> {
+  const hold = accountHoldFrom(error);
+  if (!hold) return undefined;
+  await setAccountHold(hold);
+  return {
+    status: "on-hold",
+    redirectTo: localizePath(
+      ACCOUNT_HOLD_PATH,
+      await resolveLocale(),
+      await getCountryCode(),
+    ),
+  };
+}
+
+// The account's primary number as the API stored it ("+971501112233")
+function primaryPhone(user: unknown): string | undefined {
+  const phones = (user as { phones?: unknown } | undefined)?.phones;
+  if (!Array.isArray(phones)) return undefined;
+  const primary =
+    phones.find((p) => p?.is_primary) ?? (phones[0] as unknown);
+  const phone = (primary as { phone?: unknown } | undefined)?.phone;
+  return typeof phone === "string" && phone ? phone : undefined;
+}
 
 // Guest endpoints: no token is sent, and a 401 (e.g. wrong credentials)
 // is shown as an error instead of redirecting to sign-in
@@ -42,10 +103,7 @@ async function afterSignInUrl(
   );
 }
 
-type RegisterResponse = {
-  message: string;
-  data?: { phone?: unknown; user?: { phone?: unknown } };
-};
+type RegisterResponse = OTPSentResponse & { data?: { user?: unknown } };
 
 // "0501112233" in the UAE → "+971501112233"
 async function internationalPhone(
@@ -71,7 +129,7 @@ async function phoneCountry(phone: string): Promise<string | null> {
 // Sign Up. Returns the phone the OTP was sent to, for the verify page
 export async function signUp(
   values: SignUpFormData,
-): Promise<ActionResult<{ message: string; phone: string }>> {
+): Promise<ActionResult<OTPSent & { phone: string }>> {
   return runAction(async () => {
     const countryId = Number(values.country_id);
     const res = await api.post<RegisterResponse>(
@@ -80,30 +138,40 @@ export async function signUp(
       GUEST,
     );
 
-    // Prefer the number as the API stored it
-    const stored = res.data?.phone ?? res.data?.user?.phone;
+    // Prefer the number as the API normalised it (data.user.phones)
     return {
       message: res.message,
+      channel: sentVia(res),
       phone:
-        typeof stored === "string"
-          ? stored
-          : await internationalPhone(values.phone, countryId),
+        primaryPhone(res.data?.user) ??
+        (await internationalPhone(values.phone, countryId)),
     };
   });
 }
 
-// Resend the phone verification OTP
+// Sends a new sign-up OTP. The API needs `purpose`. It ignores `channel`
+// for now (even "fax" passes) and doesn't report the channel it used, so
+// the requested one is never echoed back as if it were used
+async function sendSignUpOTP(
+  phone: string,
+  channel?: OTPChannel,
+): Promise<OTPSent> {
+  const res = await api.post<OTPSentResponse>(
+    "/v1/auth/otp/send",
+    { phone, purpose: "signup", ...(channel && { channel }) },
+    GUEST,
+  );
+  return { message: res.message, channel: sentVia(res) };
+}
+
+// Resend the phone verification OTP, optionally on another channel
 export async function resendOTP(
   phone: string,
-): Promise<ActionResult<{ message: string }>> {
-  return runAction(async () => {
-    const res = await api.post<MessageResponse>(
-      "/v1/auth/phone/resend",
-      { phone },
-      GUEST,
-    );
-    return { message: res.message };
-  });
+  channel?: OTPChannel,
+): Promise<ActionResult<OTPSent>> {
+  return runAction(() =>
+    sendSignUpOTP(phone, parseOTPChannel(channel)),
+  );
 }
 
 // Verify the sign-up phone OTP; signs the user in on success
@@ -121,7 +189,7 @@ export async function verifyOTP(
       },
       GUEST,
     );
-    await setAuthToken(res.data.token);
+    await startSession(res);
 
     // The verified phone is the primary one: its country becomes the
     // default browse country (remembered for URLs without a country)
@@ -153,35 +221,64 @@ export type SignInResult =
   | { status: "signed-in"; message: string; redirectTo: string }
   // The phone isn't verified yet (the API answers 403 with the phone)
   // `message` says a code was sent, like after sign-up
-  | { status: "unverified"; phone: string; message: string };
+  | ({ status: "unverified"; phone: string } & OTPSent)
+  // Suspended or banned: go to the hold page (redirectTo is localized)
+  | { status: "on-hold"; redirectTo: string };
 
-function unverifiedPhone(error: ForbiddenError): string | undefined {
-  const body = error.body as { data?: { phone?: unknown } } | undefined;
-  const phone = body?.data?.phone;
-  if (typeof phone !== "string" || !phone.trim()) return undefined;
+type UnverifiedBody = {
+  data?: {
+    requires_phone_verification?: unknown;
+    phone?: unknown;
+    resend_in?: unknown;
+  };
+};
 
-  // Verify and resend take the number with its "+"
-  return "+" + phone.trim().replace(/^\+/, "");
+// A 403 for a number that still waits for its code:
+// { requires_phone_verification: true, phone, resend_in }. Suspended and
+// banned accounts get a 403 too, without these
+function unverifiedAccount(
+  error: unknown,
+): { phone: string; codeSent: boolean } | undefined {
+  if (!(error instanceof ForbiddenError)) return undefined;
+  const data = (error.body as UnverifiedBody | undefined)?.data;
+  if (data?.requires_phone_verification !== true) return undefined;
+  if (typeof data.phone !== "string" || !data.phone.trim()) return undefined;
+
+  return {
+    // Verify and resend take the number with its "+"
+    phone: "+" + data.phone.trim().replace(/^\+/, ""),
+    // A resend_in means a code just went out (or one may not be asked
+    // for yet), so sending another would only hit the 60 s limit
+    codeSent: typeof data.resend_in === "number",
+  };
 }
 
-// Sends a fresh code before the OTP page, as sign-up does, so the page's
-// resend countdown matches a code that was really sent. A failure (e.g. a throttled resend) mustn't block the user: the
-// page can still resend
+// Makes sure a code is on its way before the OTP page, so its resend
+// countdown matches a code that was really sent. A failure (e.g. a
+// throttled resend) mustn't block the user: the page can still resend
 async function sendVerificationCode(
   phone: string,
   fallbackMessage: string,
-): Promise<string> {
+): Promise<OTPSent> {
   try {
-    const res = await api.post<MessageResponse>(
-      "/v1/auth/phone/resend",
-      { phone },
-      GUEST,
-    );
-    return res.message;
+    return await sendSignUpOTP(phone);
   } catch (error) {
     console.error("[auth] sending the verification code failed", error);
-    return fallbackMessage;
+    return { message: fallbackMessage };
   }
+}
+
+async function toUnverified(
+  account: { phone: string; codeSent: boolean },
+  message: string,
+): Promise<{ status: "unverified"; phone: string } & OTPSent> {
+  return {
+    status: "unverified",
+    phone: account.phone,
+    ...(account.codeSent
+      ? { message }
+      : await sendVerificationCode(account.phone, message)),
+  };
 }
 
 // Sign In
@@ -196,28 +293,101 @@ export async function signIn(
         { ...values, device_name: "web" },
         GUEST,
       );
-      await setAuthToken(res.data.token);
+      await startSession(res);
       return {
         status: "signed-in",
         message: res.message,
         redirectTo: await afterSignInUrl(callbackUrl),
       };
     } catch (error) {
-      const phone =
-        error instanceof ForbiddenError ? unverifiedPhone(error) : undefined;
-      if (phone) {
-        return {
-          status: "unverified",
-          phone,
-          message: await sendVerificationCode(
-            phone,
-            (error as ForbiddenError).message,
-          ),
-        };
+      const account = unverifiedAccount(error);
+      if (account) {
+        return toUnverified(account, (error as ForbiddenError).message);
       }
-      // runAction turns everything else into an ActionFailure
+      const hold = await toAccountHold(error);
+      if (hold) return hold;
+      // runAction turns everything else (422, 429 lockout) into an
+      // ActionFailure carrying the API's message
       throw error;
     }
+  });
+}
+
+export type GoogleSignInResult =
+  | { status: "signed-in"; message: string; redirectTo: string }
+  // A new Google account: send the same request again with a number
+  | { status: "needs-phone"; message: string }
+  // The number was claimed and a code sent: verify it like after sign-up
+  | ({ status: "unverified"; phone: string } & OTPSent)
+  | { status: "on-hold"; redirectTo: string };
+
+type GoogleResponse = {
+  message: string;
+  data?: {
+    token?: unknown;
+    needs_phone?: unknown;
+    requires_phone_verification?: unknown;
+    phone?: unknown;
+    user?: unknown;
+  };
+};
+
+// Sign in (or up) with Google. `idToken` is the credential Google Identity
+// Services returns. A known identity is signed in; a new one answers
+// needs_phone, and the same call with `phone` + `country_id` claims the
+// number and sends it a code (then Verify code with purpose signup).
+// While the backend has Google turned off it answers 422 "not available
+// yet", which the button shows as is
+export async function signInWithGoogle(
+  idToken: string,
+  callbackUrl?: string | null,
+  phone?: { phone: string; country_id: number },
+): Promise<ActionResult<GoogleSignInResult>> {
+  return runAction(async (): Promise<GoogleSignInResult> => {
+    let res: GoogleResponse;
+    try {
+      res = await api.post<GoogleResponse>(
+        "/v1/auth/social/google",
+        {
+          id_token: String(idToken),
+          device_name: "web",
+          ...(phone && {
+            phone: String(phone.phone),
+            country_id: Number(phone.country_id),
+          }),
+        },
+        GUEST,
+      );
+    } catch (error) {
+      const hold = await toAccountHold(error);
+      if (hold) return hold;
+      throw error;
+    }
+
+    if (readSessionTokens(res.data)) {
+      await startSession(res);
+      return {
+        status: "signed-in",
+        message: res.message,
+        redirectTo: await afterSignInUrl(callbackUrl),
+      };
+    }
+
+    if (res.data?.requires_phone_verification === true) {
+      const number =
+        (typeof res.data.phone === "string" && res.data.phone) ||
+        primaryPhone(res.data.user);
+      if (number) {
+        return {
+          status: "unverified",
+          phone: "+" + number.replace(/^\+/, ""),
+          message: res.message,
+          channel: sentVia(res as OTPSentResponse),
+        };
+      }
+    }
+
+    return { status: "needs-phone", message: res.message };
   });
 }
 
@@ -249,19 +419,23 @@ export async function resetPassword(
   });
 }
 
-// Revokes the token on the API (best effort), clears the cookie and goes
-// home. Redirecting from here avoids re-rendering the current (protected)
-// page without a token, which would bounce to sign-in
+// Ends this session on the API (access and refresh token, best effort),
+// clears the cookies and goes home. Redirecting from here avoids
+// re-rendering the current (protected) page without a token, which would
+// bounce to sign-in
 export async function signOut(): Promise<void> {
+  // While the token still works: this browser stops getting the push
+  await unregisterPushDevice();
+
   try {
-    await api.post("/v1/auth/logout", undefined, {
-      skipAuthRedirect: true,
-    });
+    // The empty body matters: a POST without Content-Length is downgraded
+    // to GET before it reaches the API, which then answers 405
+    await api.post("/v1/auth/logout", {}, { skipAuthRedirect: true });
   } catch (error) {
     // An expired token or an API hiccup shouldn't keep the user signed in
     console.error("[auth] logout request failed", error);
   }
 
-  await clearAuthToken();
+  await clearSession();
   await redirect({ href: HOME_PATH, locale: await resolveLocale() });
 }

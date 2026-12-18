@@ -1,37 +1,34 @@
+import { Bell } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { cn } from "@/lib/utils";
-import { recentActivity } from "@/constants/account";
-import OverviewPanel from "./panel";
 
+import NotificationRow from "@/components/account/notifications/notification-row";
+import { getNotifications } from "@/lib/api/notifications";
+
+import OverviewPanel, { PanelEmpty } from "./panel";
+
+const SHOWN = 5;
+
+// The latest notifications
 export default async function RecentActivity() {
-  const t = await getTranslations("Account.overview.activity");
+  const [t, notifications] = await Promise.all([
+    getTranslations("Account.overview.activity"),
+    getNotifications(),
+  ]);
+  const latest = notifications?.data.slice(0, SHOWN) ?? [];
 
   return (
-    <OverviewPanel
-      title={t("title")}
-      linkLabel={t("all")}
-      href="/account/notifications"
-    >
-      <ul className="space-y-4">
-        {recentActivity.map((item) => (
-          <li key={item.id} className="flex gap-3">
-            <span
-              className={cn(
-                "mt-1.5 size-1.5 shrink-0 rounded-full",
-                item.unread ? "bg-primary" : "bg-[#d9d4c8]",
-              )}
-            />
-            <div>
-              <p className="text-sm font-medium text-foreground">
-                {t(`types.${item.type}`, { name: item.name ?? "" })}
-              </p>
-              <p className="text-xs text-muted-foreground mt-1">
-                {t(`ago.${item.ago.unit}`, { count: item.ago.count })}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
+    <OverviewPanel title={t("title")} linkLabel={t("all")} href="/account/notifications">
+      {!notifications ? (
+        <PanelEmpty icon={Bell} text={t("loadError")} />
+      ) : latest.length === 0 ? (
+        <PanelEmpty icon={Bell} text={t("empty")} />
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {latest.map((notification) => (
+            <NotificationRow key={notification.id} notification={notification} compact />
+          ))}
+        </ul>
+      )}
     </OverviewPanel>
   );
 }

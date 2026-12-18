@@ -24,7 +24,7 @@ import {
 } from "react-hook-form";
 
 import Image from "next/image";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useState } from "react";
 import { Input } from "../ui/input";
 import { FieldError } from "../ui/field";
@@ -40,6 +40,7 @@ import { fieldA11yProps } from "../form/input";
 import AuthField from "./auth-field";
 import PasswordStrength from "../form/password-strength";
 import { SignUpFormData, signUpSchema } from "@/types/sign-up";
+import type { OTPChannel } from "@/types/otp-verify";
 
 const inputGroupClass =
   "h-11 rounded-xl border-[rgba(27,107,74,0.18)] bg-white";
@@ -56,7 +57,7 @@ export default function SignUp({
   // Pre-selects the country chosen in the header
   defaultCountryId?: number;
   // Modal mode (see AuthGateDialog): called instead of opening the OTP page
-  onSignedUp?: (phone: string) => void;
+  onSignedUp?: (phone: string, channel?: OTPChannel) => void;
 }) {
   const router = useRouter();
   const t = useTranslations("Auth.SignUp");
@@ -98,10 +99,12 @@ export default function SignUp({
     if (result.ok) {
       toast.success(result.data.message);
       if (onSignedUp) {
-        onSignedUp(result.data.phone);
+        onSignedUp(result.data.phone, result.data.channel);
         return;
       }
-      router.push(otpVerifyHref(result.data.phone, callbackUrl));
+      router.push(
+        otpVerifyHref(result.data.phone, callbackUrl, result.data.channel),
+      );
       return;
     }
 

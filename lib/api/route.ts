@@ -3,7 +3,7 @@ import "server-only";
 import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
 
-import { AUTH_COOKIE_NAME } from "./auth-cookie";
+import { SESSION_COOKIES } from "./auth-cookie";
 import { ApiError, NetworkError, ValidationError } from "./errors";
 import type { FieldErrors } from "./errors";
 import { getGenericErrorMessage } from "./messages";
@@ -37,7 +37,9 @@ export async function toErrorResponse(
     { status },
   );
 
-  if (error.status === 401) response.cookies.delete(AUTH_COOKIE_NAME);
+  if (error.status === 401) {
+    for (const name of SESSION_COOKIES) response.cookies.delete(name);
+  }
 
   return response;
 }

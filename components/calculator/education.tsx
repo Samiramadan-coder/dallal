@@ -41,9 +41,9 @@ export default async function Education() {
         {items.map(({ key, icon: Icon }, i) => (
           <div
             key={key}
-            className="group relative rounded-3xl border border-[rgba(27,107,74,0.1)] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_48px_rgba(27,107,74,0.12)]"
+            className="group relative rounded-3xl border border-[rgba(27,107,74,0.1)] bg-white p-7 hover:shadow-[0_16px_48px_rgba(27,107,74,0.12)]"
           >
-            <div className="absolute inset-x-7 top-0 h-0.5 rounded-full bg-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <div className="absolute inset-x-7 top-0 h-0.5 rounded-full bg-primary opacity-0 group-hover:opacity-100" />
             <div className="flex items-start gap-5">
               <div className="relative shrink-0">
                 <div className="flex size-14 items-center justify-center rounded-2xl border border-[rgba(27,107,74,0.12)] bg-[rgba(27,107,74,0.07)] text-[#1B6B4A]">

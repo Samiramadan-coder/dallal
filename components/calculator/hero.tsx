@@ -1,24 +1,37 @@
-import { cn } from "@/lib/utils";
+import { changeTrend, cn } from "@/lib/utils";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { headingFont, metalRates } from "@/constants/marketplace";
-import { getSelectedCountry } from "@/lib/api/selected-country";
-import { MOCK_CURRENCY, convert, currencyLabel } from "@/lib/currency";
+import { headingFont } from "@/constants/marketplace";
+import { getMetalPrices } from "@/lib/api/prices";
+import { getCountryCode, getSelectedCountry } from "@/lib/api/selected-country";
+import { currencyLabel } from "@/lib/currency";
+import { toMetalRates } from "@/lib/metal-rates";
+import UpdatedAt from "./updated-at";
+import Pulse from "@/components/motion/pulse";
 
 export default async function Hero() {
   const locale = await getLocale();
   const t = await getTranslations("Calculator.hero");
-  const country = await getSelectedCountry();
-  const code = country?.currency ?? MOCK_CURRENCY;
-  const currency = currencyLabel(code, locale);
-  // TODO: the country's rates from the API; the mock ones are in dirhams
-  const local = (price: number) => convert(price, MOCK_CURRENCY, code) ?? price;
+  const [country, prices] = await Promise.all([
+    getSelectedCountry(),
+    // Same cached request as the country layout's
+    getCountryCode().then(getMetalPrices),
+  ]);
+  const currency = currencyLabel(
+    prices?.currency ?? country?.currency ?? "AED",
+    locale,
+  );
   const font = headingFont(locale);
+  const rates = toMetalRates(prices);
 
   const chips = [
-    ...metalRates.gold.slice(0, 4),
-    { ...metalRates.silver[0], label: `${t("silver")} ${metalRates.silver[0].label}` },
-    { ...metalRates.platinum[1], label: `${t("platinum")} ${metalRates.platinum[1].label}` },
+    ...rates.gold.slice(0, 4),
+    ...rates.silver
+      .slice(0, 1)
+      .map((r) => ({ ...r, label: `${t("silver")} ${r.label}` })),
+    ...rates.platinum
+      .slice(0, 1)
+      .map((r) => ({ ...r, label: `${t("platinum")} ${r.label}` })),
   ];
 
   return (
@@ -75,7 +88,8 @@ export default async function Hero() {
 
           <div className="flex flex-wrap gap-2 lg:max-w-xl lg:justify-end">
             {chips.map((chip) => {
-              const up = chip.change >= 0;
+              const trend =
+                chip.change === null ? "flat" : changeTrend(chip.change);
               return (
                 <div
                   key={chip.label}
@@ -85,26 +99,35 @@ export default async function Hero() {
                     <span className="text-[11px] font-black tracking-widest text-[#E8D5A0]">
                       {chip.label}
                     </span>
-                    <span
-                      dir="ltr"
-                      className={cn(
-                        "flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold",
-                        up
-                          ? "bg-[rgba(109,217,138,0.15)] text-[#6DD98A]"
-                          : "bg-[rgba(248,113,113,0.15)] text-[#F87171]",
-                      )}
-                    >
-                      {up ? (
-                        <TrendingUp className="size-2.5" />
-                      ) : (
-                        <TrendingDown className="size-2.5" />
-                      )}
-                      {up ? "+" : ""}
-                      {chip.change.toFixed(2)}%
-                    </span>
+                    {/* No previous close yet (e.g. launch day): no percentage */}
+                    {chip.change === null ? (
+                      <span className="text-[9px] font-bold text-[rgba(245,240,232,0.35)]">
+                        —
+                      </span>
+                    ) : (
+                      <span
+                        dir="ltr"
+                        className={cn(
+                          "flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold",
+                          trend === "up"
+                            ? "bg-[rgba(109,217,138,0.15)] text-[#6DD98A]"
+                            : trend === "down"
+                              ? "bg-[rgba(248,113,113,0.15)] text-[#F87171]"
+                              : "bg-[rgba(245,240,232,0.08)] text-[rgba(245,240,232,0.55)]",
+                        )}
+                      >
+                        {trend === "up" ? (
+                          <TrendingUp className="size-2.5" />
+                        ) : trend === "down" ? (
+                          <TrendingDown className="size-2.5" />
+                        ) : null}
+                        {trend === "up" ? "+" : ""}
+                        {trend === "flat" ? "0.00" : chip.change.toFixed(2)}%
+                      </span>
+                    )}
                   </div>
                   <div className={cn(font, "mt-1 text-xl font-bold text-card-foreground")}>
-                    {local(chip.price).toFixed(2)}
+                    {chip.price.toFixed(2)}
                   </div>
                   <div className="mt-0.5 text-[9px] text-[rgba(245,240,232,0.35)]">
                     {t("perGram", { currency })}
@@ -116,9 +139,9 @@ export default async function Hero() {
         </div>
 
         <div className="mt-8 flex items-center gap-2">
-          <div className="size-1.5 animate-pulse rounded-full bg-[#6DD98A]" />
+          <Pulse className="size-1.5 rounded-full bg-[#6DD98A]" />
           <span className="text-[10px] text-[rgba(245,240,232,0.35)]">
-            {t("updated", { time: "–" })}
+            <UpdatedAt />
           </span>
         </div>
       </div>

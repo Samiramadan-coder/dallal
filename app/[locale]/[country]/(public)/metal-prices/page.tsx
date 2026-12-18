@@ -43,14 +43,14 @@ async function Cta() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/sell"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-background transition-colors hover:bg-[#D8B556]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-background hover:bg-[#D8B556]"
             >
               {t("sell")}
               <ArrowRight className="size-4 rtl:rotate-180" />
             </Link>
             <Link
               href="/browse?category=gold-jewelry"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary/40 px-6 py-3.5 text-sm font-bold text-card-foreground transition-colors hover:bg-primary/12"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary/40 px-6 py-3.5 text-sm font-bold text-card-foreground hover:bg-primary/12"
             >
               <Gem className="size-4" />
               {t("browse")}

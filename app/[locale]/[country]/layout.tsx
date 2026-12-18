@@ -4,10 +4,15 @@ import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { getCountries } from "@/lib/api/global";
-import { DEFAULT_COUNTRY } from "@/lib/country";
+import { DEFAULT_COUNTRY, isCountrySegment } from "@/lib/country";
 import { localizePath, PATHNAME_HEADER, splitPath } from "@/lib/auth-routes";
+import ComingSoonView from "@/components/shared/coming-soon-view";
+import Footer from "@/components/shared/footer/footer";
+import Header from "@/components/shared/header/header";
 import CountrySuggestion from "@/components/shared/country-suggestion";
 import { CountriesProvider } from "@/providers/countries";
+import { getMetalPrices } from "@/lib/api/prices";
+import { MetalPricesProvider } from "@/providers/metal-prices";
 
 type Props = {
   children: React.ReactNode;
@@ -56,19 +61,44 @@ export async function generateMetadata({
 
 export default async function CountryLayout({ children, params }: Props) {
   const { country } = await params;
-  const countries = await getCountries();
+  // Stray requests (e.g. /.well-known/...) land here as a "country"
+  if (!isCountrySegment(country)) notFound();
+  const [countries, metalPrices] = await Promise.all([
+    getCountries(),
+    getMetalPrices(country),
+  ]);
 
   // Only live countries have pages. If the countries API is down
   // (empty list), keep the site up instead of answering 404 everywhere
   const isLive = countries.some(
     (c) => c.code.toLowerCase() === country && c.status === "live",
   );
-  if (countries.length > 0 && !isLive) notFound();
+  if (countries.length > 0 && !isLive) {
+    // A coming-soon country shows "coming soon" and the waitlist; anything
+    // else is not a country we know (DH-170)
+    const comingSoon = countries.find(
+      (c) => c.code.toLowerCase() === country && c.status === "coming_soon",
+    );
+    if (!comingSoon) notFound();
+    return (
+      <CountriesProvider countries={countries}>
+        <MetalPricesProvider prices={metalPrices}>
+          <Header actLikeIsScroll countries={countries} />
+          <main>
+            <ComingSoonView country={comingSoon} />
+          </main>
+          <Footer />
+        </MetalPricesProvider>
+      </CountriesProvider>
+    );
+  }
 
   return (
     <CountriesProvider countries={countries}>
-      {children}
-      <CountrySuggestion code={country} countries={countries} />
+      <MetalPricesProvider prices={metalPrices}>
+        {children}
+        <CountrySuggestion code={country} countries={countries} />
+      </MetalPricesProvider>
     </CountriesProvider>
   );
 }

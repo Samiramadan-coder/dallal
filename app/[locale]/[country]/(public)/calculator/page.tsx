@@ -1,7 +1,10 @@
 import Hero from "@/components/calculator/hero";
-import Listings from "@/components/calculator/listings";
 import Education from "@/components/calculator/education";
 import Calculator from "@/components/calculator/calculator";
+
+// The "verified listings near market price" section (components/calculator/
+// listings.tsx) is hidden until the listings API is ready — it only had
+// sample data.
 
 export default function Page() {
   return (
@@ -10,7 +13,6 @@ export default function Page() {
       <div className="mx-auto max-w-6xl px-6 py-14">
         <Calculator />
         <Education />
-        <Listings />
       </div>
     </div>
   );

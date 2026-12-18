@@ -13,10 +13,21 @@ import {
 } from "@/lib/auth-routes";
 
 import { SESSION_EXPIRED, SESSION_PARAM } from "./auth-cookie";
-import { clearAuthToken, getAuthToken } from "./auth-token";
-import { ApiError, NetworkError, createResponseError, snippet } from "./errors";
+import { clearSession, getAuthToken } from "./auth-token";
+import {
+  ApiError,
+  NetworkError,
+  RateLimitError,
+  createResponseError,
+  snippet,
+} from "./errors";
 import { resolveLocale } from "./locale";
-import { getGenericErrorMessage } from "./messages";
+import { getGenericErrorMessage, getRateLimitMessage } from "./messages";
+import {
+  redirectToRateLimited,
+  requestContext,
+  shouldRedirectOnRateLimit,
+} from "./rate-limit";
 
 export { toFormData } from "./form-data";
 
@@ -136,6 +147,17 @@ export function parseFilename(
   return plain ? plain[1].trim() : null;
 }
 
+// Kept in Next's data cache and shared by every visitor. Headers are part
+// of its key, so the visitor's IP isn't sent on these
+function isSharedCache(init: RequestInit): boolean {
+  const revalidate = init.next?.revalidate;
+  return (
+    init.cache === "force-cache" ||
+    revalidate === false ||
+    (typeof revalidate === "number" && revalidate > 0)
+  );
+}
+
 function emptyStream(): ReadableStream<Uint8Array> {
   return new ReadableStream({ start: (controller) => controller.close() });
 }
@@ -144,7 +166,7 @@ function emptyStream(): ReadableStream<Uint8Array> {
 // current page afterwards. Never returns
 async function redirectToSignIn(locale: Locale): Promise<never> {
   try {
-    await clearAuthToken();
+    await clearSession();
   } catch (error) {
     // Cookies can't be modified while rendering a Server Component;
     // the proxy deletes the cookie when it sees `?session=expired`
@@ -191,12 +213,16 @@ async function request<T, R extends ResponseType = "json">(
   const url = buildUrl(path, query);
   const locale = localeOverride ?? (await resolveLocale());
   const token = auth ? await getAuthToken() : undefined;
+  const context = await requestContext();
 
   const requestHeaders = new Headers({
     Accept: "application/json",
     "Accept-Language": locale,
   });
   if (token) requestHeaders.set("Authorization", `Bearer ${token}`);
+  if (context.clientIp && !isSharedCache(init)) {
+    requestHeaders.set("X-Forwarded-For", context.clientIp);
+  }
 
   let requestBody: BodyInit | undefined;
   if (body !== undefined) {
@@ -269,11 +295,27 @@ async function request<T, R extends ResponseType = "json">(
         return await redirectToSignIn(locale);
       }
 
-      throw await createResponseError(response, {
+      const error = await createResponseError(response, {
         method,
         url,
         genericMessage: await genericMessage(),
       });
+      if (
+        error instanceof RateLimitError &&
+        shouldRedirectOnRateLimit(method, context)
+      ) {
+        console.warn(`[api] ${method} ${url} → 429, retry in ${error.retryAfter}s`);
+        return await redirectToRateLimited(
+          locale,
+          error.retryAfter,
+          context.pathname,
+        );
+      }
+      // Actions show it in a toast: say when to try again, in their language
+      if (error instanceof RateLimitError) {
+        error.message = await getRateLimitMessage(error.retryAfter, locale);
+      }
+      throw error;
     }
 
     const contentType = response.headers.get("content-type");

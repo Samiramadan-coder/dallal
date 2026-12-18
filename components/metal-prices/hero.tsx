@@ -3,7 +3,9 @@
 import { cn } from "@/lib/utils";
 import { useMetal } from "./use-metal";
 import { Link } from "@/i18n/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { usePricesUpdatedAt } from "@/hook/use-metal-rates";
+import { useMetalPrices } from "@/providers/metal-prices";
 import { Clock, Radio } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useBrowseCountry, useCurrency, useVatRate } from "@/hook/use-currency";
@@ -11,20 +13,15 @@ import Image from "next/image";
 import { headingFont } from "@/constants/marketplace";
 import { useCountries } from "@/providers/countries";
 import { useSelectedCountry } from "@/hook/use-selected-country";
-import WaitlistDialog from "@/components/shared/header/waitlist-dialog";
+import WaitlistDialog from "@/components/shared/header/lazy-waitlist-dialog";
 import type { Country } from "@/types/global";
+import { PulseDot } from "@/components/motion/dots";
 
 function LastUpdated() {
-  const locale = useLocale();
   const t = useTranslations("MetalPrices.hero");
-  const [now, setNow] = useState<Date | null>(null);
-
-  useEffect(() => {
-    const tick = () => setNow(new Date());
-    tick();
-    const id = setInterval(tick, 60_000);
-    return () => clearInterval(id);
-  }, []);
+  const prices = useMetalPrices();
+  const updatedAt = usePricesUpdatedAt();
+  const open = prices?.market_open ?? false;
 
   return (
     <div className="flex shrink-0 items-center gap-3 rounded-xl border border-primary/20 bg-background/50 px-5 py-4">
@@ -34,17 +31,23 @@ function LastUpdated() {
           {t("lastUpdated")}
         </p>
         <p className="mt-0.5 text-sm font-bold text-card-foreground">
-          {now
-            ? now.toLocaleTimeString(locale === "ar" ? "ar-AE" : "en-AE", {
-                hour: "2-digit",
-                minute: "2-digit",
-              })
-            : "–"}
+          {updatedAt ?? "–"}
         </p>
-        <p className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-[#3DAF77]">
-          <span className="size-1.5 animate-pulse rounded-full bg-[#3DAF77]" />
-          {t("marketOpen")}
-        </p>
+        {prices && (
+          <p
+            className={cn(
+              "mt-0.5 inline-flex items-center gap-1 text-[10px]",
+              open ? "text-[#3DAF77]" : "text-[#F87171]",
+            )}
+          >
+            {open ? (
+              <PulseDot className="size-1.5 rounded-full bg-[#3DAF77]" />
+            ) : (
+              <span className="size-1.5 rounded-full bg-[#F87171]" />
+            )}
+            {t(open ? "marketOpen" : "marketClosed")}
+          </p>
+        )}
       </div>
     </div>
   );
@@ -83,7 +86,7 @@ export default function Hero() {
           aria-label={t("hero.breadcrumb")}
           className="mb-5 flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[rgba(245,240,232,0.45)]"
         >
-          <Link href="/" className="transition-colors hover:text-primary">
+          <Link href="/" className="hover:text-primary">
             {t("hero.home")}
           </Link>
           <span>›</span>
@@ -104,7 +107,7 @@ export default function Hero() {
                 // Coming soon: "notify me" instead
                 onClick={() => (live ? select(c) : setWaitlist(c))}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-all",
+                  "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold",
                   !live && "opacity-45 hover:opacity-70",
                   active
                     ? "border-primary bg-primary text-background shadow-[0_2px_12px_color-mix(in_srgb,var(--primary)_40%,transparent)]"

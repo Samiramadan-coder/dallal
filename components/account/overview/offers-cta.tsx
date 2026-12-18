@@ -14,13 +14,13 @@ export default async function OffersCta() {
       <div className="flex gap-2">
         <Link
           href="/account/offers"
-          className="inline-flex items-center h-9 px-4 rounded-full border border-[#e5dece] text-xs font-semibold text-[#1B6B4A] hover:bg-[#1B6B4A]/5 transition-colors"
+          className="inline-flex items-center h-9 px-4 rounded-full border border-[#e5dece] text-xs font-semibold text-[#1B6B4A] hover:bg-[#1B6B4A]/5"
         >
           {t("offers")}
         </Link>
         <Link
           href="/account/sell-requests"
-          className="inline-flex items-center h-9 px-4 rounded-full bg-[#1B6B4A] text-xs font-semibold text-white hover:bg-[#1B6B4A]/90 transition-colors"
+          className="inline-flex items-center h-9 px-4 rounded-full bg-[#1B6B4A] text-xs font-semibold text-white hover:bg-[#1B6B4A]/90"
         >
           {t("sellRequests")}
         </Link>

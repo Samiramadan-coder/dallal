@@ -3,11 +3,13 @@ import { api, type RequestOptions } from "./client";
 import { City, Country } from "@/types/global";
 import { unstable_rethrow } from "next/navigation";
 
-// Countries and cities rarely change: public (no token) and cached for an hour
-// across all requests, per language. Refresh early with revalidateTag("countries")
+// Countries and cities rarely change: public (no token) and cached across
+// all requests, per language. 10 minutes, like the API's own cache, so a
+// country going live (coming_soon → live) shows up as soon as the API has
+// it. Refresh early with revalidateTag("countries")
 const STATIC_DATA: RequestOptions = {
   auth: false,
-  next: { revalidate: 3600, tags: ["countries"] },
+  next: { revalidate: 600, tags: ["countries"] },
 };
 
 // get list of countries

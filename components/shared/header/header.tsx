@@ -12,6 +12,7 @@ import { NavLink } from "./nav-link";
 import Logo from "../../reusable/logo";
 import PriceTicker from "./price-ticker";
 import MobileMenu from "./mobile-control";
+import NotificationBell from "./notification-bell";
 import { links } from "@/constants/shared";
 import { useTranslations } from "next-intl";
 import { DesktopControl } from "./desktop-control";
@@ -31,20 +32,23 @@ export default function Header({
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent",
+        "fixed top-0 left-0 right-0 z-50 bg-transparent",
         (isScroll || actLikeIsScroll) &&
           "bg-background border-b border-primary/18 shadow-[0_4px_40px_rgba(0,0,0,0.6)]",
       )}
     >
-      <div className="container max-w-350 h-21 text-white flex items-center justify-between">
+      <div className="container max-w-400 h-21 text-white flex items-center justify-between">
         <Logo />
 
         <nav className="hidden lg:block">
           <NavigationMenu>
-            <NavigationMenuList className="gap-6">
+            <NavigationMenuList className="gap-4 2xl:gap-6">
               {links.map((link) => (
                 <NavigationMenuItem key={link.href}>
-                  <NavigationMenuLink asChild>
+                  <NavigationMenuLink
+                    asChild
+                    className="hover:bg-transparent focus:bg-transparent data-active:bg-transparent data-active:hover:bg-transparent data-active:focus:bg-transparent"
+                  >
                     <NavLink href={link.href}>{t(link.key)}</NavLink>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
@@ -57,7 +61,8 @@ export default function Header({
           <DesktopControl countries={countries} />
         </div>
 
-        <div className="lg:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
+          <NotificationBell />
           <MobileMenu countries={countries} />
         </div>
       </div>

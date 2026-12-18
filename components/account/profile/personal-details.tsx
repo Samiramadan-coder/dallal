@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -117,7 +117,7 @@ export default function PersonalDetails({
             <Input
               id="email"
               type="email"
-              value={user.email}
+              value={user.email ?? ""}
               readOnly
               dir="ltr"
               className={`${controlClass} rtl:text-end`}

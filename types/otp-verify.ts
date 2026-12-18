@@ -8,3 +8,10 @@ export const otpVerifySchema = (t: T) =>
   });
 
 export type OTPVerifyFormData = z.infer<ReturnType<typeof otpVerifySchema>>;
+
+// How the API delivered the code
+export type OTPChannel = "sms" | "whatsapp";
+
+export function parseOTPChannel(value: unknown): OTPChannel | undefined {
+  return value === "sms" || value === "whatsapp" ? value : undefined;
+}

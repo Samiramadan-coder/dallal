@@ -29,10 +29,10 @@ export default async function Hero() {
         </p>
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          {/* Guests get the sign-up modal, then continue to the form */}
+          {/* Guests sign up first; without a verified ID it asks for one */}
           <GatedLink
             href="/sell/new"
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold tracking-wide text-background transition-colors hover:bg-[#E8D5A0]"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold tracking-wide text-background hover:bg-[#E8D5A0]"
           >
             {t("start")}
           </GatedLink>

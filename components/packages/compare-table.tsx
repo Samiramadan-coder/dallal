@@ -1,31 +1,85 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
-import { Check, Minus } from "lucide-react";
-import { useFeatureText } from "./feature-value";
-import { compareRows } from "@/constants/packages";
+import { useUser } from "@/providers/user-data";
+import type { CurrentPlan } from "@/lib/plan-change";
+import { SIGN_UP_HREF } from "@/lib/auth-routes";
+import type { Plan } from "@/types/plans";
+import { features } from "@/constants/packages";
 import { useLocale, useTranslations } from "next-intl";
 import { headingFont } from "@/constants/marketplace";
+import CompareCell, {
+  HIGHLIGHT_BG,
+  PERSONAL_STYLE,
+  planStyle,
+  type ColumnStyle,
+} from "./compare-cell";
+import { usePlanCopy } from "./use-plan-copy";
+import PlanCta from "./plan-cta";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
-const columns = [
-  { key: "personal", color: "var(--muted-foreground)", text: "text-[#1B6B4A]", check: "bg-[rgba(27,107,74,0.1)] text-[#1B6B4A]", highlight: false },
-  { key: "gold", color: "var(--primary)", text: "text-primary", check: "bg-primary/15 text-[#9A7B22]", highlight: true },
-  { key: "vip", color: "#0E9FB0", text: "text-[#1B6B4A]", check: "bg-[rgba(27,107,74,0.1)] text-[#1B6B4A]", highlight: false },
-] as const;
+type Column = {
+  key: string;
+  name: string;
+  style: ColumnStyle;
+  cta: (className: string) => ReactNode;
+};
 
-const footer = [
-  { label: "signUp", primary: false },
-  { label: "startGold", primary: true },
-  { label: "contactSales", primary: false },
-] as const;
+// current: the signed-in owner's store subscription, for the plan buttons
+type Props = { plans: Plan[]; current: CurrentPlan | null };
 
-export default function CompareTable() {
+export default function CompareTable({ plans, current }: Props) {
   const locale = useLocale();
   const t = useTranslations("Packages");
-  const text = useFeatureText();
   const font = headingFont(locale);
-  const goldBg = "bg-primary/4";
+  const copy = usePlanCopy();
+  const { user } = useUser();
+  // The table has no cycle toggle: an owner compares on the cycle they pay
+  const cycle = current?.cycle ?? "monthly";
+
+  // The free account: guests sign up, individuals already have it, and an
+  // owner's store is past it
+  const personalCta = (className: string) =>
+    !user ? (
+      <Link href={SIGN_UP_HREF} className={className}>
+        {t("compare.signUp")}
+      </Link>
+    ) : !user.ownedStore ? (
+      <span className={cn(className, "opacity-60")}>{t("planCta.current")}</span>
+    ) : null;
+
+  const columns: Column[] = [
+    {
+      key: "personal",
+      name: t("plans.personal.name"),
+      style: PERSONAL_STYLE,
+      cta: personalCta,
+    },
+    ...plans.map((plan) => ({
+      key: plan.key,
+      name: copy.name(plan),
+      style: planStyle(plan.key),
+      cta: (className: string) => (
+        <PlanCta
+          plan={plan}
+          plans={plans}
+          cycle={cycle}
+          current={current}
+          className={cn(className, "data-current:opacity-60")}
+        />
+      ),
+    })),
+  ];
 
   return (
     <section className="bg-white py-16">
@@ -34,111 +88,82 @@ export default function CompareTable() {
           <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-[#1B6B4A]">
             {t("compare.eyebrow")}
           </p>
-          <h2
-            className={cn(font, "text-balance text-3xl font-bold text-foreground")}
-          >
+          <h2 className={cn(font, "text-balance text-3xl font-bold text-foreground")}>
             {t("compare.title")}
           </h2>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-160 border-collapse">
-            <thead>
-              <tr className="border-b-2 border-[rgba(27,107,74,0.12)]">
-                <th className="w-48 py-4 pe-6 text-start text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                  {t("compare.feature")}
-                </th>
-                {columns.map((col) => (
-                  <th
-                    key={col.key}
-                    className={cn(
-                      "w-40 px-4 py-4 text-center",
-                      col.highlight && cn(goldBg, "rounded-t-xl"),
-                    )}
-                  >
-                    <span
-                      className={cn(font, "inline-block text-base font-bold")}
-                      style={{ color: col.color }}
-                    >
-                      {t(`plans.${col.key}.name`)}
-                    </span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {compareRows.map((row, i) => (
-                <tr
-                  key={row.feature}
+        <Table className="min-w-160 border-collapse text-base">
+          <TableHeader>
+            <TableRow className="border-b-2 border-[rgba(27,107,74,0.12)] hover:bg-transparent">
+              <TableHead className="h-auto w-48 px-0 py-4 pe-6 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                {t("compare.feature")}
+              </TableHead>
+              {columns.map((col) => (
+                <TableHead
+                  key={col.key}
                   className={cn(
-                    "border-b border-[rgba(27,107,74,0.07)] transition-colors hover:bg-[rgba(27,107,74,0.025)]",
-                    i % 2 === 1 && "bg-card-foreground/50",
+                    "h-auto w-40 px-4 py-4 text-center",
+                    col.style.highlight && cn(HIGHLIGHT_BG, "rounded-t-xl"),
                   )}
                 >
-                  <td className="py-3.5 pe-6 text-sm font-medium text-[#4A4840]">
-                    {t(`features.${row.feature}`)}
-                  </td>
-                  {row.values.map((value, c) => {
-                    const col = columns[c];
-                    return (
-                      <td
-                        key={col.key}
-                        className={cn("px-4 py-3.5 text-center", col.highlight && goldBg)}
-                      >
-                        {value === true ? (
-                          <span
-                            className={cn(
-                              "inline-flex size-6 items-center justify-center rounded-full",
-                              col.check,
-                            )}
-                          >
-                            <Check className="size-3.5" strokeWidth={3} />
-                            <span className="sr-only">{t("compare.included")}</span>
-                          </span>
-                        ) : value === false ? (
-                          <>
-                            <Minus className="mx-auto size-4 text-[#D4D0C8]" />
-                            <span className="sr-only">{t("compare.notIncluded")}</span>
-                          </>
-                        ) : (
-                          <span className={cn("text-[13px] font-semibold", col.text)}>
-                            {text(value)}
-                          </span>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr className="border-t-2 border-[rgba(27,107,74,0.12)]">
-                <td className="py-5" />
-                {footer.map((f, c) => (
-                  <td
-                    key={f.label}
-                    className={cn(
-                      "px-4 py-5",
-                      columns[c].highlight && cn(goldBg, "rounded-b-xl"),
-                    )}
+                  <span
+                    className={cn(font, "inline-block text-base font-bold")}
+                    style={{ color: col.style.color }}
                   >
-                    <Link
-                      href="/auth"
-                      className={cn(
-                        "block rounded-lg py-2.5 text-center text-xs font-bold tracking-wide transition-all duration-200",
-                        f.primary
-                          ? "bg-primary text-background hover:bg-[#E8D5A0]"
-                          : "border border-[rgba(27,107,74,0.25)] text-[#1B6B4A] hover:bg-[rgba(27,107,74,0.05)]",
-                      )}
-                    >
-                      {t(`compare.${f.label}`)}
-                    </Link>
-                  </td>
+                    {col.name}
+                  </span>
+                </TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {features.map((row, i) => (
+              <TableRow
+                key={row.feature}
+                className={cn(
+                  "border-[rgba(27,107,74,0.07)] hover:bg-[rgba(27,107,74,0.025)]",
+                  i % 2 === 1 && "bg-card-foreground/50",
+                )}
+              >
+                <TableCell className="whitespace-normal px-0 py-3.5 pe-6 text-sm font-medium text-[#4A4840]">
+                  {t(`features.${row.feature}`)}
+                </TableCell>
+                <CompareCell value={row.personal} style={PERSONAL_STYLE} />
+                {plans.map((plan) => (
+                  <CompareCell
+                    key={plan.key}
+                    value={row.plan(plan)}
+                    style={planStyle(plan.key)}
+                  />
                 ))}
-              </tr>
-            </tfoot>
-          </table>
-        </div>
+              </TableRow>
+            ))}
+          </TableBody>
+          <TableFooter className="border-t-0 bg-transparent font-normal">
+            <TableRow className="border-t-2 border-b-0 border-[rgba(27,107,74,0.12)] hover:bg-transparent">
+              <TableCell className="px-0 py-5" />
+              {columns.map((col) => (
+                <TableCell
+                  key={col.key}
+                  className={cn(
+                    "px-4 py-5",
+                    col.style.highlight && cn(HIGHLIGHT_BG, "rounded-b-xl"),
+                  )}
+                >
+                  {col.cta(
+                    cn(
+                      "block w-full rounded-lg py-2.5 text-center text-xs font-bold tracking-wide",
+                      col.style.highlight
+                        ? "bg-primary text-background hover:bg-[#E8D5A0]"
+                        : "border border-[rgba(27,107,74,0.25)] text-[#1B6B4A] hover:bg-[rgba(27,107,74,0.05)]",
+                    ),
+                  )}
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableFooter>
+        </Table>
       </div>
     </section>
   );

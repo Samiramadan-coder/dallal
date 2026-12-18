@@ -3,10 +3,23 @@ import Price from "@/components/reusable/price";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getSelectedCountry } from "@/lib/api/selected-country";
+import { getMetalPrices } from "@/lib/api/prices";
+import { getCountryCode, getSelectedCountry } from "@/lib/api/selected-country";
 import { currencyLabel } from "@/lib/currency";
+import { toMetalRates } from "@/lib/metal-rates";
 import { ArrowRight, BadgeCheck, MapPin, Star } from "lucide-react";
-import { headingFont, metalRates, stores } from "@/constants/marketplace";
+import { headingFont, stores } from "@/constants/marketplace";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+const HEAD =
+  "h-auto px-0 py-2.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground";
 
 // Mock: each store's distance and usual making charge (percent).
 const nearby = [
@@ -20,9 +33,16 @@ export default async function NearbyStores() {
   const locale = await getLocale();
   const t = await getTranslations("MetalPrices.stores");
   const tCities = await getTranslations("Cities");
-  const karats = metalRates.gold.slice(0, 3);
-  const country = await getSelectedCountry();
+  const [country, prices] = await Promise.all([
+    getSelectedCountry(),
+    // Same cached request as the country layout's
+    getCountryCode().then(getMetalPrices),
+  ]);
+  const karats = toMetalRates(prices).gold.slice(0, 3);
   const currency = currencyLabel(country?.currency ?? "AED", locale);
+
+  // No gold prices (API down): nothing to compare stores on
+  if (karats.length === 0) return null;
 
   return (
     <section className="pb-10">
@@ -42,7 +62,7 @@ export default async function NearbyStores() {
             </p>
           </div>
           <Link
-            href="/browse?view=map"
+            href="/nearby-stores"
             className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-[#1B6B4A] hover:underline sm:self-auto"
           >
             {t("openMap")}
@@ -50,29 +70,38 @@ export default async function NearbyStores() {
           </Link>
         </div>
 
-        <div className="-mx-5 overflow-x-auto px-5 md:-mx-6 md:px-6">
-          <table className="w-full min-w-150 text-sm">
-            <thead>
-              <tr className="border-b border-[rgba(27,107,74,0.1)] text-[11px] uppercase tracking-wider text-muted-foreground">
-                <th scope="col" className="py-2.5 text-start font-bold">
-                  <span className="sr-only">Store</span>
-                </th>
-                {karats.map((k) => (
-                  <th key={k.label} scope="col" className="py-2.5 text-end font-bold">
-                    {k.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {nearby.map(({ slug, distance, making }) => {
-                const store = stores.find((s) => s.slug === slug)!;
-                return (
-                  <tr
-                    key={slug}
-                    className="border-b border-[rgba(27,107,74,0.06)] last:border-0"
+        <Table
+          containerClassName="-mx-5 w-auto px-5 md:-mx-6 md:px-6"
+          className="min-w-150"
+        >
+          <TableHeader>
+            <TableRow className="border-[rgba(27,107,74,0.1)] hover:bg-transparent">
+              <TableHead scope="col" className={HEAD}>
+                <span className="sr-only">Store</span>
+              </TableHead>
+              {karats.map((k) => (
+                <TableHead
+                  key={k.label}
+                  scope="col"
+                  className={cn(HEAD, "text-end")}
+                >
+                  {k.label}
+                </TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {nearby.map(({ slug, distance, making }) => {
+              const store = stores.find((s) => s.slug === slug)!;
+              return (
+                <TableRow
+                  key={slug}
+                  className="border-[rgba(27,107,74,0.06)]"
+                >
+                  <TableHead
+                    scope="row"
+                    className="h-auto px-0 py-3 font-normal"
                   >
-                    <th scope="row" className="py-3 text-start font-normal">
                       <Link
                         href={`/store/${slug}`}
                         aria-label={t("view", { name: store.name })}
@@ -102,24 +131,22 @@ export default async function NearbyStores() {
                           </span>
                         </span>
                       </Link>
-                    </th>
-                    {karats.map((k) => (
-                      <td
-                        key={k.label}
-                        className="py-3 text-end font-semibold text-foreground"
-                      >
-                        <Price
-                          value={Number((k.price * (1 + making / 100)).toFixed(2))}
-                          mock
-                        />
-                      </td>
-                    ))}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                  </TableHead>
+                  {karats.map((k) => (
+                    <TableCell
+                      key={k.label}
+                      className="px-0 py-3 text-end font-semibold text-foreground"
+                    >
+                      <Price
+                        value={Number((k.price * (1 + making / 100)).toFixed(2))}
+                      />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
       </div>
     </section>
   );

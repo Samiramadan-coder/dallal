@@ -6,6 +6,8 @@ import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { footerColumns } from "@/constants/shared";
 import { useCountries } from "@/providers/countries";
+import { OPEN_STORE_PATH } from "@/constants/account-menu";
+import GatedLink from "@/components/auth/gated-link";
 
 export default function Footer() {
   const t = useTranslations("Footer");
@@ -49,16 +51,21 @@ export default function Footer() {
                 {t(`${column.key}.title`)}
               </h3>
               <ul className="space-y-3">
-                {column.links.map((link) => (
-                  <li key={link.key}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-[#B9B5A6] transition-colors hover:text-card-foreground"
-                    >
-                      {t(`${column.key}.${link.key}`)}
-                    </Link>
-                  </li>
-                ))}
+                {column.links.map((link) => {
+                  // Opening a store needs an account and a verified ID
+                  const LinkComponent =
+                    link.href === OPEN_STORE_PATH ? GatedLink : Link;
+                  return (
+                    <li key={link.key}>
+                      <LinkComponent
+                        href={link.href}
+                        className="cursor-pointer text-sm text-[#B9B5A6] hover:text-card-foreground"
+                      >
+                        {t(`${column.key}.${link.key}`)}
+                      </LinkComponent>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           ))}
@@ -78,14 +85,14 @@ export default function Footer() {
                 )}
               >
                 {c.flag && (
-                <Image
-                  src={c.flag}
-                  alt=""
-                  width={20}
-                  height={14}
-                  className="h-3.5 w-5 rounded-xs object-cover"
-                />
-              )}
+                  <Image
+                    src={c.flag}
+                    alt=""
+                    width={20}
+                    height={14}
+                    className="h-3.5 w-5 rounded-xs object-cover"
+                  />
+                )}
                 {c.name}
                 {c.status !== "live" && (
                   <span className="rounded-full bg-primary/12 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
@@ -95,7 +102,9 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-muted-foreground">{t("disclaimer")}</p>
+          <p className="mt-6 text-sm text-muted-foreground">
+            {t("disclaimer")}
+          </p>
         </div>
       </div>
     </footer>

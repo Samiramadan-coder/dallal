@@ -7,8 +7,7 @@ import AccountPageHeader from "@/components/account/page-header";
 import ProfileAvatarCard from "@/components/account/profile/avatar-card";
 import AccountStatus from "@/components/account/profile/account-status";
 import PersonalDetails from "@/components/account/profile/personal-details";
-import ChangePassword from "@/components/account/profile/change-password";
-import DeleteAccount from "@/components/account/profile/delete-account";
+import DataExport from "@/components/account/settings/data-export";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Account.pages.profile");
@@ -42,8 +41,7 @@ export default async function Page() {
         <ProfileAvatarCard />
         <AccountStatus />
         <PersonalDetails cities={cities} countries={countries} />
-        <ChangePassword />
-        <DeleteAccount />
+        <DataExport />
       </div>
     </div>
   );

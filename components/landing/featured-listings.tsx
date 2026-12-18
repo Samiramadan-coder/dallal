@@ -1,14 +1,18 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import SectionHeading from "./section-heading";
 import { getTranslations } from "next-intl/server";
 import { getSelectedCountry } from "@/lib/api/selected-country";
-import { featuredListings } from "@/constants/marketplace";
+import { getHome } from "@/lib/api/home";
 import ListingCard from "@/components/reusable/listing-card";
 
 export default async function FeaturedListings() {
   const t = await getTranslations("Home.featured");
-  const country = await getSelectedCountry();
+  const [country, home] = await Promise.all([getSelectedCountry(), getHome()]);
+  const listings = home?.featured.slice(0, 8) ?? [];
+
+  if (!listings.length) return null;
 
   return (
     <section
@@ -31,13 +35,13 @@ export default async function FeaturedListings() {
           </Link>
         </div>
 
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredListings.map((listing) => (
-            <li key={listing.id} className="*:h-full">
+        <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {listings.map((listing) => (
+            <StaggerItem key={listing.id} lift className="*:h-full">
               <ListingCard listing={listing} />
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       </div>
     </section>
   );

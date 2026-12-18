@@ -6,8 +6,10 @@ export type CatalogFieldType =
   | "number"
   | "unit_number"
   | "select"
+  | "multiselect"
   | "bool"
-  | "file";
+  | "file"
+  | "date";
 
 export type CatalogOption = { value: string; label: string };
 
@@ -18,7 +20,7 @@ export type CatalogField = {
   key: string;
   label: string;
   type: CatalogFieldType;
-  // `select` only; null when the options come from elsewhere
+  // `select` / `multiselect` only; null when the options come from elsewhere
   // (validation.options_source, e.g. "cities")
   options: CatalogOption[] | null;
   // `unit_number` only; the first one is the base unit
@@ -57,7 +59,19 @@ export type CatalogCategory = {
   // Sub-types (e.g. ring, chain); empty when the category has none
   types: CatalogCategoryType[];
   fields: CatalogField[];
-  market_rule: unknown;
+  // The country's rule for this category (individual market); null when the
+  // catalog was asked without ?country= or the country has none
+  market_rule: CatalogMarketRule | null;
+};
+
+export type Money = { amount: number; currency: string; formatted: string };
+
+export type CatalogMarketRule = {
+  country: string;
+  // Largest price an individual may ask; null = no limit
+  max_price_individual: Money | null;
+  // Every listing in this category is reviewed before it goes live
+  requires_review: boolean;
 };
 
 export type Catalog = {

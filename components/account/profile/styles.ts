@@ -11,3 +11,7 @@ export const cardClass =
 
 export const submitClass =
   "h-11 rounded-xl bg-[#1B6B4A] px-6 text-sm font-semibold text-white hover:bg-[#155a3d]";
+
+// A light secondary button; the outline variant is dark in this theme
+export const cancelClass =
+  "h-11 rounded-xl border-[#e2d9c6] bg-white px-5 text-foreground hover:bg-[#f3ede1] hover:text-foreground";

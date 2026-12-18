@@ -1,6 +1,21 @@
 // Catalog helpers, usable on the server and in the browser
 
-import type { CatalogCategory, CatalogField } from "@/types/catalog";
+import type {
+  CatalogCategory,
+  CatalogField,
+  CatalogFieldType,
+} from "@/types/catalog";
+
+// Field types the browse filters can draw; any other (file, date, or a type
+// the API adds later) is left out rather than shown broken
+const FILTER_TYPES: ReadonlySet<CatalogFieldType> = new Set([
+  "text",
+  "number",
+  "unit_number",
+  "select",
+  "multiselect",
+  "bool",
+]);
 
 // URL param of the category's sub-type filter (ring, chain…)
 export const TYPE_PARAM = "type";
@@ -21,10 +36,11 @@ export function getFilterFields(
     (field) =>
       field.filterable &&
       !field.hidden_from_public &&
-      field.type !== "file" &&
+      FILTER_TYPES.has(field.type) &&
       !reserved.has(field.key) &&
       // select filters need options to pick from
-      (field.type !== "select" || !!field.options?.length) &&
+      ((field.type !== "select" && field.type !== "multiselect") ||
+        !!field.options?.length) &&
       (field.type !== "unit_number" || !!field.units?.length),
   );
 }

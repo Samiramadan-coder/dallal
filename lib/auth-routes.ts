@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 
 import { routing } from "@/i18n/routing";
 import { addCountry, isCountrySegment } from "@/lib/country";
+import type { OTPChannel } from "@/types/otp-verify";
 
 // Shared between the proxy and server code, so it must stay free of
 // `server-only` and request-time APIs. All paths are unprefixed
@@ -10,11 +11,17 @@ import { addCountry, isCountrySegment } from "@/lib/country";
 
 // Shows the sign-in form when there's no `?action=sign-up`
 export const SIGN_IN_PATH = "/auth";
+export const SIGN_UP_HREF = `${SIGN_IN_PATH}?action=sign-up`;
 export const FORGOT_PASSWORD_PATH = "/auth/forgot-password";
 export const OTP_VERIFY_PATH = "/auth/otp-verify";
+// A suspended or banned account's sign-in lands here, and appeals from it
+export const ACCOUNT_HOLD_PATH = "/auth/suspended";
+export const APPEAL_PATH = "/auth/suspended/appeal";
 export const HOME_PATH = "/";
 // The signed-in user's account page
 export const ACCOUNT_PATH = "/account";
+// "Too many requests": counts down, then reloads the page the visitor was on
+export const RATE_LIMITED_PATH = "/rate-limited";
 
 // Pages that need a signed-in user (the route and all of its sub-paths).
 // Guest-only routes are never protected
@@ -25,6 +32,12 @@ export const PROTECTED_ROUTES: readonly string[] = [
   "/post-listing",
   "/sell/new",
   "/market/new",
+  "/verify",
+  "/store/open",
+  // Store owners only (the page calls requireStore)
+  "/checkout",
+  // Store owners only: the layout checks for the store (requireStore)
+  "/dashboard",
 ];
 
 // Pages a signed-in user is sent away from. "/auth" covers sign-in,
@@ -38,8 +51,11 @@ export const CALLBACK_URL_PARAM = "callbackUrl";
 export function otpVerifyHref(
   phone: string,
   callbackUrl?: string | null,
+  // How the code was sent, so the page says SMS or WhatsApp
+  channel?: OTPChannel,
 ): string {
   const params = new URLSearchParams({ phone });
+  if (channel) params.set("channel", channel);
   if (callbackUrl) params.set(CALLBACK_URL_PARAM, callbackUrl);
   return `${OTP_VERIFY_PATH}?${params}`;
 }

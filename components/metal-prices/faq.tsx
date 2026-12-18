@@ -4,7 +4,8 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useBrowseCountry } from "@/hook/use-currency";
+import { useBrowseCountry, useCurrency } from "@/hook/use-currency";
+import { useMetalRates } from "@/hook/use-metal-rates";
 import { headingFont } from "@/constants/marketplace";
 
 const items = ["q1", "q2", "q3", "q4", "q5", "q6"] as const;
@@ -13,7 +14,22 @@ export default function Faq() {
   const locale = useLocale();
   const t = useTranslations("MetalPrices.faq");
   const country = useBrowseCountry()?.name ?? "";
+  const { format } = useCurrency();
+  const gold = useMetalRates().gold;
   const [open, setOpen] = useState<string | null>("q1");
+
+  // q1 quotes today's gold prices from the API ("–" when a karat is missing)
+  const goldPrice = (karat: string) => {
+    const rate = gold.find((r) => r.label === karat);
+    return rate ? format(rate.price) : "–";
+  };
+  const values = {
+    country,
+    k24: goldPrice("24K"),
+    k22: goldPrice("22K"),
+    k21: goldPrice("21K"),
+    k18: goldPrice("18K"),
+  };
 
   return (
     <section className="border-t border-[rgba(27,107,74,0.08)] py-16">
@@ -38,7 +54,7 @@ export default function Faq() {
             <div
               key={id}
               className={cn(
-                "overflow-hidden rounded-2xl border bg-white transition-all duration-200",
+                "overflow-hidden rounded-2xl border bg-white",
                 isOpen
                   ? "border-[rgba(27,107,74,0.25)] shadow-[0_4px_20px_rgba(27,107,74,0.08)]"
                   : "border-[rgba(27,107,74,0.1)] hover:border-[rgba(27,107,74,0.2)]",
@@ -52,15 +68,15 @@ export default function Faq() {
               >
                 <span
                   className={cn(
-                    "text-sm font-semibold leading-snug transition-colors",
+                    "text-sm font-semibold leading-snug",
                     isOpen ? "text-[#1B6B4A]" : "text-foreground",
                   )}
                 >
-                  {t(`items.${id}.q`)}
+                  {t(`items.${id}.q`, values)}
                 </span>
                 <span
                   className={cn(
-                    "flex size-7 shrink-0 items-center justify-center rounded-full transition-all duration-200",
+                    "flex size-7 shrink-0 items-center justify-center rounded-full",
                     isOpen
                       ? "rotate-180 bg-[#1B6B4A] text-white"
                       : "bg-[#F5F0E8] text-muted-foreground",
@@ -73,7 +89,7 @@ export default function Faq() {
                 <div className="px-6 pb-5">
                   <div className="mb-4 h-px bg-[rgba(27,107,74,0.08)]" />
                   <p className="text-sm leading-relaxed text-[#4A4840]">
-                    {t(`items.${id}.a`)}
+                    {t(`items.${id}.a`, values)}
                   </p>
                 </div>
               )}

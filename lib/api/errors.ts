@@ -12,6 +12,10 @@ export type ActionFailure = {
   ok: false;
   message: string;
   fieldErrors?: FieldErrors;
+  // The API's `data.code` on business errors (no_account, plan_limit, …)
+  code?: string;
+  // The rest of that `data`, e.g. upgrade_to / upgrade_limit with plan_limit
+  details?: Record<string, unknown>;
 };
 
 export type ActionResult<T = void> = { ok: true; data: T } | ActionFailure;
@@ -67,6 +71,26 @@ export class NotFoundError extends ApiError {
     super(404, message, body);
     this.name = "NotFoundError";
   }
+}
+
+// 429: `retryAfter` is in seconds
+export class RateLimitError extends ApiError {
+  readonly retryAfter: number;
+
+  constructor(message: string, retryAfter: number, body?: unknown) {
+    super(429, message, body);
+    this.name = "RateLimitError";
+    this.retryAfter = retryAfter;
+  }
+}
+
+const DEFAULT_RETRY_AFTER = 60;
+
+function parseRetryAfter(value: string | null): number {
+  const seconds = Number(value);
+  return Number.isFinite(seconds) && seconds > 0
+    ? Math.ceil(seconds)
+    : DEFAULT_RETRY_AFTER;
 }
 
 // 5xx: always carries the generic message
@@ -163,11 +187,29 @@ export async function createResponseError(
       return new ForbiddenError(message, body);
     case 404:
       return new NotFoundError(message, body);
+    case 429:
+      return new RateLimitError(
+        message,
+        parseRetryAfter(response.headers.get("retry-after")),
+        body,
+      );
     case 422:
       return new ValidationError(message, toFieldErrors(json?.errors), body);
     default:
       return new ApiError(status, message, body);
   }
+}
+
+// Business errors carry { data: { code, …details } }, e.g.
+// 422 { code: "plan_limit", upgrade_to: "diamond_vip", upgrade_limit: 10 }
+export function errorCode(
+  error: ApiError,
+): Pick<ActionFailure, "code" | "details"> {
+  const data = isRecord(error.body) ? error.body.data : undefined;
+  if (!isRecord(data) || typeof data.code !== "string") return {};
+
+  const { code, ...details } = data;
+  return Object.keys(details).length > 0 ? { code, details } : { code };
 }
 
 // Turns a caught error into a serializable Server Action result.
@@ -180,11 +222,12 @@ export async function toActionResult(error: unknown): Promise<ActionFailure> {
       ok: false,
       message: error.message,
       fieldErrors: error.fieldErrors,
+      ...errorCode(error),
     };
   }
 
   if (error instanceof ApiError) {
-    return { ok: false, message: error.message };
+    return { ok: false, message: error.message, ...errorCode(error) };
   }
 
   console.error("[api] Unexpected error", error);

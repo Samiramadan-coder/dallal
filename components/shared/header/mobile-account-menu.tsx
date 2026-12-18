@@ -4,6 +4,7 @@ import { useTransition } from "react";
 import { signOut } from "@/lib/auth";
 import ModeSwitcher from "./mode-switcher";
 import AccountAvatar from "./account-avatar";
+import GatedLink from "@/components/auth/gated-link";
 import { useTranslations } from "next-intl";
 import { Spinner } from "@/components/ui/spinner";
 import { useUser } from "@/providers/user-data";
@@ -17,7 +18,7 @@ import {
 } from "@/constants/account-menu";
 
 const itemClass =
-  "block w-full py-2 text-start text-sm text-[rgba(245,240,232,0.85)] transition-colors hover:text-[#C9A445] disabled:opacity-50";
+  "block w-full py-2 text-start text-sm text-[rgba(245,240,232,0.85)] hover:text-[#C9A445] disabled:opacity-50";
 
 // The avatar menu's items inside the mobile drawer
 export default function MobileAccountMenu({
@@ -81,10 +82,11 @@ export default function MobileAccountMenu({
             {mode === "store" ? t("switchToPersonal") : t("switchToStore")}
           </button>
         ) : (
+          // Needs a verified ID: without one it opens the verify dialog
           <DrawerClose asChild>
-            <Link href={OPEN_STORE_PATH} className={itemClass}>
+            <GatedLink href={OPEN_STORE_PATH} className={itemClass}>
               {t("openStore")}
-            </Link>
+            </GatedLink>
           </DrawerClose>
         )}
 

@@ -11,6 +11,7 @@ import { useTransition } from "react";
 import { signOut } from "@/lib/auth";
 import { ChevronDown } from "lucide-react";
 import AccountAvatar from "./account-avatar";
+import GatedLink from "@/components/auth/gated-link";
 import { useTranslations } from "next-intl";
 import { useUser } from "@/providers/user-data";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -50,12 +51,12 @@ export default function AccountMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t("label")}
-        className="flex items-center gap-1 rounded-full pe-1 outline-none transition-colors hover:bg-[rgba(201,164,69,0.08)] focus-visible:ring-2 focus-visible:ring-[#C9A445]/50 data-[state=open]:[&>svg]:rotate-180"
+        className="flex items-center gap-1 rounded-full pe-1 outline-none hover:bg-[rgba(201,164,69,0.08)] focus-visible:ring-2 focus-visible:ring-[#C9A445]/50 data-[state=open]:[&>svg]:rotate-180"
       >
         <AccountAvatar />
         <ChevronDown
           size={11}
-          className="text-[rgba(245,240,232,0.6)] transition-transform"
+          className="text-[rgba(245,240,232,0.6)]"
         />
       </DropdownMenuTrigger>
 
@@ -80,8 +81,9 @@ export default function AccountMenu() {
             {mode === "store" ? t("switchToPersonal") : t("switchToStore")}
           </DropdownMenuItem>
         ) : (
+          // Needs a verified ID: without one it opens the verify dialog
           <DropdownMenuItem asChild className={itemClass}>
-            <Link href={OPEN_STORE_PATH}>{t("openStore")}</Link>
+            <GatedLink href={OPEN_STORE_PATH}>{t("openStore")}</GatedLink>
           </DropdownMenuItem>
         )}
 

@@ -1,44 +1,50 @@
-import Image from "next/image";
+import { TrendingDown } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import Price from "@/components/reusable/price";
-import { latestPriceDrops } from "@/constants/account";
-import OverviewPanel from "./panel";
 
-export default async function LatestPriceDrops() {
+import { Link } from "@/i18n/navigation";
+import type { SavedListing } from "@/types/saved";
+
+import OverviewPanel, { PanelEmpty } from "./panel";
+
+// Saved listings that got cheaper since they were saved
+export default async function LatestPriceDrops({
+  drops,
+}: {
+  drops: SavedListing[];
+}) {
   const t = await getTranslations("Account.overview.priceDrops");
 
   return (
-    <OverviewPanel
-      title={t("title")}
-      linkLabel={t("all")}
-      href="/account/saved"
-    >
-      <ul className="space-y-4">
-        {latestPriceDrops.map((item) => (
-          <li key={item.id} className="flex items-center gap-3">
-            <div className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-[#f4efe6]">
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                sizes="48px"
-                className="object-cover"
-              />
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-foreground line-clamp-1">
-                {item.title}
-              </p>
-              <p className="text-xs text-accent mt-1">
-                {t("down")} <Price value={item.drop} mock digits={0} />
-              </p>
-            </div>
-            <p className="text-sm font-bold text-foreground shrink-0">
-              <Price value={item.price} mock digits={0} />
-            </p>
-          </li>
-        ))}
-      </ul>
+    <OverviewPanel title={t("title")} linkLabel={t("all")} href="/account/saved">
+      {drops.length === 0 ? (
+        <PanelEmpty icon={TrendingDown} text={t("empty")} />
+      ) : (
+        <ul className="divide-y divide-[#efe8db]">
+          {drops.slice(0, 4).map((listing) => (
+            <li key={listing.id}>
+              <Link
+                href={`/listing/${listing.id}`}
+                className="flex items-center justify-between gap-4 py-3 text-sm hover:text-[#1B6B4A]"
+              >
+                <span className="min-w-0">
+                  <span className="block truncate font-semibold">{listing.title}</span>
+                  {listing.price_at_save && (
+                    <span className="block text-xs text-muted-foreground">
+                      {t("was", { price: listing.price_at_save.formatted })}
+                    </span>
+                  )}
+                </span>
+                <span className="shrink-0 text-end">
+                  <span className="block font-bold">{listing.price.formatted}</span>
+                  <span className="block text-xs font-semibold text-[#1B6B4A]">
+                    ▼ {Math.abs(listing.price_change?.percent ?? 0)}%
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </OverviewPanel>
   );
 }

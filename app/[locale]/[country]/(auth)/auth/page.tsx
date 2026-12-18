@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import SignIn from "@/components/auth/sign-in-form";
 import SignUp from "@/components/auth/sign-up-form";
 import SecureNote from "@/components/auth/secure-note";
+import GoogleSignIn from "@/components/auth/google-sign-in";
 import { getTranslations } from "next-intl/server";
 import { getSelectedCountry } from "@/lib/api/selected-country";
 
@@ -68,6 +69,8 @@ export default async function Page({
           callbackUrl={callbackUrl}
         />
       )}
+
+      <GoogleSignIn callbackUrl={callbackUrl} />
 
       <SecureNote className="mt-4" />
     </>

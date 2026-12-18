@@ -1,7 +1,14 @@
 // Avatar menu items (header and mobile drawer). `key` is under
 // "AccountMenu.items". The /account sections live in constants/account.ts
 
-export type AccountMenuItem = { key: string; href: string };
+import { OWNER_ONLY, STORE_EDITORS, hasRole, type StoreRole } from "@/types/my-store";
+
+export type AccountMenuItem = {
+  key: string;
+  href: string;
+  // Store menu only: the roles that see it (everyone when left out)
+  roles?: readonly StoreRole[];
+};
 
 export const PERSONAL_MENU: readonly AccountMenuItem[] = [
   { key: "myAccount", href: "/account" },
@@ -10,19 +17,27 @@ export const PERSONAL_MENU: readonly AccountMenuItem[] = [
   { key: "searchAlerts", href: "/account/alerts" },
   { key: "mySellRequests", href: "/account/sell-requests" },
   { key: "myListings", href: "/account/listings" },
+  { key: "myReports", href: "/account/reports" },
   { key: "settings", href: "/account/settings" },
 ];
 
-export function storeMenu(storeId: number): readonly AccountMenuItem[] {
-  return [
+// The menu for the store being managed, as the user's role allows
+export function storeMenu(store: { id: number; role: string }): readonly AccountMenuItem[] {
+  const items: AccountMenuItem[] = [
     { key: "storeDashboard", href: "/dashboard" },
     { key: "listings", href: "/dashboard/listings" },
     { key: "offersReservations", href: "/dashboard/offers" },
     { key: "sellRequests", href: "/dashboard/sell-requests" },
-    { key: "storeMessages", href: "/messages" },
-    { key: "storePage", href: `/store/${storeId}` },
-    { key: "planBilling", href: "/dashboard/billing" },
+    { key: "storeMessages", href: "/dashboard/messages" },
+    // The page redirects /store/{id} to the store's slug
+    { key: "storePage", href: `/store/${store.id}` },
+    { key: "storeReviews", href: "/dashboard/reviews" },
+    { key: "storeSettings", href: "/dashboard/store", roles: STORE_EDITORS },
+    { key: "storeAnalytics", href: "/dashboard/analytics", roles: STORE_EDITORS },
+    { key: "storeTeam", href: "/dashboard/team", roles: STORE_EDITORS },
+    { key: "planBilling", href: "/dashboard/billing", roles: OWNER_ONLY },
   ];
+  return items.filter((item) => hasRole(store.role, item.roles));
 }
 
 // Where each mode starts

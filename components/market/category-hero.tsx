@@ -44,7 +44,7 @@ export default async function CategoryHero({
 
         <GatedLink
           href="/market/new"
-          className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-primary px-5 py-3 text-sm font-bold text-background transition-colors hover:bg-[#D4B55A] md:self-auto"
+          className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-primary px-5 py-3 text-sm font-bold text-background hover:bg-[#D4B55A] md:self-auto"
         >
           <Plus className="size-4" />
           {t("post")}

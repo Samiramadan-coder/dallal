@@ -1,13 +1,15 @@
-"use client"
-
 import * as React from "react"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+function Table({
+  className,
+  containerClassName,
+  ...props
+}: React.ComponentProps<"table"> & { containerClassName?: string }) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto"
+      className={cn("relative w-full overflow-x-auto", containerClassName)}
     >
       <table
         data-slot="table"
@@ -43,7 +45,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
+        "border-t bg-[#FAF8F3] font-medium [&>tr]:last:border-b-0",
         className
       )}
       {...props}
@@ -56,7 +58,8 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
+        // The theme's --muted is a dark green: rows use the site's light cream
+        "border-b hover:bg-[#FAF8F3] has-aria-expanded:bg-[#FAF8F3] data-[state=selected]:bg-[#F5F0E8]",
         className
       )}
       {...props}

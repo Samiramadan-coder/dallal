@@ -4,7 +4,7 @@ import {
   forgotPasswordSchema,
   ForgotPasswordFormData,
 } from "@/types/forgot-password";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import SubmitBtn from "./submit-btn";
 import SecureNote from "./secure-note";

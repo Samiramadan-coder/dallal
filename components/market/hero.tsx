@@ -33,7 +33,7 @@ export default async function Hero() {
           {/* Guests get the sign-up modal, then continue to the form */}
           <GatedLink
             href="/market/new"
-            className="inline-flex cursor-pointer items-center justify-center gap-2 self-start rounded-xl bg-primary px-5 py-3 text-sm font-bold text-background transition-colors hover:bg-[#D4B55A] md:self-auto"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 self-start rounded-xl bg-primary px-5 py-3 text-sm font-bold text-background hover:bg-[#D4B55A] md:self-auto"
           >
             <Plus className="size-4" />
             {t("post")}

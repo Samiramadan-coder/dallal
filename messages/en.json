@@ -1,4 +1,16 @@
 {
+  "NotFound": {
+    "metaTitle": "Page not found",
+    "title": "We couldn't find this page",
+    "description": "The link may have changed, or the page isn't available in this country.",
+    "home": "Back to home",
+    "browse": "Browse the market"
+  },
+  "ComingSoon": {
+    "title": "{country} is coming soon",
+    "description": "We have not opened in {country} yet. Leave your details and we will let you know the moment we do.",
+    "notify": "Notify me when it opens"
+  },
   "CountrySuggestion": {
     "title": "Country suggestion",
     "message": "You seem to be in {country}. Switch to it?",
@@ -9,19 +21,20 @@
   },
   "Navbar": {
     "browse": "Browse",
+    "nearbyStores": "Nearby stores",
     "individualMarket": "Individual market",
     "metalPrices": "Metal Prices",
     "calculator": "Calculator",
     "forMerchants": "For Merchants",
     "signIn": "Sign In",
     "sellYourGold": "Sell your gold",
-    "manageProfile": "Manage Profile",
     "language": "Language",
     "selectCountry": "Select country",
     "countryCurrency": "Country & currency",
     "comingSoon": "Coming soon",
     "ticker": {
       "title": "Gold Today · {currency}",
+      "marketClosed": "Market closed",
       "gold": "Gold {karat}",
       "silver": "Silver",
       "platinum": "Platinum",
@@ -68,10 +81,6 @@
         "verified": "Verified stores only",
         "prices": "Live market prices",
         "reviews": "Reviews after confirmed deals"
-      },
-      "testimonial": {
-        "text": "Finally a marketplace that understands the gold trade. The price transparency is unmatched.",
-        "author": "Fatima Al Rashidi, Dubai"
       }
     },
     "Forms": {
@@ -82,15 +91,12 @@
       "accessListening": "Access your listings, messages, and offers.",
       "or": "or",
       "continueWithGoogle": "Continue with Google",
-      "noAccount": "Don't have an account?",
-      "createAccount": "Create account",
+      "googleUnavailable": "Google sign-in isn't available yet.",
       "protectedBy": "Protected by 256-bit SSL encryption.",
       "privacyPolicy": "Privacy Policy",
       "signIn": "Sign in",
       "signUp": "Create account",
-      "forgotPassword": "Forgot password?",
-      "resetPassword": "Reset Password",
-      "alreadyHaveAccount": "Already have an account?"
+      "forgotPassword": "Forgot password?"
     },
     "SignIn": {
       "error": "An error occurred while signing in. Please try again.",
@@ -197,9 +203,7 @@
       "sendViaWhatsapp": "Send via WhatsApp instead",
       "changeNumber": "Wrong number? Change it",
       "verifying": "Verifying…",
-      "invalid": "Invalid code. Please try again.",
-      "errorInResend": "An error occurred while resending the code. Please try again.",
-      "errorInVerify": "An error occurred while verifying the code. Please try again."
+      "invalid": "Invalid code. Please try again."
     },
     "Password": {
       "strength": {
@@ -208,15 +212,57 @@
         "good": "Good",
         "strong": "Strong"
       }
+    },
+    "Hold": {
+      "metaTitle": "Account suspended",
+      "suspended": {
+        "title": "Your account is suspended",
+        "body": "You can't use your account until the suspension ends, and your store is hidden from buyers meanwhile."
+      },
+      "banned": {
+        "title": "Your account is banned",
+        "body": "Your Dallal Hoolee account has been closed and can't be used, and your store is hidden from buyers."
+      },
+      "reason": "Reason",
+      "noReason": "No reason was given.",
+      "until": "Suspension ends",
+      "noEnd": "Until further notice",
+      "appealButton": "Appeal the decision",
+      "noAppeal": "An appeal can't be opened right now. Sign in again later.",
+      "home": "Back to home",
+      "expired": {
+        "title": "Your appeal session has ended",
+        "body": "Your appeal session has expired. Sign in with your account again to follow your appeal.",
+        "signIn": "Sign in"
+      },
+      "appeal": {
+        "title": "Appeal the decision",
+        "againTitle": "New appeal",
+        "back": "Suspension details",
+        "intro": "Explain why you think the decision is wrong. Support reviews your appeal and replies here.",
+        "category": "Category:",
+        "categoryValue": "Appeal",
+        "message": "Your message",
+        "placeholder": "Describe your appeal",
+        "submit": "Send appeal",
+        "sent": "Your appeal was sent.",
+        "tooShort": "Write at least {min} characters.",
+        "subject": "Appeal of the account suspension",
+        "loadError": "Your appeal couldn't be loaded. Try again.",
+        "waitingNote": "Support is reviewing your appeal. Replies show up here.",
+        "closedNote": "This appeal is closed."
+      }
     }
+  },
+  "TestEnv": {
+    "message": "Test environment — not the live Dallal Hoolee site. Do not enter real data."
   },
   "Home": {
     "hero": {
-      "badge": "🇦🇪 UAE",
       "title": "Gold, diamonds and watches from verified stores — at live market prices",
       "description": "Every store is verified. Every price follows today's rate.",
       "keywordLabel": "Keyword",
-      "placeholder": "Search gold rings, solitaire, Rolex…",
+      "placeholder": "Search gold rings, necklaces, solitaire…",
       "cityLabel": "City",
       "allCities": "All {country}",
       "search": "Search",
@@ -239,7 +285,6 @@
       "title": "Stores near you",
       "description": "Verified stores with a trade licence, on the map in {country}.",
       "openMap": "Open the map",
-      "mapSoon": "Map preview",
       "openNow": "Open now",
       "closed": "Closed",
       "km": "km"
@@ -250,7 +295,7 @@
       "browseAll": "Browse all"
     },
     "sellGold": {
-      "title": "Sell your old gold safely",
+      "title": "Offer your gold to merchants",
       "description": "You deal only with verified stores, never with strangers.",
       "step": "Step {n}",
       "steps": {
@@ -260,35 +305,30 @@
         },
         "offers": {
           "title": "Stores send offers",
-          "body": "Verified stores in your country bid on it. Each offer stays open for 48 hours."
+          "body": "Verified stores in your country bid on it. Your request stays open for 72 hours."
         },
         "meet": {
           "title": "Pick one and meet",
           "body": "Choose the best offer, reserve it at that price and complete the sale in the store."
         }
       },
-      "cta": "Get offers"
+      "cta": "Offer your gold to merchants"
     },
     "market": {
       "title": "The individual market",
       "description": "Everyday items from verified individuals. Gold, diamonds and luxury watches are for stores only.",
-      "cta": "Visit the market",
-      "items": {
-        "tools": "Tools & Equipment",
-        "silver": "Silver",
-        "watches": "Everyday & Smart Watches",
-        "accessories": "Accessories & Costume",
-        "antiques": "Antiques & Collectibles",
-        "beads": "Prayer Beads (Misbaha)"
-      }
+      "cta": "Visit the market"
     },
     "verifiedStores": {
       "title": "Verified stores",
       "description": "Each one has a checked trade licence.",
       "previous": "Previous stores",
       "next": "Next stores",
-      "listings": "{count} listings",
-      "plans": "Run a store? See plans"
+      "plans": "Run a store? See plans",
+      "plan": {
+        "gold": "Gold",
+        "diamond_vip": "Diamond VIP"
+      }
     },
     "howItWorks": {
       "title": "How it works",
@@ -343,6 +383,20 @@
         },
         "cta": "See plans"
       }
+    },
+    "latestNearYou": {
+      "title": "Latest listings in {place}",
+      "description": "Just in from verified stores.",
+      "seeAll": "See all",
+      "useLocation": "Use my location"
+    },
+    "calculatorTeaser": {
+      "title": "What is your gold worth today?",
+      "description": "Pick the karat and enter the weight to see its gold value at today's price.",
+      "karat": "Karat",
+      "weight": "Weight (grams)",
+      "value": "Estimated gold value",
+      "cta": "Open the calculator"
     },
     "mobileApp": {
       "eyebrow": "Mobile App",
@@ -400,7 +454,8 @@
       "sell": "Selling Estimate",
       "compare": "Listing Check",
       "converter": "Converter",
-      "liveRate": "DGCX Live Rate"
+      "liveRate": "Live Rate",
+      "unavailable": "{metal} prices aren't available right now. Please try again later."
     },
     "form": {
       "purity": {
@@ -430,7 +485,15 @@
       "vat": "Include VAT ({rate}%)",
       "vatHint": "Applies to new purchases in {country}",
       "asking": "Seller's Asking Price",
-      "askingPlaceholder": "e.g. 4500"
+      "askingPlaceholder": "e.g. 4500",
+      "makingTypes": {
+        "percent": "%",
+        "per_gram": "Per gram",
+        "fixed": "Fixed"
+      },
+      "makingPerGramUnit": "{currency} / g",
+      "makingPerGramHint": "The shop's charge for each gram of the piece",
+      "makingFixedHint": "One amount for the whole piece"
     },
     "result": {
       "estimated": "Estimated Value",
@@ -462,7 +525,11 @@
       "slightlyAbove": "Slightly Above Market",
       "significantlyAbove": "Significantly Above Market",
       "fairNote": "A fair price includes making charges (5–15%) on top of raw {metal} value. A price 5–10% above the market rate is normal for quality jewelry.",
-      "viewSimilar": "View Similar Listings"
+      "viewSimilar": "View Similar Listings",
+      "makingPerGramHint": "{value} per gram",
+      "makingFixedHint": "Fixed amount",
+      "calculating": "Calculating at today's rate…",
+      "estimateOnly": "Couldn't reach the server: this is a local estimate"
     },
     "converter": {
       "weightTitle": "Weight units",
@@ -507,13 +574,8 @@
       }
     },
     "listings": {
-      "eyebrow": "Marketplace",
       "title": "Verified listings near market rate",
-      "description": "Real listings from verified sellers — transparently priced against today's gold rate.",
-      "all": "All listings",
-      "below": "{value}% below",
-      "verified": "Verified",
-      "browseAll": "Browse All Listings"
+      "description": "Real listings from verified sellers — transparently priced against today's gold rate."
     }
   },
   "Browse": {
@@ -521,30 +583,41 @@
       "eyebrow": "Marketplace",
       "title": "Browse",
       "titleHighlight": "Listings",
-      "description": "Verified gold jewelry, diamonds, watches and bullion from trusted sellers across the UAE — priced against today's live market rate.",
+      "description": "Verified gold jewelry, diamonds, watches and bullion from trusted sellers across {country} — priced against today's live market rate.",
       "stats": {
         "listings": {
-          "value": "1,248",
           "label": "Active Listings"
-        },
-        "sellers": {
-          "value": "342",
-          "label": "Verified Sellers"
-        },
-        "cities": {
-          "value": "7",
-          "label": "Cities Covered"
         }
       }
     },
     "search": {
       "label": "Search listings",
-      "placeholder": "Search — e.g. 22K necklace, Rolex Datejust, diamond solitaire…"
+      "placeholder": "Search — e.g. 22K necklace, Rolex Datejust, diamond solitaire…",
+      "clear": "Clear search",
+      "suggestions": "Search suggestions",
+      "categories": "Categories",
+      "stores": "Stores",
+      "popular": "Popular searches",
+      "popularTerms": [
+        "22K necklace",
+        "21K bangles",
+        "Gold bar 100g",
+        "Rolex",
+        "Solitaire ring"
+      ]
     },
     "categoriesLabel": "Categories",
     "all": "All",
     "individualMarket": "Individual market",
     "filters": {
+      "price": "Price",
+      "sellerType": "Seller",
+      "sellers": {
+        "all": "All",
+        "store": "Stores",
+        "individual": "Individuals"
+      },
+      "delivery": "Delivery available",
       "title": "Filters",
       "hint": "Pick a category to refine by karat, carat, brand and more.",
       "type": "Type",
@@ -555,7 +628,6 @@
       "max": "Max",
       "allCities": "All {country}",
       "reset": "Reset",
-      "close": "Close filters",
       "showResults": "Show {count} results"
     },
     "toolbar": {
@@ -576,6 +648,8 @@
       "map": "Map view"
     },
     "active": {
+      "price": "Price: {range} {currency}",
+      "store": "Store: {name}",
       "title": "Active filters",
       "clearAll": "Clear all",
       "remove": "Remove filter {label}"
@@ -584,654 +658,44 @@
       "title": "No listings found",
       "description": "Nothing matches your current filters. Try widening your search or clearing some filters."
     },
-    "map": {
-      "preview": "Map preview"
-    },
     "error": {
       "title": "We couldn't load listings",
       "description": "Something went wrong while loading this page. Check your connection and try again.",
       "retry": "Try again",
       "home": "Back to home"
-    }
-  },
-  "About": {
-    "hero": {
-      "eyebrow": "About",
-      "title": "Where trust meets treasure",
-      "description": "Dallal Hoolee is a marketplace where verified stores list gold, diamonds and watches at live market prices, and individuals sell their gold to stores safely."
     },
-    "notDo": {
-      "title": "What we don't do",
-      "items": {
-        "payments": "No payments",
-        "commission": "No commission",
-        "shipping": "No shipping"
-      },
-      "note": "Buyers and sellers agree the price and complete the deal in person. We are not a party to any sale."
+    "meta": {
+      "title": "Browse gold, diamond and watch listings in {country}",
+      "categoryTitle": "{category} for sale in {country}",
+      "description": "Listings from verified gold, diamond and watch sellers in {country}, priced against today's market rate.",
+      "categoryDescription": "Browse {category} from verified sellers in {country}, priced against today's market rate."
     },
-    "audiences": {
-      "title": "How each person uses it",
-      "buyers": {
-        "title": "Buyers",
-        "body": "Browse items priced from the live metal rate, message the store, make an offer and reserve at the offer price. You pay and collect in the store."
-      },
-      "sellers": {
-        "title": "Individuals selling gold",
-        "body": "Photograph your gold with the in-app camera. Verified stores send offers that stay open for 48 hours. Pick one and complete the sale in the store."
-      },
-      "stores": {
-        "title": "Stores",
-        "body": "Verify your trade licence, list at live prices and answer offers. Stores choose a subscription plan and start with a 14-day trial."
-      }
+    "saveSearch": {
+      "title": "Save this search",
+      "description": "We'll alert you when a new listing matches these filters.",
+      "name": "Name",
+      "allListings": "All listings",
+      "noFilters": "Any listing",
+      "frequency": "Alert me",
+      "instant": "Instantly",
+      "daily": "Once a day",
+      "submit": "Save and create alert",
+      "error": "We couldn't save this search. Try again.",
+      "viewAlerts": "View alerts",
+      "limit": "You've reached the limit of 20 alerts. Delete one to add another."
     },
-    "trust": {
-      "title": "Trust",
-      "camera": {
-        "title": "Camera verification for everyone",
-        "body": "Documents and faces are captured live, so we know they are real and belong to you."
-      },
-      "licence": {
-        "title": "Trade licence for stores",
-        "body": "A store is verified only after its licence and owner are checked."
-      },
-      "reviews": {
-        "title": "Reviews after confirmed deals",
-        "body": "Only people who completed a deal with a store can review it."
-      },
-      "link": "How verification works"
-    },
-    "countries": {
-      "title": "Countries",
-      "soon": "Coming soon",
-      "questions": "Questions?",
-      "support": "Contact support"
-    }
-  },
-  "GetVerified": {
-    "hero": {
-      "eyebrow": "Verification Programme",
-      "title": "Build Trust.",
-      "titleHighlight": "Sell More.",
-      "description": "Gold trading depends entirely on trust. Verified sellers on Dallal Hoolee receive a prominent badge on every listing, rank higher in search results, and convert browsers into buyers — because buyers know exactly who they are dealing with.",
-      "stats": {
-        "messages": {
-          "value": "4.2×",
-          "label": "More Buyer Messages"
-        },
-        "views": {
-          "value": "68%",
-          "label": "Higher Listing Views"
-        },
-        "review": {
-          "value": "24h",
-          "label": "Average Review Time"
-        }
-      }
-    },
-    "plans": {
-      "currency": "AED",
-      "whatYouGet": "What You Get",
-      "documentsRequired": "Documents Required",
-      "individual": {
-        "badge": "Verified Individual",
-        "title": "Individual Verified",
-        "description": "For individuals selling personal jewelry pieces, watches, or coins.",
-        "priceDescription": "One-time fee — no renewal required",
-        "features": {
-          "badge": "Green ✓ Verified Individual badge on all listings",
-          "search": "Higher placement in search results",
-          "listings": "Up to 15 listings per month",
-          "profile": "Verified seller profile page",
-          "trust": "Buyer trust signal in listing cards",
-          "support": "Priority customer support"
-        },
-        "documents": {
-          "idFront": "Emirates ID — front side",
-          "idBack": "Emirates ID — back side",
-          "selfie": "Selfie holding your Emirates ID"
-        },
-        "cta": "Apply Now — AED 29"
-      },
-      "shop": {
-        "recommended": "Recommended for Businesses",
-        "badge": "◆ Verified Shop",
-        "title": "Verified Shop",
-        "description": "For registered gold shops, jewelry retailers, and licensed bullion dealers.",
-        "priceDescription": "One-time fee — renew only if trade license expires",
-        "features": {
-          "badge": "Prestigious gold ◆ Verified Shop badge",
-          "page": "Dedicated branded shop page",
-          "search": "Priority search placement — above unverified",
-          "featured": "Featured in Verified Shops on homepage",
-          "plans": "Access to Gold & Diamond subscription plans",
-          "listings": "Unlimited listings (plan-dependent)",
-          "analytics": "Shop analytics dashboard",
-          "contact": "Business contact display on profile"
-        },
-        "documents": {
-          "license": "Valid UAE Trade License",
-          "register": "Commercial Register extract",
-          "trn": "Tax Registration Certificate (TRN)",
-          "ownerId": "Owner / Manager Emirates ID"
-        },
-        "cta": "Apply Now — AED 99"
-      }
-    },
-    "process": {
-      "eyebrow": "The Process",
-      "title": "How Verification Works",
-      "steps": {
-        "submit": {
-          "title": "Submit Documents",
-          "description": "Create your account and upload the required documents securely through your dashboard. All files are encrypted in transit and at rest."
-        },
-        "review": {
-          "title": "Manual Team Review",
-          "description": "Our UAE-based team manually reviews every application within 24–48 hours. We verify identity documents against official UAE databases."
-        },
-        "activated": {
-          "title": "Badge Activated",
-          "description": "Once approved, your verification badge appears on all current and future listings automatically. You receive an email confirmation."
-        },
-        "sell": {
-          "title": "Sell with Confidence",
-          "description": "Verified sellers see up to 4× more buyer enquiries. Your listings rank above unverified sellers in every search and category page."
-        }
-      }
-    },
-    "assurances": {
-      "manualReview": {
-        "title": "Manual review by our team",
-        "description": "Every application is personally reviewed by a Dallal Hoolee team member — no automated approvals."
-      },
-      "dataSecurity": {
-        "title": "Your data is secure",
-        "description": "Documents are encrypted, never shared with third parties, and deleted from our servers after verification is complete."
-      },
-      "renewal": {
-        "title": "Renewal not required",
-        "description": "Individual verification is permanent. Shop verification renews only when your trade license expires — we remind you in advance."
-      }
-    },
-    "faq": {
-      "eyebrow": "FAQ",
-      "title": "Questions about verification",
-      "items": {
-        "duration": {
-          "question": "How long does verification take?",
-          "answer": "Most applications are reviewed within 24 hours. Complex shop applications requiring additional document checks may take up to 48 hours. You will receive an email at every stage — submitted, under review, approved, or if further information is needed."
-        },
-        "rejected": {
-          "question": "What happens if my application is rejected?",
-          "answer": "If we are unable to verify your documents, you will receive a clear explanation by email. You can resubmit with corrected documents at any time — there is no additional fee for resubmission within 30 days of the original application."
-        },
-        "upgrade": {
-          "question": "Can I upgrade from Individual to Verified Shop later?",
-          "answer": "Yes. If you register a trade license after getting Individual Verified, you can apply for Verified Shop by paying the difference (AED 70) rather than the full AED 99. Simply open a support ticket from your dashboard."
-        },
-        "refund": {
-          "question": "Is the verification fee refundable?",
-          "answer": "The fee covers the manual review process conducted by our team. If your application is approved, the fee is non-refundable. If your application is declined and you believe it was in error, contact us within 7 days for a review — if the error was ours, you will be refunded in full."
-        },
-        "documents": {
-          "question": "Will buyers see what documents I submitted?",
-          "answer": "No. Buyers only see your verification badge and the tier (Individual or Shop). The specific documents you submitted are never displayed publicly and are deleted from our systems after verification is complete."
-        },
-        "expiry": {
-          "question": "Does verification expire?",
-          "answer": "Individual Verified badges do not expire. Verified Shop badges remain active as long as your trade license is valid. We send renewal reminders 60 days before your license expiry date. Renewing is free if the rest of your information is unchanged."
-        }
-      }
-    }
-  },
-  "ForSellers": {
-    "hero": {
-      "eyebrow": "Plans & Pricing",
-      "title": "Choose Your",
-      "titleHighlight": "Plan",
-      "description": "Whether you're selling one piece or running a full jewellery business, there's a plan built for you."
-    },
-    "pricing": {
-      "billing": {
-        "monthly": "Monthly",
-        "annual": "Annual",
-        "save": "Save 20%"
-      },
-      "currency": "AED",
-      "month": "mo",
-      "billedAnnually": "Billed AED {price}/yr — save 20%",
-      "popular": "Most Popular",
-      "bestValue": "Best Value",
-      "plans": {
-        "free": {
-          "name": "Free",
-          "description": "Individuals selling one-off pieces",
-          "cta": "Get Started Free",
-          "features": {
-            "1": {
-              "label": "Active listings",
-              "included": "true",
-              "highlight": "Up to 3"
-            },
-            "2": {
-              "label": "Photo uploads per listing",
-              "included": "true",
-              "highlight": "3 photos"
-            },
-            "3": {
-              "label": "Basic listing page",
-              "included": "true",
-              "highlight": ""
-            },
-            "4": {
-              "label": "Chat with buyers",
-              "included": "true",
-              "highlight": ""
-            },
-            "5": {
-              "label": "Auto gold price calculator",
-              "included": "true",
-              "highlight": ""
-            },
-            "6": {
-              "label": "Verified badge",
-              "included": "false",
-              "highlight": ""
-            },
-            "7": {
-              "label": "Featured in search",
-              "included": "false",
-              "highlight": ""
-            },
-            "8": {
-              "label": "Analytics dashboard",
-              "included": "false",
-              "highlight": ""
-            },
-            "9": {
-              "label": "Priority support",
-              "included": "false",
-              "highlight": ""
-            },
-            "10": {
-              "label": "Shop profile page",
-              "included": "false",
-              "highlight": ""
-            },
-            "11": {
-              "label": "Bulk listing tools",
-              "included": "false",
-              "highlight": ""
-            }
-          }
-        },
-        "silver": {
-          "name": "Silver",
-          "description": "Hobbyists & occasional traders",
-          "cta": "Start Silver Plan",
-          "features": {
-            "1": {
-              "label": "Active listings",
-              "included": "true",
-              "highlight": "Up to 20"
-            },
-            "2": {
-              "label": "Photo uploads per listing",
-              "included": "true",
-              "highlight": "8 photos"
-            },
-            "3": {
-              "label": "Basic listing page",
-              "included": "true",
-              "highlight": ""
-            },
-            "4": {
-              "label": "Chat with buyers",
-              "included": "true",
-              "highlight": ""
-            },
-            "5": {
-              "label": "Auto gold price calculator",
-              "included": "true",
-              "highlight": ""
-            },
-            "6": {
-              "label": "Verified badge",
-              "included": "true",
-              "highlight": ""
-            },
-            "7": {
-              "label": "Featured in search",
-              "included": "false",
-              "highlight": ""
-            },
-            "8": {
-              "label": "Analytics dashboard",
-              "included": "false",
-              "highlight": ""
-            },
-            "9": {
-              "label": "Priority support",
-              "included": "false",
-              "highlight": ""
-            },
-            "10": {
-              "label": "Shop profile page",
-              "included": "false",
-              "highlight": ""
-            },
-            "11": {
-              "label": "Bulk listing tools",
-              "included": "false",
-              "highlight": ""
-            }
-          }
-        },
-        "gold": {
-          "name": "Gold",
-          "description": "Active traders & small shops",
-          "cta": "Start Gold Plan",
-          "features": {
-            "1": {
-              "label": "Active listings",
-              "included": "true",
-              "highlight": "Up to 60"
-            },
-            "2": {
-              "label": "Photo uploads per listing",
-              "included": "true",
-              "highlight": "12 photos"
-            },
-            "3": {
-              "label": "Basic listing page",
-              "included": "true",
-              "highlight": ""
-            },
-            "4": {
-              "label": "Chat with buyers",
-              "included": "true",
-              "highlight": ""
-            },
-            "5": {
-              "label": "Auto gold price calculator",
-              "included": "true",
-              "highlight": ""
-            },
-            "6": {
-              "label": "Verified badge",
-              "included": "true",
-              "highlight": ""
-            },
-            "7": {
-              "label": "Featured in search",
-              "included": "true",
-              "highlight": "2 / month"
-            },
-            "8": {
-              "label": "Analytics dashboard",
-              "included": "true",
-              "highlight": ""
-            },
-            "9": {
-              "label": "Priority support",
-              "included": "true",
-              "highlight": ""
-            },
-            "10": {
-              "label": "Shop profile page",
-              "included": "true",
-              "highlight": ""
-            },
-            "11": {
-              "label": "Bulk listing tools",
-              "included": "false",
-              "highlight": ""
-            }
-          }
-        },
-        "diamond": {
-          "name": "Diamond VIP",
-          "description": "Jewellery shops & large traders",
-          "cta": "Contact Sales",
-          "features": {
-            "1": {
-              "label": "Active listings",
-              "included": "true",
-              "highlight": "Unlimited"
-            },
-            "2": {
-              "label": "Photo uploads per listing",
-              "included": "true",
-              "highlight": "20 photos"
-            },
-            "3": {
-              "label": "Basic listing page",
-              "included": "true",
-              "highlight": ""
-            },
-            "4": {
-              "label": "Chat with buyers",
-              "included": "true",
-              "highlight": ""
-            },
-            "5": {
-              "label": "Auto gold price calculator",
-              "included": "true",
-              "highlight": ""
-            },
-            "6": {
-              "label": "Verified badge",
-              "included": "true",
-              "highlight": ""
-            },
-            "7": {
-              "label": "Featured in search",
-              "included": "true",
-              "highlight": "Unlimited"
-            },
-            "8": {
-              "label": "Analytics dashboard",
-              "included": "true",
-              "highlight": ""
-            },
-            "9": {
-              "label": "Priority support",
-              "included": "true",
-              "highlight": "Dedicated manager"
-            },
-            "10": {
-              "label": "Shop profile page",
-              "included": "true",
-              "highlight": ""
-            },
-            "11": {
-              "label": "Bulk listing tools",
-              "included": "true",
-              "highlight": ""
-            }
-          }
-        }
-      }
-    },
-    "comparison": {
-      "eyebrow": "Full Breakdown",
-      "title": "Compare All Plans",
-      "feature": "Feature",
-      "plans": {
-        "free": {
-          "name": "Free",
-          "cta": "Start Free"
-        },
-        "silver": {
-          "name": "Silver",
-          "cta": "Start Silver"
-        },
-        "gold": {
-          "name": "Gold",
-          "cta": "Start Gold"
-        },
-        "diamond": {
-          "name": "Diamond VIP",
-          "cta": "Contact Sales"
-        }
-      },
-      "rows": {
-        "activeListings": {
-          "label": "Active listings",
-          "free": "3",
-          "silver": "20",
-          "gold": "60",
-          "diamond": "Unlimited"
-        },
-        "photos": {
-          "label": "Photos per listing",
-          "free": "3",
-          "silver": "8",
-          "gold": "12",
-          "diamond": "20"
-        },
-        "chat": {
-          "label": "Chat with buyers"
-        },
-        "calculator": {
-          "label": "Gold price calculator"
-        },
-        "verified": {
-          "label": "Verified badge"
-        },
-        "shopProfile": {
-          "label": "Shop profile page"
-        },
-        "featured": {
-          "label": "Featured in search",
-          "gold": "2 / month",
-          "diamond": "Unlimited"
-        },
-        "analytics": {
-          "label": "Analytics dashboard"
-        },
-        "boostCredits": {
-          "label": "Boost credits / month",
-          "silver": "1 credit",
-          "gold": "3 credits",
-          "diamond": "10 credits"
-        },
-        "support": {
-          "label": "Priority support",
-          "diamond": "Dedicated manager"
-        },
-        "bulkTools": {
-          "label": "Bulk listing tools"
-        },
-        "api": {
-          "label": "API & data export"
-        },
-        "banner": {
-          "label": "Custom shop banner"
-        },
-        "offers": {
-          "label": "Offer & negotiation tools"
-        }
-      }
-    },
-    "boosts": {
-      "eyebrow": "Pay-Per-Boost",
-      "title": "Boost a Single Listing",
-      "description": "No subscription needed. Buy a one-time boost for any listing and get instant visibility with no strings attached.",
-      "currency": "AED",
-      "oneTime": "One-time payment",
-      "bestValue": "Best Value",
-      "items": {
-        "featured": {
-          "title": "Featured",
-          "duration": "Active for 7 days",
-          "description": "Your listing appears at the top of search results and in the Featured section on the homepage.",
-          "price": "49",
-          "cta": "Buy Featured Boost"
-        },
-        "bump": {
-          "title": "Bump",
-          "duration": "Active for 24 hours",
-          "description": "Re-sorts your listing to the top of its category, as if it was just posted today.",
-          "price": "19",
-          "cta": "Buy Bump Boost"
-        },
-        "pinned": {
-          "title": "Pinned",
-          "duration": "Active for 14 days",
-          "description": "Pins your listing to the top of category pages with a gold border and 'Pinned' badge.",
-          "price": "89",
-          "cta": "Buy Pinned Boost"
-        }
-      },
-      "footer": "Boosts are applied immediately after purchase. All prices include VAT."
-    },
-    "guarantees": {
-      "moneyBack": {
-        "title": "7-Day Money Back",
-        "description": "Not happy in the first week? We'll refund you in full — no questions asked."
-      },
-      "cancel": {
-        "title": "Cancel Anytime",
-        "description": "No lock-in contracts. Cancel your plan from your dashboard in one click."
-      },
-      "payment": {
-        "title": "Secure Payment",
-        "description": "All transactions are processed via 256-bit SSL encryption. Your card data is never stored."
-      }
-    },
-    "faq": {
-      "eyebrow": "FAQ",
-      "title": "Frequently Asked Questions",
-      "items": {
-        "cancel": {
-          "question": "Can I cancel my subscription at any time?",
-          "answer": "Yes — you can cancel from your dashboard settings with one click. Your plan stays active until the end of the current billing period, and you won't be charged again."
-        },
-        "trial": {
-          "question": "Is there a free trial for paid plans?",
-          "answer": "We offer a 7-day money-back guarantee on all paid plans. If you're not satisfied within the first week, contact us for a full refund — no questions asked."
-        },
-        "downgrade": {
-          "question": "What happens to my listings if I downgrade?",
-          "answer": "Your active listings are preserved. If you have more listings than your new plan allows, excess listings are paused (not deleted) until you either upgrade again or remove some."
-        },
-        "annual": {
-          "question": "How does the Annual billing discount work?",
-          "answer": "Choosing annual billing locks in a 20% discount for 12 months, billed as a single payment. You save the equivalent of 2.4 months compared to monthly billing."
-        },
-        "boosts": {
-          "question": "Do boost purchases count toward my plan quota?",
-          "answer": "No — boosts are one-time purchases that work independently of your subscription. You can boost any active listing regardless of which plan you're on."
-        },
-        "business": {
-          "question": "Can businesses get custom pricing or invoicing?",
-          "answer": "Yes. Diamond VIP plan holders can request custom invoicing and volume pricing. Contact our business team through the dashboard or email us at business@dallalhoolee.com."
-        }
-      }
-    },
-    "cta": {
-      "title": "Ready to start selling?",
-      "description": "Join thousands of trusted sellers on Dallal Hoolee. Start for free — upgrade whenever you need more.",
-      "primary": "Get Started Free",
-      "secondary": "Browse Listings"
+    "location": {
+      "denied": "Allow location access to see what's nearest."
     }
   },
   "Profile": {
     "hero": {
-      "eyebrow": "My Account",
-      "account": "Account",
-      "center": "Center",
       "description": "Manage your profile, listings, saved items and subscription."
     },
     "profileData": {
-      "logout": "Logout",
       "accountSettings": "Account Settings",
-      "personalInfo": "Personal Information",
       "personalInfoDescription": "Manage your public profile and account credentials.",
       "profileInformation": "Profile Information",
-      "profileInfo": "Profile Info",
-      "myPhones": "My Phones",
       "uploadPhoto": "Upload Photo",
       "memberSince": "Member since {date}",
       "verified": "Verified",
@@ -1253,7 +717,8 @@
       "nameRequired": "Enter your full name",
       "nameTooLong": "The name is too long",
       "changePhone": "Change",
-      "addPhone": "Add"
+      "addPhone": "Add",
+      "phoneVerified": "Phone verified"
     },
     "accountStatus": {
       "identity": "Identity",
@@ -1336,55 +801,23 @@
       "confirm": "Confirm",
       "cancel": "Cancel",
       "phoneChanged": "Your phone number was updated"
-    },
-    "myPhones": {
-      "phone": "Phone",
-      "country": "Country",
-      "isPrimary": "Is Primary",
-      "isVerified": "Is Verified",
-      "addNewPhone": "Add New Phone",
-      "addNewPhoneDescription": "Add a new phone number to your profile. Click save when you're done.",
-      "cancel": "Cancel",
-      "saveChanges": "Save changes",
-      "countryLabel": "Country",
-      "countryPlaceholder": "Select your country",
-      "countryRequired": "Country is required",
-      "phoneRequired": "Phone number is required",
-      "phoneLabel": "Phone",
-      "phonePlaceholder": "Enter your phone number",
-      "errors": "Error in adding new phone",
-      "delete": "Delete phone",
-      "deleteConfirmation": "Are you sure you want to delete this phone number?",
-      "errorDeleting": "Error deleting phone",
-      "verificationCodeRequired": "Verification code is required",
-      "enterVerificationCode": "Enter the verification code",
-      "pleaseEnterVerificationCode": "Please enter the verification code sent to your phone",
-      "verify": "Verify",
-      "otpError": "There was an error verifying the OTP",
-      "setPrimary": "Set as Primary",
-      "setPrimaryConfirmation": "Are you sure you want to set this phone number as your primary?",
-      "errorSettingPrimary": "Error setting primary phone"
     }
   },
   "Cities": {
     "dubai": "Dubai",
     "abuDhabi": "Abu Dhabi",
     "sharjah": "Sharjah",
-    "ajman": "Ajman",
-    "rasAlKhaimah": "Ras Al Khaimah",
-    "fujairah": "Fujairah",
-    "ummAlQuwain": "Umm Al Quwain"
+    "ajman": "Ajman"
   },
   "Listing": {
-    "pinned": "Pinned",
-    "featured": "Featured",
     "reserved": "Reserved",
-    "livePrice": "Live price",
-    "belowMarket": "{value}% below market",
     "verifiedMerchant": "Verified merchant",
     "save": "Save listing",
     "km": "km",
-    "currency": "AED"
+    "karat": "{karat}K",
+    "grams": "{value} g",
+    "saveError": "We couldn't update your saved listings. Try again.",
+    "verifiedIndividual": "Verified individual"
   },
   "Market": {
     "hero": {
@@ -1398,18 +831,12 @@
       "breadcrumb": "Breadcrumb"
     },
     "categories": {
-      "title": "Browse by category"
+      "title": "Browse by category",
+      "count": "{count, plural, =0 {No listings} one {# listing} other {# listings}}"
     },
     "latest": {
-      "title": "Latest listings"
-    },
-    "card": {
-      "save": "Save listing",
-      "verifiedIndividual": "Verified individual",
-      "country": "UAE",
-      "badges": "Listing badges",
-      "certified": "Certified",
-      "accessory": "Accessory — not gold"
+      "title": "Latest listings",
+      "empty": "No listings yet."
     },
     "safety": {
       "title": "Buy and sell safely",
@@ -1421,8 +848,12 @@
     },
     "new": {
       "title": "Post in the market",
-      "description": "List a pre-owned item for verified buyers near you",
-      "comingSoon": "The listing form is coming soon."
+      "description": "List a pre-owned item for verified buyers near you"
+    },
+    "limit": {
+      "used": "{active} of {max} active listings",
+      "full": "You've reached the limit. Pause a listing or mark it sold before publishing another.",
+      "manage": "Manage my listings"
     }
   },
   "MetalPrices": {
@@ -1441,13 +872,14 @@
       "title": "{metal} Prices in {country}",
       "today": "Today",
       "description": {
-        "gold": "Live gold prices for 24K, 22K, 21K and 18K in {currency}, updated every minute.",
-        "silver": "Live silver prices for 999, 958, 925 and 900 in {currency}, updated every minute.",
-        "platinum": "Live platinum prices for 999, 950, 900 and 850 in {currency}, updated every minute."
+        "gold": "Live gold prices for 24K, 22K, 21K and 18K in {currency}, updated every 5 minutes.",
+        "silver": "Live silver prices for 999, 958, 925 and 900 in {currency}, updated every 5 minutes.",
+        "platinum": "Live platinum prices for 999, 950, 900 and 850 in {currency}, updated every 5 minutes."
       },
       "vat": "VAT {rate}% applies.",
       "lastUpdated": "Last Updated",
-      "marketOpen": "Market open"
+      "marketOpen": "Market open",
+      "marketClosed": "Market closed"
     },
     "cards": {
       "pure": "{value}% pure",
@@ -1461,14 +893,18 @@
       "subtitle": "{metal} {karat} — {currency} per gram",
       "rangeLabel": "Chart range",
       "ranges": {
-        "7d": "7D",
+        "1d": "1D",
+        "1w": "1W",
         "1m": "1M",
-        "3m": "3M",
-        "1y": "1Y"
+        "1y": "1Y",
+        "5y": "5Y"
       },
       "change": "{range} change",
       "low": "Low",
-      "high": "High"
+      "high": "High",
+      "empty": "Not enough price history for this period yet.",
+      "closed": "The market is closed, so there are no prices for today yet. Try 1W or 1M.",
+      "error": "Couldn't load the price history. Please try again later."
     },
     "conversion": {
       "eyebrow": "Quick Reference",
@@ -1515,8 +951,8 @@
       "description": "Everything you need to know about gold prices in {country}.",
       "items": {
         "q1": {
-          "q": "What is the gold price in UAE today?",
-          "a": "Today 24K gold is AED 539.25 per gram in UAE. 22K is AED 499.25/g, 21K is AED 478.75/g, and 18K is AED 410.25/g. Rates are indicative and refresh in five-minute windows."
+          "q": "What is the gold price in {country} today?",
+          "a": "Today 24K gold is {k24} per gram in {country}. 22K is {k22}/g, 21K is {k21}/g, and 18K is {k18}/g. Rates are indicative and refresh in five-minute windows."
         },
         "q2": {
           "q": "Why are there different prices for 22K, 21K, and 24K gold?",
@@ -1555,9 +991,11 @@
       "save": "Save {value}%",
       "perMonth": "/ month",
       "billedMonthly": "Billed monthly, cancel anytime",
-      "billedYearly": "Billed yearly: AED {value} per year",
-      "currency": "AED"
+      "billedYearly": "Billed yearly: {value} per year",
+      "excludesVat": "Plus {rate}% VAT at checkout",
+      "includesVat": "VAT included"
     },
+    "unavailable": "Plans aren't available right now. Please try again later.",
     "plans": {
       "personal": {
         "name": "Personal"
@@ -1565,25 +1003,33 @@
       "gold": {
         "name": "Gold",
         "who": "Verified shops & active traders",
-        "badge": "Most popular",
-        "cta": "Start 14-day free trial"
+        "badge": "Most popular"
       },
-      "vip": {
+      "diamond_vip": {
         "name": "Diamond VIP",
         "who": "Jewellery groups & large traders",
-        "badge": "Best Value",
-        "cta": "Choose plan"
+        "badge": "Best Value"
       }
+    },
+    "planCta": {
+      "trial": "Start {days}-day free trial",
+      "choose": "Choose plan",
+      "current": "Your current plan",
+      "upgrade": "Upgrade",
+      "downgrade": "Downgrade",
+      "renew": "Renew your plan",
+      "subscribe": "Subscribe now",
+      "manage": "Manage your plan"
     },
     "values": {
       "unlimited": "Unlimited",
       "plusVideo": "{n} + video",
       "perMonth": "{n} / month",
-      "oneHour": "1 hour before Gold",
       "individualMarket": "{n} (individual market)",
       "full": "Full",
       "priority": "Priority",
-      "accountManager": "Account manager"
+      "accountManager": "Account manager",
+      "headStart": "{n} min before others"
     },
     "features": {
       "activeListings": "Active listings",
@@ -1593,20 +1039,15 @@
       "branches": "Branches",
       "offers": "Offers on sell requests",
       "earlyAccess": "Sell requests early access",
-      "seesEarly": "Sees sell requests early",
       "freeFeatured": "Free Featured",
-      "freeFeaturedMonth": "Free Featured / month",
       "boostCredits": "Boost credits",
-      "boostCreditsMonth": "Boost credits / month",
-      "fullAnalytics": "Full analytics",
       "analytics": "Analytics dashboard",
       "bulkUpload": "Bulk upload",
-      "exportApi": "Data export & API",
       "team": "Team members",
       "homepagePriority": "Homepage priority",
-      "prioritySupport": "Priority support",
-      "accountManager": "Dedicated account manager",
-      "support": "Support"
+      "support": "Support",
+      "dataExport": "Data export",
+      "listingsApi": "Listings API"
     },
     "compare": {
       "eyebrow": "Full Breakdown",
@@ -1614,9 +1055,7 @@
       "feature": "Feature",
       "included": "Included",
       "notIncluded": "Not included",
-      "signUp": "Sign up free",
-      "startGold": "Start Gold",
-      "contactSales": "Contact Sales"
+      "signUp": "Sign up free"
     },
     "boosts": {
       "eyebrow": "Boosts",
@@ -1652,33 +1091,7 @@
     },
     "faq": {
       "eyebrow": "FAQ",
-      "title": "Plans and billing questions",
-      "items": {
-        "q1": {
-          "q": "Can I cancel anytime?",
-          "a": "Yes. Cancel from your billing page and your plan stays active until the end of the period you already paid for."
-        },
-        "q2": {
-          "q": "What happens after the free trial?",
-          "a": "Every verified store gets a 14-day Gold trial. When it ends, choose a plan to keep your Gold features. If you do not, the store returns to a personal account and listings over the free limit are paused, not deleted."
-        },
-        "q3": {
-          "q": "What happens if I downgrade?",
-          "a": "Listings over the new plan's limit are paused, oldest first. Nothing is deleted, and you get a 7-day grace period before they are paused. Upgrade again and they go live straight away."
-        },
-        "q4": {
-          "q": "Is there a money-back guarantee?",
-          "a": "Yes. Your first paid subscription is covered by a 7-day money-back guarantee. It does not apply to renewals or plan changes."
-        },
-        "q5": {
-          "q": "Can I get a refund on a boost?",
-          "a": "No. Boosts are non-refundable once they have started."
-        },
-        "q6": {
-          "q": "Do prices include VAT?",
-          "a": "Prices are set per country and shown in local currency. They include VAT where it applies, and your invoice shows the VAT amount separately."
-        }
-      }
+      "title": "Plans and billing questions"
     },
     "cta": {
       "title": "Ready to start selling?",
@@ -1686,6 +1099,70 @@
       "open": "Open a store",
       "browse": "Browse listings"
     }
+  },
+  "Verify": {
+    "eyebrow": "Identity check",
+    "title": "Verify your identity",
+    "description": "We verify everyone who posts a listing or sells gold, so buyers and merchants can trade with confidence. It takes about two minutes.",
+    "steps": {
+      "scan": {
+        "title": "Scan your ID",
+        "body": "Both sides of your {idName}. We guide you with live tips."
+      },
+      "details": {
+        "title": "Check your details",
+        "body": "Confirm the name and dates we read from your ID."
+      },
+      "selfie": {
+        "title": "Take a selfie",
+        "body": "Follow the on-screen prompts so we can match you to your ID."
+      }
+    },
+    "privacy": "We only use your ID to confirm who you are. Photos are processed for the check and never shown to buyers.",
+    "nationalId": "national ID",
+    "idType": "Your ID",
+    "start": "Start verification",
+    "attemptsLeft": "{count, plural, one {# attempt left} other {# attempts left}}",
+    "noAttempts": "You've used all your attempts.",
+    "noAttemptsUntil": "You've used all your attempts. Try again after {date}.",
+    "unavailable": "Identity verification isn't available in your country yet.",
+    "phone": {
+      "title": "Continue on your phone",
+      "body": "Scan this code with your phone camera. Phone cameras scan IDs much better than a laptop webcam.",
+      "useComputer": "Use this computer's camera"
+    },
+    "retry": "Try again",
+    "waiting": "Waiting for the check to finish. This page updates on its own.",
+    "phases": {
+      "review": "Our team is reviewing your ID, usually within 24 hours. This page updates on its own.",
+      "document": "Our team needs one more document to finish your check.",
+      "videoCall": "Our team would like a short video call to finish your check. We'll contact you at one of these times."
+    },
+    "document": {
+      "choose": "Choose a file",
+      "hint": "JPEG, PNG or PDF, up to 5 MB",
+      "send": "Send document",
+      "wrongType": "Choose a JPEG, PNG or PDF file.",
+      "tooBig": "The file is larger than 5 MB."
+    },
+    "demo": {
+      "title": "Demo provider: finish the check",
+      "approved": "Approve",
+      "review": "Send to review",
+      "declined": "Decline"
+    }
+  },
+  "IdentityGate": {
+    "title": "Verify your identity first",
+    "descriptions": {
+      "default": "To protect buyers and merchants, we verify everyone before they can do this. It takes about two minutes with your national ID.",
+      "sell": "To protect buyers and merchants, we verify everyone who sells gold. It takes about two minutes with your national ID.",
+      "post": "To protect buyers and merchants, we verify everyone who posts a listing. It takes about two minutes with your national ID.",
+      "save": "To protect buyers and merchants, we verify everyone before they can save listings. It takes about two minutes with your national ID.",
+      "store": "To protect buyers, we verify everyone who opens a store. It takes about two minutes with your national ID."
+    },
+    "verifyNow": "Verify now",
+    "notNow": "Not now"
   },
   "Sell": {
     "hero": {
@@ -1719,11 +1196,77 @@
     "new": {
       "title": "Sell your gold",
       "description": "Tell us about your gold and get offers from verified stores in your city",
-      "comingSoon": "The sell request form is coming soon."
+      "loadError": "We couldn't load the sell form. Please try again in a moment."
+    },
+    "form": {
+      "category": {
+        "title": "What are you selling?",
+        "description": "Pick one category. You can sell one kind of item per request."
+      },
+      "type": {
+        "title": "Type",
+        "choose": "Select",
+        "gold_jewellery": "Jewelry type",
+        "bullion_coins": "Coin or bar",
+        "diamonds": "Loose or set in jewelry",
+        "luxury_watches": "Watch style",
+        "gemstones_pearls": "Stone type"
+      },
+      "details": {
+        "title": "Item details",
+        "description": "Fields marked with an asterisk are required.",
+        "estimate": {
+          "title": "Approximate value today"
+        }
+      },
+      "photos": {
+        "title": "Photos",
+        "description": "Add 1 to 10 clear photos: front, back and any hallmark or stamp.",
+        "camera": "Take photo",
+        "gallery": "Choose from gallery",
+        "count": "{count} of {max} photos added",
+        "remove": "Remove {name}",
+        "wrongType": "{name}: only JPEG, PNG and WebP photos",
+        "tooMany": "You can add up to {max} photos"
+      },
+      "location": {
+        "title": "Where are you?",
+        "description": "Only stores with a branch in this city can see your request first.",
+        "city": "City",
+        "choose": "Choose",
+        "price": "Price I have in mind ({currency}), optional",
+        "note": "Note for the stores, optional",
+        "stores": "{count, plural, one {# store in {city} buys this.} other {# stores in {city} buy this.}}",
+        "noStores": "No store in {city} buys this yet. Your request will reach stores in nearby cities."
+      },
+      "errors": {
+        "city": "Choose a city",
+        "upload": "The request couldn't be sent. Check your connection and try again."
+      },
+      "noMerchants": {
+        "title": "No store in this city yet",
+        "cancel": "Go back",
+        "confirm": "Send anyway"
+      },
+      "usage": "Open for {hours} hours. {active} of {max} active requests used.",
+      "send": "Send request to stores",
+      "sending": "Sending…",
+      "myRequests": "See my sell requests"
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Selling your gold, answered"
     }
   },
   "Api": {
-    "genericError": "Something went wrong. Please try again."
+    "genericError": "Something went wrong. Please try again.",
+    "rateLimited": "Too many attempts. Try again in {seconds} seconds."
+  },
+  "RateLimit": {
+    "metaTitle": "Too many attempts",
+    "title": "Too many attempts",
+    "description": "You'll be taken back automatically in {seconds} seconds.",
+    "retry": "Try again"
   },
   "Legal": {
     "eyebrow": "Legal",
@@ -1741,7 +1284,9 @@
     "sections": "{count} sections",
     "termsIntro": "Please read these Terms carefully before using Dallal Hoolee. By creating an account or posting a listing, you agree to be bound by these Terms.",
     "privacyIntro": "This Privacy Policy explains how Dallal Hoolee collects, uses, and protects your personal information. We are committed to handling your data responsibly and transparently.",
-    "contact": "For questions about this document, contact us at"
+    "contact": "For questions about this document, contact us at",
+    "prohibited": "Prohibited items",
+    "prohibitedIntro": "These items can never be listed or sold on Dallal Hoolee, by stores or individuals. Listings are removed and accounts may be suspended or reported to the authorities."
   },
   "AuthGate": {
     "title": "Create a free account to continue",
@@ -1761,6 +1306,7 @@
       "myAccount": "My account",
       "saved": "Saved",
       "myListings": "My market listings",
+      "myReports": "My reports",
       "myOffers": "My offers",
       "mySellRequests": "My sell requests",
       "searchAlerts": "Search alerts",
@@ -1771,6 +1317,10 @@
       "sellRequests": "Sell requests",
       "storeMessages": "Store messages",
       "storePage": "Store page",
+      "storeReviews": "Reviews",
+      "storeSettings": "Store settings",
+      "storeTeam": "Team",
+      "storeAnalytics": "Analytics",
       "planBilling": "Plan & billing"
     }
   },
@@ -1792,7 +1342,41 @@
       }
     },
     "submit": "Notify me",
-    "success": "You are on the list. We will email you when {country} launches."
+    "success": "You are on the list. We will email you when {country} launches.",
+    "switch": {
+      "merchant": {
+        "question": "Own a gold shop there?",
+        "action": "Register interest"
+      },
+      "user": {
+        "question": "Just want to know when it opens?",
+        "action": "Get notified"
+      }
+    },
+    "merchant": {
+      "title": "Open your store in {country}",
+      "description": "Dallal Hoolee is coming to {country} soon. Register your interest and our team will contact you to set up your store when it opens.",
+      "fields": {
+        "shopName": {
+          "label": "Shop name",
+          "placeholder": "Your shop's name",
+          "required": "Please enter your shop's name"
+        },
+        "city": {
+          "label": "City",
+          "placeholder": "Where your shop is",
+          "select": "Select your shop's city",
+          "required": "Please enter your city"
+        },
+        "phone": {
+          "label": "Phone number",
+          "required": "Please enter your phone number",
+          "invalid": "Enter a valid phone number"
+        }
+      },
+      "submit": "Register interest",
+      "success": "Thanks. Our team will contact you when {country} opens."
+    }
   },
   "Account": {
     "signOut": "Sign out",
@@ -1807,17 +1391,19 @@
       "alerts": "Search alerts",
       "offers": "My offers",
       "sellRequests": "Sell requests",
+      "reports": "My reports",
       "messages": "Messages",
       "notifications": "Notifications",
       "portfolio": "Gold portfolio",
       "listings": "My listings",
       "profile": "Profile",
-      "settings": "Settings"
+      "settings": "Settings",
+      "support": "Support"
     },
     "overview": {
       "title": "My account",
       "description": "Everything you follow, save and track",
-      "welcome": "Welcome back, <b>{name}</b>. You follow {count, plural, one {# store} other {# stores}}.",
+      "welcome": "Welcome back, <b>{name}</b>.",
       "stats": {
         "saved": "Saved listings",
         "priceDrops": "Price drops",
@@ -1827,41 +1413,93 @@
       "priceDrops": {
         "title": "Latest price drops",
         "all": "All saved",
-        "down": "Down"
+        "empty": "No price drops on your saved listings yet.",
+        "was": "was {price}"
       },
       "activity": {
         "title": "Recent activity",
         "all": "All notifications",
-        "types": {
-          "message": "New message from {name}",
-          "priceDrop": "Price drop on saved listing",
-          "offer": "New offer on your saved listing",
-          "verification": "Verification approved"
-        },
-        "ago": {
-          "minutes": "{count} min ago",
-          "hours": "{count, plural, one {# hour} other {# hours}} ago",
-          "days": "{count, plural, one {# day} other {# days}} ago"
-        }
+        "empty": "No activity yet.",
+        "loadError": "We couldn't load your notifications."
       },
       "cta": {
         "text": "Track offers you have sent and requests to sell your gold.",
         "offers": "My offers",
         "sellRequests": "Sell requests"
+      },
+      "invitations": {
+        "title": "Store invitations",
+        "description": "Stores that invited you to their team",
+        "invited": "{store} invited you as {role}.",
+        "accept": "Accept",
+        "decline": "Decline"
+      },
+      "recentlyViewed": {
+        "title": "Recently viewed",
+        "all": "Browse"
       }
     },
     "pages": {
       "saved": {
         "title": "Saved & following",
-        "description": "Listings you saved and stores you follow"
+        "description": "Listings you saved and stores you follow",
+        "listings": "Saved listings",
+        "following": {
+          "title": "Stores you follow",
+          "count": "{count, plural, =0 {} one {# store} other {# stores}}",
+          "empty": "You don't follow any stores yet. Follow a store to find it here quickly.",
+          "browse": "Find stores near you",
+          "unavailable": "Unavailable",
+          "unfollow": "Unfollow",
+          "unfollowStore": "Unfollow {name}",
+          "unfollowed": "You no longer follow {name}"
+        },
+        "loadError": "We couldn't load your saved listings. Try again.",
+        "empty": "You haven't saved any listings yet. Tap the heart on a listing to keep it here.",
+        "browse": "Browse listings",
+        "unavailable": "Unavailable",
+        "priceDown": "▼ {percent}% since you saved",
+        "priceUp": "▲ {percent}% since you saved",
+        "feed": "New from stores you follow",
+        "tabStores": "Followed stores",
+        "savedAgo": "Saved {time}",
+        "remove": "Remove",
+        "removeListing": "Remove {title} from saved"
       },
       "alerts": {
         "title": "Search alerts",
-        "description": "Get notified when new listings match your searches"
+        "description": "Get notified when new listings match your searches",
+        "loadError": "We couldn't load your alerts. Try again.",
+        "empty": "No alerts yet. Search, then tap “Save search” to be told about new matches.",
+        "browse": "Browse listings",
+        "newMatches": "{count} new",
+        "matches": "{count, plural, =0 {No matches yet} one {# match} other {# matches}}",
+        "lastSent": "Last sent {date}",
+        "active": "Alert is on",
+        "frequency": "How often",
+        "instant": "Instantly",
+        "daily": "Once a day",
+        "view": "View matches",
+        "rename": "Rename",
+        "name": "Name",
+        "save": "Save",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "deleteTitle": "Delete “{name}”?",
+        "deleteDescription": "You'll stop being told about new matches.",
+        "error": "We couldn't update this alert. Try again.",
+        "back": "All alerts",
+        "seeAll": "See all on browse",
+        "latest": "Latest matches",
+        "noMatches": "Nothing matches this alert yet."
       },
       "offers": {
         "title": "My offers",
         "description": "Offers you have sent to sellers"
+      },
+      "reports": {
+        "title": "My reports",
+        "description": "What you reported and what happened next"
       },
       "sellRequests": {
         "title": "Sell requests",
@@ -1877,7 +1515,7 @@
       },
       "portfolio": {
         "title": "Gold portfolio",
-        "description": "Track the value of the gold you own"
+        "description": "What your gold is worth at today’s rate"
       },
       "listings": {
         "title": "My listings",
@@ -1889,8 +1527,2021 @@
       },
       "settings": {
         "title": "Settings",
-        "description": "Password, language and notification preferences"
+        "description": "Language, browse country, password and your data"
+      },
+      "support": {
+        "title": "Support tickets",
+        "description": "Your questions to our team and their replies"
+      }
+    },
+    "portfolio": {
+      "liveValue": "Live value",
+      "vsCost": "{amount} vs cost",
+      "cost": "Cost",
+      "pieces": "Pieces",
+      "addPiece": "Add piece",
+      "columns": {
+        "piece": "Piece",
+        "karat": "Karat",
+        "weight": "Weight",
+        "cost": "Cost",
+        "liveValue": "Live value",
+        "gainLoss": "Gain / Loss",
+        "actions": "Actions"
+      },
+      "edit": "Edit {name}",
+      "remove": "Remove {name}",
+      "sell": "Sell",
+      "empty": {
+        "title": "No pieces in your portfolio yet",
+        "body": "Add the gold you own to see what it is worth at today’s rate, and your gain or loss."
+      },
+      "add": {
+        "title": "Add a piece",
+        "description": "Add a gold piece you own to track its value at today’s rate.",
+        "close": "Close",
+        "name": {
+          "label": "Item name",
+          "placeholder": "22K gold bangle set",
+          "tooLong": "Keep the name under 120 characters"
+        },
+        "karat": {
+          "label": "Karat",
+          "required": "Choose the karat"
+        },
+        "weight": {
+          "label": "Weight",
+          "required": "Enter the weight",
+          "invalid": "Enter a weight above 0"
+        },
+        "price": {
+          "label": "Purchase price",
+          "invalid": "Enter a price of 0 or more"
+        },
+        "date": {
+          "label": "Purchase date",
+          "invalid": "Enter a valid date",
+          "future": "The purchase date can’t be in the future"
+        },
+        "submit": "Add to portfolio",
+        "success": "Piece added to your portfolio",
+        "type": {
+          "label": "Type",
+          "required": "Choose the type",
+          "options": {
+            "jewellery": "Jewellery",
+            "coin": "Coin",
+            "bullion": "Bullion"
+          }
+        },
+        "unit": {
+          "label": "Unit",
+          "required": "Choose the unit",
+          "options": {
+            "gram": "Gram",
+            "tola": "Tola",
+            "ounce": "Ounce"
+          }
+        },
+        "optional": "Optional",
+        "editTitle": "Edit piece",
+        "save": "Save changes",
+        "saved": "Changes saved"
+      },
+      "units": {
+        "gram": "{value} g",
+        "tola": "{value} tola",
+        "ounce": "{value} oz"
+      },
+      "otherCurrency": "+ {value} ({count, plural, one {# piece} other {# pieces}})",
+      "error": {
+        "title": "Couldn’t load your portfolio",
+        "body": "Please refresh the page or try again in a few minutes."
+      },
+      "delete": {
+        "title": "Remove this piece?",
+        "body": "“{name}” will be removed from your portfolio. This can’t be undone.",
+        "cancel": "Cancel",
+        "confirm": "Remove",
+        "success": "Piece removed from your portfolio"
+      }
+    },
+    "offers": {
+      "tabs": {
+        "all": "All",
+        "pending": "Pending",
+        "held": "On hold",
+        "accepted": "Accepted",
+        "withdrawn": "Withdrawn"
+      },
+      "empty": "You haven't made an offer yet.",
+      "emptyStatus": "No offers with this status.",
+      "loadError": "We couldn't load your offers. Please try again in a moment.",
+      "browse": "Browse listings",
+      "timeLeft": "{hours}h {minutes}m left",
+      "asking": "Asking {price}",
+      "amount": "Your offer",
+      "theirAmount": "Seller's counter",
+      "yourTurn": "Your turn to answer",
+      "theirTurn": "Waiting for the seller",
+      "chat": "Open chat",
+      "actions": {
+        "accept": "Accept",
+        "counter": "Counter",
+        "reject": "Decline",
+        "withdraw": "Withdraw offer"
+      },
+      "confirm": {
+        "cancel": "Keep it",
+        "accept": {
+          "title": "Accept this counter?",
+          "body": "The piece will be reserved for you at {amount}."
+        },
+        "reject": {
+          "title": "Decline this counter?",
+          "body": "The offer of {amount} will be turned down."
+        },
+        "withdraw": {
+          "title": "Withdraw your offer?",
+          "body": "The seller won't be able to accept {amount} anymore."
+        }
+      },
+      "counter": {
+        "title": "Counter offer",
+        "body": "The seller asks {amount}. {remaining, plural, one {This is your last counter.} other {You have # counters left.}}",
+        "amount": "Your amount ({currency})",
+        "errorRequired": "Enter an amount.",
+        "errorWhole": "Enter a whole number.",
+        "cancel": "Cancel",
+        "submit": "Send"
+      }
+    },
+    "reports": {
+      "tabs": {
+        "all": "All",
+        "open": "Received",
+        "in_review": "In review",
+        "confirmed": "Confirmed",
+        "dismissed": "Dismissed"
+      },
+      "empty": "You haven't reported anything.",
+      "emptyStatus": "No reports with this status.",
+      "loadError": "We couldn't load your reports. Please try again in a moment.",
+      "browse": "Browse listings",
+      "removed": "Removed",
+      "photos": "{count, plural, one {# photo} other {# photos}} attached",
+      "resolvedOn": "Closed on {date}"
+    },
+    "sellRequests": {
+      "title": "My sell requests",
+      "description": "Requests are private. Only verified stores in your city can see them.",
+      "new": "New request",
+      "empty": "You haven't sent a sell request yet.",
+      "loadError": "We couldn't load your sell requests. Please try again in a moment.",
+      "usage": "{active} of {max} active requests used",
+      "asked": "You asked {price}",
+      "timeLeft": "{days}d {hours}h left",
+      "reason": "Reason: {reason}",
+      "repost": "Repost",
+      "detail": {
+        "back": "My sell requests",
+        "type": "Type",
+        "goldValue": "Gold value today",
+        "asked": "You asked",
+        "photo": "Photo {n}",
+        "privacy": "Only verified stores in your city can see this request. Your name, phone number and serial numbers stay hidden until you accept an offer.",
+        "sellerAsked": "Seller asked"
+      },
+      "offers": {
+        "title": "Offers ({count})",
+        "empty": "No offers yet. Stores in your city can still send one.",
+        "loadError": "We couldn't load the offers. Please try again in a moment.",
+        "sort": {
+          "highest": "Highest",
+          "rated": "Best rated",
+          "nearest": "Nearest"
+        },
+        "keeps": "Keeps {rate}% of offers",
+        "away": "{km} km away",
+        "ofGoldValue": "{percent}% of gold value",
+        "accept": "Accept",
+        "confirm": {
+          "title": "Accept this offer?",
+          "body": "{store} offers {amount}. The other offers will be turned down and the store will see your name.",
+          "cancel": "Not yet",
+          "accept": "Accept offer"
+        }
+      },
+      "deal": {
+        "title": "Your deal with {store}",
+        "accepted": "Offer accepted: {amount}",
+        "final": "Final price: {amount}",
+        "chat": "Open chat",
+        "priceChange": "The store proposed a different price after checking your item",
+        "steps": {
+          "visit": "Visit the store",
+          "price": "Price confirmed",
+          "pay": "Store pays you",
+          "confirm": "You confirm payment"
+        },
+        "storeTitle": "Deal with {seller}",
+        "seller": "the seller",
+        "appointment": "Appointment:",
+        "storePriceChange": "You proposed a different price after checking the item",
+        "storeSteps": {
+          "visit": "Seller visits",
+          "price": "Price confirmed",
+          "pay": "You pay the seller",
+          "confirm": "Seller confirms payment"
+        },
+        "priceReason": "Reason: {reason}",
+        "pricePercent": "{percent}%",
+        "confirm": {
+          "hint": "Did you receive {amount} from the store?",
+          "button": "Confirm payment received",
+          "title": "Confirm you received the money?",
+          "body": "Only confirm once you have received the full {amount}. The deal is then completed and this can't be undone.",
+          "cancel": "Not yet",
+          "submit": "Yes, I received it"
+        },
+        "storeActions": {
+          "finalPrice": "Final price after checking ({currency})",
+          "reason": "Why the price is lower",
+          "reasons": {
+            "weight_lower": "Lower weight",
+            "different_karat": "Different karat",
+            "stones_not_genuine": "Stones not genuine"
+          },
+          "setPrice": "Confirm price",
+          "changePrice": "Change price",
+          "payHint": "Once you've paid the seller, record the purchase.",
+          "purchased": "I paid the seller",
+          "purchasedTitle": "Did you pay the seller?",
+          "purchasedBody": "The seller will be asked to confirm they got the money, and can no longer cancel the request.",
+          "cancel": "Not yet",
+          "appointment": {
+            "title": "Visit appointment",
+            "at": "Date and time",
+            "branch": "Branch",
+            "branchPlaceholder": "Choose a branch",
+            "note": "Note for the seller (optional)",
+            "set": "Set appointment",
+            "save": "Save changes",
+            "change": "Change appointment",
+            "close": "Keep it",
+            "past": "Pick a time in the future"
+          }
+        }
+      },
+      "cancel": {
+        "button": "Cancel request",
+        "title": "Cancel this request?",
+        "body": "Stores will no longer see it and you won't be able to choose an offer.",
+        "keep": "Keep it",
+        "confirm": "Cancel request"
       }
     }
+  },
+  "Settings": {
+    "language": {
+      "title": "Language",
+      "description": "The language of the site and of the messages and notifications you receive.",
+      "saved": "Language saved."
+    },
+    "browseCountry": {
+      "title": "Browse country",
+      "description": "Listings and prices are shown for this country and in its currency.",
+      "comingSoon": "Coming soon"
+    },
+    "dataExport": {
+      "title": "Download my data",
+      "description": "We'll email a copy of your account data to {email}.",
+      "button": "Request a copy of my data",
+      "requested": "Copy requested. It will arrive in your email."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Choose what reaches you, and where.",
+      "category": "Type",
+      "locked": "Always on for your account's security",
+      "loadError": "We couldn't load your notification settings. Please try again."
+    }
+  },
+  "StoreOpen": {
+    "eyebrow": "For merchants",
+    "title": "Open your store",
+    "description": "A store gives your business its own page, bulk listing tools and a verified merchant badge. Have these ready before you start.",
+    "needs": {
+      "licence": {
+        "title": "Trade licence",
+        "body": "A valid commercial licence for jewellery, gold or watch trading."
+      },
+      "location": {
+        "title": "Shop location",
+        "body": "The address of your shop so buyers can find you on the map."
+      },
+      "storefront": {
+        "title": "Storefront photo",
+        "body": "A clear photo of your shop front with the sign visible."
+      }
+    },
+    "trial": "Every new store starts with a free 14-day Gold trial. No card needed.",
+    "start": "Start application",
+    "steps": {
+      "label": "Application steps",
+      "store": "Store",
+      "licence": "Licence",
+      "authorisation": "Authorisation",
+      "location": "Location",
+      "review": "Review"
+    },
+    "back": "Back",
+    "continue": "Continue",
+    "submit": "Submit application",
+    "store": {
+      "title": "Your store",
+      "description": "How buyers will see your business.",
+      "nameAr": "Store name in Arabic",
+      "nameEn": "Store name in English",
+      "country": "Country",
+      "city": "City",
+      "cityPlaceholder": "Choose a city",
+      "categories": "What you sell",
+      "vat": "VAT number (optional)",
+      "vatHint": "Leave it empty if you are not VAT registered. VAT is added to your prices only when you have a number.",
+      "profile": "Store profile (optional)",
+      "profileHint": "Shown on your store page once it is approved. You can add or change these later from your store.",
+      "about": "About your store",
+      "aboutPlaceholder": "What you sell, since when, what makes your shop special",
+      "aboutCount": "{count} / {max}",
+      "logo": "Logo",
+      "logoHint": "A square image works best",
+      "cover": "Cover image",
+      "coverHint": "A wide image across the top of your store page"
+    },
+    "licence": {
+      "title": "Trade licence",
+      "description": "We check your licence before the store goes live.",
+      "file": "Trade licence",
+      "number": "Licence number",
+      "authority": "Issuing authority",
+      "expiry": "Expiry date",
+      "activities": "My licence covers",
+      "activity": {
+        "gold": "Gold",
+        "jewellery": "Jewellery",
+        "watches": "Watches"
+      }
+    },
+    "authorisation": {
+      "title": "Authorisation",
+      "description": "Tell us who is applying for the store.",
+      "owner": {
+        "title": "I am the owner",
+        "body": "My name is on the trade licence."
+      },
+      "authorised": {
+        "title": "I am authorised",
+        "body": "I act for the owner and have a signed letter."
+      },
+      "letter": "Authorisation letter"
+    },
+    "location": {
+      "title": "Shop location",
+      "description": "Place the pin on your shop and add a photo of the front.",
+      "mainShop": "Main shop",
+      "map": "Map of your shop location",
+      "mapHint": "Drag the map until the pin sits on your shop.",
+      "useMyLocation": "Use my location",
+      "locationFailed": "We couldn't get your location. Drag the map instead.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "address": "Address",
+      "addressHint": "The address buyers will see.",
+      "storefront": "Storefront photo",
+      "storefrontHint": "Take a photo of the front of your shop with the sign clearly visible."
+    },
+    "review": {
+      "title": "Review and submit",
+      "description": "Check everything once more before you send it.",
+      "storeName": "Store name",
+      "location": "Location",
+      "categories": "Categories",
+      "vat": "VAT number",
+      "notVatRegistered": "Not VAT registered",
+      "licence": "Trade licence",
+      "licenceExpiry": "Licence expiry",
+      "activities": "Licence covers",
+      "authorisation": "Authorisation",
+      "owner": "Owner",
+      "authorised": "Authorised, letter: {file}",
+      "address": "Address",
+      "storefront": "Storefront photo",
+      "edit": "Edit",
+      "notice": "Our team reviews applications within 24 to 48 hours. You will get a 14-day free Gold trial when your store is approved.",
+      "confirm": "I confirm that the information and documents are correct and belong to my business.",
+      "about": "About",
+      "images": "Logo and cover",
+      "logo": "Logo: {file}",
+      "cover": "Cover: {file}"
+    },
+    "picker": {
+      "empty": "Nothing added yet",
+      "takePhoto": "Take photo",
+      "uploadPdf": "Upload PDF",
+      "replace": "Replace",
+      "remove": "Remove",
+      "documentHint": "JPEG, PNG or PDF, up to 5 MB",
+      "photoHint": "JPEG or PNG, up to 5 MB",
+      "wrongType": "This file type isn't accepted here.",
+      "tooBig": "The file is larger than {size} MB.",
+      "chooseImage": "Choose image",
+      "imageHint": "JPEG, PNG or WebP, up to {size} MB"
+    },
+    "errors": {
+      "nameAr": "Enter the store name in Arabic.",
+      "nameEn": "Enter the store name in English.",
+      "city": "Choose a city.",
+      "categories": "Choose at least one category.",
+      "vat": "Enter 15 digits, or leave it empty.",
+      "licence": "Add your trade licence.",
+      "number": "Enter the licence number.",
+      "authority": "Enter the issuing authority.",
+      "expiry": "Enter an expiry date in the future.",
+      "activities": "Choose at least one.",
+      "letter": "Add the signed authorisation letter.",
+      "pin": "Place the pin on your shop.",
+      "address": "Enter the shop address.",
+      "storefront": "Add a photo of your shop front.",
+      "confirm": "Confirm the information to submit.",
+      "description": "Keep it to 500 characters."
+    },
+    "status": {
+      "title": "Your store application",
+      "sentOn": "Sent on {date}",
+      "review": "Our team is reviewing your application, usually within 24 to 48 hours.",
+      "document": "Our team needs one more document to finish the review.",
+      "videoCall": "Our team would like a short video call to finish the review. We'll contact you at one of these times.",
+      "rejected": "Fix what our team pointed out and apply again.",
+      "approved": "Your store is ready. Your 14-day Gold trial has started.",
+      "goToStore": "Go to my store",
+      "applyAgain": "Apply again",
+      "documents": "Documents you sent"
+    },
+    "document": {
+      "files": "Documents",
+      "choose": "Choose files",
+      "hint": "Up to 5 files. JPEG, PNG or PDF, up to 5 MB each",
+      "note": "Note (optional)",
+      "send": "Send",
+      "tooMany": "Choose up to 5 files."
+    },
+    "interest": {
+      "title": "Have a shop in a country that's coming soon?",
+      "body": "Register your interest and our team will contact you to set up your store when it opens."
+    },
+    "timeline": {
+      "title": "Timeline",
+      "decision": "Decision",
+      "decisionHint": "Approved or not, we'll let you know here."
+    }
+  },
+  "ListingDeal": {
+    "steps": {
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "completed": "Buyer confirmed"
+    },
+    "reservedUntil": "Reserved until",
+    "confirmBy": "Buyer confirms by",
+    "cancelled": "The reservation was cancelled",
+    "seller": {
+      "hint": "Meet the buyer and hand over the piece, then mark it sold.",
+      "waiting": "Waiting for the buyer to confirm. If they don't, the deal closes on its own.",
+      "markSold": "Mark as sold",
+      "cancel": "Cancel reservation",
+      "soldDialog": {
+        "title": "Mark this piece as sold?",
+        "body": "Do this once you've handed it over for {amount}. The buyer is then asked to confirm.",
+        "keep": "Not yet"
+      },
+      "cancelDialog": {
+        "title": "Cancel the reservation?",
+        "body": "The piece goes back on sale and the other offers on it wait for your answer again. The buyer sees your reason in the chat.",
+        "reason": "Reason",
+        "placeholder": "For example: the buyer didn't come",
+        "required": "Write a reason for the buyer.",
+        "keep": "Keep it reserved",
+        "submit": "Cancel reservation"
+      }
+    },
+    "buyer": {
+      "hint": "The piece is reserved for you. Arrange the handover with the seller in the chat.",
+      "confirm": {
+        "hint": "Did you receive the piece? Confirm to complete the deal.",
+        "button": "I received it",
+        "title": "Confirm you received it?",
+        "body": "This completes the deal for {title}. Only confirm once the piece is in your hands.",
+        "keep": "Not yet",
+        "submit": "Confirm"
+      },
+      "reviewStore": "Rate your deal with the store",
+      "reviewSeller": "Rate your deal with the seller",
+      "ownStore": "This piece is from a store you're part of, so you can't rate this deal."
+    }
+  },
+  "Chat": {
+    "loadError": "We couldn't load your conversations. Please try again in a moment.",
+    "threadError": "We couldn't open this conversation. It may have been removed, or it isn't yours.",
+    "empty": "No conversations yet. Message a seller from a listing and it will show up here.",
+    "emptyStore": "No customer conversations yet.",
+    "pick": "Choose a conversation to read it.",
+    "backToAccount": "My account",
+    "backToDashboard": "Dashboard",
+    "deal": {
+      "countersLeft": "{count, plural, =0 {No counter-offers left} one {1 counter-offer left} other {# counter-offers left}}",
+      "reservedForYou": "Reserved for you until",
+      "reservedFor": "Reserved for {name} until",
+      "buyer": "the buyer"
+    },
+    "noMatch": "No conversations match.",
+    "search": "Search conversations",
+    "filters": {
+      "all": "All",
+      "unread": "Unread",
+      "offers": "Offers",
+      "reserved": "Reserved"
+    },
+    "pill": {
+      "offerPending": "Offer pending",
+      "sold": "Sold",
+      "reserved": "Reserved"
+    },
+    "browse": "Browse listings",
+    "back": "Back to conversations",
+    "you": "You",
+    "seller": "Seller",
+    "customer": "Customer",
+    "unread": "{count} unread",
+    "preview": {
+      "image": "Photo",
+      "location": "Location"
+    },
+    "status": {
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "expired": "Expired",
+      "inactive": "Not available",
+      "pending": "Pending",
+      "rejected": "Rejected",
+      "archived": "Archived"
+    },
+    "menu": "Conversation options",
+    "block": "Block",
+    "report": "Report",
+    "reportMessage": "Report this message",
+    "blockedByMe": "You blocked this person. Unblock them to chat again.",
+    "blockedYou": "You can't send messages in this conversation.",
+    "viewerOnly": "Your role in this store lets you read chats but not reply.",
+    "unblock": "Unblock",
+    "unblocked": "Unblocked.",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "cancel": "Cancel",
+    "attach": "Attach photos",
+    "removePhoto": "Remove {name}",
+    "photo": "Photo",
+    "photoType": "Only photos can be attached.",
+    "photoSize": "Each photo must be 10 MB or smaller.",
+    "photoLimit": "You can attach up to 5 photos.",
+    "photoExpired": "This photo isn't available anymore. Reload the conversation to see it.",
+    "shareLocation": "Share my location",
+    "locationTitle": "Share your location?",
+    "locationBody": "Your current location will be sent to {name} in this chat.",
+    "locationConfirm": "Share",
+    "locationDenied": "We couldn't get your location. Allow location access and try again.",
+    "location": "Location",
+    "openMap": "Open in Maps",
+    "quantity": "× {count}",
+    "read": "Read",
+    "loadOlder": "Load earlier messages",
+    "meetingPlaces": "Suggested meeting places",
+    "safetyTips": "Safety tips"
+  },
+  "Block": {
+    "title": "Block {name}?",
+    "body": "You won't be able to message {name} and they won't be able to message you. No new chats will open between you. You can unblock at any time.",
+    "cancel": "Cancel",
+    "confirm": "Block",
+    "blocked": "{name} was blocked.",
+    "undo": "Undo",
+    "unblocked": "{name} was unblocked."
+  },
+  "Report": {
+    "title": {
+      "listing": "Report this listing",
+      "user": "Report this seller",
+      "message": "Report this message"
+    },
+    "hint": "Tell us what is wrong.",
+    "note": "More details (optional)",
+    "submit": "Send report",
+    "noteRequired": "Tell us what is wrong",
+    "sent": "Your report was sent.",
+    "reasons": {
+      "fake_stolen": "Fake or stolen",
+      "wrong_karat_weight": "Wrong karat or weight",
+      "prohibited_item": "Prohibited item",
+      "scam_price": "Misleading price or scam",
+      "already_sold": "Already sold",
+      "other": "Something else"
+    },
+    "viewMine": "View my reports",
+    "errors": {
+      "already_reported": "You already have an open report on this.",
+      "own_target": "You can't report yourself or your own content."
+    },
+    "photos": {
+      "add": "Add photos (optional, up to {max})",
+      "remove": "Remove {name}",
+      "wrongType": "{name}: only JPEG, PNG or WebP photos",
+      "tooBig": "{name} is larger than 5 MB",
+      "tooMany": "You can add up to {max} photos"
+    }
+  },
+  "Reviews": {
+    "rateDeal": "Rate the deal",
+    "titles": {
+      "store": "Rate your deal with the store"
+    },
+    "dialog": {
+      "description": "Your review helps other buyers choose."
+    },
+    "axes": {
+      "accuracy": "Description accuracy",
+      "response": "Response speed",
+      "fair_price": "Price fairness"
+    },
+    "dashboard": {
+      "loadError": "We couldn't load your reviews. Try again.",
+      "empty": "No reviews yet. They appear here once buyers rate their confirmed deals.",
+      "summary": "Reviews summary",
+      "average": "{count, plural, one {Average of # review} other {Average of # reviews}}",
+      "rated": "Rated {rating} out of 5",
+      "byAxis": "Rating by axis",
+      "byStar": "Reviews per star",
+      "stars": "{count, plural, one {# star} other {# stars}}",
+      "repliedBy": "Reply from {store}",
+      "sort": {
+        "label": "Sort reviews",
+        "newest": "Newest",
+        "highest": "Highest rated",
+        "lowest": "Lowest rated"
+      },
+      "reply": {
+        "button": "Reply",
+        "label": "Your reply to the review",
+        "placeholder": "Write your reply to the review",
+        "once": "Your reply is public and can't be edited or followed by a second one.",
+        "cancel": "Cancel",
+        "send": "Send reply",
+        "sent": "Your reply was sent."
+      }
+    },
+    "form": {
+      "text": "Comment (optional)",
+      "placeholder": "How was your experience?",
+      "submit": "Send review",
+      "done": "Thanks, your review was sent."
+    }
+  },
+  "Dashboard": {
+    "nav": {
+      "overview": "Overview",
+      "listings": "Listings",
+      "offers": "Offers & reservations",
+      "sellRequests": "Sell requests",
+      "messages": "Store messages",
+      "reviews": "Reviews",
+      "store": "Store settings",
+      "team": "Team",
+      "billing": "Plan & billing",
+      "analytics": "Analytics"
+    },
+    "pages": {
+      "overview": {
+        "title": "Store dashboard",
+        "description": "Your store’s performance and activity at a glance"
+      },
+      "listings": {
+        "title": "Listings",
+        "description": "The pieces listed in your store"
+      },
+      "offers": {
+        "title": "Offers & reservations",
+        "description": "Offers and reservations on your store’s pieces"
+      },
+      "sellRequests": {
+        "title": "Sell requests",
+        "description": "Sell requests sent to your store"
+      },
+      "messages": {
+        "title": "Store messages",
+        "description": "Customer conversations with your store"
+      },
+      "reviews": {
+        "title": "Reviews",
+        "description": "What buyers say about your store"
+      },
+      "billing": {
+        "title": "Plan & billing",
+        "description": "Your store’s plan and invoices"
+      },
+      "store": {
+        "title": "Store settings",
+        "description": "What buyers see on your store page"
+      },
+      "team": {
+        "title": "Team",
+        "description": "People who help run your store"
+      },
+      "analytics": {
+        "title": "Analytics",
+        "description": "Visits, contacts and sales for your store"
+      }
+    },
+    "analytics": {
+      "loadError": "We couldn't load your store's analytics. Please try again in a moment.",
+      "range": {
+        "label": "Period",
+        "7d": "7 days",
+        "30d": "30 days",
+        "90d": "90 days",
+        "this_month": "This month",
+        "last_month": "Last month"
+      },
+      "period": "{from} – {to}",
+      "followers": "{count, plural, =0 {No followers yet} one {# follower in total} other {# followers in total}}",
+      "live": "Counted nightly, plus today so far",
+      "change": "vs previous period",
+      "noPrevious": "Nothing to compare yet",
+      "previous": "Previous: {value}",
+      "sections": {
+        "traffic": "Visits & map",
+        "contacts": "Contacts & engagement",
+        "sales": "Sales"
+      },
+      "chart": {
+        "summary": "{label}: {total} in this period",
+        "date": "Day",
+        "value": "Value"
+      },
+      "sales": {
+        "description": "Pieces you marked sold, and gold you bought from individuals.",
+        "loadError": "We couldn't load the sales report.",
+        "sales": "Declared sales",
+        "revenue": "Revenue",
+        "averageSale": "Average sale",
+        "dealsCompleted": "Confirmed by buyers",
+        "purchases": "Bought from individuals",
+        "dailyRevenue": "Revenue by day"
+      },
+      "topListings": {
+        "title": "Top listings",
+        "description": "Your best pieces in this period.",
+        "listing": "Listing",
+        "views": "Views",
+        "offers": "Offers",
+        "sold": "Sold",
+        "revenue": "Revenue",
+        "empty": "No listing activity in this period."
+      },
+      "deals": {
+        "title": "Deals",
+        "description": "Newest first.",
+        "listing": "Listing",
+        "quantity": "Qty",
+        "amount": "Amount",
+        "status": "Status",
+        "soldAt": "Sold on",
+        "empty": "No sales in this period."
+      },
+      "export": {
+        "button": "Export",
+        "analytics": "Daily analytics",
+        "sales": "Sales & deals",
+        "xlsx": "Excel (.xlsx)",
+        "csv": "CSV",
+        "diamondOnly": "Exporting is part of the Diamond VIP plan.",
+        "upgrade": "Upgrade",
+        "failed": "We couldn't prepare the file. Please try again."
+      }
+    },
+    "storeSettings": {
+      "viewPage": "View store page",
+      "loadError": "We couldn't load your store's settings. Please try again in a moment.",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "upgrade": "Upgrade plan",
+      "tabs": {
+        "label": "Store settings sections",
+        "profile": "Profile",
+        "branches": "Branches",
+        "pricing": "Pricing & collections"
+      },
+      "profile": {
+        "title": "Store details",
+        "description": "Your store's name and page address.",
+        "name": {
+          "ar": "Store name (Arabic)",
+          "en": "Store name (English)"
+        },
+        "slug": "Page address",
+        "slugHint": "Lowercase English letters, numbers and dashes. Changing it changes your page's link.",
+        "foundedYear": "Founded in",
+        "delivers": "We deliver anywhere in {country}",
+        "buysGold": "We buy gold from individuals",
+        "buysGoldHint": "Turn on to get sell requests from people in your branches' cities."
+      },
+      "about": {
+        "title": "About the store",
+        "description": "Shown on your store page.",
+        "text": {
+          "ar": "About (Arabic)",
+          "en": "About (English)"
+        },
+        "specialities": "Specialities",
+        "brands": "Brands you carry",
+        "tagsHint": "Type one and press Enter.",
+        "add": "Add",
+        "removeItem": "Remove {item}"
+      },
+      "policies": {
+        "title": "Store policies",
+        "description": "Fill in only the ones that apply. Empty ones don't show on your page.",
+        "ar": "Arabic",
+        "en": "English"
+      },
+      "media": {
+        "title": "Logo, cover & photos",
+        "description": "Real photos of your shop build trust with buyers.",
+        "logo": "Logo",
+        "cover": "Cover image",
+        "photos": "Shop photos",
+        "addPhotos": "Add photos",
+        "photoKind": "Photo of",
+        "kind": {
+          "inside": "Inside the shop",
+          "outside": "Outside the shop"
+        },
+        "removePhoto": "Remove photo",
+        "keepPhoto": "Keep photo",
+        "willRemove": "Will be removed"
+      },
+      "branches": {
+        "title": "Branches",
+        "description": "Your shops. Our team checks new branches and new addresses before they show on your page.",
+        "main": "Main shop",
+        "add": "Add branch",
+        "edit": "Edit",
+        "delete": "Delete",
+        "deleteTitle": "Delete this branch?",
+        "deleteConfirm": "{name} will disappear from your store page.",
+        "rejectedReason": "Not approved: {reason}",
+        "status": {
+          "pending_review": "Under review",
+          "approved": "Live",
+          "rejected": "Not approved"
+        },
+        "form": {
+          "addTitle": "Add a branch",
+          "editTitle": "Edit branch",
+          "name": {
+            "ar": "Branch name (Arabic)",
+            "en": "Branch name (English)"
+          },
+          "city": "City",
+          "selectCity": "Choose a city",
+          "address": "Address",
+          "phone": "Phone",
+          "pin": "Location on the map",
+          "pinRequired": "Move the map so the pin sits on the shop.",
+          "hours": "Opening hours",
+          "hoursInvalid": "Check the opening hours: use times like 10:00.",
+          "closed": "Closed",
+          "opens": "opens",
+          "closes": "closes",
+          "addRange": "Add hours",
+          "removeRange": "Remove these hours",
+          "photo": "Outside photo",
+          "reviewWarning": "Hours and phone change at once. A new city, address or location goes back to our team for review.",
+          "cancel": "Cancel"
+        }
+      },
+      "making": {
+        "title": "Usual making charges",
+        "description": "Per gram, in {currency}. When you add a listing, the most specific one is filled in for you.",
+        "empty": "No making charges yet.",
+        "category": "Category",
+        "type": "Type",
+        "anyType": "Any type",
+        "karat": "Karat",
+        "anyKarat": "Any karat",
+        "amount": "Per gram",
+        "add": "Add",
+        "delete": "Delete {name}"
+      },
+      "collections": {
+        "title": "Featured collections",
+        "description": "Up to {max} collections, shown on your store page.",
+        "empty": "No collections yet.",
+        "name": {
+          "ar": "Name (Arabic)",
+          "en": "Name (English)"
+        },
+        "add": "Add collection",
+        "items": "{count, plural, =0 {No pieces yet} one {# piece} other {# pieces}}",
+        "rename": "Rename {name}",
+        "saveName": "Save name",
+        "cancel": "Cancel",
+        "delete": "Delete {name}",
+        "limit": "You have {max} collections, the most allowed.",
+        "pick": "Choose pieces for {name}",
+        "pieces": {
+          "title": "Pieces in {name}",
+          "selected": "{count, plural, =0 {No pieces chosen} one {# piece chosen} other {# pieces chosen}}",
+          "search": "Search your active listings",
+          "empty": "No active listings yet.",
+          "noResults": "No results.",
+          "more": "Show more",
+          "cancel": "Cancel"
+        }
+      }
+    },
+    "billing": {
+      "current": "Current plan",
+      "trialEnds": "Free trial ends on {date}",
+      "graceEnds": "Grace period ends on {date}",
+      "renewsOn": "Renews on {date}",
+      "endsOn": "Ends on {date}",
+      "nextPlan": "Changes to {plan} at the end of this period",
+      "credits": "Credits left this month: {featured} featured, {boost} boost",
+      "cycle": {
+        "monthly": "Monthly",
+        "yearly": "Yearly"
+      },
+      "cycleLabel": "Billing period",
+      "change": "Choose a plan",
+      "price": {
+        "monthly": "{price} / month",
+        "yearly": "{price} / year"
+      },
+      "yourPlan": "Your plan",
+      "yourTrial": "On trial",
+      "continue": "Continue to payment",
+      "vatNote": "VAT is added at checkout. Downgrades take effect at the end of the current period.",
+      "scheduled": "Your plan change is scheduled for the end of this period.",
+      "done": "Done",
+      "back": "Go back",
+      "unpaid": "We couldn't renew your plan. Pay now by choosing your plan below, or your store pauses when the grace period ends.",
+      "cancel": {
+        "action": "Cancel plan",
+        "title": "Cancel your plan?",
+        "body": "It won't renew. You keep everything until the end of this period, then get 7 days' grace before the store pauses. Nothing is deleted.",
+        "confirm": "Cancel plan"
+      },
+      "refund": {
+        "action": "Ask for a refund",
+        "title": "Ask for a refund?",
+        "body": "You can ask until {date}. Our finance team reviews it and replies within 3 working days.",
+        "confirm": "Send request"
+      },
+      "cards": {
+        "title": "Payment methods",
+        "empty": "No saved card. When you pay, choose to save your card so the plan renews on its own.",
+        "expires": "Expires {date}",
+        "default": "Default",
+        "remove": {
+          "action": "Remove",
+          "title": "Remove this card?",
+          "body": "The card ending {last4} will be removed. Your next renewal will need a new payment.",
+          "confirm": "Remove"
+        }
+      },
+      "invoices": {
+        "title": "Invoices",
+        "empty": "No invoices yet.",
+        "number": "Invoice",
+        "date": "Date",
+        "item": "Item",
+        "total": "Total",
+        "download": "PDF",
+        "pages": "Invoice pages",
+        "prev": "Previous",
+        "next": "Next",
+        "pageOf": "Page {current} of {last}"
+      },
+      "changePlan": "Change plan"
+    },
+    "team": {
+      "title": "Team members",
+      "description": "They act as the store in chats and listings, under their own name.",
+      "empty": "No one on your team yet. Invite someone who already has a Dallal Hoolee account.",
+      "emptyReadOnly": "No one else on the team yet.",
+      "invite": "Invite member",
+      "you": "You",
+      "status": {
+        "invited": "Invitation sent",
+        "active": "Active"
+      },
+      "invitedOn": "Invited {date}",
+      "joinedOn": "Joined {date}",
+      "roles": {
+        "title": "What each role can do",
+        "manager": "Edits the store page, branches and pricing, and sees the team.",
+        "seller": "Adds listings and answers buyers' chats.",
+        "viewer": "Sees the dashboard but changes nothing."
+      },
+      "form": {
+        "inviteTitle": "Invite to your team",
+        "inviteDescription": "They need a Dallal Hoolee account. We email them the invitation.",
+        "by": "Invite by",
+        "phone": "Phone number",
+        "phoneHint": "With the country code, e.g. +971 50 123 4567",
+        "email": "Email",
+        "role": "Role",
+        "send": "Send invitation",
+        "editTitle": "Edit {name}",
+        "displayName": "Name in chats",
+        "displayNameHint": "Buyers see it in chats, e.g. \"Sara · {store}\".",
+        "save": "Save",
+        "cancel": "Cancel",
+        "roleNames": {
+          "manager": "Manager",
+          "seller": "Seller",
+          "viewer": "Viewer"
+        }
+      },
+      "edit": "Edit",
+      "remove": "Remove",
+      "cancelInvite": "Cancel invitation",
+      "removeTitle": "Remove {name} from the team?",
+      "removeConfirm": "They lose access to the store. Their personal account stays.",
+      "leave": "Leave store",
+      "leaveTitle": "Leave {store}?",
+      "leaveConfirm": "You lose access to this store's dashboard.",
+      "switcher": "Store you're managing"
+    },
+    "offers": {
+      "loadError": "We couldn't load the offers. Please try again in a moment.",
+      "empty": "No offers on your store's pieces yet.",
+      "emptyStatus": "No offers with this status.",
+      "anonymousBuyer": "A buyer",
+      "timeLeft": "{hours}h {minutes}m left",
+      "asking": "Asking {price}",
+      "amount": "Buyer's offer",
+      "yourAmount": "Your counter",
+      "yourTurn": "Your turn to answer",
+      "theirTurn": "Waiting for the buyer",
+      "chat": "Open chat",
+      "actions": {
+        "accept": "Accept",
+        "counter": "Counter",
+        "reject": "Decline"
+      },
+      "confirm": {
+        "cancel": "Keep it",
+        "reject": {
+          "title": "Decline this offer?",
+          "body": "The offer of {amount} will be turned down."
+        }
+      },
+      "accept": {
+        "title": "Accept this offer?",
+        "body": "The piece will be reserved for the buyer at {amount}. Other offers on it wait meanwhile.",
+        "hours": "Keep it reserved for",
+        "option": "{hours, plural, one {# hour} other {# hours}}",
+        "cancel": "Cancel",
+        "submit": "Accept and reserve"
+      },
+      "counter": {
+        "title": "Counter offer",
+        "body": "The buyer offers {amount}. {remaining, plural, one {This is your last counter.} other {You have # counters left.}}",
+        "amount": "Your amount ({currency})",
+        "errorRequired": "Enter an amount.",
+        "errorWhole": "Enter a whole number.",
+        "cancel": "Cancel",
+        "submit": "Send"
+      }
+    },
+    "sellRequests": {
+      "loadError": "We couldn't load the sell requests. Please try again in a moment.",
+      "empty": "No sell requests for your store right now.",
+      "notBuying": "Sell requests only reach stores that buy gold from individuals. Turn it on in your store settings to start receiving them.",
+      "notBuyingViewer": "Sell requests only reach stores that buy gold from individuals. Ask the store owner to turn it on in the store settings.",
+      "turnOnBuying": "Open store settings",
+      "emptyFiltered": "No requests match these filters.",
+      "new": "New",
+      "earlyAccess": "Early access",
+      "earlyAccessHint": "You see it an hour before Gold plan stores",
+      "quota": {
+        "limit": "{limit, plural, one {# offer} other {# offers}} a month on your plan",
+        "used": "{used} of {limit} offers used this month",
+        "unlimited": "Unlimited offers on your plan",
+        "upgrade": "Upgrade"
+      },
+      "filters": {
+        "category": "Category",
+        "allCategories": "All categories",
+        "karat": "Karat",
+        "allKarats": "Any karat",
+        "weight": "Weight (g)",
+        "weightMin": "Minimum weight in grams",
+        "weightMax": "Maximum weight in grams",
+        "clear": "Clear"
+      },
+      "asked": "Asked {price}",
+      "back": "Sell requests",
+      "offersCount": "{count, plural, =0 {No offers yet} one {# offer} other {# offers}}",
+      "seller": {
+        "verified": {
+          "individual": "Verified individual",
+          "other": "Verified seller"
+        },
+        "unverified": {
+          "individual": "Individual",
+          "other": "Seller"
+        }
+      },
+      "offer": {
+        "title": "Make an offer",
+        "mine": "Your offer",
+        "amount": "Offer amount",
+        "amountIn": "Offer amount ({currency})",
+        "amountInvalid": "Enter a whole number above zero",
+        "ofGoldValue": "{percent}% of gold value",
+        "note": "Note to the seller (optional)",
+        "notePlaceholder": "e.g. Final price after checking and weighing in the store",
+        "send": "Send offer",
+        "save": "Save offer",
+        "cancel": "Cancel",
+        "change": "Change offer",
+        "sent": "Sent {date}",
+        "updated": "Updated {date}",
+        "closed": "This request is no longer taking offers.",
+        "viewer": "Your role can view requests but not send offers.",
+        "withdraw": {
+          "button": "Withdraw offer",
+          "title": "Withdraw this offer?",
+          "body": "The seller will no longer see it.",
+          "keep": "Keep it",
+          "confirm": "Withdraw"
+        }
+      }
+    }
+  },
+  "StoreProfile": {
+    "metaDescription": "{name}, a verified store in {city} on Dallal Hoolee: gold rates, listings, branches and buyer reviews.",
+    "verified": "Verified merchant",
+    "founded": "Founded in {year} · On Dallal Hoolee since {joined}",
+    "joined": "On Dallal Hoolee since {joined}",
+    "actions": {
+      "chat": "Chat",
+      "call": "Call",
+      "directions": "Directions",
+      "follow": "Follow",
+      "following": "Following",
+      "share": "Share",
+      "linkCopied": "Link copied",
+      "shareTitle": "Share {name}",
+      "qrHint": "Scan the code to open this store's page, or copy the link.",
+      "qrLabel": "QR code for {name}'s page",
+      "link": "Store link",
+      "copyLink": "Copy",
+      "shareVia": "Share via…",
+      "chatSoon": "Chat with stores is coming soon."
+    },
+    "stats": {
+      "rating": "Rating",
+      "reviews": "{count, plural, one {# review} other {# reviews}}",
+      "noReviews": "No reviews yet",
+      "responseRate": "Response rate",
+      "replies": "Usually replies in ~{minutes} min",
+      "offersKept": "Offers kept",
+      "offersKeptHint": "Accepted offers honoured",
+      "itemsSold": "Items sold",
+      "followers": "Followers"
+    },
+    "rates": {
+      "title": "Gold price at this store",
+      "perGram": "/ g",
+      "breakdown": "Gold {price} + making {making}",
+      "note": "Per gram: today's gold price plus the store's usual making charge.",
+      "noteNoMaking": "Per gram: today's gold price. Ask the store about its making charge.",
+      "unavailable": "Gold prices are unavailable right now."
+    },
+    "products": {
+      "title": "Products",
+      "listings": "{count, plural, one {# listing} other {# listings}}",
+      "items": "{count, plural, one {# item} other {# items}}",
+      "all": "All",
+      "search": "Search {name}",
+      "sortBy": "Sort",
+      "price": "Price ({currency})",
+      "min": "Min",
+      "max": "Max",
+      "empty": "This store has no listings yet.",
+      "categories": "Categories",
+      "karat": "Karat",
+      "anyKarat": "Any karat",
+      "weight": "Weight (g)",
+      "noMatch": "No listings match these filters."
+    },
+    "branches": {
+      "title": "{count, plural, one {Branch} other {Branches}}",
+      "locations": "{count, plural, one {# location} other {# locations}}",
+      "main": "Main shop",
+      "openNow": "Open now",
+      "closed": "Closed now",
+      "closedDay": "Closed",
+      "noHours": "Opening hours not added yet",
+      "hours": "Opening hours",
+      "hoursFor": "Opening hours for {area}",
+      "directions": "Directions"
+    },
+    "policies": {
+      "title": "Store policies",
+      "exchange": "Exchange",
+      "return": "Returns",
+      "buyback": "Buyback",
+      "custom_orders": "Custom orders",
+      "certificates": "Certificates",
+      "delivery": "Delivery",
+      "deliversIn": "Delivers anywhere in {country}."
+    },
+    "about": {
+      "title": "About {name}",
+      "specializations": "Specializations",
+      "brands": "Brands carried",
+      "photos": "Photos"
+    },
+    "reviews": {
+      "title": "Reviews",
+      "confirmedOnly": "Only buyers with a confirmed deal can review.",
+      "count": "{count, plural, one {# review} other {# reviews}}",
+      "empty": "No reviews yet. Reviews appear here after buyers complete a deal with this store.",
+      "subScores": "Sub-scores",
+      "accuracy": "Description accuracy",
+      "response": "Response speed",
+      "fair_price": "Price fairness",
+      "rated": "Rated {rating} out of 5"
+    },
+    "licence": {
+      "title": "Trade licence",
+      "number": "Licence number",
+      "issuer": "Issued by",
+      "country": "Country",
+      "note": "Checked by Dallal Hoolee. The full number is hidden to protect the merchant."
+    },
+    "unavailable": {
+      "title": "Currently unavailable",
+      "body": "{name} isn't taking orders on Dallal Hoolee right now. Here are similar pieces from other verified stores.",
+      "similar": "Similar listings",
+      "browse": "Find stores near you"
+    }
+  },
+  "NearbyStores": {
+    "meta": {
+      "title": "Gold stores near you",
+      "description": "Find verified gold, diamond and watch stores on the map, with their gold rates, hours and live listings."
+    },
+    "title": "Nearby stores",
+    "count": "{count, plural, one {# store} other {# stores}} in this area",
+    "openFullMap": "Open the full map",
+    "listings": "Listings",
+    "viewLabel": "View",
+    "views": {
+      "map": "Map",
+      "list": "List"
+    },
+    "filters": {
+      "category": "Category",
+      "allCategories": "All categories",
+      "distance": "Distance",
+      "within": "Within {km} km",
+      "wholeCity": "Whole city",
+      "open": "Open now",
+      "rating": "Rating 4+",
+      "buysGold": "Buys gold",
+      "delivers": "Delivers",
+      "searchArea": "Search an area",
+      "city": "City",
+      "myLocation": "My location"
+    },
+    "locationOff": "Location is off, so the map opens on {city}.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "card": {
+      "verified": "Verified store",
+      "close": "Close",
+      "km": "{value} km",
+      "meters": "{value} m",
+      "fromCentre": "{distance} from the city centre",
+      "closed": "Closed now",
+      "perGram": "/g",
+      "listings": "{count, plural, one {# listing} other {# listings}}",
+      "viewStore": "View store",
+      "directions": "Directions",
+      "call": "Call",
+      "away": "{distance} away",
+      "openNow": "Open now",
+      "opensAt": "Closed · opens {time}",
+      "commitment": "{rate}% offers kept",
+      "responseTime": "Replies in ~{minutes} min",
+      "making": "incl. {amount} making",
+      "notOnMap": "This store is no longer on the map."
+    },
+    "searchThisArea": "Search this area",
+    "vip": "VIP",
+    "locating": "Finding your location…",
+    "outside": "You're outside {country}, so the map opens on {city}.",
+    "truncated": "Too many stores to show them all. Zoom in and search the area.",
+    "loadError": "We couldn't load the stores. Try again in a moment."
+  },
+  "ViewAs": {
+    "title": "View account as user",
+    "starting": "Opening the account read-only…",
+    "missing": "This link has no view token. Open it from the admin dashboard again.",
+    "invalid": "This view token isn't valid. Open it from the admin dashboard again.",
+    "home": "Home",
+    "banner": "You're viewing the account as {name}",
+    "readOnly": "Read-only: nothing can be changed.",
+    "exit": "Exit view"
+  },
+  "Checkout": {
+    "title": "Checkout",
+    "summary": "Order summary",
+    "plan": "Plan",
+    "cycle": "Billing period",
+    "startsOn": "Starts on",
+    "subtotal": "Plan price",
+    "vat": "VAT ({rate}%)",
+    "total": "Total",
+    "fullTotal": "Total before credit",
+    "prorated": "The unused part of your current plan is deducted, so you pay less than this total. The final amount is shown on the payment page before you confirm.",
+    "noPayment": "Nothing to pay now. You keep your current plan and its features until the end of this period, then switch to the new plan.",
+    "pay": "Continue to payment",
+    "confirmDowngrade": "Confirm downgrade",
+    "gatewayNote": "You'll pay on the payment gateway's secure page.",
+    "back": "Back to plan & billing",
+    "unavailable": "This item isn't available.",
+    "result": {
+      "title": "Payment result",
+      "success": {
+        "title": "Payment complete",
+        "body": "Your store's plan is now {plan}.",
+        "renewsOn": "Renews on {date}"
+      },
+      "failure": {
+        "title": "Payment didn't go through",
+        "body": "Your plan hasn't changed. You can try again, or use another card."
+      },
+      "pending": {
+        "title": "Confirming your payment…",
+        "body": "We're confirming the payment with the payment gateway. This takes a few seconds.",
+        "slow": "We haven't received the confirmation yet. Once the payment completes, your new plan shows on the Plan & billing page within a few minutes."
+      },
+      "tryAgain": "Try again",
+      "toDashboard": "Go to dashboard"
+    }
+  },
+  "Boost": {
+    "title": "Boost this listing",
+    "pickType": "Boost type",
+    "once": "One time",
+    "days": "{n, plural, one {# day} other {# days}}",
+    "credits": "{count, plural, one {# credit} other {# credits}}",
+    "balance": "Left this month: {boost} plan credits · {featured} free Featured",
+    "payWith": "Pay with",
+    "pay": {
+      "credits": "Plan credits ({count, plural, one {# credit} other {# credits}})",
+      "free_featured": "A free Featured",
+      "card": "Card"
+    },
+    "notEnough": "Not enough credits left this month.",
+    "noFreeLeft": "No free Featured left this month.",
+    "nonRefundable": "A boost can't be refunded once it has started.",
+    "cancel": "Cancel",
+    "confirm": "Start boost",
+    "continue": "Continue to payment",
+    "until": "until {date}",
+    "expiring": "ends soon",
+    "summary": {
+      "title": "Boost summary",
+      "boost": "Boost",
+      "listing": "Listing",
+      "duration": "Duration",
+      "price": "Price",
+      "freeFeatured": "Free Featured from your plan",
+      "freeUsed": "{count} used",
+      "vat": "VAT ({rate}%)",
+      "total": "Total today",
+      "endsOn": "Runs until {date}.",
+      "nonRefundable": "The boost fee can't be refunded once it has started."
+    },
+    "checkout": {
+      "title": "Payment",
+      "secure": "Payments are processed securely.",
+      "useFree": "Use a free Featured ({left} left this month)",
+      "payment": "Payment",
+      "included": "Nothing to pay. This boost is included in your plan.",
+      "gatewayNote": "You'll pay on the payment gateway's secure page.",
+      "agree": "I agree to the",
+      "terms": "Terms of Service.",
+      "confirm": "Confirm boost",
+      "pay": "Continue to payment",
+      "back": "Back to my listings",
+      "started": "The boost has started."
+    },
+    "result": {
+      "toListings": "Back to my listings",
+      "tryAgain": "Try again",
+      "success": {
+        "title": "Payment complete",
+        "body": "Your listing is now boosted: {boost}.",
+        "endsOn": "Runs until {date}"
+      },
+      "failure": {
+        "title": "Payment didn't go through",
+        "body": "Your listing hasn't been boosted. You can try again, or use another card."
+      },
+      "pending": {
+        "title": "Confirming your payment…",
+        "body": "We're confirming the payment with the payment gateway. This takes a few seconds.",
+        "slow": "We haven't received the confirmation yet. Once the payment completes, the boost shows on your listing within a few minutes."
+      }
+    }
+  },
+  "ListingForm": {
+    "pages": {
+      "new": "New listing",
+      "newDescription": "List a piece from your store",
+      "edit": "Edit listing"
+    },
+    "steps": {
+      "label": "Listing steps",
+      "category": "Category",
+      "details": "Details",
+      "price": "Price",
+      "photos": "Photos",
+      "review": "Review"
+    },
+    "continue": "Continue",
+    "saveAndContinue": "Save and continue",
+    "back": "Back",
+    "cancel": "Cancel",
+    "publish": "Publish",
+    "keepDraft": "Keep as draft",
+    "done": "Done",
+    "category": {
+      "title": "What are you listing?",
+      "description": "Pick the category that fits the item best",
+      "type": "Type",
+      "livePrice": "Live price",
+      "fixedPrice": "Fixed price",
+      "reviewed": "Reviewed before it goes live",
+      "merchantOnly": {
+        "title": "Gold and bullion are for merchants",
+        "body": "Gold jewellery, bullion and coins are sold on Dallal Hoolee through merchants. Offer your gold to merchants and get their offers, or pick an individual market category below.",
+        "cta": "Offer your gold to merchants"
+      }
+    },
+    "details": {
+      "title": "Details",
+      "description": "Describe your {category}. Buyers filter by these details",
+      "reviewed": "Listings in this category are reviewed by our team before they go live."
+    },
+    "fields": {
+      "choose": "Choose",
+      "private": "Only you see this. It is never shown to buyers.",
+      "units": "Unit"
+    },
+    "price": {
+      "title": "Price",
+      "liveDescription": "The price follows the live metal price. Set your making charge and we calculate the rest.",
+      "fixedDescription": "Set your asking price",
+      "price": "Price",
+      "priceHint": "The price buyers see",
+      "cap": "Up to {max} in the individual market",
+      "minPrice": "Lowest offer you accept",
+      "minPriceHint": "Optional. Offers below it are declined for you. Buyers never see it",
+      "makingDefault": "Leave the making charge empty to use your store's usual one.",
+      "preview": {
+        "title": "Current price (estimate)",
+        "gold_value": "Gold value",
+        "making": "Making",
+        "stones": "Stones",
+        "total": "Total before VAT",
+        "note": "Follows the gold price. The final price shows on the review step once saved.",
+        "makingDefault": "Doesn't include your store's usual making charge.",
+        "calculating": "Calculating…",
+        "unavailable": "The price can't be calculated right now.",
+        "missing": "Enter the weight and karat in the details to see the price."
+      },
+      "capCertificate": "Up to {max} without a certificate. For a higher price, add a lab certificate in the Photos step"
+    },
+    "photos": {
+      "title": "Photos",
+      "description": "Add clear photos of the real item. The first photo is the cover",
+      "add": "Add photos",
+      "uploading": "Uploading {count}…",
+      "hint": "JPEG, PNG or WebP up to 10 MB each, and one MP4 or MOV video up to 50 MB. How many you can add depends on your plan.",
+      "cover": "Cover",
+      "video": "Video",
+      "earlier": "Move earlier",
+      "later": "Move later",
+      "remove": "Remove",
+      "wrongType": "{name}: only photos (JPEG, PNG, WebP) and videos (MP4, MOV)",
+      "photoTooBig": "{name} is larger than 10 MB",
+      "videoTooBig": "{name} is larger than 50 MB",
+      "oneVideo": "{name}: a listing can have one video",
+      "drop": "Drop the files here",
+      "makeCover": "Make it the cover",
+      "drag": "Drag to reorder"
+    },
+    "review": {
+      "title": "Review",
+      "description": "This is how buyers will see the price. Check the details before publishing",
+      "yes": "Yes",
+      "no": "No",
+      "breakdown": {
+        "gold_value": "Gold value",
+        "making": "Making charge",
+        "stones": "Stones",
+        "vat": "VAT"
+      },
+      "willBeReviewed": "Our team reviews this listing before it goes live, usually within 24 hours.",
+      "mayBeReviewed": "Most listings go live at once. Some are reviewed first, for example a first listing."
+    },
+    "errors": {
+      "category": "Choose a category",
+      "type": "Choose a type",
+      "required": "Enter {field}",
+      "maxLength": "{field} can be up to {max} characters",
+      "number": "{field} must be a number",
+      "integer": "{field} must be a whole number",
+      "min": "{field} must be at least {min}",
+      "max": "{field} can be at most {max}",
+      "notMoreThan": "{field} can't be more than {other}",
+      "priceRequired": "Enter a price",
+      "pricePositive": "Enter an amount above zero",
+      "priceCap": "The individual market allows up to {max}",
+      "minPrice": "The lowest offer can't be more than the price",
+      "photo": "Add at least one photo"
+    },
+    "bannedWord": "Your listing may be reviewed before it goes live: it contains {words}.",
+    "certificate": {
+      "title": "Material certificate (optional)",
+      "hint": "Image or PDF up to 5 MB. It stays private; the material shows as confirmed once our team checks it.",
+      "uploaded": "Certificate uploaded. Our team will check it.",
+      "add": "Upload certificate",
+      "replace": "Replace certificate",
+      "remove": "Remove",
+      "wrongType": "The file must be JPEG, PNG or PDF",
+      "tooBig": "The file is larger than 5 MB"
+    },
+    "problems": {
+      "addCertificate": "Add a certificate",
+      "sellToMerchant": "Sell it through a verified merchant"
+    }
+  },
+  "MyListings": {
+    "personal": {
+      "title": "My listings",
+      "description": "Items you have listed on the market",
+      "new": "Post in the market",
+      "empty": "You haven't listed anything yet."
+    },
+    "store": {
+      "title": "Listings",
+      "description": "The pieces listed in your store",
+      "new": "New listing",
+      "empty": "Your store has no listings yet."
+    },
+    "emptyStatus": "No listings here.",
+    "saved": "Saved.",
+    "upgrade": "Upgrade",
+    "status": {
+      "label": "Listing status",
+      "all": "All",
+      "active": "Active",
+      "draft": "Drafts",
+      "under_review": "Under review",
+      "rejected": "Rejected",
+      "reserved": "Reserved",
+      "paused": "Paused",
+      "expired": "Expired",
+      "sold": "Sold"
+    },
+    "counts": {
+      "views": "{count, plural, one {# view} other {# views}}",
+      "saves": "{count, plural, one {# save} other {# saves}}",
+      "offers": "{count, plural, one {# offer} other {# offers}}"
+    },
+    "notes": {
+      "rejectedTitle": "Why it was rejected:",
+      "review": "Our team is reviewing it, usually within 24 hours.",
+      "reviewBecause": "Under review because of: {reasons}.",
+      "paused": "Paused: {reason}",
+      "reserved": "Reserved until {date}",
+      "expires": "Shown until {date}. Renew it before then to keep it live.",
+      "expired": "No longer shown. Renew it to show it again.",
+      "quantity": "{sold} of {total} sold"
+    },
+    "reviewReasons": {
+      "new_store": "a new store",
+      "first_listing": "your first listing",
+      "banned_word": "a word that needs checking",
+      "antique": "an antique",
+      "category_rule": "the category's rules",
+      "below_fair_price": "a price well below the market"
+    },
+    "actions": {
+      "edit": "Edit",
+      "resubmit": "Edit and resubmit",
+      "publish": "Publish",
+      "pause": "Pause",
+      "resume": "Resume",
+      "renew": "Renew",
+      "markSold": "Mark as sold",
+      "boost": "Boost",
+      "delete": "Delete",
+      "deleteTitle": "Delete this listing?",
+      "deleteDescription": "\"{title}\" will be removed for good, with its photos."
+    },
+    "markSold": {
+      "title": "Mark as sold",
+      "quantity": "How many were sold? ({available} available)",
+      "hint": "The listing stops showing to buyers.",
+      "partHint": "It stays live while some are left.",
+      "cancel": "Cancel",
+      "confirm": "Mark sold"
+    },
+    "bulk": {
+      "upload": "Bulk upload",
+      "selectAll": "Select all",
+      "select": "Select {title}",
+      "selected": "{count, plural, =0 {None selected} one {# selected} other {# selected}}",
+      "apply": "Apply",
+      "actions": {
+        "making": "Set making charge",
+        "price": "Set price",
+        "price_percent": "Change price by %",
+        "pause": "Pause",
+        "resume": "Resume",
+        "delete": "Delete"
+      },
+      "valueLabel": {
+        "making": "Per gram",
+        "price": "Price",
+        "price_percent": "%, e.g. -10"
+      },
+      "done": "{count, plural, one {# listing updated} other {# listings updated}}",
+      "skipped": "{count, plural, one {# listing skipped} other {# listings skipped}}",
+      "deleteTitle": "{count, plural, one {Delete # listing?} other {Delete # listings?}}",
+      "deleteDescription": "They are removed for good, with their photos."
+    },
+    "search": {
+      "label": "Search your listings",
+      "placeholder": "Search by title or SKU",
+      "noMatch": "No listings match “{q}”."
+    }
+  },
+  "ListingPage": {
+    "description": "Description",
+    "specs": "Specifications",
+    "yes": "Yes",
+    "no": "No",
+    "type": "Type",
+    "card": {
+      "save": "Save listing",
+      "karat": "{karat}K",
+      "weight": "{weight} g",
+      "verifiedMerchant": "Verified merchant",
+      "verifiedIndividual": "Verified individual"
+    },
+    "gallery": {
+      "label": "Photos and video",
+      "photo": "{title}, photo {n} of {total}",
+      "video": "Video",
+      "previous": "Previous",
+      "next": "Next",
+      "expand": "View full screen",
+      "close": "Close",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    },
+    "price": {
+      "updated": "Updated {time}",
+      "breakdown": {
+        "gold_value": "Gold value",
+        "making": "Making charge",
+        "stones": "Stones",
+        "vat": "VAT",
+        "total": "Total"
+      },
+      "live": "Live price",
+      "howCalculated": "How is this price calculated?",
+      "negotiable": "Negotiable",
+      "includesVat": "Includes VAT",
+      "goldNote": "{weight} g at about {price} per gram",
+      "makingPercent": "{percent}% of gold value",
+      "makingPerGram": "{price} per gram",
+      "vatNote": "Charged by this VAT-registered merchant"
+    },
+    "seller": {
+      "individual": "Individual seller",
+      "title": "Sold by",
+      "verifiedMerchant": "Verified merchant",
+      "verifiedIndividual": "Verified individual",
+      "meetSafely": "Meet in a public place and check the item before you pay.",
+      "report": "Report this seller",
+      "reviews": "{count, plural, one {# review} other {# reviews}}",
+      "replies": "{minutes, plural, one {Usually replies within # minute} other {Usually replies within # minutes}}",
+      "offersKept": "Honoured {percent}% of accepted offers",
+      "activeListings": "{count, plural, one {# active listing} other {# active listings}}",
+      "delivers": "Delivers within the country",
+      "distance": "{km} km away",
+      "directions": "Get directions",
+      "memberSince": "Member since {date}"
+    },
+    "breadcrumbs": {
+      "label": "Breadcrumb",
+      "home": "Home",
+      "browse": "Browse",
+      "market": "Individual market"
+    },
+    "badges": {
+      "labGrown": "Lab-grown"
+    },
+    "meta": {
+      "published": "Posted {time}",
+      "number": "Listing #{id}",
+      "uae": "UAE"
+    },
+    "actions": {
+      "chat": "Chat with seller",
+      "chatSoon": "Chat is coming soon.",
+      "offer": "Make an offer",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "save": "Save listing",
+      "report": "Report",
+      "chatShort": "Chat",
+      "offerShort": "Offer",
+      "price": "Price",
+      "saveShort": "Save",
+      "saved": "Saved",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied",
+      "copyFailed": "Couldn't copy the link.",
+      "share": "Share"
+    },
+    "offer": {
+      "title": "Make an offer",
+      "close": "Close",
+      "asking": "Asking price",
+      "amount": "Your offer ({currency})",
+      "termsStore": "Your offer is a fixed amount. If the store accepts, the item is reserved for you at this price. Valid for 48 hours.",
+      "termsSeller": "Your offer is a fixed amount. If the seller accepts, the item is reserved for you at this price. Valid for 48 hours.",
+      "message": "Message (optional)",
+      "messagePlaceholder": "Say when you can come and see it",
+      "errorRequired": "Enter an amount.",
+      "errorTooHigh": "Enter an amount below {price}.",
+      "submit": "Send offer",
+      "disclaimer": "An offer is not a commitment to buy. You agree the final price with the seller.",
+      "errorWhole": "Enter a whole amount.",
+      "sent": "Your offer was sent."
+    },
+    "safety": {
+      "title": "Buy safely",
+      "noCodes": "Dallal Hoolee staff will never ask you for verification codes or passwords."
+    },
+    "aml": {
+      "notice": "For purchases of AED 55,000 or more, UAE anti-money-laundering rules require the merchant to verify your ID and report the transaction."
+    },
+    "related": {
+      "store": "More from this store",
+      "similar": "Similar listings"
+    },
+    "unavailable": {
+      "title": "Currently unavailable",
+      "body": "{name} is not taking orders at the moment."
+    },
+    "category": "Category"
+  },
+  "Pagination": {
+    "label": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}"
+  },
+  "ListingTools": {
+    "title": "Bulk tools",
+    "description": "Add many listings at once, or connect your own system",
+    "upload": {
+      "title": "Bulk upload",
+      "description": "Fill in a template, upload it, check the rows, then create the listings",
+      "category": "Category",
+      "templateXlsx": "Excel template",
+      "templateCsv": "CSV template",
+      "templateHint": "One row per listing. Keep the [key] in each column header; the second row lists the allowed values.",
+      "sheet": "Filled-in sheet",
+      "sheetHint": "XLSX or CSV, up to 10 MB and {rows} rows",
+      "photos": "Photos (optional)",
+      "photosHint": "A ZIP named by SKU: SKU.jpg, SKU-2.jpg…",
+      "choose": "Choose a file",
+      "removeFile": "Remove",
+      "publish": "Publish rows that have a photo",
+      "publishHint": "Off: every row becomes a draft you can check and publish later.",
+      "submit": "Upload and check",
+      "sending": "Uploading…",
+      "errors": {
+        "sheetMissing": "Choose the filled-in sheet",
+        "sheetType": "The sheet must be an XLSX or CSV file",
+        "sheetSize": "The sheet is larger than 10 MB",
+        "zipType": "Photos must be in a ZIP file",
+        "totalSize": "The sheet and photos together must be under 15 MB. Upload the photos in smaller batches."
+      }
+    },
+    "status": {
+      "uploadOf": "Upload for {category}",
+      "validating": "Checking your rows…",
+      "processing": "Creating your listings…",
+      "keepOpen": "This can take a few minutes. You can leave and come back to this page.",
+      "slow": "Still working on it, and it is taking longer than usual. You can leave and come back later.",
+      "checkNow": "Check now",
+      "failed": "The upload couldn't be processed. Check the file and try again.",
+      "checked": "{valid} of {total} rows are ready",
+      "someInvalid": "{count, plural, one {# row has} other {# rows have}} problems. Fix them in the sheet and upload again, or create the valid rows now.",
+      "row": "Row",
+      "sku": "SKU",
+      "problem": "Problem",
+      "more": "And {count} more",
+      "confirmDrafts": "{count, plural, one {Create # draft} other {Create # drafts}}",
+      "confirmPublish": "{count, plural, one {Create and publish # listing} other {Create and publish # listings}}",
+      "doneDrafts": "{count, plural, one {# draft created} other {# drafts created}}",
+      "donePublished": "{count, plural, one {# listing created} other {# listings created}}",
+      "seeListings": "See listings",
+      "startOver": "Upload another file"
+    },
+    "token": {
+      "title": "Listings API",
+      "description": "Let your own system create and update this store's listings",
+      "diamondOnly": "The listings API is part of the Diamond VIP plan.",
+      "upgrade": "See plans",
+      "scope": "The token acts as your store on the listings endpoints only. Keep it secret, like a password.",
+      "create": "Create a new token",
+      "createTitle": "Create a new token?",
+      "createDescription": "Any token you created before stops working at once.",
+      "revoke": "Revoke token",
+      "revokeTitle": "Revoke the token?",
+      "revokeDescription": "Your system can't reach your listings until you create a new one.",
+      "revoked": "Token revoked.",
+      "copyNow": "Copy this token now. You won't see it again.",
+      "copy": "Copy",
+      "copied": "Copied"
+    }
+  },
+  "UI": {
+    "close": "Close"
+  },
+  "Support": {
+    "meta": {
+      "title": "Support",
+      "description": "Answers about buying, selling your gold, stores, verification and payments on Dallal Hoolee, and a way to reach our support team."
+    },
+    "hero": {
+      "eyebrow": "Support",
+      "title": "How can we help?"
+    },
+    "search": {
+      "label": "Search help articles",
+      "placeholder": "Search help articles",
+      "clear": "Clear search",
+      "noResults": "No questions match “{query}”. Try other words or contact us below."
+    },
+    "faq": {
+      "title": "Common questions",
+      "topics": "Help topics",
+      "allTopics": "All",
+      "empty": "No articles in this topic yet.",
+      "readArticle": "Read the full article",
+      "none": "No help articles yet.",
+      "unavailable": "The help center couldn't be loaded. Please try again in a moment.",
+      "seeAll": "All questions in the help center"
+    },
+    "contact": {
+      "title": "Contact us",
+      "description": "We reply within 24 hours — priority for Gold and Diamond VIP stores.",
+      "topic": "Topic",
+      "topicPlaceholder": "Choose a topic",
+      "categories": {
+        "account": "Account",
+        "verification": "Verification",
+        "payments": "Payments & plans",
+        "listing": "A listing",
+        "report_follow_up": "Following up on a report",
+        "other": "Something else"
+      },
+      "store": "On behalf of",
+      "storePersonal": "Myself",
+      "storeHint": "Writing for your store gives its plan's priority.",
+      "subject": "Subject",
+      "subjectPlaceholder": "In a few words",
+      "message": "Message",
+      "messagePlaceholder": "Tell us what happened and what you need",
+      "send": "Send message",
+      "sent": "Message sent. We'll reply within 24 hours.",
+      "viewTicket": "View ticket",
+      "errors": {
+        "required": "Fill in the topic, subject and message.",
+        "too_many_tickets": "You have 5 tickets still open. Close one, or write in an existing ticket."
+      }
+    },
+    "tickets": {
+      "title": "My tickets",
+      "signIn": "Sign in to see your tickets.",
+      "signInLink": "Sign in",
+      "empty": "You haven't opened any tickets yet.",
+      "emptyStatus": "No tickets here.",
+      "loadError": "Your tickets couldn't be loaded. Try again in a moment.",
+      "viewAll": "View all tickets",
+      "tabs": {
+        "all": "All",
+        "open": "Waiting for support",
+        "answered": "Answered",
+        "closed": "Closed"
+      }
+    },
+    "ticket": {
+      "back": "All tickets",
+      "priority": "{label} priority",
+      "replyDue": "We'll reply by {date}",
+      "openedOn": "Opened {date}",
+      "closedOn": "Closed {date}",
+      "you": "You",
+      "support": "Dallal Hoolee support",
+      "closedNote": "This ticket is closed. Open a new one from the support page if you need more help.",
+      "newTicket": "Contact support",
+      "reply": {
+        "label": "Your reply",
+        "placeholder": "Write a reply",
+        "send": "Send",
+        "sent": "Reply sent."
+      },
+      "close": {
+        "button": "Close ticket",
+        "title": "Close this ticket?",
+        "body": "Close it if your question is solved. You won't be able to reply to it afterwards.",
+        "cancel": "Keep open",
+        "confirm": "Close ticket",
+        "done": "Ticket closed."
+      },
+      "errors": {
+        "ticket_closed": "This ticket is closed, so it can't take new replies."
+      }
+    },
+    "article": {
+      "back": "Back to the help center",
+      "updated": "Updated {date}",
+      "stillNeedHelp": "Still need help? Our team replies within 24 hours.",
+      "contact": "Contact support"
+    }
+  },
+  "Notifications": {
+    "all": "All",
+    "unread": "Unread",
+    "unreadDot": "Unread",
+    "markRead": "Mark as read",
+    "markAllRead": "Mark all read",
+    "empty": "No notifications yet.",
+    "emptyUnread": "You're all caught up.",
+    "emptyCategory": "No notifications here yet.",
+    "loadError": "We couldn't load your notifications. Please try again.",
+    "new": "New notification",
+    "open": "Open",
+    "push": {
+      "title": "Get notified on this device",
+      "description": "Messages, offers and price drops, even when the site is closed.",
+      "blocked": "Notifications are blocked for this site. Allow them in your browser's site settings.",
+      "enable": "Turn on",
+      "enabled": "Notifications are on for this device.",
+      "failed": "We couldn't turn on notifications. Please try again."
+    },
+    "bell": "Notifications",
+    "bellUnread": "Notifications, {count} unread",
+    "seeAll": "See all"
   }
 }

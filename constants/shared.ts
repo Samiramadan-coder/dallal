@@ -1,5 +1,6 @@
 export const links = [
   { key: "browse", href: "/browse" },
+  { key: "nearbyStores", href: "/nearby-stores" },
   { key: "individualMarket", href: "/market" },
   { key: "metalPrices", href: "/metal-prices" },
   { key: "calculator", href: "/calculator" },
@@ -11,7 +12,7 @@ export const footerColumns = [
     key: "explore",
     links: [
       { key: "browse", href: "/browse" },
-      { key: "nearbyStores", href: "/browse?view=map" },
+      { key: "nearbyStores", href: "/nearby-stores" },
       { key: "individualMarket", href: "/market" },
       { key: "metalPrices", href: "/metal-prices" },
       { key: "calculator", href: "/calculator" },
@@ -32,7 +33,7 @@ export const footerColumns = [
       { key: "support", href: "/support" },
       { key: "terms", href: "/legal/terms" },
       { key: "privacy", href: "/legal/privacy" },
-      { key: "prohibited", href: "/legal/terms#prohibited-items" },
+      { key: "prohibited", href: "/legal/prohibited" },
     ],
   },
 ] as const;
