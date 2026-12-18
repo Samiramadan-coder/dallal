@@ -24,7 +24,7 @@ export function DesktopControl({ countries }: { countries: Country[] }) {
 
       {user ? (
         <>
-          <ModeSwitcher className="me-1" />
+          <ModeSwitcher className="me-1 hidden min-[1440px]:flex" />
           <NotificationBell />
           <AccountMenu />
         </>

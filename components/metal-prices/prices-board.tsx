@@ -238,7 +238,7 @@ function PriceChart() {
         <div
           role="group"
           aria-label={t("chart.rangeLabel")}
-          className="inline-flex self-start rounded-lg border border-[rgba(27,107,74,0.15)] p-0.5"
+          className="inline-flex max-w-full self-start overflow-x-auto scrollbar-none rounded-lg border border-[rgba(27,107,74,0.15)] p-0.5"
         >
           {PRICE_RANGES.map((r) => (
             <button
@@ -247,7 +247,7 @@ function PriceChart() {
               aria-pressed={range === r}
               onClick={() => setRange(r)}
               className={cn(
-                "rounded-md px-3 py-1.5 text-xs font-bold",
+                "shrink-0 rounded-md px-2.5 py-1.5 text-xs font-bold sm:px-3",
                 range === r
                   ? "bg-[#1B6B4A] text-card-foreground"
                   : "text-[#4A4840] hover:text-[#1B6B4A]",
@@ -435,10 +435,10 @@ export default function PricesBoard() {
       </section>
 
       <section className="grid gap-5 pb-10 lg:grid-cols-2">
-        <div className="flex *:flex-1">
+        <div className="flex min-w-0 *:min-w-0 *:flex-1">
           <PriceChart />
         </div>
-        <div className="flex *:flex-1">
+        <div className="flex min-w-0 *:min-w-0 *:flex-1">
           <ConversionTable />
         </div>
       </section>

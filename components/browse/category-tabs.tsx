@@ -42,7 +42,7 @@ export default function CategoryTabs() {
   };
 
   return (
-    <div className="-mx-4 flex items-center gap-4 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0">
+    <div className="-mx-4 flex items-center gap-4 overflow-x-auto scrollbar-none px-4 pb-1 md:mx-0 md:px-0">
       <div
         role="tablist"
         aria-label={t("categoriesLabel")}
