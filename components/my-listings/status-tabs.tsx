@@ -26,7 +26,7 @@ export default async function StatusTabs({
   );
 
   return (
-    <nav aria-label={t("label")} className="-mx-1 mb-5 overflow-x-auto pb-1">
+    <nav aria-label={t("label")} className="-mx-1 mb-5 overflow-x-auto scrollbar-none pb-1">
       <ul className="flex min-w-max gap-2 px-1">
         {tabs.map((tab) => {
           const active = tab === "all" ? current === null : tab === current;

@@ -4,12 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useRouter } from "@/i18n/navigation";
 import { markRead, pollMessages } from "@/lib/chat-actions";
+import { CHAT_ARRIVED_EVENT } from "@/lib/notification-link";
 import { toast } from "@/lib/toast";
 import type { ChatMessage, ChatMessagePage, ChatMode } from "@/types/chat";
 
 // Until the realtime provider is on (POST /broadcasting/auth), the open thread
-// asks for what's new with after_id
-const POLL_MS = 5000;
+// asks for what's new with after_id: right away when the header's poller
+// (UnreadPoller) sees a new message, and now and then for the rest (blocked,
+// a deal notice). Each ask costs 2 API calls out of about 60 a minute
+const POLL_MS = 30_000;
 
 // Oldest first, once each
 function merge(list: ChatMessage[], extra: ChatMessage[]): ChatMessage[] {
@@ -69,9 +72,12 @@ export function useThreadMessages({ mode, initial }: { mode: ChatMode; initial: 
     };
     const timer = setInterval(tick, POLL_MS);
     document.addEventListener("visibilitychange", tick);
+    // A chat push arrived: don't wait for the next tick
+    window.addEventListener(CHAT_ARRIVED_EVENT, tick);
     return () => {
       clearInterval(timer);
       document.removeEventListener("visibilitychange", tick);
+      window.removeEventListener(CHAT_ARRIVED_EVENT, tick);
     };
   }, [sync]);
 

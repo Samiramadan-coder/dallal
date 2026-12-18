@@ -3,7 +3,7 @@ import "server-only";
 import { unstable_rethrow } from "next/navigation";
 
 import { readHeaders } from "@/lib/listing-mode";
-import type { ChatList, ChatMessagePage, ChatMode } from "@/types/chat";
+import type { ChatList, ChatMessagePage, ChatMode, UnreadTotals } from "@/types/chat";
 
 import { api } from "./client";
 
@@ -28,6 +28,25 @@ export async function getChats(
     // A 401 redirects to sign-in
     unstable_rethrow(error);
     console.error("[chats] failed to load the chats", error);
+    return null;
+  }
+}
+
+// Unread messages in both boxes: the chat list carries the person's and the
+// store's apart (/me has one count only). null when it couldn't be loaded
+export async function getChatUnreadTotals(): Promise<UnreadTotals | null> {
+  try {
+    const res = await api.get<{ data: ChatList }>("/v1/chats", {
+      cache: "no-store",
+      skipAuthRedirect: true,
+      // Not readHeaders: session.ts calls this, and readHeaders reads the session
+      headers: { "X-Acting-As": "personal" },
+      query: { box: "personal" },
+    });
+    return res.data.unread ?? null;
+  } catch (error) {
+    unstable_rethrow(error);
+    console.error("[chats] failed to load the unread totals", error);
     return null;
   }
 }

@@ -14,7 +14,7 @@ export const NavLink = React.forwardRef<
       ref={ref}
       href={href}
       className={cn(
-        "whitespace-nowrap uppercase p-0! text-[rgba(245,240,232,0.65)] font-semibold text-xs! tracking-[0.08em] hover:bg-transparent hover:text-primary",
+        "whitespace-nowrap uppercase p-0! text-[rgba(245,240,232,0.65)] font-semibold text-xs! tracking-[0.04em] min-[1440px]:tracking-[0.08em] hover:bg-transparent hover:text-primary",
         isActive && "text-primary",
         className,
       )}

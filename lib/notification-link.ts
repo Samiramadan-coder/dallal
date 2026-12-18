@@ -5,6 +5,16 @@ export const NOTIFICATIONS_PATH = "/account/notifications";
 // Fired on window when a push arrives, so the bell re-reads its count
 export const NOTIFICATIONS_ARRIVED_EVENT = "notifications:arrived";
 
+// Fired on window when a push about a chat message arrives, so the open
+// thread fetches what's new instead of waiting for its next poll
+export const CHAT_ARRIVED_EVENT = "chat:arrived";
+
+// Whether a push's open-url (/account/notifications/open?screen=…) is a chat
+export function isChatPush(url: string): boolean {
+  const screen = new URLSearchParams(url.split("?")[1] ?? "").get("screen");
+  return screen === "chat" || screen === "messages";
+}
+
 // dallal://<screen>/<id> (the app's deep link) → the website's page, without
 // locale or country (Link and the proxy add them). Apidog shows chat and
 // listing; the others are the pages that match their category, and an

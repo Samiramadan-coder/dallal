@@ -38,7 +38,7 @@ export default async function MobileApp() {
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="overflow-hidden rounded-2xl border border-primary/22 bg-card">
           <div className="grid grid-cols-1 items-center lg:grid-cols-2">
-            <div className="p-10 lg:p-14">
+            <div className="p-6 sm:p-10 lg:p-14">
               <div className="mb-6 flex items-center gap-2">
                 <div className="flex size-10 items-center justify-center rounded-xl border border-primary/28 bg-primary/12">
                   <Smartphone className="size-5 text-primary" />

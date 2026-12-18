@@ -83,7 +83,7 @@ export default function MetalPrices() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
+            className="mt-5 grid grid-cols-2 gap-3 max-md:[&>*:last-child:nth-child(odd)]:col-span-2 md:grid-cols-4 lg:grid-cols-5">
             {metalRates[metal].map((rate) => {
               const trend =
                 rate.change === null ? "flat" : changeTrend(rate.change);

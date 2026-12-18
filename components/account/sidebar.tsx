@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useEffect, useRef, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import {
   BellRing,
@@ -75,8 +75,11 @@ function useSidebar(mode: AccountMode) {
     // The first section is the area's home: only active on its own page
     home: sections[0].href,
     label: (key: string) => tNav(`nav.${key}`),
-    badge: (item: AccountSection) =>
-      item.unread ? (user?.unread_counts[item.unread] ?? 0) : 0,
+    badge: (item: AccountSection) => {
+      if (!item.unread) return 0;
+      const counts = mode === "store" ? user?.store_unread_counts : user?.unread_counts;
+      return counts?.[item.unread] ?? 0;
+    },
     identity: store
       ? {
           name: store.name,
@@ -182,6 +185,14 @@ export default function AccountSidebar({ mode }: { mode: AccountMode }) {
 export function AccountMobileNav({ mode }: { mode: AccountMode }) {
   const { sections, home, label, badge } = useSidebar(mode);
   const pathname = usePathname();
+  const strip = useRef<HTMLUListElement>(null);
+
+  // Bring the current section into view: most of the strip is off-screen
+  useEffect(() => {
+    strip.current
+      ?.querySelector('[aria-current="page"]')
+      ?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [pathname]);
 
   return (
     <>
@@ -192,7 +203,7 @@ export function AccountMobileNav({ mode }: { mode: AccountMode }) {
         />
       )}
       <nav className="lg:hidden -mx-4 sm:-mx-5 mb-6 overflow-x-auto scrollbar-none">
-        <ul className="flex gap-2 px-4 sm:px-5 w-max">
+        <ul ref={strip} className="flex gap-2 px-4 sm:px-5 w-max">
           {sections.map((item) => {
             const Icon = ICONS[item.key];
             const active = isActive(pathname, item.href, home);

@@ -12,6 +12,7 @@ import { NavLink } from "./nav-link";
 import Logo from "../../reusable/logo";
 import PriceTicker from "./price-ticker";
 import MobileMenu from "./mobile-control";
+import MessagesLink from "./messages-link";
 import NotificationBell from "./notification-bell";
 import { links } from "@/constants/shared";
 import { useTranslations } from "next-intl";
@@ -38,11 +39,13 @@ export default function Header({
       )}
     >
       <div className="container max-w-400 h-21 text-white flex items-center justify-between">
-        <Logo />
+        <div className="shrink-0">
+          <Logo />
+        </div>
 
-        <nav className="hidden lg:block">
+        <nav className="hidden xl:block">
           <NavigationMenu>
-            <NavigationMenuList className="gap-4 2xl:gap-6">
+            <NavigationMenuList className="gap-3 min-[1440px]:gap-4 2xl:gap-6">
               {links.map((link) => (
                 <NavigationMenuItem key={link.href}>
                   <NavigationMenuLink
@@ -57,11 +60,12 @@ export default function Header({
           </NavigationMenu>
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden xl:block">
           <DesktopControl countries={countries} />
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 xl:hidden">
+          <MessagesLink />
           <NotificationBell />
           <MobileMenu countries={countries} />
         </div>

@@ -17,6 +17,7 @@ import {
   NOTIFICATIONS_ARRIVED_EVENT,
   NOTIFICATIONS_PATH,
 } from "@/lib/notification-link";
+import { useAccountMode } from "@/hooks/use-account-mode";
 import { useUser } from "@/providers/user-data";
 import type { AppNotification } from "@/types/notifications";
 
@@ -33,21 +34,24 @@ export default function NotificationBell() {
   const { list, unread: listUnread, failed } = useBellState();
   const [loading, startLoading] = useTransition();
   const userId = user?.id;
+  const { mode } = useAccountMode();
 
   // /me's count can lag behind the notifications list, so ask the list for
-  // the real count as soon as the bell mounts, not only when it opens
+  // the real count as soon as the bell mounts, not only when it opens. In
+  // store mode the list and the count are the store's
   useEffect(() => {
     if (!userId) return;
-    loadBellFor(userId);
+    loadBellFor(userId, mode);
     // A push arrived: the count held here would otherwise stay stale
     const refresh = () => void refreshBell();
     window.addEventListener(NOTIFICATIONS_ARRIVED_EVENT, refresh);
     return () => window.removeEventListener(NOTIFICATIONS_ARRIVED_EVENT, refresh);
-  }, [userId]);
+  }, [userId, mode]);
 
   if (!user) return null;
 
-  const unread = listUnread ?? user.unread_counts?.notifications ?? 0;
+  const counts = mode === "store" ? user.store_unread_counts : user.unread_counts;
+  const unread = listUnread ?? counts?.notifications ?? 0;
   const label = unread > 0 ? t("bellUnread", { count: unread }) : t("bell");
 
   function load(open: boolean) {
@@ -56,7 +60,7 @@ export default function NotificationBell() {
 
   function opened(notification: AppNotification) {
     if (notification.read) return;
-    markNotificationsRead([notification.id]).then(() => router.refresh());
+    markNotificationsRead([notification.id], mode).then(() => router.refresh());
     markBellRead(notification.id);
   }
 

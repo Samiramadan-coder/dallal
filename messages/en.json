@@ -3542,6 +3542,8 @@
     },
     "bell": "Notifications",
     "bellUnread": "Notifications, {count} unread",
+    "messages": "Messages",
+    "messagesUnread": "Messages, {count} unread",
     "seeAll": "See all"
   }
 }

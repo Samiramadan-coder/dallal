@@ -28,7 +28,7 @@ export default function Gallery({ media, title }: { media: ListingMedia[]; title
 
   if (!current) {
     return (
-      <div className="flex aspect-4/3 items-center justify-center rounded-2xl border border-[#E8E1D0] bg-[#F0EADB] text-[#b5b0a2]">
+      <div className="flex aspect-4/3 md:max-lg:aspect-video items-center justify-center rounded-2xl border border-[#E8E1D0] bg-[#F0EADB] text-[#b5b0a2]">
         <ImageOff className="size-10" aria-hidden />
       </div>
     );
@@ -43,7 +43,7 @@ export default function Gallery({ media, title }: { media: ListingMedia[]; title
     <section aria-label={t("label")} className="flex flex-col gap-3">
       <div
         {...swipe}
-        className="group relative aspect-4/3 touch-pan-y overflow-hidden rounded-2xl border border-[#E8E1D0] bg-[#F0EADB]"
+        className="group relative aspect-4/3 md:max-lg:aspect-video touch-pan-y overflow-hidden rounded-2xl border border-[#E8E1D0] bg-[#F0EADB]"
       >
         <Swap id={String(current.id)} className="size-full">
         {current.kind === "video" ? (
@@ -98,7 +98,7 @@ export default function Gallery({ media, title }: { media: ListingMedia[]; title
       </div>
 
       {many && (
-        <ul className="flex gap-2 overflow-x-auto pb-1">
+        <ul className="flex gap-2 overflow-x-auto scrollbar-none pb-1">
           {media.map((item, i) => {
             const thumb = mediaUrl(item.thumb_url ?? (item.kind === "photo" ? item.url : null));
             return (

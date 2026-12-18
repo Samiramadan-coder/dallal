@@ -53,7 +53,7 @@ export default async function Hero() {
             <h1
               className={cn(
                 font,
-                "text-balance text-5xl font-bold leading-tight text-card-foreground",
+                "text-balance text-4xl font-bold sm:text-5xl leading-tight text-card-foreground",
               )}
             >
               {t("title")}{" "}
