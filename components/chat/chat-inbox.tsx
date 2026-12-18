@@ -48,23 +48,35 @@ export default async function ChatInbox({
   ]);
 
   // The thread's offer and deal: the moves on the card and the banner
-  const { offer, deal } = opened ? await getThreadDeal(mode, opened.thread, opened.data, opened.has_more) : NO_DEAL;
+  const { offer, deal } = opened
+    ? await getThreadDeal(mode, opened.thread, opened.data, opened.has_more)
+    : NO_DEAL;
 
   if (!chats) return <AccountLoadError message={t("loadError")} />;
   const filtered = Boolean(q) || filter !== "all";
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#efe8db] bg-[#fdfbf7] lg:grid lg:h-[calc(100dvh-16rem)] lg:min-h-[520px] lg:grid-cols-[340px_minmax(0,1fr)]">
-      <aside className={cn("min-h-0 flex-col border-[#efe8db] lg:border-e", threadId ? "hidden lg:flex" : "flex")}>
+    <div className="overflow-hidden rounded-2xl border border-[#efe8db] bg-[#fdfbf7] lg:grid lg:h-[calc(100dvh-16rem)] lg:min-h-130 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <aside
+        className={cn(
+          "min-h-0 flex-col border-[#efe8db] lg:border-e",
+          threadId ? "hidden lg:flex" : "flex",
+        )}
+      >
         <ListFilters base={base} filter={filter} q={q} />
         <div className="min-h-0 flex-1 overflow-y-auto">
           {chats.data.length === 0 ? (
             <div className="px-6 py-12 text-center">
               <p className="mb-4 text-sm text-muted-foreground">
-                {filtered ? t("noMatch") : t(mode === "store" ? "emptyStore" : "empty")}
+                {filtered
+                  ? t("noMatch")
+                  : t(mode === "store" ? "emptyStore" : "empty")}
               </p>
               {mode === "personal" && !filtered && (
-                <Link href="/browse" className="text-sm font-bold text-[#1B6B4A] hover:underline">
+                <Link
+                  href="/browse"
+                  className="text-sm font-bold text-[#1B6B4A] hover:underline"
+                >
                   {t("browse")}
                 </Link>
               )}
@@ -73,28 +85,51 @@ export default async function ChatInbox({
             <>
               <ul>
                 {chats.data.map((thread) => (
-                  <ThreadRow key={thread.id} thread={thread} mode={mode} base={base} active={thread.id === threadId} />
+                  <ThreadRow
+                    key={thread.id}
+                    thread={thread}
+                    mode={mode}
+                    base={base}
+                    active={thread.id === threadId}
+                  />
                 ))}
               </ul>
               <div className="px-4 pb-4">
-                <Pagination page={chats.meta.current_page} lastPage={chats.meta.last_page} />
+                <Pagination
+                  page={chats.meta.current_page}
+                  lastPage={chats.meta.last_page}
+                />
               </div>
             </>
           )}
         </div>
       </aside>
 
-      <div className={cn("min-w-0", threadId ? "block h-[75dvh] min-h-[420px] lg:h-full lg:min-h-0" : "hidden lg:block")}>
+      <div
+        className={cn(
+          "min-w-0",
+          threadId
+            ? "block h-[75dvh] min-h-105 lg:h-full lg:min-h-0"
+            : "hidden lg:block",
+        )}
+      >
         {!threadId ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-sm text-[#4A4840]">
-            <MessageCircle className="size-10 text-[#b9d8c9]" strokeWidth={1.5} aria-hidden />
+            <MessageCircle
+              className="size-10 text-[#b9d8c9]"
+              strokeWidth={1.5}
+              aria-hidden
+            />
             {t("pick")}
           </div>
         ) : !opened ? (
           // Not the user's, or couldn't be loaded
           <div className="flex h-full flex-col items-center justify-center gap-3 p-6">
             <AccountLoadError message={t("threadError")} />
-            <Link href={base} className="text-sm font-bold text-[#1B6B4A] hover:underline lg:hidden">
+            <Link
+              href={base}
+              className="text-sm font-bold text-[#1B6B4A] hover:underline lg:hidden"
+            >
               {t("back")}
             </Link>
           </div>
@@ -106,7 +141,9 @@ export default async function ChatInbox({
             canSend={canSend}
             initial={opened}
             offer={offer}
-            banner={deal && <DealBanner deal={deal} mode={mode} canSend={canSend} />}
+            banner={
+              deal && <DealBanner deal={deal} mode={mode} canSend={canSend} />
+            }
           />
         )}
       </div>

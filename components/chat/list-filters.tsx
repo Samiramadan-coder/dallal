@@ -9,7 +9,15 @@ export type ChatFilter = (typeof CHAT_FILTERS)[number];
 
 // Search and the filter chips on top of the list. Plain links and a GET form:
 // they only set ?q= and ?filter=, and the API returns the filtered threads
-export default async function ListFilters({ base, filter, q }: { base: string; filter: ChatFilter; q: string }) {
+export default async function ListFilters({
+  base,
+  filter,
+  q,
+}: {
+  base: string;
+  filter: ChatFilter;
+  q: string;
+}) {
   const t = await getTranslations("Chat");
 
   const href = (item: ChatFilter) => {
@@ -24,7 +32,7 @@ export default async function ListFilters({ base, filter, q }: { base: string; f
     <div className="flex flex-col gap-3 border-b border-[#efe8db] p-4">
       <form role="search" className="relative">
         <Search
-          className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute inset-s-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
           aria-hidden
         />
         <input
@@ -35,7 +43,9 @@ export default async function ListFilters({ base, filter, q }: { base: string; f
           aria-label={t("search")}
           className="h-11 w-full rounded-xl border border-[#e2d9c6] bg-white ps-10 pe-3 text-sm outline-none placeholder:text-muted-foreground focus:border-[#1B6B4A]"
         />
-        {filter !== "all" && <input type="hidden" name="filter" value={filter} />}
+        {filter !== "all" && (
+          <input type="hidden" name="filter" value={filter} />
+        )}
       </form>
       <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 scrollbar-none">
         {CHAT_FILTERS.map((item) => (
@@ -45,7 +55,9 @@ export default async function ListFilters({ base, filter, q }: { base: string; f
               aria-current={item === filter ? "true" : undefined}
               className={cn(
                 "inline-flex h-8 items-center rounded-full px-3 text-xs font-bold whitespace-nowrap",
-                item === filter ? "bg-[#1B6B4A] text-white" : "bg-[#efe8d8] text-[#4A4840] hover:bg-[#e7decb]",
+                item === filter
+                  ? "bg-[#1B6B4A] text-white"
+                  : "bg-[#efe8d8] text-[#4A4840] hover:bg-[#e7decb]",
               )}
             >
               {t(`filters.${item}`)}
