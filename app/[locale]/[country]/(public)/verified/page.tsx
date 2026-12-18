@@ -1,17 +1,10 @@
-import Assurances from "@/components/verified/assurances";
-import Faq from "@/components/verified/faq";
-import Hero from "@/components/verified/hero";
-import Plans from "@/components/verified/plans";
-import Process from "@/components/verified/process";
+import { getLocale } from "next-intl/server";
 
-export default function Page() {
-  return (
-    <div>
-      <Hero />
-      <Plans />
-      <Process />
-      <Assurances />
-      <Faq />
-    </div>
-  );
+import { redirect } from "@/i18n/server-navigation";
+
+// The old paid-plans page contradicted the business doc (verification is free)
+// and linked to missing pages (DH-169). Send old links and search results to
+// the real verification flow
+export default async function Page() {
+  return redirect({ href: "/verify", locale: await getLocale() });
 }
