@@ -15,6 +15,7 @@ import { notFound } from "next/navigation";
 import { DirectionProvider } from "@/components/ui/direction";
 import ViewAsBanner from "@/components/view-as/view-as-banner";
 import PushListener from "@/components/notifications/push-listener";
+import UnreadPoller from "@/components/notifications/unread-poller";
 import { getRegisteredPushDevice } from "@/lib/push-device";
 import { isProduction } from "@/lib/env";
 import TestEnvBar from "@/components/test-env-bar";
@@ -104,9 +105,13 @@ export default async function LocaleLayout({ children, params }: Props) {
                 <Toaster />
                 {/* Web push (FCM) for the signed-in user */}
                 {user && (
-                  <PushListener
-                    registeredToken={pushDevice?.userId === user.id ? pushDevice.token : null}
-                  />
+                  <>
+                    <PushListener
+                      registeredToken={pushDevice?.userId === user.id ? pushDevice.token : null}
+                    />
+                    {/* Header counts without a push or a page load */}
+                    <UnreadPoller />
+                  </>
                 )}
               </DirectionProvider>
             </NextIntlClientProvider>

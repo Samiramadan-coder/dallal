@@ -3542,6 +3542,8 @@
     },
     "bell": "الإشعارات",
     "bellUnread": "الإشعارات، {count} غير مقروء",
+    "messages": "الرسائل",
+    "messagesUnread": "الرسائل، {count} غير مقروء",
     "seeAll": "عرض الكل"
   }
 }

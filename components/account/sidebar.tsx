@@ -75,8 +75,11 @@ function useSidebar(mode: AccountMode) {
     // The first section is the area's home: only active on its own page
     home: sections[0].href,
     label: (key: string) => tNav(`nav.${key}`),
-    badge: (item: AccountSection) =>
-      item.unread ? (user?.unread_counts[item.unread] ?? 0) : 0,
+    badge: (item: AccountSection) => {
+      if (!item.unread) return 0;
+      const counts = mode === "store" ? user?.store_unread_counts : user?.unread_counts;
+      return counts?.[item.unread] ?? 0;
+    },
     identity: store
       ? {
           name: store.name,

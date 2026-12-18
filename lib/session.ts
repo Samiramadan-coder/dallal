@@ -41,13 +41,17 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
     // proxy delete the stale cookie
     const { data } = await api.get<{ data: MeResponse }>("/v1/me");
     const [stores, activeId] = await Promise.all([storesOf(data), getActiveStoreId()]);
+    const store = stores.find((s) => s.id === activeId) ?? stores[0] ?? null;
 
     return {
       ...data.user,
-      store: stores.find((store) => store.id === activeId) ?? stores[0] ?? null,
+      store,
       stores,
       ownedStore: data.stores[0] ?? null,
       unread_counts: data.unread_counts,
+      // Filled in by the header's poller (UnreadPoller), from the chat list:
+      // every Server Action reads the session, so it stays one call here
+      store_unread_counts: null,
       kyc_status: data.kyc_status,
       active_mode: data.active_mode,
     };

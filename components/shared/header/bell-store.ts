@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
+import type { AccountMode } from "@/hooks/use-account-mode";
 import { getLatestNotifications } from "@/lib/notification-actions";
 import type { AppNotification } from "@/types/notifications";
 
@@ -35,7 +36,7 @@ function subscribe(listener: () => void) {
 
 // Loads the latest notifications. Calls made while one is on its way share it
 export function refreshBell(): Promise<void> {
-  inflight ??= getLatestNotifications()
+  inflight ??= getLatestNotifications(5, mode)
     .then((result) => {
       if (result.ok) {
         set({ list: result.data.notifications, unread: result.data.unreadCount, failed: false });
@@ -50,15 +51,19 @@ export function refreshBell(): Promise<void> {
   return inflight;
 }
 
-// Whose notifications `state` holds
-let owner: number | string | null = null;
+// Whose notifications `state` holds: the user, as a person or as the store
+let owner: string | null = null;
+let mode: AccountMode = "personal";
 
-// Called by every bell as it mounts: loads the list once per user, not on
-// each mount (the header remounts between some pages). A push or opening
-// the menu refreshes it later
-export function loadBellFor(userId: number | string) {
-  if (owner === userId) return;
-  owner = userId;
+// Called by every bell as it mounts: loads the list once per user and mode,
+// not on each mount (the header remounts between some pages). A push or
+// opening the menu refreshes it later
+export function loadBellFor(userId: number | string, nextMode: AccountMode) {
+  const key = `${userId}:${nextMode}`;
+  if (owner === key) return;
+  owner = key;
+  mode = nextMode;
+  inflight = null;
   set(EMPTY);
   void refreshBell();
 }

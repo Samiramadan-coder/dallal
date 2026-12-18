@@ -12,6 +12,7 @@ import { NavLink } from "./nav-link";
 import Logo from "../../reusable/logo";
 import PriceTicker from "./price-ticker";
 import MobileMenu from "./mobile-control";
+import MessagesLink from "./messages-link";
 import NotificationBell from "./notification-bell";
 import { links } from "@/constants/shared";
 import { useTranslations } from "next-intl";
@@ -64,6 +65,7 @@ export default function Header({
         </div>
 
         <div className="flex items-center gap-1 xl:hidden">
+          <MessagesLink />
           <NotificationBell />
           <MobileMenu countries={countries} />
         </div>

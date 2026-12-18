@@ -6,7 +6,11 @@ import { toast } from "@/lib/toast";
 
 import { useRouter } from "@/i18n/navigation";
 import { pushSupported } from "@/lib/firebase";
-import { NOTIFICATIONS_ARRIVED_EVENT } from "@/lib/notification-link";
+import {
+  CHAT_ARRIVED_EVENT,
+  isChatPush,
+  NOTIFICATIONS_ARRIVED_EVENT,
+} from "@/lib/notification-link";
 
 import { syncPushToken } from "./use-push";
 
@@ -49,6 +53,9 @@ export default function PushListener({
       });
       // The bell re-reads its own count, and the page's data refreshes
       window.dispatchEvent(new Event(NOTIFICATIONS_ARRIVED_EVENT));
+      // An open thread shows the new message now, not at its next poll
+      if (isChatPush(url)) window.dispatchEvent(new Event(CHAT_ARRIVED_EVENT));
+      // Also re-reads /me, which carries the messages badge
       router.refresh();
     }
 

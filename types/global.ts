@@ -99,6 +99,10 @@ export type User = ApiUser & {
   // The store the user owns (plans and billing); null for team members
   ownedStore: UserStore | null;
   unread_counts: MeResponse["unread_counts"];
+  // The active store's unread messages (from the chat list); null without a
+  // store or when it couldn't be loaded. Its notifications count comes with
+  // the bell's list
+  store_unread_counts: { messages: number; notifications?: number } | null;
   // null = never submitted
   kyc_status: MeResponse["kyc_status"];
   // The mode the API remembers; the header falls back to it when this
