@@ -12,15 +12,21 @@ export const NOTIFICATIONS_ARRIVED_EVENT = "notifications:arrived";
 export function notificationHref(
   link: Pick<NotificationLink, "screen" | "id"> | null,
   type?: string | null,
+  // Whether the user has a store (me.stores not empty)
+  hasStore = false,
 ): string {
   if (!link) return NOTIFICATIONS_PATH;
   const id = link.id != null && /^\d+$/.test(String(link.id)) ? String(link.id) : null;
 
-  // Store notifications share screens with personal ones (deal, chat), so the
-  // type decides: sell-request replies and offers on a store listing belong to
-  // the dashboard
-  if (type?.startsWith("sell_request.")) return "/dashboard/sell-requests";
-  if (type === "offer.received" || type === "offer.countered") return "/dashboard/offers";
+  // The same types reach both sides (the seller gets sell_request.new_offer …
+  // purchased, the store gets offer_accepted; offer.countered goes to the
+  // buyer or the store), so only offer_accepted is always the store's, and
+  // offers open the dashboard only for a user who has a store. Everything
+  // else follows its screen
+  if (type === "sell_request.offer_accepted") return "/dashboard/sell-requests";
+  if (type === "offer.received" || type === "offer.countered") {
+    return hasStore ? "/dashboard/offers" : "/account/offers";
+  }
   // The outcome of a report the user sent (report.outcome)
   if (type?.startsWith("report.")) return "/account/reports";
 

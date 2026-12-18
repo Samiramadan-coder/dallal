@@ -4,6 +4,7 @@ import { redirect } from "@/i18n/server-navigation";
 import { api } from "@/lib/api/client";
 import { resolveLocale } from "@/lib/api/locale";
 import { notificationHref } from "@/lib/notification-link";
+import { getCurrentUser } from "@/lib/session";
 
 type Props = {
   searchParams: Promise<{ screen?: string; id?: string; n?: string; type?: string }>;
@@ -25,8 +26,10 @@ export default async function Page({ searchParams }: Props) {
     }
   }
 
+  const user = await getCurrentUser();
+
   return redirect({
-    href: notificationHref(screen ? { screen, id: id ?? null } : null, type),
+    href: notificationHref(screen ? { screen, id: id ?? null } : null, type, !!user?.stores?.length),
     locale: await resolveLocale(),
   });
 }

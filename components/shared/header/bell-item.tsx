@@ -12,9 +12,11 @@ import type { AppNotification } from "@/types/notifications";
 export default function BellItem({
   notification,
   onOpen,
+  hasStore,
 }: {
   notification: AppNotification;
   onOpen: (notification: AppNotification) => void;
+  hasStore: boolean;
 }) {
   const format = useFormatter();
   const now = useNow({ updateInterval: 60_000 });
@@ -24,7 +26,7 @@ export default function BellItem({
       asChild
       className="cursor-pointer rounded-none border-b border-[rgba(201,164,69,0.1)] px-4 py-3 focus:bg-[rgba(201,164,69,0.08)]"
     >
-      <Link href={notificationHref(notification.link, notification.type)} onClick={() => onOpen(notification)}>
+      <Link href={notificationHref(notification.link, notification.type, hasStore)} onClick={() => onOpen(notification)}>
         <span className="flex w-full items-start gap-2.5">
           <span
             className={cn(

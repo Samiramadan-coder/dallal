@@ -102,6 +102,7 @@ export default function NotificationBell() {
               key={notification.id}
               notification={notification}
               onOpen={opened}
+              hasStore={!!user.stores?.length}
             />
           ))
         )}

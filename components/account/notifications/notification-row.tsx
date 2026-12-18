@@ -8,6 +8,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { markNotificationsRead } from "@/lib/notification-actions";
 import { notificationHref } from "@/lib/notification-link";
 import { cn } from "@/lib/utils";
+import { useUser } from "@/providers/user-data";
 import type { AppNotification } from "@/types/notifications";
 
 import CategoryIcon from "./category-icon";
@@ -24,6 +25,7 @@ export default function NotificationRow({
   const format = useFormatter();
   const now = useNow({ updateInterval: 60_000 });
   const router = useRouter();
+  const { user } = useUser();
   const { id, read } = notification;
 
   // The counts in the sidebar and the tabs follow
@@ -44,7 +46,7 @@ export default function NotificationRow({
       <CategoryIcon category={notification.category} />
       <div className="min-w-0 flex-1">
         <Link
-          href={notificationHref(notification.link, notification.type)}
+          href={notificationHref(notification.link, notification.type, !!user?.stores?.length)}
           onClick={read ? undefined : markRead}
           className="flex items-center gap-2 text-sm font-semibold text-foreground after:absolute after:inset-0 hover:text-[#1B6B4A]"
         >
