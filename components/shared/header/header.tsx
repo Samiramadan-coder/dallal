@@ -45,7 +45,7 @@ export default function Header({
 
         <nav className="hidden xl:block">
           <NavigationMenu>
-            <NavigationMenuList className="gap-3 min-[1440px]:gap-4 2xl:gap-6">
+            <NavigationMenuList className="gap-3 min-[1440px]:gap-4 2xl:gap-6 rtl:gap-5 rtl:min-[1440px]:gap-7 rtl:2xl:gap-9">
               {links.map((link) => (
                 <NavigationMenuItem key={link.href}>
                   <NavigationMenuLink
