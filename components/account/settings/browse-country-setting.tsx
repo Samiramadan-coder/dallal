@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { ImageOff } from "lucide-react";
 
 import { cn } from "@/lib/utils";

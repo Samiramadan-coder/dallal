@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { mediaUrl } from "@/lib/listing-media";
 import { cn } from "@/lib/utils";
 

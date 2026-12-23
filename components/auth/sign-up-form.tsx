@@ -23,7 +23,7 @@ import {
   type FieldPath,
 } from "react-hook-form";
 
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { toast } from "@/lib/toast";
 import { useState } from "react";
 import { Input } from "../ui/input";

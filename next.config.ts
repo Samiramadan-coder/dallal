@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
     proxyClientMaxBodySize: "110mb",
   },
   images: {
-    domains: ["api.dallalhoolee.com"],
+    remotePatterns: [{ protocol: "https", hostname: "api.dallalhoolee.com" }],
   },
 };
 
