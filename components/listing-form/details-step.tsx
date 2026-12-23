@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
-import { fieldsOfStep, isVisible, LONG_TEXT } from "@/lib/listing-form/fields";
+import { fieldsOfStep, isVisible, LONG_TEXT, isReviewed } from "@/lib/listing-form/fields";
 import type { CatalogField as Field } from "@/types/catalog";
 import BannedWordWarning from "./banned-word-warning";
 import CatalogField from "./catalog-field";
@@ -24,7 +24,7 @@ function isWide(field: Field): boolean {
 // them. Fields with show_if appear once their condition holds
 export default function DetailsStep() {
   const t = useTranslations("ListingForm.details");
-  const { category, fields, cities } = useListingWizard();
+  const { category, fields, cities, mode } = useListingWizard();
   const values = useListingValues();
   const shown = fieldsOfStep(fields, "details").filter((field) => isVisible(field, values));
 
@@ -34,7 +34,7 @@ export default function DetailsStep() {
         title={t("title")}
         description={t("description", { category: category?.name ?? "" })}
       />
-      {(category?.always_review || category?.market_rule?.requires_review) && (
+      {category && isReviewed(category, mode) && (
         <p className={cn(noticeClass, "mb-6")}>{t("reviewed")}</p>
       )}
       <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">

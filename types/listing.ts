@@ -120,6 +120,8 @@ export type Listing = {
   type: string | null;
   attributes: ListingAttributes;
   pricing_mode: "live" | "fixed";
+  // Public listings always have one. The seller's own draft can come back
+  // null (live, no weight yet): guard it on the seller's pages
   price: Money;
   price_breakdown: PriceBreakdown | null;
   price_updated_at: string | null;

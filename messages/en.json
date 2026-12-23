@@ -3034,6 +3034,7 @@
       "units": "Unit"
     },
     "price": {
+      "silverLiveDescription": "The price follows today's silver price: weight × the price for the purity, plus VAT.",
       "switch": {
         "label": "How is it priced?",
         "fixed": "Fixed price",
@@ -3106,6 +3107,7 @@
       "mayBeReviewed": "Most listings go live at once. Some are reviewed first, for example a first listing."
     },
     "errors": {
+      "silverWeight": "Live silver price needs the weight",
       "silverPurity": "Live silver price needs a purity of 925 or 999",
       "category": "Choose a category",
       "type": "Choose a type",
@@ -3139,6 +3141,7 @@
     }
   },
   "MyListings": {
+    "noPrice": "Price once the weight is added",
     "personal": {
       "title": "My listings",
       "description": "Items you have listed on the market",

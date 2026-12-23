@@ -1,6 +1,6 @@
 "use server";
 
-import { getActiveStoreId, actingAs } from "@/lib/active-store";
+import { actingAs, getActiveStoreId, setActiveStoreId } from "@/lib/active-store";
 import { getChatUnreadTotals } from "@/lib/api/chats";
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
@@ -17,8 +17,9 @@ export type UnreadSnapshot = {
   unread_counts: Counts;
   // The store's; null without a store. Same rule for notifications
   store_unread_counts: Counts | null;
-  // The unread notifications of the mode the header shows
-  notifications: number;
+  // The unread notifications of the mode the header shows. Left out by the
+  // store-mode poll that had to ask /me first: the bell loads its own list
+  notifications?: number;
 };
 
 async function storeNotifications(storeId: number): Promise<number> {
@@ -37,7 +38,9 @@ async function storeNotifications(storeId: number): Promise<number> {
 //   store's
 // - store mode: the chat list (both message totals) and the store's
 //   notifications. /me is skipped: the store comes from the session's
-//   cookie, and only falls back to /me when there is none (or it went stale)
+//   cookie. Without one (a single-store owner never picked a store, DH-180)
+//   or a stale one, /me says who the store is, the cookie is set for the
+//   next polls, and this poll asks the chat list only
 // The store never comes from the client
 export async function getUnreadCounts(mode: unknown): Promise<ActionResult<UnreadSnapshot>> {
   return runAction(async () => {
@@ -67,12 +70,16 @@ export async function getUnreadCounts(mode: unknown): Promise<ActionResult<Unrea
   });
 }
 
+// /me plus, with a store, the chat list: 2 calls
 async function personalOrFallback(user: User, box: "personal" | "store"): Promise<UnreadSnapshot> {
+  const store = box === "store" ? user.store : null;
+  // Remembered, so the next store-mode polls skip /me
+  if (store) await setActiveStoreId(store.id);
   const chats = user.store ? await getChatUnreadTotals() : null;
-  const storeNow = box === "store" && user.store ? await storeNotifications(user.store.id) : null;
   return {
     unread_counts: chats ? { ...user.unread_counts, messages: chats.personal } : user.unread_counts,
-    store_unread_counts: chats ? { messages: chats.store, notifications: storeNow ?? undefined } : null,
-    notifications: storeNow ?? user.unread_counts.notifications,
+    store_unread_counts: chats ? { messages: chats.store } : null,
+    // Store mode: the store's count comes with the next poll
+    notifications: store ? undefined : user.unread_counts.notifications,
   };
 }

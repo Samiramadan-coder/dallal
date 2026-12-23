@@ -11,6 +11,7 @@ import { useListingForm, useListingValues, useListingWizard } from "./context";
 import MerchantOnlyNotice from "./merchant-only-notice";
 import { StepHeading } from "./step-header";
 import { errorClass, hintClass } from "./styles";
+import { isReviewed } from "@/lib/listing-form/fields";
 
 const chip = (checked: boolean) =>
   cn(
@@ -88,9 +89,7 @@ export default function CategoryStep({
                   <span className="block font-semibold text-[#1A1A14]">{category.name}</span>
                   <span className={cn(hintClass, "mt-0.5 block")}>
                     {category.pricing_mode === "live" ? t("livePrice") : t("fixedPrice")}
-                    {category.always_review || category.market_rule?.requires_review
-                      ? ` · ${t("reviewed")}`
-                      : ""}
+                    {isReviewed(category, mode) ? ` · ${t("reviewed")}` : ""}
                   </span>
                 </span>
               </label>

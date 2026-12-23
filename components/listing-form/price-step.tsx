@@ -49,7 +49,7 @@ export default function PriceStep() {
 
   return (
     <>
-      <StepHeading title={t("title")} description={live ? t("liveDescription") : t("fixedDescription")} />
+      <StepHeading title={t("title")} description={live ? t(silver ? "silverLiveDescription" : "liveDescription") : t("fixedDescription")} />
 
       {silver && <PricingSwitch error={errors.pricing_mode?.message} />}
 

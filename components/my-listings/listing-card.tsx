@@ -139,7 +139,8 @@ export default async function ListingCard({
         <h3 className="mt-1.5 line-clamp-2 font-semibold text-foreground">{listing.title}</h3>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
           <span dir="ltr" className={cn(headingFont(locale), "text-xl font-bold text-foreground")}>
-            {listing.price.formatted}
+            {/* A live draft without a weight has no price yet */}
+            {listing.price?.formatted ?? t("noPrice")}
           </span>
           {listing.badge_label && (
             <span className="text-xs font-semibold text-[#8A8678]">{listing.badge_label}</span>

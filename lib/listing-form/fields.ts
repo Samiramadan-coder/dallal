@@ -51,6 +51,13 @@ export function pricingModeOf(
   return mode === "store" && category.key === SWITCHABLE ? values.pricing_mode : category.pricing_mode;
 }
 
+// Reviewed before it goes live. The individual market's review is for
+// individuals: a store's listing there publishes straight away (DH-171)
+export function isReviewed(category: CatalogCategory, mode: ListingMode): boolean {
+  if (mode === "store" && category.audience === "individual_market") return false;
+  return category.always_review || !!category.market_rule?.requires_review;
+}
+
 export const canSwitchPricing = (category: CatalogCategory, mode: ListingMode) =>
   mode === "store" && category.key === SWITCHABLE;
 

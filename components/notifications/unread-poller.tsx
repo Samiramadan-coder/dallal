@@ -127,8 +127,9 @@ export default function UnreadPoller() {
       // A new or read notification: the bell reloads its list. With no
       // earlier answer (a tab that only heard another's), compare with what
       // the bell holds
+      // (A poll without the count, see getUnreadCounts, leaves the bell alone)
       const bell = before ? before.notifications : getBellUnread();
-      if (bell !== null && next.notifications !== bell) void refreshBell();
+      if (next.notifications !== undefined && bell != null && next.notifications !== bell) void refreshBell();
       // First answer in this mode: nothing to compare the messages with yet
       if (!before) return;
 
