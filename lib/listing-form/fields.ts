@@ -36,17 +36,34 @@ const FORM_TYPES: ReadonlySet<CatalogFieldType> = new Set([
 // Long text gets a textarea
 export const LONG_TEXT = 500;
 
-function forMode(field: CatalogField, mode: ListingMode): boolean {
-  if (!field.audience) return true;
-  return field.audience === (mode === "store" ? "merchant" : "individual_market");
+// A field with an audience belongs to the category's market. (A store can
+// list in the individual market's categories too, so the seller's mode
+// doesn't decide it)
+function forCategory(field: CatalogField, category: CatalogCategory): boolean {
+  return !field.audience || field.audience === category.audience;
 }
+
+// Silverware is the one category a store can price live or fixed
+const SWITCHABLE = "silverware";
+
+// "live" or "fixed" for this listing: the category's, except a store's
+// silverware, which follows the form's switch
+export function pricingModeOf(
+  category: CatalogCategory,
+  values: Pick<ListingFormValues, "pricing_mode">,
+  mode: ListingMode,
+): "live" | "fixed" {
+  return mode === "store" && category.key === SWITCHABLE ? values.pricing_mode : category.pricing_mode;
+}
+
+export const canSwitchPricing = (category: CatalogCategory, mode: ListingMode) =>
+  mode === "store" && category.key === SWITCHABLE;
 
 // Every field the form can draw for this category and seller, in API order:
 // the common fields, then the category's
 export function formFields(
   category: CatalogCategory,
   commonFields: CatalogField[],
-  mode: ListingMode,
 ): CatalogField[] {
   const forbidden = new Set(category.forbidden_fields);
   return [...commonFields, ...category.fields].filter(
@@ -54,7 +71,7 @@ export function formFields(
       field.key !== PHOTOS_KEY &&
       FORM_TYPES.has(field.type) &&
       !forbidden.has(field.key) &&
-      forMode(field, mode),
+      forCategory(field, category),
   );
 }
 

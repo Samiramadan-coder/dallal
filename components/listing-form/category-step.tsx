@@ -38,6 +38,17 @@ export default function CategoryStep({
   const values = useListingValues();
   const { mode } = useListingWizard();
   const picked = categories.find((category) => category.key === values.category);
+  // A store lists in both markets: two groups. Anyone else has one
+  const groups =
+    mode === "store"
+      ? (["merchant", "individual_market"] as const)
+          .map((audience) => ({
+            audience,
+            title: t(audience === "merchant" ? "merchantGroup" : "marketGroup"),
+            items: categories.filter((category) => category.audience === audience),
+          }))
+          .filter((group) => group.items.length)
+      : [{ audience: "all", title: null, items: categories }];
 
   return (
     <>
@@ -46,8 +57,11 @@ export default function CategoryStep({
 
       <fieldset aria-describedby={errors.category ? "category-error" : undefined}>
         <legend className="sr-only">{t("title")}</legend>
+        {groups.map((group) => (
+        <div key={group.audience} className="mb-6 last:mb-0">
+        {group.title && <h3 className="mb-3 text-sm font-bold text-[#4A4840]">{group.title}</h3>}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {categories.map((category) => {
+          {group.items.map((category) => {
             const checked = category.key === values.category;
             return (
               <label
@@ -83,6 +97,8 @@ export default function CategoryStep({
             );
           })}
         </div>
+        </div>
+        ))}
         {errors.category && (
           <p id="category-error" role="alert" className={cn(errorClass, "mt-2")}>
             {errors.category.message}

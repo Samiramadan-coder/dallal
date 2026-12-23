@@ -45,10 +45,13 @@ export type ReviewReason =
 export type ListingBadge = "live" | "below_market" | "fair" | "above_market" | (string & {});
 
 export type PriceBreakdown = {
-  gold_value: Money;
-  making: Money;
-  stones: Money;
-  vat: Money;
+  // Gold / bullion listings
+  gold_value?: Money;
+  making?: Money;
+  stones?: Money;
+  // Live silverware: weight × silver price
+  metal_value?: Money;
+  vat?: Money;
   total: Money;
   updated_at: string;
 };
@@ -169,7 +172,9 @@ export type ListingDraftInput = {
   category: string;
   type?: string | null;
   attributes: ListingAttributes;
-  // Fixed-price categories
+  // Sent for a store's live silverware; the category's own mode otherwise
+  pricing_mode?: "live" | "fixed";
+  // Fixed-price listings
   price?: number | null;
   min_price?: number | null;
 };

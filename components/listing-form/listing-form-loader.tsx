@@ -3,14 +3,16 @@ import "server-only";
 import { getCatalog } from "@/lib/api/catalog";
 import { getCities } from "@/lib/api/global";
 import { getMakingDefaults } from "@/lib/api/my-store";
+import { getMetalPrices } from "@/lib/api/prices";
 import { getCountryCode } from "@/lib/api/selected-country";
+import { silverRatesOf } from "@/lib/listing-form/silver-estimate";
 import { requireStore } from "@/lib/store-session";
 import type { Listing, ListingMode } from "@/types/listing";
 import { LISTING_EDITORS } from "@/types/my-store";
 import ListingWizard from "./listing-wizard";
 
 // Loads what the wizard needs for the seller's market: the catalog's
-// categories (merchant for a store, individual_market otherwise), the
+// categories (both markets for a store, individual_market otherwise), the
 // country's cities and, for a store, its usual making charges
 export default async function ListingFormLoader({
   mode,
@@ -22,14 +24,19 @@ export default async function ListingFormLoader({
   doneHref: string;
 }) {
   const store = mode === "store" ? (await requireStore(LISTING_EDITORS)).store : null;
-  const [catalog, cities, makingDefaults] = await Promise.all([
+  const [catalog, cities, makingDefaults, silverRates] = await Promise.all([
     getCatalog(),
     getCountryCode().then((code) => getCities(code.toUpperCase())),
     store ? getMakingDefaults(store.id) : Promise.resolve([]),
+    // A store can price silverware live
+    store ? getCountryCode().then((code) => getMetalPrices(code).then(silverRatesOf)) : Promise.resolve(null),
   ]);
 
-  const audience = mode === "store" ? "merchant" : "individual_market";
-  const categories = catalog.categories.filter((category) => category.audience === audience);
+  // A store lists in the merchant categories and the individual market's;
+  // an individual only in the market's
+  const categories = catalog.categories.filter(
+    (category) => mode === "store" || category.audience === "individual_market",
+  );
 
   return (
     <ListingWizard
@@ -38,6 +45,7 @@ export default async function ListingFormLoader({
       commonFields={catalog.common_fields}
       cities={cities}
       makingCategories={[...new Set(makingDefaults.map((d) => d.category))]}
+      silverRates={silverRates}
       listing={listing}
       doneHref={doneHref}
     />

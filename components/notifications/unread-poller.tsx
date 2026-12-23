@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { refreshBell } from "@/components/shared/header/bell-store";
+import { getBellUnread, refreshBell } from "@/components/shared/header/bell-store";
 import { useAccountMode } from "@/hooks/use-account-mode";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { CHAT_ARRIVED_EVENT } from "@/lib/notification-link";
@@ -12,7 +12,7 @@ import type { User } from "@/types/global";
 
 // The chat has no realtime and a push may never come (not allowed, not sent
 // for chats), so the header's counts are asked again while the tab is in
-// view. A poll costs up to 3 API calls and the API allows about 60 a minute,
+// view. A poll costs up to 2 API calls and the API allows about 60 a minute,
 // shared with everything else the page does: keep this slow
 const POLL_MS = 10_000;
 
@@ -23,12 +23,22 @@ const CLAIM_KEY = "dallal:unread-poll";
 
 type Broadcast = { mode: string; data: UnreadSnapshot };
 
+type Claim = { at: number; mode: string; data?: UnreadSnapshot };
+
+function readClaim(): Claim | null {
+  try {
+    return JSON.parse(localStorage.getItem(CLAIM_KEY) ?? "null") as Claim | null;
+  } catch {
+    return null;
+  }
+}
+
 // Whether this tab should ask now: no tab asked for this mode in the last
 // interval. Claims the turn when it should. Without storage every tab asks
 function claimPoll(mode: string): boolean {
   try {
     const now = Date.now();
-    const claim = JSON.parse(localStorage.getItem(CLAIM_KEY) ?? "null") as { at: number; mode: string } | null;
+    const claim = readClaim();
     // A little under the interval, so the tab that asked last keeps its turn
     if (claim && claim.mode === mode && now - claim.at < POLL_MS - 1000) return false;
     localStorage.setItem(CLAIM_KEY, JSON.stringify({ at: now, mode }));
@@ -38,24 +48,43 @@ function claimPoll(mode: string): boolean {
   }
 }
 
-const messagesOf =(s: Pick<UnreadSnapshot, "unread_counts" | "store_unread_counts">) => [
+// Keeps the answer with the claim, so a tab opened (or a page reloaded) right
+// after a poll shows the counts at once instead of waiting for the next one
+function saveAnswer(mode: string, data: UnreadSnapshot) {
+  try {
+    localStorage.setItem(CLAIM_KEY, JSON.stringify({ at: readClaim()?.at ?? Date.now(), mode, data } satisfies Claim));
+  } catch {
+    // No storage: the other tabs still hear the broadcast
+  }
+}
+
+type Counts = { messages: number; notifications?: number };
+
+const messagesOf = (s: { unread_counts: Counts; store_unread_counts: Counts | null }) => [
   s.unread_counts.messages,
   s.store_unread_counts?.messages ?? 0,
 ];
 
-// The same user when nothing changed, so the page doesn't render for nothing
+// The same user when nothing changed, so the page doesn't render for nothing.
+// A notifications count the poll didn't ask for keeps the user's
 function withCounts(user: User, s: UnreadSnapshot): User {
-  const [personal, store] = messagesOf(s);
-  const [personalNow, storeNow] = messagesOf(user);
-  if (
-    personal === personalNow &&
-    store === storeNow &&
-    (user.store_unread_counts !== null) === (s.store_unread_counts !== null) &&
-    user.unread_counts.notifications === s.unread_counts.notifications
-  ) {
-    return user;
-  }
-  return { ...user, unread_counts: s.unread_counts, store_unread_counts: s.store_unread_counts };
+  const person = {
+    messages: s.unread_counts.messages,
+    notifications: s.unread_counts.notifications ?? user.unread_counts.notifications,
+  };
+  const store = s.store_unread_counts
+    ? {
+        messages: s.store_unread_counts.messages,
+        notifications: s.store_unread_counts.notifications ?? user.store_unread_counts?.notifications,
+      }
+    : null;
+  const same =
+    person.messages === user.unread_counts.messages &&
+    person.notifications === user.unread_counts.notifications &&
+    store?.messages === user.store_unread_counts?.messages &&
+    store?.notifications === user.store_unread_counts?.notifications &&
+    (store === null) === (user.store_unread_counts === null);
+  return same ? user : { ...user, unread_counts: person, store_unread_counts: store };
 }
 
 export default function UnreadPoller() {
@@ -95,11 +124,13 @@ export default function UnreadPoller() {
       last.current = { mode: asked, data: next };
 
       now.setUser((u) => (u ? withCounts(u, next) : u));
-      // First answer in this mode: nothing to compare with yet
+      // A new or read notification: the bell reloads its list. With no
+      // earlier answer (a tab that only heard another's), compare with what
+      // the bell holds
+      const bell = before ? before.notifications : getBellUnread();
+      if (bell !== null && next.notifications !== bell) void refreshBell();
+      // First answer in this mode: nothing to compare the messages with yet
       if (!before) return;
-
-      // A new or read notification: the bell reloads its list
-      if (next.notifications !== before.notifications) void refreshBell();
 
       const [personalBefore, storeBefore] = messagesOf(before);
       const [personalNow, storeNow] = messagesOf(next);
@@ -115,11 +146,17 @@ export default function UnreadPoller() {
       if (busy || document.visibilityState !== "visible") return;
       const asked = latest.current.mode;
       // Another tab in view asked a moment ago: its answer comes by the channel
-      if (!claimPoll(asked)) return;
+      if (!claimPoll(asked)) {
+        // Not our turn. A tab with no answer yet takes the last one stored
+        const claim = readClaim();
+        if (claim?.data && claim.mode === asked && last.current?.mode !== asked) apply(asked, claim.data);
+        return;
+      }
       busy = true;
       try {
         const result = await getUnreadCounts(asked);
         if (!result.ok) return;
+        saveAnswer(asked, result.data);
         channel?.postMessage({ mode: asked, data: result.data } satisfies Broadcast);
         apply(asked, result.data);
       } finally {

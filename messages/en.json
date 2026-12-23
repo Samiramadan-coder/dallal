@@ -3005,6 +3005,8 @@
     "keepDraft": "Keep as draft",
     "done": "Done",
     "category": {
+      "merchantGroup": "Merchant categories",
+      "marketGroup": "Market categories",
       "title": "What are you listing?",
       "description": "Pick the category that fits the item best",
       "type": "Type",
@@ -3028,6 +3030,19 @@
       "units": "Unit"
     },
     "price": {
+      "switch": {
+        "label": "How is it priced?",
+        "fixed": "Fixed price",
+        "live": "Live price",
+        "fixedHint": "You set the price.",
+        "liveHint": "Weight × today's silver price for the purity, plus VAT, rounded. Needs the net weight and a purity of 925 or 999."
+      },
+      "silver": {
+        "title": "Current price (estimate)",
+        "note": "{weight} g of {purity} silver at about {price} per gram, before VAT. The final price shows on the review step once saved.",
+        "missing": "Enter the net weight and a purity of 925 or 999 in the details to see the price.",
+        "unavailable": "The silver price isn't available right now. The price is calculated when you save."
+      },
       "title": "Price",
       "liveDescription": "The price follows the live metal price. Set your making charge and we calculate the rest.",
       "fixedDescription": "Set your asking price",
@@ -3077,6 +3092,7 @@
       "no": "No",
       "breakdown": {
         "gold_value": "Gold value",
+        "metal_value": "Silver value ({purity})",
         "making": "Making charge",
         "stones": "Stones",
         "vat": "VAT"
@@ -3085,6 +3101,7 @@
       "mayBeReviewed": "Most listings go live at once. Some are reviewed first, for example a first listing."
     },
     "errors": {
+      "silverPurity": "Live silver price needs a purity of 925 or 999",
       "category": "Choose a category",
       "type": "Choose a type",
       "required": "Enter {field}",
@@ -3246,11 +3263,13 @@
       "updated": "Updated {time}",
       "breakdown": {
         "gold_value": "Gold value",
+        "metal_value": "Silver value ({purity})",
         "making": "Making charge",
         "stones": "Stones",
         "vat": "VAT",
         "total": "Total"
       },
+      "silverNote": "{weight} g × {price}",
       "live": "Live price",
       "howCalculated": "How is this price calculated?",
       "negotiable": "Negotiable",

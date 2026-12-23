@@ -23,7 +23,7 @@ export default async function PriceBox({ listing }: { listing: Listing }) {
   const updated = breakdown?.updated_at ?? listing.price_updated_at;
   const notes = [
     listing.attributes.negotiable === true && t("negotiable"),
-    Boolean(breakdown?.vat.amount) && t("includesVat"),
+    Boolean(breakdown?.vat?.amount) && t("includesVat"),
   ].filter(Boolean);
 
   return (
