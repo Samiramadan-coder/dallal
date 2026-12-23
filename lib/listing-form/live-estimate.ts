@@ -21,7 +21,7 @@ export type LiveEstimateInput = {
 };
 
 // Weight in grams, through the unit's factor to the base unit (grams)
-function grams(field: CatalogField, value: UnitInput): number | null {
+export function grams(field: CatalogField, value: UnitInput): number | null {
   const base = field.units?.[0]?.value;
   if (!base || !GRAM_UNITS.has(base.toLowerCase())) return null;
   const factor = field.units?.find((unit) => unit.value === value.unit)?.factor ?? 1;

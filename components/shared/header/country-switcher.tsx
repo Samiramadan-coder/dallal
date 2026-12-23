@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { cn } from "@/lib/utils";
 import { Country } from "@/types/global";
 import { useTranslations } from "next-intl";

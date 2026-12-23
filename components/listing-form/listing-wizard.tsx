@@ -8,7 +8,7 @@ import { toast } from "@/lib/toast";
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "@/i18n/navigation";
 import { createListingDraft, publishListing, updateListing } from "@/lib/listing-actions";
-import { formFields, LISTING_STEPS, stepOfField, type ListingStep } from "@/lib/listing-form/fields";
+import { canSwitchPricing, formFields, LISTING_STEPS, pricingModeOf, stepOfField, type ListingStep } from "@/lib/listing-form/fields";
 import {
   EMPTY_LISTING,
   toDraftInput,
@@ -19,6 +19,7 @@ import {
 import type { CatalogCategory, CatalogField } from "@/types/catalog";
 import type { City } from "@/types/global";
 import type { Listing, ListingMode } from "@/types/listing";
+import type { SilverRates } from "@/lib/listing-form/silver-estimate";
 import CategoryStep from "./category-step";
 import { ListingWizardProvider } from "./context";
 import DetailsStep from "./details-step";
@@ -44,6 +45,7 @@ export default function ListingWizard({
   commonFields,
   cities,
   makingCategories = [],
+  silverRates = null,
   listing: saved = null,
   doneHref,
 }: {
@@ -54,6 +56,8 @@ export default function ListingWizard({
   cities: City[];
   // Categories the store has a usual making charge for (store mode)
   makingCategories?: string[];
+  // Silver's price per gram by purity, for a store's live silverware
+  silverRates?: SilverRates | null;
   // Editing
   listing?: Listing | null;
   // The listings page, after publishing or leaving
@@ -69,7 +73,7 @@ export default function ListingWizard({
   const [isPending, startTransition] = useTransition();
 
   const fieldsOf = (category: CatalogCategory | undefined) =>
-    category ? formFields(category, commonFields, mode) : [];
+    category ? formFields(category, commonFields) : [];
   const initial = saved?.category ? categories.find((c) => c.key === saved.category) : undefined;
 
   const form = useForm<ListingFormValues>({
@@ -81,11 +85,11 @@ export default function ListingWizard({
 
   // The store's usual making charge stands in for a missing one
   const fields = useMemo(() => {
-    const all = category ? formFields(category, commonFields, mode) : [];
+    const all = category ? formFields(category, commonFields) : [];
     return hasMakingDefault
       ? all.map((field) => (MAKING_KEYS.has(field.key) ? { ...field, required: false } : field))
       : all;
-  }, [category, commonFields, mode, hasMakingDefault]);
+  }, [category, commonFields, hasMakingDefault]);
 
   const check = useStepCheck({ form, mode, category, fields, listing });
   const first: ListingStep = listing ? "details" : "category";
@@ -99,17 +103,22 @@ export default function ListingWizard({
 
   function pickCategory(key: string) {
     const picked = categories.find((c) => c.key === key);
-    const values = withDefaults({ ...form.getValues(), category: key, type: "" }, fieldsOf(picked));
+    const values = withDefaults(
+      { ...form.getValues(), category: key, type: "", pricing_mode: picked?.pricing_mode ?? "fixed" },
+      fieldsOf(picked),
+    );
     form.reset(values, { keepDefaultValues: true });
   }
 
   // Saves the draft (or the edit) and opens the photos
   function save() {
     if (!category) return;
-    const input = toDraftInput(form.getValues(), fields, category.pricing_mode);
+    const input = toDraftInput(form.getValues(), fields, pricingModeOf(category, form.getValues(), mode));
+    // Only a store's silverware chooses; the others keep their category's
+    if (!canSwitchPricing(category, mode)) delete input.pricing_mode;
     startTransition(async () => {
       const result = listing
-        ? await updateListing(mode, listing.id, { type: input.type, attributes: input.attributes, price: input.price, min_price: input.min_price })
+        ? await updateListing(mode, listing.id, { type: input.type, attributes: input.attributes, pricing_mode: input.pricing_mode, price: input.price, min_price: input.min_price })
         : await createListingDraft(mode, input);
 
       if (!result.ok) {
@@ -120,6 +129,16 @@ export default function ListingWizard({
         });
         const earliest = LISTING_STEPS.find((s) => steps.includes(s));
         if (earliest && earliest !== step) goTo(earliest);
+        // A store's luxury watch: the API's answer belongs on the brand. A
+        // store doesn't sell to merchants, so no link either way
+        if (result.code === "luxury_brand" && mode === "store") {
+          const brand = fields.find((field) => /brand/i.test(field.key));
+          if (brand) {
+            form.setError(`attributes.${brand.key}`, { message: result.message });
+            goTo(stepOfField(brand.key));
+          } else setFormError({ message: result.message });
+          return;
+        }
         setFormError(result);
         return;
       }
@@ -171,7 +190,7 @@ export default function ListingWizard({
       <Progress step={step} />
 
       <ListingWizardProvider
-        value={{ mode, category, fields, cities, listing, setListing, hasMakingDefault }}
+        value={{ mode, category, fields, cities, listing, setListing, hasMakingDefault, silverRates }}
       >
         <FormProvider {...form}>
           <form

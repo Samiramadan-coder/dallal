@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { ChevronLeft, ChevronRight, Minus, Play, Plus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 

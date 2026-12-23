@@ -3,6 +3,7 @@ import { Radio } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
+import { unitCounts } from "@/lib/listing-units";
 import type { Listing } from "@/types/listing";
 
 import ApproxPrice from "./approx-price";
@@ -23,8 +24,10 @@ export default async function PriceBox({ listing }: { listing: Listing }) {
   const updated = breakdown?.updated_at ?? listing.price_updated_at;
   const notes = [
     listing.attributes.negotiable === true && t("negotiable"),
-    Boolean(breakdown?.vat.amount) && t("includesVat"),
+    Boolean(breakdown?.vat?.amount) && t("includesVat"),
   ].filter(Boolean);
+  // Several pieces: how many can still be reserved (DH-164)
+  const units = unitCounts(listing);
 
   return (
     <div className="rounded-2xl border border-[#E8E1D0] bg-white p-5 shadow-sm">
@@ -38,6 +41,11 @@ export default async function PriceBox({ listing }: { listing: Listing }) {
         {listing.price.formatted}
       </p>
       <ApproxPrice price={listing.price} />
+      {units && (
+        <p className="mt-2 text-sm font-semibold text-[#1B6B4A]">
+          {units.available > 0 ? t("available", units) : t("allReserved")}
+        </p>
+      )}
       {live && updated && (
         <p className="mt-1.5 text-xs leading-relaxed text-[#4A4840]">
           {t("updated", {

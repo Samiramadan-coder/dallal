@@ -3,7 +3,8 @@
 
 import type { CatalogCategory, CatalogField } from "@/types/catalog";
 import type { ListingMode } from "@/types/listing";
-import { isVisible } from "./fields";
+import { isVisible, pricingModeOf } from "./fields";
+import { silverWeight } from "./silver-estimate";
 import { isEmptyValue, toNumber, type ListingFormValues, type UnitInput } from "./values";
 
 // next-intl's translator for "ListingForm.errors"
@@ -101,10 +102,25 @@ export function validatePrice(
   mode: ListingMode,
   // A certificate lifts the cap, or can still be added to this draft
   capLifted = false,
+  // The category's form fields (live silverware's weight is one)
+  fields: CatalogField[] = [],
 ): FormIssue[] {
-  if (category.pricing_mode !== "fixed") return [];
-
   const issues: FormIssue[] = [];
+  if (pricingModeOf(category, values, mode) === "live") {
+    // Live silverware needs the weight and a purity the silver price exists for
+    const purity = String(values.attributes.purity ?? "");
+    if (category.key === "silverware") {
+      // Without a weight the API saves the draft with no price
+      if (!silverWeight(fields, values)) issues.push({ name: "pricing_mode", message: t("silverWeight") });
+      if (!["925", "999"].includes(purity)) issues.push({ name: "pricing_mode", message: t("silverPurity") });
+    }
+    if (values.min_price.trim()) {
+      const min = toNumber(values.min_price);
+      if (!Number.isFinite(min) || min <= 0) issues.push({ name: "min_price", message: t("pricePositive") });
+    }
+    return issues;
+  }
+
   const price = toNumber(values.price);
   if (!values.price.trim()) issues.push({ name: "price", message: t("priceRequired") });
   else if (!Number.isFinite(price) || price <= 0) issues.push({ name: "price", message: t("pricePositive") });

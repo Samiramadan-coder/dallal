@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BadgeCheck, CalendarDays, Check, Clock, Handshake, Star, Truck } from "lucide-react";
 

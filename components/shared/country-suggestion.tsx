@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { useTranslations } from "next-intl";
 import { Country } from "@/types/global";
 import { Button } from "@/components/ui/button";

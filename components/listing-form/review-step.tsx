@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
-import { isCityField, isVisible } from "@/lib/listing-form/fields";
+import { isCityField, isReviewed, isVisible } from "@/lib/listing-form/fields";
 import { isEmptyValue, type FieldValue, type UnitInput } from "@/lib/listing-form/values";
 import { mediaUrl } from "@/lib/listing-media";
 import type { CatalogField } from "@/types/catalog";
@@ -13,13 +13,13 @@ import { useListingValues, useListingWizard } from "./context";
 import { StepHeading } from "./step-header";
 import { hintClass, noticeClass } from "./styles";
 
-const BREAKDOWN_ROWS = ["gold_value", "making", "stones", "vat"] as const satisfies readonly (keyof PriceBreakdown)[];
+const BREAKDOWN_ROWS = ["gold_value", "metal_value", "premium", "making", "stones", "vat"] as const satisfies readonly (keyof PriceBreakdown)[];
 
 // Step 5: the saved listing as the API priced it, and what was filled in.
 // Publishing is the wizard's button
 export default function ReviewStep() {
   const t = useTranslations("ListingForm.review");
-  const { category, fields, cities, listing } = useListingWizard();
+  const { category, fields, cities, listing, mode } = useListingWizard();
   const values = useListingValues();
   const yes = t("yes");
   const no = t("no");
@@ -42,7 +42,7 @@ export default function ReviewStep() {
     (field) => isVisible(field, values) && !isEmptyValue(values.attributes[field.key]) && field.key !== "description",
   );
   const cover = listing.media.find((m) => m.kind === "photo");
-  const reviewed = category.always_review || category.market_rule?.requires_review;
+  const reviewed = isReviewed(category, mode);
   const breakdown = listing.pricing_mode === "live" ? listing.price_breakdown : null;
 
   return (
@@ -66,16 +66,21 @@ export default function ReviewStep() {
           </p>
           <h3 className="mt-1 text-xl font-bold text-[#1A1A14]">{listing.title}</h3>
           <p className="mt-2 text-2xl font-bold text-[#0F4A31]" dir="ltr">
-            {listing.price.formatted}
+            {listing.price?.formatted}
           </p>
           {listing.badge_label && <p className={cn(hintClass, "mt-1")}>{listing.badge_label}</p>}
 
           {breakdown && (
             <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
-              {BREAKDOWN_ROWS.filter((key) => breakdown[key]?.amount).map((key) => (
+              {BREAKDOWN_ROWS.map((key) => [key, breakdown[key]] as const)
+                .filter(([, row]) => row?.amount)
+                .map(([key, row]) => (
                 <div key={key} className="contents">
-                  <dt className="text-[#4A4840]">{t(`breakdown.${key}`)}</dt>
-                  <dd className="text-end font-semibold" dir="ltr">{breakdown[key].formatted}</dd>
+                  <dt className="text-[#4A4840]">{t(`breakdown.${key}`, {
+                    purity: String(values.attributes.purity ?? ""),
+                    metal: String(values.attributes.metal ?? "silver"),
+                  })}</dt>
+                  <dd className="text-end font-semibold" dir="ltr">{row?.formatted}</dd>
                 </div>
               ))}
             </dl>

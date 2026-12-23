@@ -18,9 +18,12 @@ export type ListingDeal = {
   status_label: string;
   listing: { id: number; title: string; status: string; cover_url: string | null };
   listing_offer_id: number;
+  // Pieces this deal holds
   quantity: number;
   chat_thread_id: number | null;
+  // The total for every piece
   offer_amount: Money;
+  unit_amount?: Money | null;
   final_amount: Money | null;
   store: { id: number; name: string; slug: string; logo_url: string | null } | null;
   buyer: { id: number; name: string | null } | null;

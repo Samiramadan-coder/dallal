@@ -45,10 +45,15 @@ export type ReviewReason =
 export type ListingBadge = "live" | "below_market" | "fair" | "above_market" | (string & {});
 
 export type PriceBreakdown = {
-  gold_value: Money;
-  making: Money;
-  stones: Money;
-  vat: Money;
+  // Gold / bullion listings
+  gold_value?: Money;
+  making?: Money;
+  stones?: Money;
+  // Live silverware: weight × silver price
+  metal_value?: Money;
+  // Bullion: the store's premium over the metal value
+  premium?: Money;
+  vat?: Money;
   total: Money;
   updated_at: string;
 };
@@ -115,6 +120,8 @@ export type Listing = {
   type: string | null;
   attributes: ListingAttributes;
   pricing_mode: "live" | "fixed";
+  // Public listings always have one. The seller's own draft can come back
+  // null (live, no weight yet): guard it on the seller's pages
   price: Money;
   price_breakdown: PriceBreakdown | null;
   price_updated_at: string | null;
@@ -128,6 +135,10 @@ export type Listing = {
   status: ListingStatus;
   status_label: string;
   quantity_available: number;
+  // Pieces left, and held by reservations (DH-164). Several buyers can
+  // reserve at once while pieces are left
+  available_quantity?: number;
+  reserved_quantity?: number;
   // The first photo is the cover
   media: ListingMedia[];
   seller: ListingSeller;
@@ -169,7 +180,9 @@ export type ListingDraftInput = {
   category: string;
   type?: string | null;
   attributes: ListingAttributes;
-  // Fixed-price categories
+  // Sent for a store's live silverware; the category's own mode otherwise
+  pricing_mode?: "live" | "fixed";
+  // Fixed-price listings
   price?: number | null;
   min_price?: number | null;
 };

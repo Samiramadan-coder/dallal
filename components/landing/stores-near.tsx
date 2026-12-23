@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { mapStores } from "@/constants/nearby-stores";
 import { Link } from "@/i18n/navigation";
 import SectionHeading from "./section-heading";

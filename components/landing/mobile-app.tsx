@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import Apple from "../icons/apple";
 import { headingFont } from "@/constants/marketplace";
 import { Smartphone } from "lucide-react";

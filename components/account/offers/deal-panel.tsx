@@ -1,4 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { unitsText } from "@/lib/offer-amount";
 
 import DealSellerActions from "@/components/dashboard/offers/deal-seller-actions";
 import ReviewDealButton from "@/components/reviews/review-deal-button";
@@ -24,7 +25,14 @@ export default async function DealPanel({
   const [t, user] = await Promise.all([getTranslations("ListingDeal"), getCurrentUser()]);
   // A piece bought from a store the user is in can't be rated (403 self_review)
   const ownStore = !!deal.store && !!user?.stores.some((store) => store.id === deal.store?.id);
-  const amount = (deal.final_amount ?? deal.offer_amount).formatted;
+  const total = deal.final_amount ?? deal.offer_amount;
+  // Several pieces: "2 × 350 = 700", so the total isn't read as one piece's
+  const units = unitsText(await getTranslations("OfferAmount"), await getLocale(), {
+    amount: total,
+    quantity: deal.quantity,
+    unit: deal.final_amount ? null : deal.unit_amount,
+  });
+  const amount = units ?? total.formatted;
   const cancelled = deal.status === "cancelled" || !!deal.cancelled_at;
   const sold = !!deal.sold_at || deal.status === "sold";
   const completed = !!deal.completed_at || deal.status === "completed";
@@ -47,6 +55,7 @@ export default async function DealPanel({
             ]}
           />
 
+          {units && <p className="mt-2 text-xs font-semibold text-[#4A4840]">{units}</p>}
           {reserved && deal.reserved_until && (
             <p className="mt-2 text-xs text-muted-foreground">
               {t("reservedUntil")} <AppointmentTime at={deal.reserved_until} />

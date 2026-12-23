@@ -1,4 +1,7 @@
 {
+  "OfferAmount": {
+    "units": "{count} pieces · total {total} ({unit} each)"
+  },
   "NotFound": {
     "metaTitle": "Page not found",
     "title": "We couldn't find this page",
@@ -2594,6 +2597,7 @@
       "switcher": "Store you're managing"
     },
     "offers": {
+      "stock": "{reserved} reserved, {available} available",
       "loadError": "We couldn't load the offers. Please try again in a moment.",
       "empty": "No offers on your store's pieces yet.",
       "emptyStatus": "No offers with this status.",
@@ -3005,6 +3009,8 @@
     "keepDraft": "Keep as draft",
     "done": "Done",
     "category": {
+      "merchantGroup": "Merchant categories",
+      "marketGroup": "Market categories",
       "title": "What are you listing?",
       "description": "Pick the category that fits the item best",
       "type": "Type",
@@ -3028,6 +3034,20 @@
       "units": "Unit"
     },
     "price": {
+      "silverLiveDescription": "The price follows today's silver price: weight × the price for the purity, plus VAT.",
+      "switch": {
+        "label": "How is it priced?",
+        "fixed": "Fixed price",
+        "live": "Live price",
+        "fixedHint": "You set the price.",
+        "liveHint": "Weight × today's silver price for the purity, plus VAT, rounded. Needs the net weight and a purity of 925 or 999."
+      },
+      "silver": {
+        "title": "Current price (estimate)",
+        "note": "{weight} g of {purity} silver at about {price} per gram, before VAT. The final price shows on the review step once saved.",
+        "missing": "Enter the net weight and a purity of 925 or 999 in the details to see the price.",
+        "unavailable": "The silver price isn't available right now. The price is calculated when you save."
+      },
       "title": "Price",
       "liveDescription": "The price follows the live metal price. Set your making charge and we calculate the rest.",
       "fixedDescription": "Set your asking price",
@@ -3077,6 +3097,8 @@
       "no": "No",
       "breakdown": {
         "gold_value": "Gold value",
+        "metal_value": "{metal, select, gold {Gold value} platinum {Platinum value} other {Silver value}} ({purity})",
+        "premium": "Premium",
         "making": "Making charge",
         "stones": "Stones",
         "vat": "VAT"
@@ -3085,6 +3107,8 @@
       "mayBeReviewed": "Most listings go live at once. Some are reviewed first, for example a first listing."
     },
     "errors": {
+      "silverWeight": "Live silver price needs the weight",
+      "silverPurity": "Live silver price needs a purity of 925 or 999",
       "category": "Choose a category",
       "type": "Choose a type",
       "required": "Enter {field}",
@@ -3117,6 +3141,7 @@
     }
   },
   "MyListings": {
+    "noPrice": "Price once the weight is added",
     "personal": {
       "title": "My listings",
       "description": "Items you have listed on the market",
@@ -3157,7 +3182,9 @@
       "reserved": "Reserved until {date}",
       "expires": "Shown until {date}. Renew it before then to keep it live.",
       "expired": "No longer shown. Renew it to show it again.",
-      "quantity": "{sold} of {total} sold"
+      "quantity": "{sold} of {total} sold",
+      "units": "{available} available · {reserved} reserved · {sold} sold",
+      "reservedUnits": "{count} reserved"
     },
     "reviewReasons": {
       "new_store": "a new store",
@@ -3243,14 +3270,19 @@
       "zoomOut": "Zoom out"
     },
     "price": {
+      "available": "{available} of {total} available",
+      "allReserved": "All pieces are reserved",
       "updated": "Updated {time}",
       "breakdown": {
         "gold_value": "Gold value",
+        "metal_value": "{metal, select, gold {Gold value} platinum {Platinum value} other {Silver value}} ({purity})",
+        "premium": "Premium",
         "making": "Making charge",
         "stones": "Stones",
         "vat": "VAT",
         "total": "Total"
       },
+      "silverNote": "{weight} g × {price}",
       "live": "Live price",
       "howCalculated": "How is this price calculated?",
       "negotiable": "Negotiable",
@@ -3309,6 +3341,12 @@
       "share": "Share"
     },
     "offer": {
+      "askingUnits": "{count} × {price}",
+      "perPiece": "{price} per piece",
+      "quantity": "Pieces",
+      "quantityLeft": "{count} available",
+      "less": "One less",
+      "more": "One more",
       "title": "Make an offer",
       "close": "Close",
       "asking": "Asking price",

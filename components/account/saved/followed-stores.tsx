@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { MapPin, Store } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 

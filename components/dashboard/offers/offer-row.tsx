@@ -1,5 +1,5 @@
 import { MessageCircle } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import OfferStatusBadge from "@/components/account/offers/status-badge";
 import DealPanel from "@/components/account/offers/deal-panel";
@@ -8,6 +8,7 @@ import { cardClass } from "@/components/account/profile/styles";
 import { StaggerItem } from "@/components/motion/stagger";
 import RequestPhoto from "@/components/sell-requests/photo";
 import { Link } from "@/i18n/navigation";
+import { unitsText } from "@/lib/offer-amount";
 import type { ListingDeal } from "@/types/deal";
 import type { ListingOffer } from "@/types/listing-offer";
 import StoreOfferActions from "./offer-actions";
@@ -22,7 +23,19 @@ export default async function StoreOfferRow({
   deal?: ListingDeal;
   canAct: boolean;
 }) {
-  const t = await getTranslations("Dashboard.offers");
+  const [t, tu, locale] = await Promise.all([
+    getTranslations("Dashboard.offers"),
+    getTranslations("OfferAmount"),
+    getLocale(),
+  ]);
+  // Several pieces: what the other deals hold, so the store knows it can
+  // still accept (DH-164)
+  const stock =
+    typeof offer.listing.available_quantity === "number" &&
+    offer.listing.available_quantity + (offer.listing.reserved_quantity ?? 0) > 1
+      ? { available: offer.listing.available_quantity, reserved: offer.listing.reserved_quantity ?? 0 }
+      : null;
+  const units = unitsText(tu, locale, { amount: offer.amount, quantity: offer.quantity, unit: offer.unit_amount });
   const { listing, buyer } = offer;
   const left = offerTimeLeft(offer);
 
@@ -46,6 +59,9 @@ export default async function StoreOfferRow({
             .filter(Boolean)
             .join(" · ")}
         </p>
+        {stock && (
+          <p className="mt-1 text-xs font-semibold text-[#1B6B4A]">{t("stock", stock)}</p>
+        )}
         {offer.note && <p className="mt-2 text-sm italic text-muted-foreground">“{offer.note}”</p>}
         {offer.status === "pending" && (
           <p className="mt-2 text-xs font-bold text-[#1B6B4A]">{t(offer.your_turn ? "yourTurn" : "theirTurn")}</p>
@@ -64,9 +80,9 @@ export default async function StoreOfferRow({
       <div className="text-end">
         <p className="text-xs text-muted-foreground">
           {t(offer.last_by === "seller" ? "yourAmount" : "amount")}
-          {offer.quantity > 1 && ` × ${offer.quantity}`}
         </p>
         <p className="text-xl font-bold text-[#0F4A31] ltr:font-playfair">{offer.amount.formatted}</p>
+        {units && <p className="text-xs font-semibold text-[#4A4840]">{units}</p>}
         {offer.vs_price && <p className="max-w-52 text-xs text-muted-foreground">{offer.vs_price.text}</p>}
       </div>
 

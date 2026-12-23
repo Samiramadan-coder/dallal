@@ -11,6 +11,7 @@ import { reasonParts } from "@/lib/listing-status";
 import ListingActions from "./listing-actions";
 import MaterialChip from "@/components/reusable/listing-card/material-chip";
 import { SelectCheckbox } from "./bulk-selection";
+import { availableUnits } from "@/lib/listing-units";
 
 const STATUS_STYLES: Record<ListingStatus, string> = {
   draft: "bg-[#F2EEE6] text-foreground/70",
@@ -74,16 +75,28 @@ export default async function ListingCard({
   if (listing.status === "paused" && listing.paused_reason_label) {
     notes.push(t("notes.paused", { reason: listing.paused_reason_label }));
   }
-  if (listing.status === "reserved" && listing.reserved_until) {
+  if (listing.status === "reserved" && listing.reserved_until && (listing.quantity ?? 1) <= 1) {
     notes.push(t("notes.reserved", { date: date(listing.reserved_until) }));
   }
   if (listing.status === "active" && listing.expires_at) {
     notes.push(t("notes.expires", { date: date(listing.expires_at) }));
   }
   if (listing.status === "expired") notes.push(t("notes.expired"));
-  if ((listing.quantity ?? 1) > 1) {
-    notes.push(t("notes.quantity", { sold: listing.sold_quantity ?? 0, total: listing.quantity ?? 1 }));
+  // Several pieces (DH-164): buyers reserve some while others are left, so
+  // the counts say more than one status
+  const pieces = (listing.quantity ?? 1) > 1;
+  const reservedUnits = listing.reserved_quantity ?? 0;
+  if (pieces) {
+    notes.push(
+      t("notes.units", {
+        available: availableUnits(listing),
+        reserved: reservedUnits,
+        sold: listing.sold_quantity ?? 0,
+      }),
+    );
   }
+  const statusLabel =
+    pieces && listing.status === "reserved" ? t("notes.reservedUnits", { count: reservedUnits }) : listing.status_label;
 
   const stats = [
     t("counts.views", { count: listing.counts.views }),
@@ -109,7 +122,7 @@ export default async function ListingCard({
             STATUS_STYLES[listing.status],
           )}
         >
-          {listing.status_label}
+          {statusLabel}
         </span>
         {selectable && (
           <span className="absolute top-3 inset-e-3 flex size-8 items-center justify-center rounded-lg bg-white/95 shadow-sm">
@@ -126,7 +139,8 @@ export default async function ListingCard({
         <h3 className="mt-1.5 line-clamp-2 font-semibold text-foreground">{listing.title}</h3>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
           <span dir="ltr" className={cn(headingFont(locale), "text-xl font-bold text-foreground")}>
-            {listing.price.formatted}
+            {/* A live draft without a weight has no price yet */}
+            {listing.price?.formatted ?? t("noPrice")}
           </span>
           {listing.badge_label && (
             <span className="text-xs font-semibold text-[#8A8678]">{listing.badge_label}</span>

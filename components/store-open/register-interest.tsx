@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { useTranslations } from "next-intl";
 
 import WaitlistDialog from "@/components/shared/header/lazy-waitlist-dialog";

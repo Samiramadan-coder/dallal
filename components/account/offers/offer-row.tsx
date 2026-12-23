@@ -1,10 +1,11 @@
 import { MessageCircle } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { cardClass } from "@/components/account/profile/styles";
 import { StaggerItem } from "@/components/motion/stagger";
 import RequestPhoto from "@/components/sell-requests/photo";
 import { Link } from "@/i18n/navigation";
+import { unitsText } from "@/lib/offer-amount";
 import type { ListingDeal } from "@/types/deal";
 import type { ListingOffer } from "@/types/listing-offer";
 import DealPanel from "./deal-panel";
@@ -14,7 +15,12 @@ import { offerTimeLeft } from "./offer-rules";
 
 // deal: once the offer was accepted, when it could be loaded
 export default async function OfferRow({ offer, deal }: { offer: ListingOffer; deal?: ListingDeal }) {
-  const t = await getTranslations("Account.offers");
+  const [t, tu, locale] = await Promise.all([
+    getTranslations("Account.offers"),
+    getTranslations("OfferAmount"),
+    getLocale(),
+  ]);
+  const units = unitsText(tu, locale, { amount: offer.amount, quantity: offer.quantity, unit: offer.unit_amount });
   const { listing, seller } = offer;
   const left = offerTimeLeft(offer);
 
@@ -55,9 +61,9 @@ export default async function OfferRow({ offer, deal }: { offer: ListingOffer; d
         {/* On the seller's counter, the amount is theirs, not the buyer's */}
         <p className="text-xs text-muted-foreground">
           {t(offer.your_turn ? "theirAmount" : "amount")}
-          {offer.quantity > 1 && ` × ${offer.quantity}`}
         </p>
         <p className="text-xl font-bold text-[#0F4A31] ltr:font-playfair">{offer.amount.formatted}</p>
+        {units && <p className="text-xs font-semibold text-[#4A4840]">{units}</p>}
         {offer.vs_price && <p className="max-w-52 text-xs text-muted-foreground">{offer.vs_price.text}</p>}
       </div>
 

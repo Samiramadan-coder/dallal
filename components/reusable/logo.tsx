@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { Link } from "@/i18n/navigation";
 
 export default function Logo({

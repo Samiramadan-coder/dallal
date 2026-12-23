@@ -6,6 +6,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 import type { ListingFormValues } from "@/lib/listing-form/values";
 import type { CatalogCategory, CatalogField } from "@/types/catalog";
 import type { City } from "@/types/global";
+import type { SilverRates } from "@/lib/listing-form/silver-estimate";
 import type { Listing, ListingMode } from "@/types/listing";
 
 // What every step needs besides the form values, given by ListingWizard
@@ -21,6 +22,8 @@ export type ListingWizardContext = {
   setListing: (listing: Listing) => void;
   // The store has a usual making charge, which the API uses when none is given
   hasMakingDefault: boolean;
+  // Silver's price per gram by purity (store mode); null when unknown
+  silverRates: SilverRates | null;
 };
 
 const Context = createContext<ListingWizardContext | null>(null);

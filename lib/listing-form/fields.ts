@@ -1,7 +1,7 @@
 // Which catalog fields the listing form shows, and on which step. Usable on
 // the server and in the browser
 
-import type { CatalogCategory, CatalogField, CatalogFieldType } from "@/types/catalog";
+import type { CatalogAudience, CatalogCategory, CatalogField, CatalogFieldType } from "@/types/catalog";
 import type { ListingMode } from "@/types/listing";
 import type { ListingFormValues } from "./values";
 
@@ -36,17 +36,40 @@ const FORM_TYPES: ReadonlySet<CatalogFieldType> = new Set([
 // Long text gets a textarea
 export const LONG_TEXT = 500;
 
-function forMode(field: CatalogField, mode: ListingMode): boolean {
-  if (!field.audience) return true;
-  return field.audience === (mode === "store" ? "merchant" : "individual_market");
+// A field with an audience is for that market only
+
+// Silverware is the one category a store can price live or fixed
+const SWITCHABLE = "silverware";
+
+// "live" or "fixed" for this listing: the category's, except a store's
+// silverware, which follows the form's switch
+export function pricingModeOf(
+  category: CatalogCategory,
+  values: Pick<ListingFormValues, "pricing_mode">,
+  mode: ListingMode,
+): "live" | "fixed" {
+  return mode === "store" && category.key === SWITCHABLE ? values.pricing_mode : category.pricing_mode;
 }
 
-// Every field the form can draw for this category and seller, in API order:
-// the common fields, then the category's
+// Reviewed before it goes live. The individual market's review is for
+// individuals: a store's listing there publishes straight away (DH-171)
+export function isReviewed(category: CatalogCategory, mode: ListingMode): boolean {
+  if (mode === "store" && category.audience === "individual_market") return false;
+  return category.always_review || !!category.market_rule?.requires_review;
+}
+
+export const canSwitchPricing = (category: CatalogCategory, mode: ListingMode) =>
+  mode === "store" && category.key === SWITCHABLE;
+
+// Every field the form can draw for this category, in API order: the common
+// fields, then the category's. `audience` is the category's market by default:
+// a store listing in the individual market's categories fills them as the
+// market does. A sell request (an individual in a merchant category) passes
+// individual_market
 export function formFields(
   category: CatalogCategory,
   commonFields: CatalogField[],
-  mode: ListingMode,
+  audience: CatalogAudience = category.audience,
 ): CatalogField[] {
   const forbidden = new Set(category.forbidden_fields);
   return [...commonFields, ...category.fields].filter(
@@ -54,7 +77,7 @@ export function formFields(
       field.key !== PHOTOS_KEY &&
       FORM_TYPES.has(field.type) &&
       !forbidden.has(field.key) &&
-      forMode(field, mode),
+      (!field.audience || field.audience === audience),
   );
 }
 

@@ -14,7 +14,9 @@ export type ListingFormValues = {
   // "" when the category has no sub-types
   type: string;
   attributes: Record<string, FieldValue>;
-  // Fixed-price categories
+  // Only silverware from a store has a choice; the others follow their category
+  pricing_mode: "fixed" | "live";
+  // Fixed-price listings
   price: string;
   min_price: string;
 };
@@ -23,6 +25,7 @@ export const EMPTY_LISTING: ListingFormValues = {
   category: "",
   type: "",
   attributes: {},
+  pricing_mode: "fixed",
   price: "",
   min_price: "",
 };
@@ -75,6 +78,7 @@ export function toFormValues(listing: Listing, fields: CatalogField[]): ListingF
     category: listing.category,
     type: listing.type ?? "",
     attributes,
+    pricing_mode: listing.pricing_mode === "live" ? "live" : "fixed",
     price: listing.pricing_mode === "fixed" ? amount(listing.fixed_price ?? listing.price) : "",
     min_price: amount(listing.min_price),
   };
@@ -135,9 +139,11 @@ export function toDraftInput(
   const fixed = pricingMode === "fixed";
   return {
     category: values.category,
+    pricing_mode: pricingMode,
     type: values.type || null,
     attributes,
     price: fixed && values.price.trim() ? toNumber(values.price) : null,
-    min_price: fixed && values.min_price.trim() ? toNumber(values.min_price) : null,
+    // A live listing's lowest price is optional too
+    min_price: values.min_price.trim() ? toNumber(values.min_price) : null,
   };
 }

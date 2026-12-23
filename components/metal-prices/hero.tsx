@@ -9,7 +9,7 @@ import { useMetalPrices } from "@/providers/metal-prices";
 import { Clock, Radio } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useBrowseCountry, useCurrency, useVatRate } from "@/hook/use-currency";
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { headingFont } from "@/constants/marketplace";
 import { useCountries } from "@/providers/countries";
 import { useSelectedCountry } from "@/hook/use-selected-country";

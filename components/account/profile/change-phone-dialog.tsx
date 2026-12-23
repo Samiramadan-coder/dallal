@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { toast } from "@/lib/toast";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";

@@ -20,7 +20,7 @@ import {
   getCountryCode,
 } from "@/lib/api/selected-country";
 
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MapPin, Search } from "lucide-react";

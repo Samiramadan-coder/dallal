@@ -11,6 +11,7 @@ import { sendOffer } from "@/lib/listing-contact-actions";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import type { Money } from "@/types/plans";
+import QuantityPicker from "./quantity-picker";
 
 // Percent below the asking price, one tap each
 const DISCOUNTS = [3, 5, 8];
@@ -25,12 +26,15 @@ export default function OfferDialog({
   onClose,
   price,
   isStore,
+  available = 1,
 }: {
   listingId: number;
   open: boolean;
   onClose: () => void;
   price: Money;
   isStore: boolean;
+  // Pieces left. A store's listing with several lets the buyer pick how many
+  available?: number;
 }) {
   const t = useTranslations("ListingPage.offer");
   const locale = useLocale();
@@ -38,6 +42,18 @@ export default function OfferDialog({
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [sending, startSending] = useTransition();
+  const [quantity, setQuantity] = useState(1);
+  // Lowered when the API says fewer pieces are left
+  const [max, setMax] = useState(available);
+  const limit = Math.min(max, available);
+  const pieces = isStore && limit > 1;
+  const count = pieces ? Math.min(quantity, limit) : 1;
+  // The amount is the total for every piece
+  const total = price.amount * count;
+  const money = (value: number) =>
+    new Intl.NumberFormat(locale, { style: "currency", currency: price.currency, maximumFractionDigits: 2 }).format(value);
+  const asking = count > 1 ? money(total) : price.formatted;
+  const perPiece = count > 1 && Number(amount) > 0 ? money(Number(amount) / count) : null;
 
   function change(value: string) {
     setAmount(value);
@@ -49,11 +65,16 @@ export default function OfferDialog({
     const value = Number(amount);
     if (!(value > 0)) return setError(t("errorRequired"));
     if (!Number.isInteger(value)) return setError(t("errorWhole"));
-    if (value >= price.amount) return setError(t("errorTooHigh", { price: price.formatted }));
+    if (value >= total) return setError(t("errorTooHigh", { price: asking }));
 
     startSending(async () => {
-      const result = await sendOffer(listingId, value, message);
+      const result = await sendOffer(listingId, value, message, count);
       if (!result.ok) {
+        const left = result.details?.available;
+        if (result.code === "quantity_unavailable" && typeof left === "number") {
+          setMax(Math.max(left, 1));
+          setQuantity((q) => Math.min(q, Math.max(left, 1)));
+        }
         setError(Object.values(result.fieldErrors ?? {})[0] ?? result.message);
         return;
       }
@@ -84,13 +105,26 @@ export default function OfferDialog({
         </DialogTitle>
 
         <p className="flex items-center justify-between gap-3 rounded-xl bg-[#F1EADA] px-4 py-3">
-          <span className="text-sm text-[#4A4840]">{t("asking")}</span>
+          <span className="text-sm text-[#4A4840]">
+            {t("asking")}
+            {count > 1 && <span className="block text-xs">{t("askingUnits", { count, price: price.formatted })}</span>}
+          </span>
           <span className={cn(headingFont(locale), "text-base font-bold")} dir="ltr">
-            {price.formatted}
+            {asking}
           </span>
         </p>
 
         <form onSubmit={submit} noValidate className="flex flex-col gap-3">
+          {pieces && (
+            <QuantityPicker
+              value={count}
+              max={limit}
+              onChange={(next) => {
+                setQuantity(next);
+                change("");
+              }}
+            />
+          )}
           <label className="flex flex-col gap-1.5">
             <span className={label}>{t("amount", { currency: price.currency })}</span>
             <input
@@ -99,19 +133,20 @@ export default function OfferDialog({
               min="1"
               dir="ltr"
               value={amount}
-              placeholder={below(price.amount, 6)}
+              placeholder={below(total, 6)}
               onChange={(e) => change(e.target.value)}
               aria-invalid={Boolean(error)}
               className="h-12 rounded-xl border border-[#ddd2ba] bg-white px-4 text-lg font-bold outline-none [appearance:textfield] focus:border-[#1B6B4A] aria-invalid:border-destructive rtl:text-right [&::-webkit-inner-spin-button]:appearance-none"
             />
+            {perPiece && <span className="text-xs text-[#4A4840]">{t("perPiece", { price: perPiece })}</span>}
           </label>
           <div className="grid grid-cols-3 gap-2">
             {DISCOUNTS.map((percent) => (
               <button
                 key={percent}
                 type="button"
-                aria-pressed={amount === below(price.amount, percent)}
-                onClick={() => change(below(price.amount, percent))}
+                aria-pressed={amount === below(total, percent)}
+                onClick={() => change(below(total, percent))}
                 dir="ltr"
                 className="h-9 cursor-pointer rounded-full border border-[#ddd2ba] bg-white text-sm font-bold hover:border-[#1B6B4A] aria-pressed:border-[#1B6B4A] aria-pressed:bg-[#E9F3EC]"
               >

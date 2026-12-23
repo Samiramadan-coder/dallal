@@ -40,8 +40,10 @@ export type ChatOffer = {
   id: number;
   // made, accepted, … (the API's list isn't published: unknown ones render as text)
   action: string;
+  // The total for every piece
   amount: Money;
   quantity: number;
+  unit_amount?: Money | null;
   deal_id: number | null;
   reserved_until: string | null;
 };

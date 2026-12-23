@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Undo2, X } from "lucide-react";

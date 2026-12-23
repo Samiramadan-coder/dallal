@@ -45,7 +45,7 @@ export function useStepCheck({
       case "price":
         return category
           ? [
-              ...validatePrice(t, category, values, mode, isCapLifted(category, listing)),
+              ...validatePrice(t, category, values, mode, isCapLifted(category, listing), fields),
               ...validateFields(t, fieldsOfStep(fields, "price"), values, fields),
             ]
           : [];

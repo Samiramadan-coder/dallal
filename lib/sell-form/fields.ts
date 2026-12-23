@@ -35,7 +35,7 @@ export function sellFields(category: CatalogCategory, commonFields: CatalogField
   const condition = commonFields.filter((field) => field.key === "condition" && !own.has(field.key));
   const skipped = new Set(["title", "description", CITY_KEY]);
 
-  return formFields(category, condition, "personal").filter(
+  return formFields(category, condition, "individual_market").filter(
     (field) => !skipped.has(field.key) && stepOfField(field.key) !== "price",
   );
 }

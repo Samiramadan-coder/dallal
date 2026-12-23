@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import Price from "@/components/reusable/price";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";

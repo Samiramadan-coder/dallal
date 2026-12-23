@@ -6,10 +6,12 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { fieldA11yProps, LabeledField } from "@/components/form/input";
 import { controlClass, labelClass } from "@/components/account/profile/styles";
-import { fieldsOfStep, isVisible } from "@/lib/listing-form/fields";
+import { canSwitchPricing, fieldsOfStep, isVisible, pricingModeOf } from "@/lib/listing-form/fields";
 import CatalogField from "./catalog-field";
 import { useListingForm, useListingValues, useListingWizard } from "./context";
 import LivePricePreview from "./live-price-preview";
+import PricingSwitch from "./pricing-switch";
+import SilverPricePreview from "./silver-price-preview";
 import { StepHeading } from "./step-header";
 import { hintClass, noticeClass } from "./styles";
 
@@ -27,7 +29,8 @@ export default function PriceStep() {
   } = useListingForm();
   if (!category) return null;
 
-  const live = category.pricing_mode === "live";
+  const live = pricingModeOf(category, values, mode) === "live";
+  const silver = canSwitchPricing(category, mode);
   const cap = mode === "personal" ? category.market_rule?.max_price_individual : null;
   const shown = fieldsOfStep(fields, "price").filter((field) => isVisible(field, values));
 
@@ -46,13 +49,15 @@ export default function PriceStep() {
 
   return (
     <>
-      <StepHeading title={t("title")} description={live ? t("liveDescription") : t("fixedDescription")} />
+      <StepHeading title={t("title")} description={live ? t(silver ? "silverLiveDescription" : "liveDescription") : t("fixedDescription")} />
 
-      {live && hasMakingDefault && <p className={cn(noticeClass, "mb-6")}>{t("makingDefault")}</p>}
+      {silver && <PricingSwitch error={errors.pricing_mode?.message} />}
+
+      {live && !silver && hasMakingDefault && <p className={cn(noticeClass, "mb-6")}>{t("makingDefault")}</p>}
 
       <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
         {!live && money("price", t("price"), cap ? t(category.material_status ? "capCertificate" : "cap", { max: cap.formatted }) : t("priceHint"), true)}
-        {!live && money("min_price", t("minPrice"), t("minPriceHint"), false)}
+        {(!live || silver) && money("min_price", t("minPrice"), t("minPriceHint"), false)}
         {shown.map((field) => (
           <div key={field.key} className={cn(field.type === "bool" && "sm:col-span-2")}>
             <CatalogField field={field} cities={cities} />
@@ -60,7 +65,7 @@ export default function PriceStep() {
         ))}
       </div>
 
-      {live && <LivePricePreview />}
+      {live && (silver ? <SilverPricePreview /> : <LivePricePreview />)}
     </>
   );
 }

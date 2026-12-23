@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/reusable/app-image";
 import { useLocale, useTranslations } from "next-intl";
 import { BadgeCheck, Eye, ImageOff, MapPin, TrendingDown, TrendingUp, Zap } from "lucide-react";
 

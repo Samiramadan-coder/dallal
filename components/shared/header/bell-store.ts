@@ -68,6 +68,11 @@ export function loadBellFor(userId: number | string, nextMode: AccountMode) {
   void refreshBell();
 }
 
+// The unread count the bell last loaded; null until it has
+export function getBellUnread(): number | null {
+  return state.unread;
+}
+
 export function markBellRead(id: AppNotification["id"]) {
   set({
     ...state,

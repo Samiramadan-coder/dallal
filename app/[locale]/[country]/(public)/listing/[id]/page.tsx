@@ -30,6 +30,7 @@ import Specs from "@/components/listing-page/specs";
 import UnavailableNotice from "@/components/listing-page/unavailable-notice";
 import ListingTile from "@/components/listing/listing-tile";
 import ListingCard from "@/components/reusable/listing-card";
+import { availableUnits } from "@/lib/listing-units";
 
 type Props = { params: Promise<{ country: string; id: string }> };
 
@@ -151,6 +152,7 @@ export default async function Page({ params }: Props) {
                   isStore={listing.seller.type === "store"}
                   phone={branch?.phone ?? null}
                   contact={listing.status !== "sold"}
+                  available={availableUnits(listing)}
                 />
               </>
             )}
