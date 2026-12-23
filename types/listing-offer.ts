@@ -16,9 +16,15 @@ export type ListingOffer = {
     price: Money | null;
     cover_url: string | null;
     pricing_mode?: string;
+    // Pieces left and held by deals (DH-164); sent for quantity > 1
+    available_quantity?: number;
+    reserved_quantity?: number;
   };
+  // The total for every piece
   amount: Money;
   quantity: number;
+  // One piece's price
+  unit_amount?: Money | null;
   note: string | null;
   vs_price: { percent: number; text: string } | null;
   // "pending" | "held" | "accepted" | "withdrawn" | …: badges only know some

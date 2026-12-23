@@ -1,4 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { unitsText } from "@/lib/offer-amount";
 
 import ConfirmReceived from "@/components/account/offers/confirm-received";
 import DealSellerActions from "@/components/dashboard/offers/deal-seller-actions";
@@ -29,7 +30,14 @@ export default async function DealBanner({
   if (cancelled || completed) return null;
 
   const buyer = mode === "personal";
-  const amount = (deal.final_amount ?? deal.offer_amount).formatted;
+  const total = deal.final_amount ?? deal.offer_amount;
+  // Several pieces: "2 × 350 = 700", so the total isn't read as one piece's
+  const units = unitsText(await getTranslations("OfferAmount"), await getLocale(), {
+    amount: total,
+    quantity: deal.quantity,
+    unit: deal.final_amount ? null : deal.unit_amount,
+  });
+  const amount = units ?? total.formatted;
 
   return (
     <div className="border-b border-[#d5e2dc] bg-[#f4f8f6] px-4 py-3 text-sm">

@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 
 import type { Listing, PriceBreakdown } from "@/types/listing";
 
-const ROWS = ["gold_value", "metal_value", "making", "stones", "vat"] as const;
+const ROWS = ["gold_value", "metal_value", "premium", "making", "stones", "vat"] as const;
 
 // "How is this price calculated?": each part of a live price and what it's
 // based on
@@ -52,7 +52,11 @@ export default async function PriceBreakdownDetails({
           .map(([key, row]) => (
           <div key={key} className="flex items-start justify-between gap-4">
             <dt className="min-w-0">
-              {t(`breakdown.${key}`, { purity: String(listing.attributes.purity ?? "") })}
+              {t(`breakdown.${key}`, {
+                purity: String(listing.attributes.purity ?? ""),
+                // Bullion says its metal; silverware doesn't
+                metal: String(listing.attributes.metal ?? "silver"),
+              })}
               {notes[key] && <span className="block text-xs text-[#8A8678]">{notes[key]}</span>}
             </dt>
             <dd className="shrink-0 font-medium" dir="ltr">

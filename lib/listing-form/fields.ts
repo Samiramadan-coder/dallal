@@ -1,7 +1,7 @@
 // Which catalog fields the listing form shows, and on which step. Usable on
 // the server and in the browser
 
-import type { CatalogCategory, CatalogField, CatalogFieldType } from "@/types/catalog";
+import type { CatalogAudience, CatalogCategory, CatalogField, CatalogFieldType } from "@/types/catalog";
 import type { ListingMode } from "@/types/listing";
 import type { ListingFormValues } from "./values";
 
@@ -36,12 +36,7 @@ const FORM_TYPES: ReadonlySet<CatalogFieldType> = new Set([
 // Long text gets a textarea
 export const LONG_TEXT = 500;
 
-// A field with an audience belongs to the category's market. (A store can
-// list in the individual market's categories too, so the seller's mode
-// doesn't decide it)
-function forCategory(field: CatalogField, category: CatalogCategory): boolean {
-  return !field.audience || field.audience === category.audience;
-}
+// A field with an audience is for that market only
 
 // Silverware is the one category a store can price live or fixed
 const SWITCHABLE = "silverware";
@@ -59,11 +54,15 @@ export function pricingModeOf(
 export const canSwitchPricing = (category: CatalogCategory, mode: ListingMode) =>
   mode === "store" && category.key === SWITCHABLE;
 
-// Every field the form can draw for this category and seller, in API order:
-// the common fields, then the category's
+// Every field the form can draw for this category, in API order: the common
+// fields, then the category's. `audience` is the category's market by default:
+// a store listing in the individual market's categories fills them as the
+// market does. A sell request (an individual in a merchant category) passes
+// individual_market
 export function formFields(
   category: CatalogCategory,
   commonFields: CatalogField[],
+  audience: CatalogAudience = category.audience,
 ): CatalogField[] {
   const forbidden = new Set(category.forbidden_fields);
   return [...commonFields, ...category.fields].filter(
@@ -71,7 +70,7 @@ export function formFields(
       field.key !== PHOTOS_KEY &&
       FORM_TYPES.has(field.type) &&
       !forbidden.has(field.key) &&
-      forCategory(field, category),
+      (!field.audience || field.audience === audience),
   );
 }
 

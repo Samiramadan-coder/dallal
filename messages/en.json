@@ -1,4 +1,7 @@
 {
+  "OfferAmount": {
+    "units": "{count} pieces · total {total} ({unit} each)"
+  },
   "NotFound": {
     "metaTitle": "Page not found",
     "title": "We couldn't find this page",
@@ -2594,6 +2597,7 @@
       "switcher": "Store you're managing"
     },
     "offers": {
+      "stock": "{reserved} reserved, {available} available",
       "loadError": "We couldn't load the offers. Please try again in a moment.",
       "empty": "No offers on your store's pieces yet.",
       "emptyStatus": "No offers with this status.",
@@ -3092,7 +3096,8 @@
       "no": "No",
       "breakdown": {
         "gold_value": "Gold value",
-        "metal_value": "Silver value ({purity})",
+        "metal_value": "{metal, select, gold {Gold value} platinum {Platinum value} other {Silver value}} ({purity})",
+        "premium": "Premium",
         "making": "Making charge",
         "stones": "Stones",
         "vat": "VAT"
@@ -3174,7 +3179,9 @@
       "reserved": "Reserved until {date}",
       "expires": "Shown until {date}. Renew it before then to keep it live.",
       "expired": "No longer shown. Renew it to show it again.",
-      "quantity": "{sold} of {total} sold"
+      "quantity": "{sold} of {total} sold",
+      "units": "{available} available · {reserved} reserved · {sold} sold",
+      "reservedUnits": "{count} reserved"
     },
     "reviewReasons": {
       "new_store": "a new store",
@@ -3260,10 +3267,13 @@
       "zoomOut": "Zoom out"
     },
     "price": {
+      "available": "{available} of {total} available",
+      "allReserved": "All pieces are reserved",
       "updated": "Updated {time}",
       "breakdown": {
         "gold_value": "Gold value",
-        "metal_value": "Silver value ({purity})",
+        "metal_value": "{metal, select, gold {Gold value} platinum {Platinum value} other {Silver value}} ({purity})",
+        "premium": "Premium",
         "making": "Making charge",
         "stones": "Stones",
         "vat": "VAT",
@@ -3328,6 +3338,12 @@
       "share": "Share"
     },
     "offer": {
+      "askingUnits": "{count} × {price}",
+      "perPiece": "{price} per piece",
+      "quantity": "Pieces",
+      "quantityLeft": "{count} available",
+      "less": "One less",
+      "more": "One more",
       "title": "Make an offer",
       "close": "Close",
       "asking": "Asking price",

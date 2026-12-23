@@ -1,4 +1,7 @@
 {
+  "OfferAmount": {
+    "units": "{count} قطعة · الإجمالي {total} ({unit} للقطعة)"
+  },
   "NotFound": {
     "metaTitle": "الصفحة غير موجودة",
     "title": "لم نجد هذه الصفحة",
@@ -2594,6 +2597,7 @@
       "switcher": "المتجر الذي تديره"
     },
     "offers": {
+      "stock": "محجوز {reserved}، متاح {available}",
       "loadError": "تعذّر تحميل العروض. حاول مرة أخرى بعد قليل.",
       "empty": "لا توجد عروض على قطع متجرك بعد.",
       "emptyStatus": "لا توجد عروض بهذه الحالة.",
@@ -3092,7 +3096,8 @@
       "no": "لا",
       "breakdown": {
         "gold_value": "قيمة الذهب",
-        "metal_value": "قيمة الفضة ({purity})",
+        "metal_value": "{metal, select, gold {قيمة الذهب} platinum {قيمة البلاتين} other {قيمة الفضة}} ({purity})",
+        "premium": "العلاوة",
         "making": "المصنعية",
         "stones": "الأحجار",
         "vat": "ضريبة القيمة المضافة"
@@ -3174,7 +3179,9 @@
       "reserved": "محجوز حتى {date}",
       "expires": "يظهر حتى {date}. جدّده قبل ذلك ليبقى منشورًا.",
       "expired": "لم يعد ظاهرًا. جدّده ليظهر من جديد.",
-      "quantity": "بيع {sold} من {total}"
+      "quantity": "بيع {sold} من {total}",
+      "units": "متاح {available} · محجوز {reserved} · مباع {sold}",
+      "reservedUnits": "محجوز {count}"
     },
     "reviewReasons": {
       "new_store": "متجر جديد",
@@ -3260,10 +3267,13 @@
       "zoomOut": "تصغير"
     },
     "price": {
+      "available": "متاح {available} من {total}",
+      "allReserved": "كل القطع محجوزة",
       "updated": "آخر تحديث {time}",
       "breakdown": {
         "gold_value": "قيمة الذهب",
-        "metal_value": "قيمة الفضة ({purity})",
+        "metal_value": "{metal, select, gold {قيمة الذهب} platinum {قيمة البلاتين} other {قيمة الفضة}} ({purity})",
+        "premium": "العلاوة",
         "making": "المصنعية",
         "stones": "الأحجار",
         "vat": "ضريبة القيمة المضافة",
@@ -3328,6 +3338,12 @@
       "share": "مشاركة"
     },
     "offer": {
+      "askingUnits": "{count} × {price}",
+      "perPiece": "{price} للقطعة",
+      "quantity": "عدد القطع",
+      "quantityLeft": "المتاح {count}",
+      "less": "قطعة أقل",
+      "more": "قطعة أكثر",
       "title": "قدّم عرضًا",
       "close": "إغلاق",
       "asking": "السعر المطلوب",

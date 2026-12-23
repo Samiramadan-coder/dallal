@@ -13,7 +13,7 @@ import { useListingValues, useListingWizard } from "./context";
 import { StepHeading } from "./step-header";
 import { hintClass, noticeClass } from "./styles";
 
-const BREAKDOWN_ROWS = ["gold_value", "metal_value", "making", "stones", "vat"] as const satisfies readonly (keyof PriceBreakdown)[];
+const BREAKDOWN_ROWS = ["gold_value", "metal_value", "premium", "making", "stones", "vat"] as const satisfies readonly (keyof PriceBreakdown)[];
 
 // Step 5: the saved listing as the API priced it, and what was filled in.
 // Publishing is the wizard's button
@@ -76,7 +76,10 @@ export default function ReviewStep() {
                 .filter(([, row]) => row?.amount)
                 .map(([key, row]) => (
                 <div key={key} className="contents">
-                  <dt className="text-[#4A4840]">{t(`breakdown.${key}`, { purity: String(values.attributes.purity ?? "") })}</dt>
+                  <dt className="text-[#4A4840]">{t(`breakdown.${key}`, {
+                    purity: String(values.attributes.purity ?? ""),
+                    metal: String(values.attributes.metal ?? "silver"),
+                  })}</dt>
                   <dd className="text-end font-semibold" dir="ltr">{row?.formatted}</dd>
                 </div>
               ))}

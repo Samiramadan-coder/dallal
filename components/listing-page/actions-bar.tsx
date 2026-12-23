@@ -32,6 +32,7 @@ export default function ActionsBar({
   isStore,
   phone,
   contact,
+  available = 1,
 }: {
   listingId: number;
   title: string;
@@ -42,6 +43,8 @@ export default function ActionsBar({
   // The store's branch; null for individuals
   phone: string | null;
   contact: boolean;
+  // Pieces a buyer can still ask for (a store's listing can have several)
+  available?: number;
 }) {
   const t = useTranslations("ListingPage.actions");
   const { requireAuth } = useAuthGate();
@@ -135,6 +138,7 @@ export default function ActionsBar({
         onClose={() => setDialog(null)}
         price={price}
         isStore={isStore}
+        available={available}
       />
       <ReportDialog
         targetType="listing"

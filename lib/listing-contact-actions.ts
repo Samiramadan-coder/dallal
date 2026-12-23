@@ -13,18 +13,21 @@ function toListingId(listingId: number): number {
   return listingId;
 }
 
-// Offers a fixed amount. The API opens (or reuses) the chat with the seller
-// and posts it there. Refused with 422 for your own listing, or while an
-// offer of yours is still open
+// Offers a fixed amount: the total for `quantity` pieces (a store's listing
+// can have several). The API opens (or reuses) the chat with the seller and
+// posts it there. Refused with 422 for your own listing, while an offer of
+// yours is still open, or quantity_unavailable (data.available) when fewer
+// pieces are left
 export async function sendOffer(
   listingId: number,
   amount: number,
   note: string,
+  quantity = 1,
 ): Promise<ActionResult<{ message: string | null }>> {
   return runAction(async () => {
     const res = await api.post<Sent>(`/v1/listings/${toListingId(listingId)}/offers`, {
       amount,
-      quantity: 1,
+      quantity: Number.isInteger(quantity) && quantity > 0 ? quantity : 1,
       note: note.trim() || undefined,
     });
     return { message: res?.message ?? null };

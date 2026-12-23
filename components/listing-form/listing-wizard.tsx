@@ -8,7 +8,7 @@ import { toast } from "@/lib/toast";
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "@/i18n/navigation";
 import { createListingDraft, publishListing, updateListing } from "@/lib/listing-actions";
-import { formFields, LISTING_STEPS, pricingModeOf, stepOfField, type ListingStep } from "@/lib/listing-form/fields";
+import { canSwitchPricing, formFields, LISTING_STEPS, pricingModeOf, stepOfField, type ListingStep } from "@/lib/listing-form/fields";
 import {
   EMPTY_LISTING,
   toDraftInput,
@@ -114,6 +114,8 @@ export default function ListingWizard({
   function save() {
     if (!category) return;
     const input = toDraftInput(form.getValues(), fields, pricingModeOf(category, form.getValues(), mode));
+    // Only a store's silverware chooses; the others keep their category's
+    if (!canSwitchPricing(category, mode)) delete input.pricing_mode;
     startTransition(async () => {
       const result = listing
         ? await updateListing(mode, listing.id, { type: input.type, attributes: input.attributes, pricing_mode: input.pricing_mode, price: input.price, min_price: input.min_price })
@@ -127,10 +129,14 @@ export default function ListingWizard({
         });
         const earliest = LISTING_STEPS.find((s) => steps.includes(s));
         if (earliest && earliest !== step) goTo(earliest);
-        // A store's luxury watch: the API's answer belongs on the brand
+        // A store's luxury watch: the API's answer belongs on the brand. A
+        // store doesn't sell to merchants, so no link either way
         if (result.code === "luxury_brand" && mode === "store") {
-          form.setError("attributes.brand", { message: result.message });
-          goTo("details");
+          const brand = fields.find((field) => /brand/i.test(field.key));
+          if (brand) {
+            form.setError(`attributes.${brand.key}`, { message: result.message });
+            goTo(stepOfField(brand.key));
+          } else setFormError({ message: result.message });
           return;
         }
         setFormError(result);

@@ -1,6 +1,7 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { MapPin } from "lucide-react";
 
+import { unitsText } from "@/lib/offer-amount";
 import type { ChatMessage } from "@/types/chat";
 
 import MessagePhotos from "./message-photos";
@@ -8,6 +9,8 @@ import MessagePhotos from "./message-photos";
 // What a message says, by its type. Unknown types show their text
 export default function MessageBody({ message }: { message: ChatMessage }) {
   const t = useTranslations("Chat");
+  const tu = useTranslations("OfferAmount");
+  const locale = useLocale();
   const text = message.body && <p className="whitespace-pre-line">{message.body}</p>;
 
   if (message.type === "image") {
@@ -39,14 +42,15 @@ export default function MessageBody({ message }: { message: ChatMessage }) {
 
   // The body already says what happened ("Offer: 1,520 AED", "Accepted …")
   if (message.type === "offer" && message.offer) {
-    const { amount, quantity } = message.offer;
+    const { amount, quantity, unit_amount: unit } = message.offer;
+    const units = unitsText(tu, locale, { amount, quantity, unit });
     return (
       <div className="flex flex-col gap-1">
         {text}
         <p className="text-base font-bold ltr:font-playfair">
           {amount.formatted}
-          {quantity > 1 && <span className="text-xs font-normal"> {t("quantity", { count: quantity })}</span>}
         </p>
+        {units && <p className="text-xs opacity-80">{units}</p>}
       </div>
     );
   }

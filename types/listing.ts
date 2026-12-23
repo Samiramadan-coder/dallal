@@ -51,6 +51,8 @@ export type PriceBreakdown = {
   stones?: Money;
   // Live silverware: weight × silver price
   metal_value?: Money;
+  // Bullion: the store's premium over the metal value
+  premium?: Money;
   vat?: Money;
   total: Money;
   updated_at: string;
@@ -131,6 +133,10 @@ export type Listing = {
   status: ListingStatus;
   status_label: string;
   quantity_available: number;
+  // Pieces left, and held by reservations (DH-164). Several buyers can
+  // reserve at once while pieces are left
+  available_quantity?: number;
+  reserved_quantity?: number;
   // The first photo is the cover
   media: ListingMedia[];
   seller: ListingSeller;
