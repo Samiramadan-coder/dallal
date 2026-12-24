@@ -14,6 +14,9 @@ import BulkBar from "./bulk-bar";
 import { BulkSelectionProvider } from "./bulk-selection";
 import ListingCard from "./listing-card";
 import ListingSearch from "./listing-search";
+
+// Turn on once the API searches my listings (q)
+const SEARCH = false;
 import StatusTabs from "./status-tabs";
 
 const secondaryButton =
@@ -89,7 +92,8 @@ export default async function MyListings({
       {market && <LimitIndicator limit={market.limit} className="mb-5" />}
 
       <StatusTabs basePath={basePath} current={status} counts={counts} q={q || undefined} />
-      <ListingSearch />
+      {/* GET /my/listings has no q yet: the box filtered nothing */}
+      {SEARCH && <ListingSearch />}
 
       {data.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[#e2d9c6] bg-white/60 px-6 py-16 text-center">
