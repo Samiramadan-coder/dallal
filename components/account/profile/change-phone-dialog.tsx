@@ -62,7 +62,9 @@ export default function ChangePhoneDialog({
   const [pendingPhone, setPendingPhone] = useState<string | null>(null);
   const [isResending, startResend] = useTransition();
 
-  const liveCountries = countries.filter((c) => c.status === "live");
+  const liveCountries = countries.filter(
+    (c) => c.status === "live" || c.status === "coming_soon",
+  );
   const dialCountries = liveCountries.length ? liveCountries : countries;
   const initialCountryId =
     dialCountries.find((c) => c.id === defaultCountryId)?.id ??

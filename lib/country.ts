@@ -28,7 +28,8 @@ export function addCountry(pathname: string, country: string): string {
   return pathname === "/" ? `/${country}` : `/${country}${pathname}`;
 }
 
-// The URL's country if it's live, otherwise the first live country
+// The URL's country if it's live or coming soon (browsable, per Apidog),
+// otherwise the first live country
 export function resolveCountry(
   countries: Country[],
   code: string | null | undefined,
@@ -36,7 +37,11 @@ export function resolveCountry(
   const isLive = (c: Country) => c.status === "live";
   const wanted = code?.toLowerCase();
   return (
-    countries.find((c) => c.code.toLowerCase() === wanted && isLive(c)) ??
+    countries.find(
+      (c) =>
+        c.code.toLowerCase() === wanted &&
+        (isLive(c) || c.status === "coming_soon"),
+    ) ??
     countries.find(isLive) ??
     countries[0]
   );

@@ -114,12 +114,15 @@ async function internationalPhone(
   return `${country?.dial_code ?? ""}${local}`;
 }
 
-// Live country of a phone ("+971501112233" → "ae"), longest dial code wins
+// Live or coming-soon country of a phone ("+971501112233" → "ae"), longest dial code wins
 async function phoneCountry(phone: string): Promise<string | null> {
   const full = "+" + String(phone).trim().replace(/^\+/, "");
   const match = (await getCountries())
     .filter(
-      (c) => c.status === "live" && c.dial_code && full.startsWith(c.dial_code),
+      (c) =>
+        (c.status === "live" || c.status === "coming_soon") &&
+        c.dial_code &&
+        full.startsWith(c.dial_code),
     )
     .sort((a, b) => b.dial_code.length - a.dial_code.length)[0];
   return match ? match.code.toLowerCase() : null;

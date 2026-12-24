@@ -11,7 +11,7 @@
   },
   "ComingSoon": {
     "title": "{country} is coming soon",
-    "description": "We have not opened in {country} yet. Leave your details and we will let you know the moment we do.",
+    "description": "You can browse and sign up now. Posting listings, sell requests and ID checks open when we launch.",
     "notify": "Notify me when it opens"
   },
   "CountrySuggestion": {

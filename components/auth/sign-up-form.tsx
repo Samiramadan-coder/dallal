@@ -64,8 +64,10 @@ export default function SignUp({
   const tForms = useTranslations("Auth.Forms");
   const [showPassword, setShowPassword] = useState(false);
 
-  // Sign-up is only open in live (GCC) countries
-  const liveCountries = countries.filter((c) => c.status === "live");
+  // Sign-up is open in live and coming-soon countries (Apidog)
+  const liveCountries = countries.filter(
+    (c) => c.status === "live" || c.status === "coming_soon",
+  );
   const dialCountries = liveCountries.length ? liveCountries : countries;
   // The header's country if it's open for sign-up, else the first one
   const initialCountryId =
