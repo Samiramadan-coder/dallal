@@ -7,6 +7,7 @@ import BrowseCountrySetting from "@/components/account/settings/browse-country-s
 import NotificationPreferences from "@/components/account/settings/notification-preferences";
 import { getNotificationPreferences } from "@/lib/api/notifications";
 import DataExport from "@/components/account/settings/data-export";
+import SignOutEverywhere from "@/components/account/settings/sign-out-everywhere";
 import ChangePassword from "@/components/account/profile/change-password";
 import DeleteAccount from "@/components/account/profile/delete-account";
 
@@ -31,6 +32,7 @@ export default async function Page() {
         <BrowseCountrySetting countries={countries} />
         <NotificationPreferences initial={notificationPreferences} />
         <ChangePassword />
+        <SignOutEverywhere />
         <DataExport />
         <DeleteAccount />
       </div>

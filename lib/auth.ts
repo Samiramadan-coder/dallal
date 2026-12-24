@@ -437,14 +437,16 @@ export async function resetPassword(
 // clears the cookies and returns the localized home URL. The caller loads
 // it as a full page (see useSignOut): a redirect from here kept the cached
 // layout, so the header still showed the signed-in user
-export async function signOut(): Promise<string> {
+// everywhere: POST /auth/logout-all instead, which ends every session of
+// the account on every device (DH-20)
+export async function signOut(everywhere = false): Promise<string> {
   // While the token still works: this browser stops getting the push
   await unregisterPushDevice();
 
   try {
     // The empty body matters: a POST without Content-Length is downgraded
     // to GET before it reaches the API, which then answers 405
-    await api.post("/v1/auth/logout", {}, { skipAuthRedirect: true });
+    await api.post(everywhere === true ? "/v1/auth/logout-all" : "/v1/auth/logout", {}, { skipAuthRedirect: true });
   } catch (error) {
     // An expired token or an API hiccup shouldn't keep the user signed in
     console.error("[auth] logout request failed", error);
