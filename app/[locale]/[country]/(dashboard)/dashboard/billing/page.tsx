@@ -43,7 +43,7 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/[count
         />
       )}
       {billing && <PaymentMethods cards={billing.payment_methods} />}
-      {invoices && <InvoicesTable page={invoices} />}
+      {invoices && <InvoicesTable page={invoices} storeId={store.id} />}
     </div>
   );
 }

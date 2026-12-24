@@ -9,12 +9,14 @@ type TicketResponse = { message: string | null; data: SupportTicket };
 type Sent = { message: string | null; ticket: SupportTicket };
 
 // store_id: a store the user belongs to; its plan sets the priority.
+// related_id: the listing, report or payment it is about.
 // Refused with 422 too_many_tickets (5 not closed); 20 an hour
 export async function openTicket(input: {
   category: string;
   subject: string;
   message: string;
   storeId?: number;
+  relatedId?: number;
 }): Promise<ActionResult<Sent>> {
   return runAction(async () => {
     const res = await api.post<TicketResponse>(
@@ -24,6 +26,7 @@ export async function openTicket(input: {
         subject: input.subject,
         message: input.message,
         ...(input.storeId && { store_id: toId(input.storeId, "store") }),
+        ...(input.relatedId && { related_id: toId(input.relatedId, "related item") }),
       },
       { headers: await writeHeaders("personal") },
     );

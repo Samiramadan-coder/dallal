@@ -1710,7 +1710,8 @@
       "browse": "تصفّح الإعلانات",
       "removed": "تمت إزالته",
       "photos": "{count, plural, one {صورة واحدة مرفقة} two {صورتان مرفقتان} few {# صور مرفقة} other {# صورة مرفقة}}",
-      "resolvedOn": "أُغلق في {date}"
+      "resolvedOn": "أُغلق في {date}",
+      "askSupport": "اسأل الدعم عن هذا البلاغ"
     },
     "sellRequests": {
       "title": "طلبات البيع",
@@ -2558,6 +2559,7 @@
         "item": "البند",
         "total": "الإجمالي",
         "download": "PDF",
+        "askSupport": "اسأل الدعم",
         "pages": "صفحات الفواتير",
         "prev": "السابق",
         "next": "التالي",
@@ -3528,6 +3530,8 @@
       "store": "نيابةً عن",
       "storePersonal": "نفسي",
       "storeHint": "الكتابة باسم متجرك تمنحك أولوية باقته.",
+      "related": "بخصوص #{id}",
+      "unlink": "إزالة",
       "subject": "العنوان",
       "subjectPlaceholder": "بكلمات قليلة",
       "message": "الرسالة",

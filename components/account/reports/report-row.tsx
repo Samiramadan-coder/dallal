@@ -1,6 +1,8 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import { cardClass } from "@/components/account/profile/styles";
+import { supportAboutHref } from "@/constants/support";
+import { Link } from "@/i18n/navigation";
 import type { Report } from "@/types/report";
 import ReportStatusBadge from "./status-badge";
 import ReportTargetLine from "./report-target";
@@ -33,6 +35,12 @@ export default async function ReportRow({ report }: { report: Report }) {
       {report.resolved_at && (
         <p className="mt-2 text-xs text-muted-foreground">{t("resolvedOn", { date: date(report.resolved_at) })}</p>
       )}
+      <Link
+        href={supportAboutHref("report_follow_up", report.id)}
+        className="mt-3 inline-block text-xs font-semibold text-[#1B6B4A] hover:underline"
+      >
+        {t("askSupport")}
+      </Link>
     </li>
   );
 }

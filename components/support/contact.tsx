@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { headingFont } from "@/constants/marketplace";
@@ -13,7 +14,10 @@ export default async function SupportContact() {
         {t("title")}
       </h2>
       <p className="mb-5 mt-1 text-sm text-muted-foreground">{t("description")}</p>
-      <ContactForm />
+      {/* It reads ?ticket= and ?related= (useSearchParams) */}
+      <Suspense>
+        <ContactForm />
+      </Suspense>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "@/lib/toast";
 
@@ -14,7 +15,7 @@ import { openTicket } from "@/lib/support-actions";
 import { cn } from "@/lib/utils";
 import { useAuthGate, useResumeAction } from "@/providers/auth-gate";
 import { useUser } from "@/providers/user-data";
-import { SUPPORT_CATEGORIES } from "@/types/support";
+import { SUPPORT_CATEGORIES, type SupportCategory } from "@/types/support";
 import ContactField, { contactControlClass } from "./contact-field";
 import ContactSelect from "./contact-select";
 
@@ -27,14 +28,25 @@ export default function ContactForm() {
   const { user } = useUser();
   const { requireAuth } = useAuthGate();
   const router = useRouter();
-  const [category, setCategory] = useState("");
+  // Opened from a report or an invoice (supportAboutHref): filled in for it
+  const params = useSearchParams();
+  const topic = params.get("ticket");
+  const [category, setCategory] = useState<string>(
+    SUPPORT_CATEGORIES.includes(topic as SupportCategory) ? topic! : "",
+  );
+  const [related, setRelated] = useState(() => {
+    const id = Number(params.get("related"));
+    return Number.isInteger(id) && id > 0 ? id : null;
+  });
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
-  const [store, setStore] = useState(PERSONAL);
+  const [store, setStore] = useState(params.get("store") ?? PERSONAL);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [error, setError] = useState<string | null>(null);
   const [sending, startSending] = useTransition();
   const stores = user?.stores ?? [];
+  // Only a store the user is in; anything else writes for themselves
+  const storeId = stores.some((s) => String(s.id) === store) ? Number(store) : undefined;
 
   function send() {
     startSending(async () => {
@@ -42,7 +54,8 @@ export default function ContactForm() {
         category,
         subject: subject.trim(),
         message: message.trim(),
-        storeId: store === PERSONAL ? undefined : Number(store),
+        storeId,
+        relatedId: related ?? undefined,
       });
       if (!result.ok) {
         setErrors(result.fieldErrors ?? {});
@@ -63,6 +76,7 @@ export default function ContactForm() {
       setSubject("");
       setMessage("");
       setStore(PERSONAL);
+      setRelated(null);
       setErrors({});
       setError(null);
       // My tickets shows the new one
@@ -103,13 +117,21 @@ export default function ContactForm() {
           invalid={Boolean(errors.category)}
           options={SUPPORT_CATEGORIES.map((value) => ({ value, label: t(`categories.${value}`) }))}
         />
+        {related && (
+          <p className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            {t("related", { id: related })}
+            <button type="button" onClick={() => setRelated(null)} className="font-semibold text-[#1B6B4A] hover:underline">
+              {t("unlink")}
+            </button>
+          </p>
+        )}
       </ContactField>
 
       {stores.length > 0 && (
         <ContactField id="support-store_id" label={t("store")} error={errors.store_id}>
           <ContactSelect
             id="support-store_id"
-            value={store}
+            value={storeId ? store : PERSONAL}
             onChange={setStore}
             invalid={Boolean(errors.store_id)}
             options={[

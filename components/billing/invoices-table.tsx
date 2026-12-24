@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Download } from "lucide-react";
+import { supportAboutHref } from "@/constants/support";
 import { Link } from "@/i18n/navigation";
 import type { InvoicesPage } from "@/types/billing";
 import {
@@ -18,7 +19,7 @@ const HEAD =
 
 // The owner's invoices, newest first, with a PDF each. The PDF goes
 // through /api/invoices/{id}/pdf, which adds the token the API wants
-export default async function InvoicesTable({ page }: { page: InvoicesPage }) {
+export default async function InvoicesTable({ page, storeId }: { page: InvoicesPage; storeId: number }) {
   const [t, format] = await Promise.all([
     getTranslations("Dashboard.billing.invoices"),
     getFormatter(),
@@ -71,6 +72,12 @@ export default async function InvoicesTable({ page }: { page: InvoicesPage }) {
                       <Download className="size-4" />
                       {t("download")}
                     </a>
+                    <Link
+                      href={supportAboutHref("payments", inv.id, storeId)}
+                      className="ms-4 font-semibold text-muted-foreground hover:text-foreground hover:underline"
+                    >
+                      {t("askSupport")}
+                    </Link>
                 </TableCell>
               </TableRow>
             ))}

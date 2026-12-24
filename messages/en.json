@@ -1710,7 +1710,8 @@
       "browse": "Browse listings",
       "removed": "Removed",
       "photos": "{count, plural, one {# photo} other {# photos}} attached",
-      "resolvedOn": "Closed on {date}"
+      "resolvedOn": "Closed on {date}",
+      "askSupport": "Ask support about this report"
     },
     "sellRequests": {
       "title": "My sell requests",
@@ -2558,6 +2559,7 @@
         "item": "Item",
         "total": "Total",
         "download": "PDF",
+        "askSupport": "Ask support",
         "pages": "Invoice pages",
         "prev": "Previous",
         "next": "Next",
@@ -3528,6 +3530,8 @@
       "store": "On behalf of",
       "storePersonal": "Myself",
       "storeHint": "Writing for your store gives its plan's priority.",
+      "related": "About #{id}",
+      "unlink": "Remove",
       "subject": "Subject",
       "subjectPlaceholder": "In a few words",
       "message": "Message",
