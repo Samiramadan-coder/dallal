@@ -5,7 +5,7 @@ import { toast } from "@/lib/toast";
 import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
-import { useRouter } from "@/i18n/navigation";
+import { useHardNavigate } from "@/i18n/navigation";
 import { useUser } from "@/providers/user-data";
 import { selectStore } from "@/lib/store-team-actions";
 import { STORE_HOME } from "@/constants/account-menu";
@@ -19,7 +19,7 @@ export default function StorePicker({ className, triggerClassName }: {
 }) {
   const t = useTranslations("Dashboard.team");
   const { user } = useUser();
-  const router = useRouter();
+  const navigate = useHardNavigate();
   const [pending, startTransition] = useTransition();
 
   if (!user?.store || user.stores.length < 2) return null;
@@ -31,8 +31,8 @@ export default function StorePicker({ className, triggerClassName }: {
         toast.error(result.message);
         return;
       }
-      router.push(STORE_HOME);
-      router.refresh();
+      // A full load: the header and sidebar then show the new store
+      navigate(STORE_HOME);
     });
   }
 

@@ -5,7 +5,7 @@ import { toast } from "@/lib/toast";
 import { useTranslations } from "next-intl";
 import { Store } from "lucide-react";
 
-import { useRouter } from "@/i18n/navigation";
+import { useHardNavigate, useRouter } from "@/i18n/navigation";
 import { Spinner } from "@/components/ui/spinner";
 import { answerInvitation } from "@/lib/store-team-actions";
 import { STORE_HOME } from "@/constants/account-menu";
@@ -17,6 +17,7 @@ import type { StoreInvitation } from "@/types/my-store";
 export default function StoreInvitations({ invitations }: { invitations: StoreInvitation[] }) {
   const t = useTranslations("Account.overview.invitations");
   const router = useRouter();
+  const navigate = useHardNavigate();
   const [pending, startTransition] = useTransition();
 
   function answer(invitation: StoreInvitation, accept: boolean) {
@@ -27,7 +28,9 @@ export default function StoreInvitations({ invitations }: { invitations: StoreIn
         return;
       }
       if (result.data.message) toast.success(result.data.message);
-      if (accept) router.push(STORE_HOME);
+      // Accepting switches to that store: a full load, so the header and
+      // sidebar show it too
+      if (accept) return navigate(STORE_HOME);
       router.refresh();
     });
   }

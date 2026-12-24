@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useParams } from "next/navigation";
+import { useLocale } from "next-intl";
 import { base } from "./base-navigation";
 import { withCountry } from "./country-href";
 
@@ -22,6 +23,21 @@ export function usePathname(): string {
     return pathname.slice(country.length + 1);
   }
   return pathname;
+}
+
+// A full page load of a path in the current country. For a switch of who
+// the user acts as (e.g. another store): a client navigation keeps the
+// shared layouts, and with them the old user in the header and sidebar
+export function useHardNavigate() {
+  const locale = useLocale();
+  const current = useCountryParam();
+
+  return useCallback(
+    (href: string) => {
+      window.location.assign(base.getPathname({ href: withCountry(href, current), locale }));
+    },
+    [locale, current],
+  );
 }
 
 type BaseRouter = ReturnType<typeof base.useRouter>;

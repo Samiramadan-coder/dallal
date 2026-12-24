@@ -3,6 +3,7 @@
 export { Link } from "./link";
 export {
   useCountryParam,
+  useHardNavigate,
   usePathname,
   useRouter,
 } from "./client-navigation";
