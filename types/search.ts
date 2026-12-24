@@ -102,7 +102,7 @@ export type HomeData = {
   featured: ListingCard[];
   latest_near_you: ListingCard[];
   verified_shops: HomeShop[];
-  // TODO: only ever seen empty; assumed to be listing cards
+  // The individual market's listings, kept apart from the stores' ones
   individual_market: ListingCard[];
   sell_gold: { title: string; subtitle: string; action: string } | null;
 };

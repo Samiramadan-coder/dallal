@@ -4,6 +4,7 @@ import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import SectionHeading from "./section-heading";
 import { getCategories } from "@/lib/api/catalog";
 import { getHome } from "@/lib/api/home";
+import { getSite } from "@/lib/api/site";
 import { headingFont } from "@/constants/marketplace";
 import { getLocale, getTranslations } from "next-intl/server";
 
@@ -14,10 +15,20 @@ export default async function Categories() {
   const locale = await getLocale();
   const t = await getTranslations("Home.categories");
   const tCount = await getTranslations("Browse.toolbar");
-  const [categories, home] = await Promise.all([
+  const [merchant, home, site] = await Promise.all([
     getCategories("merchant"),
     getHome(),
+    getSite(),
   ]);
+  // The admin's featured categories, in their order (GET /v1/site), else
+  // every store category
+  const featured = site?.featured_categories ?? [];
+  const categories = featured.length
+    ? featured.flatMap((f) => {
+        const category = merchant.find((c) => c.key === f.key);
+        return category ? [{ ...category, image: f.image_url ?? category.image }] : [];
+      })
+    : merchant;
   const counts = new Map(
     home?.categories.map((c) => [c.key, c.listings_count]),
   );
