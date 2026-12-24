@@ -7,7 +7,7 @@ import { redirect } from "@/i18n/server-navigation";
 import { api } from "@/lib/api/client";
 import { VIEW_AS_COOKIE_NAME, viewAsCookies } from "@/lib/api/auth-cookie";
 import { clearSession } from "@/lib/api/auth-token";
-import { ApiError, runAction } from "@/lib/api/errors";
+import { ApiError, UnauthorizedError, runAction } from "@/lib/api/errors";
 import type { ActionResult } from "@/lib/api/errors";
 import { resolveLocale } from "@/lib/api/locale";
 import { getCountryCode } from "@/lib/api/selected-country";
@@ -26,22 +26,27 @@ export async function startViewAs(
   token: unknown,
 ): Promise<ActionResult<{ name: string; redirectTo: string }>> {
   return runAction(async () => {
+    const invalid = async () =>
+      new ApiError(400, (await getTranslations("ViewAs"))("invalid"));
     if (
       typeof token !== "string" ||
       !token.trim() ||
       token.length > TOKEN_MAX_LENGTH
     ) {
-      const t = await getTranslations("ViewAs");
-      throw new ApiError(400, t("invalid"));
+      throw await invalid();
     }
 
-    // Checked before anything is stored: an expired or wrong token answers
-    // 401, shown as the API's message instead of sending to sign-in
-    const { data } = await api.get<{ data: MeResponse }>("/v1/me", {
-      auth: false,
-      skipAuthRedirect: true,
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    // Checked before anything is stored. An expired or wrong token answers
+    // 401 ("You are not signed in."): say the link is bad instead
+    const { data } = await api
+      .get<{ data: MeResponse }>("/v1/me", {
+        auth: false,
+        skipAuthRedirect: true,
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .catch(async (error: unknown) => {
+        throw error instanceof UnauthorizedError ? await invalid() : error;
+      });
 
     // Worked out before anything is stored, so a failure leaves no session
     const redirectTo = localizePath(
