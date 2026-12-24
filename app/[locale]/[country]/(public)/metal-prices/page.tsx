@@ -75,7 +75,8 @@ export default function Page() {
           <PricesBoard />
         </Suspense>
         <NearbyStores />
-        <PriceAlert />
+        {/* Hidden until the API has price alerts: it saved nothing */}
+        {false && <PriceAlert />}
         <Cta />
         <Faq />
       </div>

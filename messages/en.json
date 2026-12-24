@@ -1487,7 +1487,7 @@
         "newMatches": "{count} new",
         "matches": "{count, plural, =0 {No matches yet} one {# match} other {# matches}}",
         "lastSent": "Last sent {date}",
-        "active": "Alert is on",
+        "active": "Send this alert",
         "frequency": "How often",
         "instant": "Instantly",
         "daily": "Once a day",
