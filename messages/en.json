@@ -3594,6 +3594,7 @@
     "all": "All",
     "unread": "Unread",
     "unreadDot": "Unread",
+    "more": "More",
     "markRead": "Mark as read",
     "markAllRead": "Mark all read",
     "empty": "No notifications yet.",
