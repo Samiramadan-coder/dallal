@@ -65,8 +65,10 @@ export type ApiUser = {
   avatar_url: string | null;
   // ISO date; optional until the API sends it
   created_at?: string | null;
-  primary_country: Country | null;
-  browse_country: Country | null;
+  // Country codes ("SA"), not objects. primary_country is the user's own
+  // country: their listings are posted there
+  primary_country: string | null;
+  browse_country: string | null;
   city_id: number | null;
   // In the request's language (DH-123)
   city?: { id: number; name: string } | null;

@@ -215,7 +215,9 @@ export default function PersonalDetails({
         onOpenChange={setIsChangingPhone}
         countries={countries}
         defaultCountryId={
-          primaryPhone?.country.id ?? user.primary_country?.id ?? undefined
+          primaryPhone?.country.id ??
+          countries.find((c) => c.code.toUpperCase() === user.primary_country?.toUpperCase())?.id ??
+          undefined
         }
       />
     </section>

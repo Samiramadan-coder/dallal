@@ -17,6 +17,8 @@ export type ListingWizardContext = {
   // Its form fields (see formFields)
   fields: CatalogField[];
   cities: City[];
+  // The listing country's currency code ("SAR"): prices are typed in it
+  currency: string | null;
   // The saved draft, once there is one (photos need its id)
   listing: Listing | null;
   setListing: (listing: Listing) => void;

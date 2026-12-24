@@ -44,6 +44,7 @@ export default function ListingWizard({
   categories,
   commonFields,
   cities,
+  currency = null,
   makingCategories = [],
   silverRates = null,
   listing: saved = null,
@@ -54,6 +55,8 @@ export default function ListingWizard({
   categories: CatalogCategory[];
   commonFields: CatalogField[];
   cities: City[];
+  // The listing country's currency code
+  currency?: string | null;
   // Categories the store has a usual making charge for (store mode)
   makingCategories?: string[];
   // Silver's price per gram by purity, for a store's live silverware
@@ -190,7 +193,7 @@ export default function ListingWizard({
       <Progress step={step} />
 
       <ListingWizardProvider
-        value={{ mode, category, fields, cities, listing, setListing, hasMakingDefault, silverRates }}
+        value={{ mode, category, fields, cities, currency, listing, setListing, hasMakingDefault, silverRates }}
       >
         <FormProvider {...form}>
           <form

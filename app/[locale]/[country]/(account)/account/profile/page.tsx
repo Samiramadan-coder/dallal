@@ -23,7 +23,7 @@ export default async function Page() {
   // The user's city belongs to their primary country; fall back to the
   // country in the URL when they haven't set one
   const countryCode =
-    user?.primary_country?.code ?? (await getSelectedCountry())?.code;
+    user?.primary_country ?? (await getSelectedCountry())?.code;
   const [cities, countries] = await Promise.all([
     countryCode ? getCities(countryCode) : [],
     getCountries(),
