@@ -10,7 +10,8 @@ import { Spinner } from "@/components/ui/spinner";
 // user drags the map until the pin sits on the shop. Tiles are OpenStreetMap's
 // unless NEXT_PUBLIC_MAP_TILES_URL ({z}/{x}/{y}) points elsewhere
 const TILES_URL =
-  process.env.NEXT_PUBLIC_MAP_TILES_URL ??
+  // An empty value (e.g. a blank line in .env) counts as unset
+  process.env.NEXT_PUBLIC_MAP_TILES_URL ||
   "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
 const TILE = 256;
