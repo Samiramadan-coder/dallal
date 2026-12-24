@@ -31,12 +31,21 @@ export type AccountHold = {
   until: string | null;
   // The support-only token; null if the API didn't send one
   token: string | null;
+  // appeal.allowed: whether an appeal can be opened (once per sanction).
+  // null when the API didn't say
+  appealAllowed: boolean | null;
+  // appeal.ticket_id: the appeal already opened for this sanction
+  appealTicketId: number | null;
 };
 
 type HoldCookie = AccountHold & { expires_in: number };
 
 function text(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+function positiveId(value: unknown): number | null {
+  return typeof value === "number" && Number.isInteger(value) && value > 0 ? value : null;
 }
 
 // Reads the hold from a login 403, or null for any other error.
@@ -49,6 +58,8 @@ export function accountHoldFrom(error: unknown): HoldCookie | null {
   if (!data) return null;
   if (data.status !== "suspended" && data.status !== "banned") return null;
   const support = (data.support ?? {}) as Record<string, unknown>;
+  // { allowed, ticket_id } (DH-150)
+  const appeal = (data.appeal ?? {}) as Record<string, unknown>;
 
   const expiresIn =
     [support.expires_in, data.support_expires_in, data.expires_in].find(
@@ -61,6 +72,8 @@ export function accountHoldFrom(error: unknown): HoldCookie | null {
     until: data.status === "banned" ? null : text(data.until),
     token:
       text(support.token) ?? text(data.support_token) ?? text(data.token),
+    appealAllowed: typeof appeal.allowed === "boolean" ? appeal.allowed : null,
+    appealTicketId: positiveId(appeal.ticket_id),
     expires_in: expiresIn,
   };
 }
@@ -93,6 +106,8 @@ export async function getAccountHold(): Promise<AccountHold | null> {
       reason: text(v.reason),
       until: text(v.until),
       token: text(v.token),
+      appealAllowed: typeof v.appealAllowed === "boolean" ? v.appealAllowed : null,
+      appealTicketId: positiveId(v.appealTicketId),
     };
   } catch {
     return null;
@@ -119,22 +134,26 @@ export type AppealState =
   // The latest appeal with its messages, or none yet
   | { kind: "ok"; ticket: SupportTicket | null };
 
-// The account's latest appeal (the list is newest activity first)
+// The appeal of this sanction: the one the sign-in named (appeal.ticket_id),
+// else the account's latest (the list is newest activity first)
 export async function getAppeal(): Promise<AppealState> {
   const hold = await getAccountHold();
   if (!hold?.token) return { kind: "expired" };
   const options = holdOptions(hold.token);
 
   try {
-    const list = await api.get<{ data: { data: SupportTicket[] } }>(
-      "/v1/my/support/tickets",
-      { ...options, query: { status: "all" } },
-    );
-    const latest = list.data.data.find((t) => t.category === APPEAL_CATEGORY);
-    if (!latest) return { kind: "ok", ticket: null };
+    let id = hold.appealTicketId;
+    if (!id) {
+      const list = await api.get<{ data: { data: SupportTicket[] } }>(
+        "/v1/my/support/tickets",
+        { ...options, query: { status: "all" } },
+      );
+      id = list.data.data.find((t) => t.category === APPEAL_CATEGORY)?.id ?? null;
+    }
+    if (!id) return { kind: "ok", ticket: null };
 
     const res = await api.get<{ data: SupportTicket }>(
-      `/v1/my/support/tickets/${toId(latest.id, "ticket")}`,
+      `/v1/my/support/tickets/${toId(id, "ticket")}`,
       options,
     );
     return { kind: "ok", ticket: res.data };

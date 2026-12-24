@@ -232,6 +232,8 @@
       "noEnd": "Until further notice",
       "appealButton": "Appeal the decision",
       "noAppeal": "An appeal can't be opened right now. Sign in again later.",
+      "followAppeal": "Follow your appeal",
+      "appealNotAllowed": "This decision has already been appealed once, so a new appeal can't be opened.",
       "home": "Back to home",
       "expired": {
         "title": "Your appeal session has ended",

@@ -18,7 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
 // The appeal of a suspended or banned account: the short form, then the
 // ticket with support's replies. Everything goes with the support token
 export default async function Page() {
-  if (!(await getAccountHold())) {
+  const hold = await getAccountHold();
+  if (!hold) {
     return redirect({ href: SIGN_IN_PATH, locale: await getLocale() });
   }
 
@@ -37,6 +38,14 @@ export default async function Page() {
     );
   } else if (appeal.ticket && appeal.ticket.status !== "closed") {
     content = <AppealThread ticket={appeal.ticket} />;
+  } else if (hold.appealAllowed === false) {
+    // Once per sanction (appeal_used): the closed one stays readable
+    content = (
+      <>
+        {appeal.ticket && <AppealThread ticket={appeal.ticket} />}
+        <p className="rounded-xl bg-[#f7f4ee] px-4 py-3 text-sm text-[#4A4840]">{t("appealNotAllowed")}</p>
+      </>
+    );
   } else {
     // None yet, or the last one was closed: it stays readable above a new one
     content = (

@@ -1,6 +1,9 @@
 import { Ban, CirclePause, MessageSquareWarning } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 
+import { countryTimeZone } from "@/constants/time-zones";
+import { getCountryCode } from "@/lib/api/selected-country";
+
 import { Link } from "@/i18n/navigation";
 import type { AccountHold } from "@/lib/api/account-hold";
 import { APPEAL_PATH } from "@/lib/auth-routes";
@@ -8,9 +11,10 @@ import { APPEAL_PATH } from "@/lib/auth-routes";
 // Suspended: the reason and the end date. Banned: the reason, no date.
 // Both can appeal while the support-only token lasts
 export default async function AccountHoldCard({ hold }: { hold: AccountHold }) {
-  const [t, format] = await Promise.all([
+  const [t, format, country] = await Promise.all([
     getTranslations("Auth.Hold"),
     getFormatter(),
+    getCountryCode(),
   ]);
   const banned = hold.status === "banned";
   const Icon = banned ? Ban : CirclePause;
@@ -47,6 +51,8 @@ export default async function AccountHoldCard({ hold }: { hold: AccountHold }) {
                   {format.dateTime(new Date(hold.until), {
                     dateStyle: "long",
                     timeStyle: "short",
+                    // The country's clock, not the server's
+                    timeZone: countryTimeZone(country),
                   })}
                 </time>
               ) : (
@@ -57,17 +63,19 @@ export default async function AccountHoldCard({ hold }: { hold: AccountHold }) {
         )}
       </dl>
 
-      {hold.token ? (
+      {/* appeal.ticket_id: follow the appeal already sent. appeal.allowed
+          false and none sent: no appeal for this sanction */}
+      {hold.token && (hold.appealTicketId || hold.appealAllowed !== false) ? (
         <Link
           href={APPEAL_PATH}
           className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0F4A31] px-5 text-sm font-bold text-white hover:opacity-90"
         >
           <MessageSquareWarning className="size-4" aria-hidden />
-          {t("appealButton")}
+          {t(hold.appealTicketId ? "followAppeal" : "appealButton")}
         </Link>
       ) : (
         <p className="rounded-xl bg-[#f7f4ee] px-4 py-3 text-sm text-[#4A4840]">
-          {t("noAppeal")}
+          {t(hold.token && hold.appealAllowed === false ? "appealNotAllowed" : "noAppeal")}
         </p>
       )}
 
