@@ -93,7 +93,7 @@ function parseRetryAfter(value: string | null): number {
     : DEFAULT_RETRY_AFTER;
 }
 
-// 5xx: always carries the generic message
+// 5xx: the generic message, unless the API answered it on purpose with a code
 export class ServerError extends ApiError {
   constructor(status: number, message: string, body?: unknown) {
     super(status, message, body);
@@ -177,7 +177,15 @@ export async function createResponseError(
       `[api] ${context.method} ${context.url} → ${status}`,
       snippet(text),
     );
-    return new ServerError(status, context.genericMessage, body);
+    // A crash gets the generic message. A 5xx the API answers on purpose,
+    // with a code (e.g. 503 payments_unavailable), keeps its own message
+    const data = isRecord(json?.data) ? json.data : undefined;
+    const deliberate = typeof data?.code === "string" && data.code.trim() !== "";
+    return new ServerError(
+      status,
+      deliberate && backendMessage ? backendMessage : context.genericMessage,
+      body,
+    );
   }
 
   switch (status) {
