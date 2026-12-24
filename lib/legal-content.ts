@@ -1,6 +1,9 @@
 import "server-only";
 
 import { notFound } from "next/navigation";
+
+import { redirect } from "@/i18n/server-navigation";
+import { resolveLocale } from "@/lib/api/locale";
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import { PROHIBITED_HEADING, type LegalDocument } from "@/constants/legal";
@@ -36,14 +39,21 @@ async function loadDocument(doc: LegalDocument): Promise<LoadedLegal> {
   return { title: page.title, date, intro: intro.length ? intro : null, sections };
 }
 
-// Terms, Privacy, or just the terms' prohibited-items section (404 while
-// the terms have none)
+// Whether the terms have a prohibited-items section (the tab shows only then)
+export async function hasProhibitedSection(): Promise<boolean> {
+  const page = await getStaticPage("terms");
+  if (!page?.body.trim()) return false;
+  return parseMarkdown(page.body).sections.some((s) => PROHIBITED_HEADING.test(s.title));
+}
+
+// Terms, Privacy, or just the terms' prohibited-items section. While the
+// terms have none, links to it (the footer) open the terms instead
 export async function loadLegal(view: LegalView): Promise<LoadedLegal> {
   if (view !== "prohibited") return loadDocument(view);
 
   const [terms, t] = await Promise.all([loadDocument("terms"), getTranslations("Legal")]);
   const section = terms.sections.find((s) => PROHIBITED_HEADING.test(s.title));
-  if (!section) notFound();
+  if (!section) return redirect({ href: "/legal/terms", locale: await resolveLocale() });
 
   return { title: t("prohibited"), date: terms.date, intro: null, sections: [section] };
 }

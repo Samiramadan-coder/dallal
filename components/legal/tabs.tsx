@@ -10,13 +10,14 @@ const tabs = [
   { key: "prohibited", href: "/legal/prohibited" },
 ] as const;
 
-export default function LegalTabs() {
+// prohibited: whether the terms have that section (else no tab for it)
+export default function LegalTabs({ prohibited }: { prohibited: boolean }) {
   const t = useTranslations("Legal");
   const pathname = usePathname();
 
   return (
     <div className="mb-10 flex w-fit items-center gap-1 rounded-xl border border-[rgba(27,107,74,0.1)] bg-white p-1 shadow-sm">
-      {tabs.map((tab) => {
+      {tabs.filter((tab) => prohibited || tab.key !== "prohibited").map((tab) => {
         const active = pathname.startsWith(tab.href);
         return (
           <Link
