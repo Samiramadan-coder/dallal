@@ -60,7 +60,7 @@ export function CountryDropdown({ countries }: { countries: Country[] }) {
         <DropdownMenuContent
           align="start"
           sideOffset={8}
-          className="w-56 rounded-xl border border-primary/15 bg-card p-0"
+          className="w-64 rounded-xl border border-primary/15 bg-card p-0"
         >
           <DropdownMenuLabel className="px-4 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
             {t("selectCountry")}
@@ -80,32 +80,31 @@ export function CountryDropdown({ countries }: { countries: Country[] }) {
                   active && "bg-primary/8",
                 )}
               >
-                <span
-                  className="flex min-w-0 flex-1 items-center gap-3"
-                >
+                <span className="flex min-w-0 flex-1 items-center gap-3">
                   <CountryFlag country={country} />
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-sm font-bold text-[#F5F0E8]">
                       {country.name}
                     </span>
-                    <span className="text-[10px] text-[rgba(245,240,232,0.5)]">
+                    {/* "Coming soon" sits under the name, so the name keeps the
+                        row's full width */}
+                    <span className="flex flex-wrap items-center gap-x-1.5 whitespace-nowrap text-[10px] text-[rgba(245,240,232,0.5)]">
                       {country.currency} · {country.dial_code}
+                      {!live && (
+                        <span className="flex items-center gap-1 font-bold uppercase tracking-wider text-primary">
+                          <Bell className="size-2.5" aria-hidden />
+                          {t("comingSoon")}
+                        </span>
+                      )}
                     </span>
                   </span>
                 </span>
-                {active && <Check className="size-3.5 text-primary" />}
-                {!live && (
-                  <span className="flex items-center gap-1 whitespace-nowrap rounded-full border border-primary/40 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">
-                    <Bell className="size-2.5" />
-                    {t("comingSoon")}
-                  </span>
-                )}
+                {active && <Check className="size-3.5 shrink-0 text-primary" />}
               </DropdownMenuItem>
             );
           })}
         </DropdownMenuContent>
       </DropdownMenu>
-
     </>
   );
 }
