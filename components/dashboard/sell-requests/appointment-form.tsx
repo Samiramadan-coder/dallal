@@ -22,15 +22,18 @@ function toLocalInput(date: Date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-// The store sets the visit, and can change it until the final price
+// The store or the seller sets the visit, and can change it until the
+// final price. Only the store picks the branch
 export default function AppointmentForm({
   dealId,
   appointment,
   branches,
+  as = "store",
 }: {
   dealId: number;
   appointment: SellAppointment | null;
   branches: AppointmentBranch[];
+  as?: "store" | "seller";
 }) {
   const t = useTranslations("Account.sellRequests.deal.storeActions.appointment");
   const { pending, run } = useOfferAction();
@@ -63,7 +66,7 @@ export default function AppointmentForm({
     setNow(current);
     if (!valid || time <= current) return;
     const branchId = branch ? Number(branch) : null;
-    run(() => setAppointment(dealId, new Date(at).toISOString(), branchId, note), {
+    run(() => setAppointment(dealId, new Date(at).toISOString(), branchId, note, as), {
       done: () => setOpen(false),
       onFieldErrors: (errors) => setAtError(errors.at ?? null),
     });
@@ -116,8 +119,8 @@ export default function AppointmentForm({
       )}
 
       <Textarea
-        aria-label={t("note")}
-        placeholder={t("note")}
+        aria-label={t(as === "seller" ? "noteStore" : "note")}
+        placeholder={t(as === "seller" ? "noteStore" : "note")}
         value={note}
         onChange={(event) => setNote(event.target.value)}
         maxLength={500}

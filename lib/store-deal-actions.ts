@@ -4,7 +4,7 @@ import { actingAs } from "@/lib/active-store";
 import { api } from "@/lib/api/client";
 import { runAction, type ActionResult } from "@/lib/api/errors";
 import { getServerMessages } from "@/lib/api/messages";
-import { toId } from "@/lib/listing-mode";
+import { toId, writeHeaders } from "@/lib/listing-mode";
 import { requireStore } from "@/lib/store-session";
 import { OFFER_MAKERS } from "@/types/my-store";
 import { PRICE_REASONS, type PriceReason } from "@/types/sell-request";
@@ -21,12 +21,14 @@ async function dealUrl(dealId: number, step: string) {
 }
 
 // The visit: in the future, at one of the store's approved branches.
+// Set by the store or by the seller (as themselves, without a branch).
 // Changeable until the final price (422 deal_step after)
 export async function setAppointment(
   dealId: number,
   at: string,
   branchId: number | null,
   note: string,
+  as: "store" | "seller" = "store",
 ): Promise<Result> {
   // Action arguments come from the client. A past time is likely a form left
   // open, so it gets a clear message rather than the generic one
@@ -39,8 +41,12 @@ export async function setAppointment(
     if (branchId !== null && (!Number.isInteger(branchId) || branchId <= 0)) throw new Error("Invalid branch");
     const text = typeof note === "string" ? note.trim() : "";
 
-    const { url, headers } = await dealUrl(dealId, "appointment");
-    const body = { at: new Date(time).toISOString(), ...(branchId && { branch_id: branchId }), ...(text && { note: text }) };
+    const { url, headers } =
+      as === "seller"
+        ? { url: `/v1/deals/${toId(dealId, "deal")}/appointment`, headers: await writeHeaders("personal") }
+        : await dealUrl(dealId, "appointment");
+    const branch = as === "store" ? branchId : null;
+    const body = { at: new Date(time).toISOString(), ...(branch && { branch_id: branch }), ...(text && { note: text }) };
     const res = await api.post<Response>(url, body, { headers });
     return { message: res.message ?? null };
   });

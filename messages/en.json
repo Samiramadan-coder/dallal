@@ -1805,6 +1805,7 @@
             "branch": "Branch",
             "branchPlaceholder": "Choose a branch",
             "note": "Note for the seller (optional)",
+            "noteStore": "Note for the store (optional)",
             "set": "Set appointment",
             "save": "Save changes",
             "change": "Change appointment",

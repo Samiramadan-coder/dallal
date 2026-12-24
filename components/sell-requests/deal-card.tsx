@@ -96,10 +96,16 @@ export default async function DealCard({
       )}
       {!isStore && deal.completed_at && <ReviewDealButton dealId={deal.id} title={tr("titles.store")} />}
 
-      {/* The store's steps: the visit until the final price, then paying */}
-      {isStore && canAct && !deal.cancelled_at && !deal.price_set_at && (
-        <AppointmentForm dealId={deal.id} appointment={appointment} branches={branches} />
+      {/* The visit, set by either side until the final price */}
+      {canAct && !deal.cancelled_at && !deal.price_set_at && (
+        <AppointmentForm
+          dealId={deal.id}
+          appointment={appointment}
+          branches={isStore ? branches : []}
+          as={isStore ? "store" : "seller"}
+        />
       )}
+      {/* The store's steps: the final price, then paying */}
       {isStore && canAct && !deal.cancelled_at && !deal.purchased_at && (
         <DealSteps
           dealId={deal.id}
