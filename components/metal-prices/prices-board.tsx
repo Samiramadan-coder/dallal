@@ -113,10 +113,16 @@ function RateCards() {
   const [metal] = useMetal();
   const money = useMoney();
   const metalRates = useMetalRates();
-  const rates = metalRates[metal].slice(0, 4);
+  const rates = metalRates[metal];
 
   return (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ul
+      className={cn(
+        "grid grid-cols-1 gap-4 sm:grid-cols-2",
+        // Every karat the API prices on one row (gold has five)
+        rates.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4",
+      )}
+    >
       {rates.map((rate, i) => (
         <li
           key={rate.label}
@@ -144,11 +150,13 @@ function RateCards() {
             <Change value={rate.change} className="text-xs" />
           </div>
 
-          <p className="mt-5">
+          <p className="mt-5 whitespace-nowrap">
             <span
               className={cn(
                 headingFont(locale),
-                "text-3xl font-bold text-foreground",
+                "whitespace-nowrap text-3xl font-bold text-foreground",
+                // Five cards a row: a size that keeps "AED 320.33" on one line
+                rates.length >= 5 && "lg:text-2xl",
               )}
             >
               {money(rate.price)}
@@ -356,7 +364,7 @@ function ConversionTable() {
   const [metal] = useMetal();
   const money = useMoney();
   const metalRates = useMetalRates();
-  const rates = metalRates[metal].slice(0, 4);
+  const rates = metalRates[metal];
 
   return (
     <div className="rounded-2xl border border-[rgba(27,107,74,0.1)] bg-white p-5 shadow-sm md:p-6">

@@ -21,7 +21,7 @@ const fieldClass =
 export default function PriceAlert() {
   const locale = useLocale();
   const t = useTranslations("MetalPrices.alert");
-  const rates = useMetalRates().gold.slice(0, 4);
+  const rates = useMetalRates().gold;
   const [purity, setPurity] = useState(rates[0]?.label ?? "");
   const [direction, setDirection] = useState<"above" | "below">("above");
   const [amount, setAmount] = useState("");
