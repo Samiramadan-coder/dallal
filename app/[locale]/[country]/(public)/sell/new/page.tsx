@@ -6,7 +6,7 @@ import { isIdVerified } from "@/lib/kyc";
 import { getCurrentUser } from "@/lib/session";
 import { redirect } from "@/i18n/server-navigation";
 import { getCatalog } from "@/lib/api/catalog";
-import { getCities } from "@/lib/api/global";
+import { getCities, getCountries } from "@/lib/api/global";
 import { getSelectedCountry } from "@/lib/api/selected-country";
 import { getMySellRequests } from "@/lib/api/sell-requests";
 import { SELL_CATEGORIES } from "@/lib/sell-form/fields";
@@ -29,16 +29,22 @@ export default async function Page() {
 
   // Selling needs a verified ID. The Start buttons ask for it first; this
   // catches a typed URL or a stale link
-  if (!isIdVerified(await getCurrentUser())) {
+  const user = await getCurrentUser();
+  if (!isIdVerified(user)) {
     return redirect({ href: SELL_PATH, locale });
   }
 
-  const [t, catalog, country, requests] = await Promise.all([
+  const [t, catalog, selected, countries, requests] = await Promise.all([
     getTranslations("Sell.new"),
     getCatalog(),
     getSelectedCountry(),
+    getCountries(),
     getMySellRequests(),
   ]);
+  // A request goes to the stores of the user's own country (city_id must be
+  // in it), whichever country they browse
+  const own = user?.primary_country?.toUpperCase();
+  const country = countries.find((c) => c.code.toUpperCase() === own) ?? selected;
   const cities = country ? await getCities(country.code) : [];
   const categories = catalog.categories.filter((category) => SELL_CATEGORIES.has(category.key));
 
