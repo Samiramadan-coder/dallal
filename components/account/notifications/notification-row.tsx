@@ -6,7 +6,7 @@ import { toast } from "@/lib/toast";
 
 import { Link, useRouter } from "@/i18n/navigation";
 import { markNotificationsRead } from "@/lib/notification-actions";
-import { notificationHref } from "@/lib/notification-link";
+import { NOTIFICATIONS_ARRIVED_EVENT, notificationHref } from "@/lib/notification-link";
 import { cn } from "@/lib/utils";
 import { useUser } from "@/providers/user-data";
 import type { AppNotification } from "@/types/notifications";
@@ -28,10 +28,11 @@ export default function NotificationRow({
   const { user } = useUser();
   const { id, read } = notification;
 
-  // The counts in the sidebar and the tabs follow
+  // The counts in the sidebar, the tabs and the header's bell follow
   function markRead() {
     markNotificationsRead([id]).then((result) => {
       if (!result.ok) toast.error(result.message);
+      else window.dispatchEvent(new Event(NOTIFICATIONS_ARRIVED_EVENT));
       router.refresh();
     });
   }
