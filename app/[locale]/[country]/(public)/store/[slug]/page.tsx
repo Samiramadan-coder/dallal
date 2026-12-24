@@ -6,7 +6,7 @@ import { routing } from "@/i18n/routing";
 import { localizePath } from "@/lib/auth-routes";
 import { headingFont } from "@/constants/marketplace";
 import { getCategories } from "@/lib/api/catalog";
-import { redirect } from "@/i18n/server-navigation";
+import { permanentRedirect } from "@/i18n/server-navigation";
 import {
   getStoreById,
   getStorePage,
@@ -36,6 +36,18 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
+// No store at this slug: /store/{id} (links that only know the id) goes to
+// the store's own URL, anything else is a 404. Never returns
+async function toStoreOrNotFound(slug: string, locale: string): Promise<never> {
+  const byId = /^\d+$/.test(slug) ? await getStoreById(Number(slug)) : null;
+  if (!byId) notFound();
+  return permanentRedirect({
+    href: `/store/${byId.slug}`,
+    locale,
+    country: byId.country.toLowerCase(),
+  });
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { country, slug } = await params;
   const [store, locale, t, selected] = await Promise.all([
@@ -44,7 +56,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     getTranslations("StoreProfile"),
     getSelectedCountry(),
   ]);
-  if (!store) return {};
+  // Here as well as in the page: search engines get the metadata first, so
+  // this gives them a real 404, or a 308 from /store/{id} to the slug
+  if (!store) return toStoreOrNotFound(slug, locale);
 
   // A store exists in one country only: its page has a version per
   // language, not per country (the layout's default lists every country)
@@ -80,16 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params, searchParams }: Props) {
   const { country, slug } = await params;
   const store = await getStorePage(country, slug);
-  if (!store) {
-    // /store/{id} (links that only know the id): go to the store's own URL
-    const byId = /^\d+$/.test(slug) ? await getStoreById(Number(slug)) : null;
-    if (!byId) notFound();
-    return redirect({
-      href: `/store/${byId.slug}`,
-      locale: await getLocale(),
-      country: byId.country.toLowerCase(),
-    });
-  }
+  if (!store) return toStoreOrNotFound(slug, await getLocale());
 
   const [locale, t, selected] = await Promise.all([
     getLocale(),
@@ -110,7 +115,11 @@ export default async function Page({ params, searchParams }: Props) {
 
   if (!store.available) {
     return page(
-      <StoreUnavailable storeId={store.id} name={store.name} />,
+      <StoreUnavailable
+        storeId={store.id}
+        name={store.name}
+        similarListings={store.similar_listings}
+      />,
     );
   }
 

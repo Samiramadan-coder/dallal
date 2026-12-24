@@ -1,5 +1,6 @@
 // A store's page and what its owner edits: /v1/stores/* and /v1/my/stores/*
 import type { Money } from "./plans";
+import type { ListingCard } from "./search";
 
 export type StoreCity = { id: number; name: string };
 
@@ -122,6 +123,8 @@ export type StorePage = {
   photos: StorePhoto[];
   policies: StorePolicies;
   delivers_in_country: boolean;
+  // Takes sell requests: people can offer it their gold
+  buys_gold?: boolean;
   trust: StoreTrust;
   gold_prices: StoreGoldPrice[];
   // Approved branches only
@@ -131,6 +134,8 @@ export type StorePage = {
   reviews: StoreReviewsSummary;
   // Always false for a guest
   is_following: boolean;
+  // Other stores' listings, for a store that isn't open (empty otherwise)
+  similar_listings?: ListingCard[];
 };
 
 // GET /v1/stores/{id}/share

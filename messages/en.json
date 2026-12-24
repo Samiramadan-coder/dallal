@@ -2822,7 +2822,9 @@
       "body": "{name} isn't taking orders on Dallal Hoolee right now. Here are similar pieces from other verified stores.",
       "similar": "Similar listings",
       "browse": "Find stores near you"
-    }
+    },
+    "buysGold": "Buys gold",
+    "delivers": "Delivers within the country"
   },
   "NearbyStores": {
     "meta": {

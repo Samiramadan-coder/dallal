@@ -1,5 +1,5 @@
 import Image from "@/components/reusable/app-image";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Coins, Truck } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/lib/utils";
@@ -7,6 +7,9 @@ import { headingFont } from "@/constants/marketplace";
 import type { StorePage } from "@/types/store-page";
 
 import { sectionCard } from "./section";
+
+const chip =
+  "inline-flex items-center gap-1 rounded-full bg-[rgba(27,107,74,0.08)] px-2.5 py-1 text-xs font-semibold text-[#1B6B4A]";
 
 // Cover, logo, name (in the page's language, the other beside it), the
 // verified badge and since when the store is on Dallal Hoolee
@@ -80,15 +83,30 @@ export default async function StoreHeader({
                 </span>
               )}
             </h1>
-            {store.verified && (
-              <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-[rgba(27,107,74,0.08)] px-2.5 py-1 text-xs font-semibold text-[#1B6B4A]">
-                <BadgeCheck className="size-3.5" />
-                {t("verified")}
-                {countryName && (
-                  <span className="text-muted-foreground">· {countryName}</span>
-                )}
-              </p>
-            )}
+            <div className="mt-2 flex flex-wrap gap-2">
+              {store.verified && (
+                <p className={chip}>
+                  <BadgeCheck className="size-3.5" aria-hidden />
+                  {t("verified")}
+                  {countryName && (
+                    <span className="text-muted-foreground">· {countryName}</span>
+                  )}
+                </p>
+              )}
+              {/* What the store offers besides its listings */}
+              {store.buys_gold && (
+                <p className={chip}>
+                  <Coins className="size-3.5" aria-hidden />
+                  {t("buysGold")}
+                </p>
+              )}
+              {store.delivers_in_country && (
+                <p className={chip}>
+                  <Truck className="size-3.5" aria-hidden />
+                  {t("delivers")}
+                </p>
+              )}
+            </div>
           </div>
         </div>
         <p className="mt-4 text-sm text-[#4A4840]">

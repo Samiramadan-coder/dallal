@@ -7,10 +7,12 @@ import { Link } from "@/i18n/navigation";
 import { headingFont } from "@/constants/marketplace";
 import { searchListings } from "@/lib/api/listings";
 import ListingCard from "@/components/reusable/listing-card";
+import type { ListingCard as ListingCardData } from "@/types/search";
 
 import Section from "./section";
 
-// Newest listings of other sellers; none when the search fails
+// Newest listings of other sellers, when the API sent none (similar_listings);
+// none when the search fails
 async function otherListings(storeId: number) {
   try {
     const { data } = await searchListings({ sort: "newest", per_page: 12 });
@@ -29,16 +31,21 @@ async function otherListings(storeId: number) {
 export default async function StoreUnavailable({
   storeId,
   name,
+  similarListings = [],
 }: {
   storeId: number;
   name: string;
+  // The API's similar listings of other stores
+  similarListings?: ListingCardData[];
 }) {
   const [locale, t] = await Promise.all([
     getLocale(),
     getTranslations("StoreProfile.unavailable"),
   ]);
   const font = headingFont(locale);
-  const similar = await otherListings(storeId);
+  const similar = similarListings.length
+    ? similarListings.slice(0, 4)
+    : await otherListings(storeId);
 
   return (
     <>
