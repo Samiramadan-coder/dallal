@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cookies } from "next/headers";
 import { unstable_rethrow } from "next/navigation";
 
 import { routing } from "@/i18n/routing";
@@ -8,6 +9,7 @@ import { getListing, getStoreListings } from "@/lib/api/listings";
 import { getLocation } from "@/lib/api/location";
 import { getStoreById, isFollowingStore } from "@/lib/api/stores";
 import { localizePath } from "@/lib/auth-routes";
+import { COUNTRY_COOKIE, isCountrySegment } from "@/lib/country";
 import type { Listing } from "@/types/listing";
 
 const DESCRIPTION_LENGTH = 160;
@@ -18,8 +20,12 @@ const MORE_FROM_STORE = 4;
 export async function loadListing(id: string): Promise<Listing | null> {
   const listingId = Number(id);
   if (!Number.isInteger(listingId) || listingId <= 0) return null;
-  const [location, token] = await Promise.all([getLocation(), getAuthToken()]);
-  return getListing(listingId, location?.lat, location?.lng, Boolean(token));
+  const [location, token, jar] = await Promise.all([getLocation(), getAuthToken(), cookies()]);
+  // The country the visitor browses (their own choice), not the URL's: the
+  // URL follows the listing's country, and the API then says it's abroad
+  const browse = jar.get(COUNTRY_COOKIE)?.value;
+  const country = isCountrySegment(browse) ? browse!.toUpperCase() : undefined;
+  return getListing(listingId, location?.lat, location?.lng, Boolean(token), country);
 }
 
 // A listing lives in one country: a version per language, not per country

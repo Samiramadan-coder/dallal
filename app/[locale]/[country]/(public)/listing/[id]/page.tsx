@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/lib/utils";
-import { redirect } from "@/i18n/server-navigation";
+import { permanentRedirect } from "@/i18n/server-navigation";
 import { headingFont } from "@/constants/marketplace";
 import { getCatalog } from "@/lib/api/catalog";
 import { listingSpecs } from "@/lib/listing-display";
@@ -19,6 +19,7 @@ import AmlNotice from "@/components/listing-page/aml-notice";
 import Badges from "@/components/listing-page/badges";
 import Breadcrumbs from "@/components/listing-page/breadcrumbs";
 import Description from "@/components/listing-page/description";
+import FairPriceCheck from "@/components/listing-page/fair-price-check";
 import Gallery from "@/components/listing-page/gallery";
 import ListingJsonLd from "@/components/listing-page/listing-json-ld";
 import MetaLine from "@/components/listing-page/meta-line";
@@ -35,9 +36,18 @@ import { availableUnits } from "@/lib/listing-units";
 type Props = { params: Promise<{ country: string; id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
+  const { country, id } = await params;
   const [listing, locale] = await Promise.all([loadListing(id), getLocale()]);
-  if (!listing) return {};
+  // Here as well as in the page: search engines get the metadata before the
+  // page streams, so this is what gives them a real 404 / 308 status
+  if (!listing) notFound();
+  if (listing.country.toLowerCase() !== country.toLowerCase()) {
+    return permanentRedirect({
+      href: `/listing/${listing.id}`,
+      locale,
+      country: listing.country.toLowerCase(),
+    });
+  }
 
   const title = `${listing.title} · ${listing.price.formatted}`;
   const description = listingSummary(listing);
@@ -72,7 +82,7 @@ export default async function Page({ params }: Props) {
   const locale = await getLocale();
   // The listing's own country, so there's one URL per language
   if (listing.country.toLowerCase() !== country.toLowerCase()) {
-    return redirect({
+    return permanentRedirect({
       href: `/listing/${listing.id}`,
       locale,
       country: listing.country.toLowerCase(),
@@ -154,6 +164,7 @@ export default async function Page({ params }: Props) {
                   contact={listing.status !== "sold"}
                   available={availableUnits(listing)}
                 />
+                <FairPriceCheck listing={listing} />
               </>
             )}
             <SellerCard

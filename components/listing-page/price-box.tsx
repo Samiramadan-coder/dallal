@@ -1,5 +1,5 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { Radio } from "lucide-react";
+import { MapPin, Radio } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
@@ -40,7 +40,21 @@ export default async function PriceBox({ listing }: { listing: Listing }) {
       <p className={cn(headingFont(locale), "text-4xl font-bold leading-tight rtl:text-right")} dir="ltr">
         {listing.price.formatted}
       </p>
-      <ApproxPrice price={listing.price} />
+      {listing.abroad ? (
+        // In another country than the one browsed: where, and about what it
+        // comes to in the visitor's currency (the API's, by the gold prices)
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-[#8A8678]">
+          <span className="inline-flex items-center gap-1 font-semibold text-[#1B6B4A]">
+            <MapPin className="size-3.5" aria-hidden />
+            {listing.abroad.label}
+          </span>
+          {listing.abroad.approx_price && (
+            <span dir="ltr">≈ {listing.abroad.approx_price.formatted}</span>
+          )}
+        </p>
+      ) : (
+        <ApproxPrice price={listing.price} />
+      )}
       {units && (
         <p className="mt-2 text-sm font-semibold text-[#1B6B4A]">
           {units.available > 0 ? t("available", units) : t("allReserved")}

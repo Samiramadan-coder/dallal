@@ -15,3 +15,15 @@ export async function redirect(
     href: withCountry(rest.href, country ?? (await getCountryCode())),
   });
 }
+
+// The same, permanent (308): for a URL that lives elsewhere for good, so
+// search engines move to the other one
+export async function permanentRedirect(
+  args: Parameters<typeof base.permanentRedirect>[0] & { country?: string },
+): Promise<never> {
+  const { country, ...rest } = args;
+  return base.permanentRedirect({
+    ...rest,
+    href: withCountry(rest.href, country ?? (await getCountryCode())),
+  });
+}

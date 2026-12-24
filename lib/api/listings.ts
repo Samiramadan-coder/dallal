@@ -66,12 +66,12 @@ const BUYER_VISIBLE: readonly ListingStatus[] = ["active", "reserved", "sold"];
 // "Recently viewed", so no second request is needed for that. Its owner
 // gets their own view of any status: keep only what buyers would see.
 // null = fall back to the public read (signed out meanwhile)
-async function readSignedIn(listingId: number, lat?: number, lng?: number) {
+async function readSignedIn(listingId: number, lat?: number, lng?: number, country?: string) {
   try {
     const res = await api.get<Envelope<Listing>>(`/v1/listings/${listingId}`, {
       cache: "no-store",
       skipAuthRedirect: true,
-      query: { lat, lng },
+      query: { lat, lng, country },
     });
     return BUYER_VISIBLE.includes(res.data.status) ? res.data : undefined;
   } catch (error) {
@@ -92,15 +92,18 @@ export const getListing = cache(
     lat?: number,
     lng?: number,
     signedIn = false,
+    // The visitor's browse country ("SA"): a listing elsewhere then carries
+    // `abroad`, with about its price in that country's currency
+    country?: string,
   ): Promise<Listing | null> => {
     if (signedIn) {
-      const listing = await readSignedIn(listingId, lat, lng);
+      const listing = await readSignedIn(listingId, lat, lng, country);
       if (listing !== null) return listing ?? null;
     }
     try {
       const res = await api.get<Envelope<Listing>>(`/v1/listings/${listingId}`, {
         ...PUBLIC,
-        query: { lat, lng },
+        query: { lat, lng, country },
       });
       return res.data;
     } catch (error) {

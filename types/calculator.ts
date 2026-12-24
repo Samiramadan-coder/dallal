@@ -57,3 +57,20 @@ export type CalculatorResult = {
   sell: SellResult;
   convert: ConvertResult;
 };
+
+// POST /v1/calculator/compare: a fixed-price gold listing against the fair
+// price, i.e. the gold value plus the average making charge per gram of live
+// gold listings of the same type and country (making_source "listings"), or
+// the admin's default (making_source "default")
+export type CompareResult = {
+  listing_id: number;
+  seller_price: Money;
+  fair_price: Money;
+  gold_value: Money;
+  average_making_per_gram: Money;
+  making_source: "listings" | "default" | (string & {});
+  difference: Money;
+  difference_pct: number;
+  badge: string | null;
+  badge_label: string | null;
+};

@@ -3386,7 +3386,19 @@
       "title": "Currently unavailable",
       "body": "{name} is not taking orders at the moment."
     },
-    "category": "Category"
+    "category": "Category",
+    "fairPrice": {
+      "title": "Is this price fair?",
+      "fair": "About the fair price for this piece.",
+      "below": "{pct}% below the fair price ({amount} less).",
+      "above": "{pct}% above the fair price ({amount} more).",
+      "goldValue": "Gold value today",
+      "makingAverage": "Usual making charge",
+      "makingDefault": "Standard making charge",
+      "perGram": "{price} / g",
+      "fairPrice": "Fair price",
+      "hint": "The fair price is today’s gold value plus the making charge stores in this country usually ask for this type of piece. Stones and brand are not included."
+    }
   },
   "Pagination": {
     "label": "Pages",

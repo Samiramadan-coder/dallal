@@ -157,6 +157,15 @@ export type Listing = {
   branch?: ListingBranch | null;
   similar?: ListingCard[];
   safety_tips?: string[];
+  // Set when the listing is in another country than the browse one (DH-67):
+  // a label such as "في السعودية", its price, and about what it comes to in
+  // the browse currency (by the 24K gold prices)
+  abroad?: {
+    country: string;
+    label: string;
+    price: Money;
+    approx_price: Money | null;
+  } | null;
 
   // The seller's view only (GET /listings/{id} hides them from buyers)
   store_id?: number | null;
