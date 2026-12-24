@@ -11,9 +11,12 @@ export type OfferStatusFilter = (typeof OFFER_STATUSES)[number];
 export default async function OfferStatusTabs({
   current,
   basePath = "/account/offers",
+  side,
 }: {
   current?: OfferStatusFilter;
   basePath?: "/account/offers" | "/dashboard/offers";
+  // Kept when switching status: the account's received offers
+  side?: "received";
 }) {
   const t = await getTranslations("Account.offers.tabs");
 
@@ -22,7 +25,10 @@ export default async function OfferStatusTabs({
       {[undefined, ...OFFER_STATUSES].map((status) => (
         <Link
           key={status ?? "all"}
-          href={status ? `${basePath}?status=${status}` : basePath}
+          href={{
+            pathname: basePath,
+            query: { ...(side && { side }), ...(status && { status }) },
+          }}
           aria-current={current === status ? "page" : undefined}
           className={cn(
             "relative rounded-lg px-3 py-1.5 text-xs font-bold",

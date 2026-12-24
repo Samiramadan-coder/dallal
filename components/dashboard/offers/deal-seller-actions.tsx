@@ -8,11 +8,20 @@ import { cancelClass, submitClass } from "@/components/account/profile/styles";
 import { useAccountAction } from "@/components/account/use-account-action";
 import { cancelReservation, markDealSold } from "@/lib/listing-deal-actions";
 import { cn } from "@/lib/utils";
+import type { ListingMode } from "@/types/listing";
 import CancelReservationDialog from "./cancel-reservation-dialog";
 
 // The store's moves while the piece is reserved: hand it over and mark it
 // sold, or end the reservation
-export default function DealSellerActions({ dealId, amount }: { dealId: number; amount: string }) {
+export default function DealSellerActions({
+  dealId,
+  amount,
+  mode = "store",
+}: {
+  dealId: number;
+  amount: string;
+  mode?: ListingMode;
+}) {
   const t = useTranslations("ListingDeal.seller");
   const [dialog, setDialog] = useState<"sold" | "cancel" | null>(null);
   const { pending, run } = useAccountAction();
@@ -39,14 +48,14 @@ export default function DealSellerActions({ dealId, amount }: { dealId: number; 
         cancel={t("soldDialog.keep")}
         confirm={t("markSold")}
         pending={pending}
-        onConfirm={() => run(() => markDealSold(dealId), close)}
+        onConfirm={() => run(() => markDealSold(dealId, mode), close)}
       />
 
       {dialog === "cancel" && (
         <CancelReservationDialog
           pending={pending}
           onClose={close}
-          onSubmit={(reason) => run(() => cancelReservation(dealId, reason), close)}
+          onSubmit={(reason) => run(() => cancelReservation(dealId, reason, mode), close)}
         />
       )}
     </div>

@@ -17,14 +17,20 @@ const MAX_PAGES = 5;
 // endpoint, so it reads /v1/my/deals until it found them all. Personal: the
 // buyer's side; store: the managed store's sales. Per user, never cached.
 // A deal it couldn't load is just missing: the offer row shows without it
-export async function getListingDeals(mode: ListingMode, ids: number[]): Promise<Map<number, ListingDeal>> {
+// side: the personal user's deals as a buyer by default; "selling" for their
+// own listings. The store only sells
+export async function getListingDeals(
+  mode: ListingMode,
+  ids: number[],
+  as: "buyer" | "seller" = mode === "personal" ? "buyer" : "seller",
+): Promise<Map<number, ListingDeal>> {
   const deals = new Map<number, ListingDeal>();
   const wanted = new Set(ids);
   if (wanted.size === 0) return deals;
 
   try {
     const headers = await readHeaders(mode);
-    const side = mode === "personal" ? "buying" : "selling";
+    const side = as === "buyer" ? "buying" : "selling";
     for (let page = 1; page <= MAX_PAGES; page++) {
       const res = await api.get<{ data: DealPage }>("/v1/my/deals", { headers, query: { side, page } });
       for (const deal of res.data.data) {

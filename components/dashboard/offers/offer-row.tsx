@@ -10,6 +10,7 @@ import RequestPhoto from "@/components/sell-requests/photo";
 import { Link } from "@/i18n/navigation";
 import { unitsText } from "@/lib/offer-amount";
 import type { ListingDeal } from "@/types/deal";
+import type { ListingMode } from "@/types/listing";
 import type { ListingOffer } from "@/types/listing-offer";
 import StoreOfferActions from "./offer-actions";
 
@@ -18,10 +19,13 @@ export default async function StoreOfferRow({
   offer,
   deal,
   canAct,
+  mode = "store",
 }: {
   offer: ListingOffer;
   deal?: ListingDeal;
   canAct: boolean;
+  // "personal": a person's offer on their own listing
+  mode?: ListingMode;
 }) {
   const [t, tu, locale] = await Promise.all([
     getTranslations("Dashboard.offers"),
@@ -68,7 +72,7 @@ export default async function StoreOfferRow({
         )}
         {offer.chat_thread_id && (
           <Link
-            href={`/dashboard/messages?thread=${offer.chat_thread_id}`}
+            href={`${mode === "store" ? "/dashboard" : "/account"}/messages?thread=${offer.chat_thread_id}`}
             className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#1B6B4A] hover:underline"
           >
             <MessageCircle className="size-3.5" aria-hidden />
@@ -86,8 +90,8 @@ export default async function StoreOfferRow({
         {offer.vs_price && <p className="max-w-52 text-xs text-muted-foreground">{offer.vs_price.text}</p>}
       </div>
 
-      {canAct && <StoreOfferActions offer={offer} />}
-      {deal && <DealPanel deal={deal} side="seller" canAct={canAct} />}
+      {canAct && <StoreOfferActions offer={offer} mode={mode} />}
+      {deal && <DealPanel deal={deal} side="seller" canAct={canAct} mode={mode} />}
     </StaggerItem>
   );
 }

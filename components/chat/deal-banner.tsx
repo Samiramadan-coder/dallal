@@ -29,7 +29,8 @@ export default async function DealBanner({
   const sold = !!deal.sold_at || deal.status === "sold";
   if (cancelled || completed) return null;
 
-  const buyer = mode === "personal";
+  // A person can also be the seller, on their own listing
+  const buyer = deal.you_are === "buyer";
   const total = deal.final_amount ?? deal.offer_amount;
   // Several pieces: "2 × 350 = 700", so the total isn't read as one piece's
   const units = unitsText(await getTranslations("OfferAmount"), await getLocale(), {
@@ -56,7 +57,7 @@ export default async function DealBanner({
       {!sold && !buyer && (
         <>
           <p className="mt-1 text-muted-foreground">{t("seller.hint")}</p>
-          {canSend && <DealSellerActions dealId={deal.id} amount={amount} />}
+          {canSend && <DealSellerActions dealId={deal.id} amount={amount} mode={mode} />}
         </>
       )}
       {!sold && buyer && <p className="mt-1 text-muted-foreground">{t("buyer.hint")}</p>}

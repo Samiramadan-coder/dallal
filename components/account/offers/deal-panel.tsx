@@ -7,6 +7,7 @@ import AppointmentTime from "@/components/sell-requests/appointment-time";
 import { getCurrentUser } from "@/lib/session";
 import StepList from "@/components/sell-requests/step-list";
 import type { ListingDeal } from "@/types/deal";
+import type { ListingMode } from "@/types/listing";
 import ConfirmReceived from "./confirm-received";
 
 // What happened after an offer was accepted: reserved → sold → confirmed.
@@ -16,9 +17,12 @@ export default async function DealPanel({
   deal,
   side,
   canAct = true,
+  mode = "store",
 }: {
   deal: ListingDeal;
   side: "buyer" | "seller";
+  // Who the seller acts as
+  mode?: ListingMode;
   // Store viewers only read
   canAct?: boolean;
 }) {
@@ -70,7 +74,7 @@ export default async function DealPanel({
           {side === "seller" && reserved && (
             <>
               <p className="mt-3 text-sm text-foreground">{t("seller.hint")}</p>
-              {canAct && <DealSellerActions dealId={deal.id} amount={amount} />}
+              {canAct && <DealSellerActions dealId={deal.id} amount={amount} mode={mode} />}
             </>
           )}
           {side === "seller" && sold && !completed && (

@@ -1507,7 +1507,8 @@
       },
       "offers": {
         "title": "My offers",
-        "description": "Offers you have sent to sellers"
+        "description": "Offers you have sent to sellers",
+        "receivedDescription": "Offers buyers sent on your listings"
       },
       "reports": {
         "title": "My reports",
@@ -1686,7 +1687,14 @@
         "errorWhole": "Enter a whole number.",
         "cancel": "Cancel",
         "submit": "Send"
-      }
+      },
+      "sides": {
+        "label": "Offers",
+        "sent": "Sent",
+        "received": "Received"
+      },
+      "emptyReceived": "No offers on your listings yet. Buyers' offers on what you post in the individual market show up here.",
+      "myListings": "My listings"
     },
     "reports": {
       "tabs": {

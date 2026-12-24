@@ -12,19 +12,22 @@ export function dealIds(offers: ListingOffer[] | undefined): number[] {
   return (offers ?? []).flatMap((offer) => (offer.deal_id ? [offer.deal_id] : []));
 }
 
-// The offers the signed-in user sent as a buyer. Per user, never cached.
+// The signed-in user's offers: sent as a buyer, or received on their own
+// listings in the individual market. Per user, never cached.
 // null = couldn't be loaded, never shown as an empty list
 export async function getMyOffers({
   status,
   page,
+  side = "sent",
 }: {
   status?: string;
   page?: number;
+  side?: "sent" | "received";
 }): Promise<ListingOfferList | null> {
   try {
     const res = await api.get<{ data: ListingOfferList }>("/v1/my/offers", {
       headers: await readHeaders("personal"),
-      query: { side: "sent", status, page },
+      query: { side, status, page },
     });
     return res.data;
   } catch (error) {

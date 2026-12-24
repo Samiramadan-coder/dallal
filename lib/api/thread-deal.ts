@@ -47,6 +47,6 @@ export async function getThreadDeal(
   }
 
   if (!offer?.deal_id) return { offer, deal: null };
-  const deals = await getListingDeals(mode, [offer.deal_id]);
+  const deals = await getListingDeals(mode, [offer.deal_id], offer.you_are);
   return { offer, deal: deals.get(offer.deal_id) ?? null };
 }
