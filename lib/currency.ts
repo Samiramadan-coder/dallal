@@ -45,8 +45,13 @@ export function formatMoney(
   code: string,
   locale: string,
   maximumFractionDigits = 2,
+  // 2 for amounts shown together, so 49.9 reads 49.90 next to 548.90
+  minimumFractionDigits = 0,
 ): string {
-  const amount = value.toLocaleString("en-US", { maximumFractionDigits });
+  const amount = value.toLocaleString("en-US", {
+    minimumFractionDigits: Math.min(minimumFractionDigits, maximumFractionDigits),
+    maximumFractionDigits,
+  });
   const label = currencyLabel(code, locale);
   return locale === "ar" ? `${amount} ${label}` : `${label} ${amount}`;
 }

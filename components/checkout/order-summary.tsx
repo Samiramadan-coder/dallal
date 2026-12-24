@@ -37,7 +37,6 @@ export default async function OrderSummary({ plan, cycle, change, pays, sub }: P
     getFormatter(),
     getLocale(),
   ]);
-  const money = (n: number) => formatMoney(n, plan.prices[cycle].currency, locale);
   const prorated = change === "upgrade" && sub?.status === "active" && Boolean(sub.cycle);
   const periodEnd = sub?.current_period_end ?? sub?.trial_ends_at;
 
@@ -50,6 +49,9 @@ export default async function OrderSummary({ plan, cycle, change, pays, sub }: P
   }
 
   const price = breakdown(plan, cycle);
+  // Cents on one line (VAT of 499 is 49.9) show on all of them: 49.90, 548.90
+  const cents = [price.net, price.vat, price.total].some((n) => !Number.isInteger(n)) ? 2 : 0;
+  const money = (n: number) => formatMoney(n, plan.prices[cycle].currency, locale, 2, cents);
 
   return (
     <section className="rounded-2xl border border-[#e2d9c6] bg-white p-6">
