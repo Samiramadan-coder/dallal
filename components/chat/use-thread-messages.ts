@@ -95,8 +95,15 @@ export function useThreadMessages({ mode, initial }: { mode: ChatMode; initial: 
     setHasMore(result.data.has_more);
   }
 
-  // What the user just sent
-  const add = useCallback((message: ChatMessage) => setMessages((list) => merge(list, [message])), []);
+  // What the user just sent. The thread list (from the server) then shows it
+  // as the last message and moves the thread to the top
+  const add = useCallback(
+    (message: ChatMessage) => {
+      setMessages((list) => merge(list, [message]));
+      router.refresh();
+    },
+    [router],
+  );
 
   return { thread, messages, hasMore, loadingOlder, loadOlder, add, sync };
 }
