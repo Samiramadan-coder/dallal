@@ -28,8 +28,8 @@ import {
 } from "@/types/profile";
 
 // Second card on the profile page: name, email, phone and city.
-// Only name and city are editable here; email is fixed and phones are
-// managed in their own section
+// Name, email and city are edited here (PUT /me); phones are managed in
+// their own dialog
 export default function PersonalDetails({
   cities,
   countries,
@@ -38,7 +38,7 @@ export default function PersonalDetails({
   countries: Country[];
 }) {
   const t = useTranslations("Profile.profileData");
-  const { user } = useUser();
+  const { user, setUser } = useUser();
   const [isChangingPhone, setIsChangingPhone] = useState(false);
 
   const {
@@ -47,11 +47,12 @@ export default function PersonalDetails({
     setError,
     reset,
     handleSubmit,
-    formState: { errors, isDirty, isSubmitting },
+    formState: { errors, isDirty, isSubmitting, dirtyFields },
   } = useForm<PersonalDetailsFormValues>({
     resolver: zodResolver(personalDetailsSchema(t)),
     values: {
       name: user?.name ?? "",
+      email: user?.email ?? "",
       city_id: user?.city_id ? String(user.city_id) : "",
     },
   });
@@ -64,13 +65,15 @@ export default function PersonalDetails({
   const onSubmit = async (values: PersonalDetailsFormValues) => {
     const result = await updatePersonalDetails({
       name: values.name,
+      // Only a changed email is sent: the API marks a new one unverified
+      ...(dirtyFields.email && values.email && { email: values.email }),
       city_id: values.city_id ? Number(values.city_id) : null,
       locale: user.locale,
     });
 
     if (!result.ok) {
       const fieldErrors = result.fieldErrors ?? {};
-      for (const field of ["name", "city_id"] as const) {
+      for (const field of ["name", "email", "city_id"] as const) {
         if (fieldErrors[field]) {
           setError(field, { message: fieldErrors[field] });
         }
@@ -79,7 +82,10 @@ export default function PersonalDetails({
       return;
     }
 
-    // Mark the saved values as the new baseline
+    // The saved profile, at once: the re-render after refresh() could
+    // still carry the old one. The saved values are the form's baseline
+    const { profile } = result.data;
+    setUser((u) => (u ? { ...u, ...profile } : u));
     reset(values);
     toast.success(result.data.message ?? t("profileUpdated"));
   };
@@ -112,16 +118,22 @@ export default function PersonalDetails({
           <LabeledField
             id="email"
             label={t("emailAddress")}
+            error={errors.email}
             labelClassName={labelClass}
           >
             <Input
-              id="email"
+              {...register("email")}
+              {...fieldA11yProps("email", errors.email)}
               type="email"
-              value={user.email ?? ""}
-              readOnly
+              autoComplete="email"
               dir="ltr"
               className={`${controlClass} rtl:text-end`}
             />
+            {dirtyFields.email && !errors.email && (
+              <p className="mt-1.5 text-xs text-muted-foreground">
+                {t("emailChangeHint")}
+              </p>
+            )}
           </LabeledField>
 
           <LabeledField

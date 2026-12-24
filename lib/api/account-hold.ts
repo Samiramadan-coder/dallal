@@ -40,16 +40,18 @@ function text(value: unknown): string | null {
 }
 
 // Reads the hold from a login 403, or null for any other error.
-// The token's field isn't documented yet: support_token, else token
+// The token is in data.support { token, expires_in } (DH-150); the flat
+// support_token / token names are kept as a fallback
 export function accountHoldFrom(error: unknown): HoldCookie | null {
   if (!(error instanceof ForbiddenError)) return null;
   const body = error.body as { data?: Record<string, unknown> } | undefined;
   const data = body?.data;
   if (!data) return null;
   if (data.status !== "suspended" && data.status !== "banned") return null;
+  const support = (data.support ?? {}) as Record<string, unknown>;
 
   const expiresIn =
-    [data.support_expires_in, data.expires_in].find(
+    [support.expires_in, data.support_expires_in, data.expires_in].find(
       (v): v is number => typeof v === "number" && v > 0,
     ) ?? HOLD_MAX_AGE;
 
@@ -57,7 +59,8 @@ export function accountHoldFrom(error: unknown): HoldCookie | null {
     status: data.status,
     reason: text(data.reason) ?? text(error.message),
     until: data.status === "banned" ? null : text(data.until),
-    token: text(data.support_token) ?? text(data.token),
+    token:
+      text(support.token) ?? text(data.support_token) ?? text(data.token),
     expires_in: expiresIn,
   };
 }

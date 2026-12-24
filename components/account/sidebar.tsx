@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useTransition } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import {
   BellRing,
@@ -25,7 +25,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { signOut } from "@/lib/auth";
+import { useSignOut } from "@/hooks/use-sign-out";
 import { useUser } from "@/providers/user-data";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ACCOUNT_SECTIONS, type AccountSection } from "@/constants/account";
@@ -104,7 +104,7 @@ function isActive(pathname: string, href: string, home: string) {
 export default function AccountSidebar({ mode }: { mode: AccountMode }) {
   const { t, sections, home, label, badge, identity } = useSidebar(mode);
   const pathname = usePathname();
-  const [loading, startTransition] = useTransition();
+  const [loading, signOut] = useSignOut();
 
   return (
     // top-40 = header (120px) + 40px gap; the height leaves the same gap below
@@ -165,7 +165,7 @@ export default function AccountSidebar({ mode }: { mode: AccountMode }) {
       <div className="border-t border-white/6 px-5 py-4">
         <button
           type="button"
-          onClick={() => startTransition(() => signOut())}
+          onClick={signOut}
           disabled={loading}
           className="flex items-center gap-2 text-xs text-card-foreground/60 hover:text-card-foreground disabled:opacity-60"
         >

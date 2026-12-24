@@ -112,6 +112,8 @@ export default function UnreadPoller() {
 
   useEffect(() => {
     let busy = false;
+    // Set on unmount: a poll still in flight then must not post or apply
+    let closed = false;
     // Tabs share one poll: the one that asks tells the others the answer
     const channel = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL) : null;
 
@@ -156,7 +158,7 @@ export default function UnreadPoller() {
       busy = true;
       try {
         const result = await getUnreadCounts(asked);
-        if (!result.ok) return;
+        if (!result.ok || closed) return;
         saveAnswer(asked, result.data);
         channel?.postMessage({ mode: asked, data: result.data } satisfies Broadcast);
         apply(asked, result.data);
@@ -174,6 +176,7 @@ export default function UnreadPoller() {
     const timer = setInterval(check, POLL_MS);
     document.addEventListener("visibilitychange", check);
     return () => {
+      closed = true;
       clearInterval(timer);
       document.removeEventListener("visibilitychange", check);
       channel?.removeEventListener("message", onBroadcast);

@@ -1,7 +1,6 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { redirect } from "@/i18n/server-navigation";
 import { api } from "@/lib/api/client";
 import { readSessionTokens } from "@/lib/api/auth-cookie";
 import { clearSession, setSession } from "@/lib/api/auth-token";
@@ -20,7 +19,7 @@ import {
   localizePath,
   safeCallbackUrl,
 } from "@/lib/auth-routes";
-import { getCountryCode } from "@/lib/api/selected-country";
+import { getCountryCode, getSelectedCountry } from "@/lib/api/selected-country";
 import { getCountries } from "@/lib/api/global";
 import { COUNTRY_COOKIE } from "@/lib/country";
 import { unregisterPushDevice } from "@/lib/push-device";
@@ -132,9 +131,11 @@ export async function signUp(
 ): Promise<ActionResult<OTPSent & { phone: string }>> {
   return runAction(async () => {
     const countryId = Number(values.country_id);
+    // email is optional: leave it out rather than send ""
+    const { email, ...rest } = values;
     const res = await api.post<RegisterResponse>(
       "/v1/auth/register",
-      { ...values, country_id: countryId },
+      { ...rest, ...(email && { email }), country_id: countryId },
       GUEST,
     );
 
@@ -391,6 +392,16 @@ export async function signInWithGoogle(
   });
 }
 
+// The identifier as the API takes it: an email or an international number
+// as is; a national number ("0530007451") gets the selected country's dial
+// code, so forgot and reset send the same "+971530007451"
+async function resetIdentifier(identifier: string): Promise<string> {
+  const value = String(identifier).trim();
+  if (value.includes("@") || value.startsWith("+")) return value;
+  const country = await getSelectedCountry();
+  return country ? internationalPhone(value, country.id) : value;
+}
+
 // Send the forgot-password OTP
 export async function sendForgotPasswordOTP(
   values: ForgotPasswordFormData,
@@ -398,7 +409,7 @@ export async function sendForgotPasswordOTP(
   return runAction(async () => {
     const res = await api.post<MessageResponse>(
       "/v1/auth/password/forgot",
-      values,
+      { identifier: await resetIdentifier(values.identifier) },
       GUEST,
     );
     return { message: res.message };
@@ -412,7 +423,7 @@ export async function resetPassword(
   return runAction(async () => {
     const res = await api.post<MessageResponse>(
       "/v1/auth/password/reset",
-      values,
+      { ...values, identifier: await resetIdentifier(values.identifier) },
       GUEST,
     );
     return { message: res.message };
@@ -420,10 +431,10 @@ export async function resetPassword(
 }
 
 // Ends this session on the API (access and refresh token, best effort),
-// clears the cookies and goes home. Redirecting from here avoids
-// re-rendering the current (protected) page without a token, which would
-// bounce to sign-in
-export async function signOut(): Promise<void> {
+// clears the cookies and returns the localized home URL. The caller loads
+// it as a full page (see useSignOut): a redirect from here kept the cached
+// layout, so the header still showed the signed-in user
+export async function signOut(): Promise<string> {
   // While the token still works: this browser stops getting the push
   await unregisterPushDevice();
 
@@ -437,5 +448,5 @@ export async function signOut(): Promise<void> {
   }
 
   await clearSession();
-  await redirect({ href: HOME_PATH, locale: await resolveLocale() });
+  return localizePath(HOME_PATH, await resolveLocale(), await getCountryCode());
 }

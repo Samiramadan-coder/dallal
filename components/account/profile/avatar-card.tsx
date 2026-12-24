@@ -19,7 +19,7 @@ const MAX_SIZE_MB = 5;
 export default function ProfileAvatarCard() {
   const t = useTranslations("Profile.profileData");
   const format = useFormatter();
-  const { user } = useUser();
+  const { user, setUser } = useUser();
   const inputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -57,11 +57,13 @@ export default function ProfileAvatarCard() {
 
       const result = await updateAvatar(formData);
       if (result.ok) {
+        // The answer carries the new avatar_url
+        const { profile } = result.data;
+        setUser((u) => (u ? { ...u, ...profile } : u));
         toast.success(result.data.message ?? t("avatarUpdated"));
       } else {
         toast.error(result.fieldErrors?.avatar ?? result.message);
       }
-      // On success the refreshed user carries the new avatar_url
       setPreview(null);
     });
   };

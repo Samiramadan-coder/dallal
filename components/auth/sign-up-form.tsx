@@ -210,7 +210,6 @@ export default function SignUp({
         id="email"
         label={t("fields.email.label")}
         error={errors.email}
-        required
       >
         <InputGroup className={inputGroupClass}>
           <InputGroupAddon>

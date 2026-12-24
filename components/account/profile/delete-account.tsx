@@ -71,10 +71,14 @@ export default function DeleteAccount() {
       setCodeSent(true);
     });
 
-  // Only returns on failure: success redirects home
+  // On success the session is gone: home loads as a full page, so no
+  // client state of the account is left
   const onSubmit = handleSubmit(async (values) => {
     const result = await deleteAccount(values);
-    if (result.ok) return;
+    if (result.ok) {
+      window.location.replace(result.data.home);
+      return;
+    }
 
     const fieldErrors = result.fieldErrors ?? {};
     if (fieldErrors.password) {
@@ -150,8 +154,12 @@ export default function DeleteAccount() {
                     control={control}
                     name="code"
                     rules={{
-                      validate: (v) =>
-                        v.length === CODE_LENGTH || t("codeRequired"),
+                      // The code or the password confirms (Apidog): the
+                      // code may stay empty when a password is given
+                      validate: (v, all) =>
+                        v.length === CODE_LENGTH ||
+                        (v.length === 0 && !!all.password) ||
+                        t("codeRequired"),
                     }}
                     render={({ field }) => (
                       <CodeBoxes
@@ -187,7 +195,8 @@ export default function DeleteAccount() {
                 <div className="relative">
                   <Input
                     {...register("password", {
-                      required: t("passwordRequired"),
+                      validate: (v, all) =>
+                        !!v || all.code.length > 0 || t("passwordRequired"),
                     })}
                     {...fieldA11yProps("delete_password", errors.password)}
                     type={showPassword ? "text" : "password"}

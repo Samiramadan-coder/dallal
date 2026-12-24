@@ -7,8 +7,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useTransition } from "react";
-import { signOut } from "@/lib/auth";
+import { useSignOut } from "@/hooks/use-sign-out";
 import { ChevronDown } from "lucide-react";
 import AccountAvatar from "./account-avatar";
 import GatedLink from "@/components/auth/gated-link";
@@ -31,7 +30,7 @@ export default function AccountMenu() {
   const router = useRouter();
   const { user } = useUser();
   const { mode, setMode, store, items } = useAccountMode();
-  const [signingOut, startSignOut] = useTransition();
+  const [signingOut, signOut] = useSignOut();
 
   if (!user) return null;
 
@@ -40,11 +39,10 @@ export default function AccountMenu() {
     router.push(next === "store" ? STORE_HOME : PERSONAL_HOME);
   }
 
-  // The action clears the cookie and redirects home; the root layout then
-  // re-renders with no user
+  // The action clears the cookies, then home loads as a full page
   function handleSignOut() {
     setMode("personal");
-    startSignOut(() => signOut());
+    signOut();
   }
 
   return (

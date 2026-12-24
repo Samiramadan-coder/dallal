@@ -9,6 +9,14 @@ export const personalDetailsSchema = (t: T) =>
       .trim()
       .min(2, t("nameRequired"))
       .max(255, t("nameTooLong")),
+    // Optional (a phone alone is enough); a new one is unverified again
+    email: z
+      .string()
+      .trim()
+      .refine(
+        (v) => !v || z.email().safeParse(v).success,
+        t("emailInvalid"),
+      ),
     // Select values are strings; converted to a number when sent
     city_id: z.string(),
   });

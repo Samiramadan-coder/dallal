@@ -30,6 +30,7 @@ import { FieldError } from "@/components/ui/field";
 import CodeBoxes, { CODE_LENGTH } from "@/components/auth/code-boxes";
 import { fieldA11yProps, LabeledField } from "@/components/form/input";
 import { confirmPhoneChange, requestPhoneChange } from "@/lib/profile";
+import { useResendCountdown } from "@/hooks/use-resend-countdown";
 
 type PhoneValues = { country_id: string; phone: string };
 type CodeValues = { code: string };
@@ -54,6 +55,9 @@ export default function ChangePhoneDialog({
   defaultCountryId?: number;
 }) {
   const t = useTranslations("Profile.changePhone");
+  const tOtp = useTranslations("Auth.OTP");
+  // One code a number every 60 s (Change number answers resend_in: 60)
+  const countdown = useResendCountdown();
   // Set once the OTP is sent; switches the dialog to the code step
   const [pendingPhone, setPendingPhone] = useState<string | null>(null);
   const [isResending, startResend] = useTransition();
@@ -109,6 +113,7 @@ export default function ChangePhoneDialog({
     }
 
     toast.success(result.data.message ?? t("codeSent"));
+    countdown.restart();
     setPendingPhone(
       result.data.phone ??
         toInternational(selectedCountry?.dial_code ?? "", values.phone),
@@ -301,15 +306,21 @@ export default function ChangePhoneDialog({
                 <ArrowLeft className="size-3.5 rtl:rotate-180" />
                 {t("changeNumber")}
               </button>
-              <button
-                type="button"
-                onClick={resend}
-                disabled={isResending}
-                className="inline-flex items-center gap-1.5 font-semibold text-[#1B6B4A] hover:underline disabled:opacity-60"
-              >
-                {isResending && <Spinner className="size-3.5" />}
-                {t("resend")}
-              </button>
+              {countdown.canResend ? (
+                <button
+                  type="button"
+                  onClick={resend}
+                  disabled={isResending}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#1B6B4A] hover:underline disabled:opacity-60"
+                >
+                  {isResending && <Spinner className="size-3.5" />}
+                  {t("resend")}
+                </button>
+              ) : (
+                <span className="text-muted-foreground">
+                  {tOtp("resendIn", { time: countdown.label })}
+                </span>
+              )}
             </div>
 
             <DialogFooter className="-mx-6 -mb-6 gap-2 border-[#efe8db] bg-[#faf7f1] px-6 py-4">

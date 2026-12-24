@@ -141,7 +141,7 @@
         "password": {
           "label": "Password",
           "required": "Enter a password.",
-          "weak": "Use at least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol (e.g. ! @ # $)."
+          "weak": "Use at least 8 characters."
         },
         "passwordConfirmation": {
           "label": "Confirm password",
@@ -186,7 +186,7 @@
         "password": {
           "label": "New password",
           "required": "Enter a new password.",
-          "weak": "Use at least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol (e.g. ! @ # $)."
+          "weak": "Use at least 8 characters."
         },
         "passwordConfirmation": {
           "label": "Confirm new password",
@@ -710,6 +710,8 @@
       "personalDetails": "Personal Details",
       "fullName": "Full name",
       "emailAddress": "Email address",
+      "emailInvalid": "Enter a valid email",
+      "emailChangeHint": "A new email has to be verified again.",
       "phoneNumber": "Phone number",
       "cityEmirate": "City / Emirate",
       "selectCity": "Select a city",
@@ -742,7 +744,7 @@
       "button": "Delete account",
       "dialogTitle": "Delete your account?",
       "warning": "This permanently deletes your profile, listings, saved items and messages. It can’t be undone. We’ll send you a verification code to confirm.",
-      "confirmDescription": "Enter the verification code we sent you and your password to confirm.",
+      "confirmDescription": "Enter the verification code we sent you, or your password, to confirm.",
       "sendCode": "Send verification code",
       "codeSent": "A verification code was sent to you",
       "code": "Verification code",
@@ -750,7 +752,7 @@
       "resend": "Resend code",
       "password": "Password",
       "passwordPlaceholder": "Enter your password",
-      "passwordRequired": "Enter your password",
+      "passwordRequired": "Enter the code or your password",
       "showPassword": "Show password",
       "hidePassword": "Hide password",
       "confirm": "Delete my account",
@@ -758,7 +760,7 @@
     },
     "changePassword": {
       "title": "Change Password",
-      "hint": "Use at least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol.",
+      "hint": "Use at least 8 characters. Upper and lower case letters, numbers and symbols make it stronger.",
       "submit": "Update password",
       "saving": "Updating...",
       "updated": "Your password was updated",
@@ -774,7 +776,7 @@
           "label": "New password",
           "placeholder": "New password",
           "required": "Enter a new password",
-          "weak": "Use at least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol (e.g. ! @ # $).",
+          "weak": "Use at least 8 characters.",
           "same": "The new password must be different from the current one"
         },
         "passwordConfirmation": {

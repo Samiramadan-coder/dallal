@@ -9,10 +9,14 @@ export const signUpSchema = (t: T) =>
         .string()
         .min(1, t("fields.name.required"))
         .min(2, t("fields.name.minLength")),
+      // Optional: a phone alone is enough to register
       email: z
         .string()
-        .min(1, t("fields.email.required"))
-        .pipe(z.email(t("fields.email.invalid"))),
+        .trim()
+        .refine(
+          (v) => !v || z.email().safeParse(v).success,
+          t("fields.email.invalid"),
+        ),
       phone: z.string().trim().min(5, t("fields.phone.invalid")),
       country_id: z.string().min(1, t("fields.country.required")),
       password: strongPasswordSchema(t),

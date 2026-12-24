@@ -1,7 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
-import { signOut } from "@/lib/auth";
+import { useSignOut } from "@/hooks/use-sign-out";
 import ModeSwitcher from "./mode-switcher";
 import AccountAvatar from "./account-avatar";
 import GatedLink from "@/components/auth/gated-link";
@@ -31,7 +30,7 @@ export default function MobileAccountMenu({
   const router = useRouter();
   const { user } = useUser();
   const { mode, setMode, store, items } = useAccountMode();
-  const [signingOut, startSignOut] = useTransition();
+  const [signingOut, signOut] = useSignOut();
 
   if (!user) return null;
 
@@ -43,7 +42,7 @@ export default function MobileAccountMenu({
 
   function handleSignOut() {
     setMode("personal");
-    startSignOut(() => signOut());
+    signOut();
   }
 
   return (

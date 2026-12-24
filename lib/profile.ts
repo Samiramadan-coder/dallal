@@ -5,15 +5,36 @@ import { refresh } from "next/cache";
 import { api, toFormData } from "@/lib/api/client";
 import { clearSession } from "@/lib/api/auth-token";
 import { resolveLocale } from "@/lib/api/locale";
-import { HOME_PATH } from "@/lib/auth-routes";
-import { redirect } from "@/i18n/server-navigation";
+import { HOME_PATH, localizePath } from "@/lib/auth-routes";
+import { getCountryCode } from "@/lib/api/selected-country";
 import { runAction } from "@/lib/api/errors";
 import type { ActionResult } from "@/lib/api/errors";
-import type { Phone } from "@/types/global";
+import type { Phone, User } from "@/types/global";
 
 // Bodiless POSTs must still send `{}`: one without a Content-Length is
 // downgraded to GET before it reaches the API, which answers 405
 const EMPTY_BODY = {};
+
+// The fields the profile pages show, from what PUT / POST /me answer (the
+// profile, as data or data.user). The page applies them at once: the
+// re-render after refresh() could still show the old values
+export type ProfileUpdate = Partial<
+  Pick<User, "name" | "email" | "city_id" | "city" | "avatar_url" | "locale">
+>;
+
+function profileFrom(data: unknown): ProfileUpdate {
+  const raw = (data as { user?: unknown } | null | undefined)?.user ?? data;
+  if (typeof raw !== "object" || raw === null) return {};
+  const u = raw as Record<string, unknown>;
+  const out: ProfileUpdate = {};
+  if (typeof u.name === "string") out.name = u.name;
+  if (typeof u.email === "string" || u.email === null) out.email = u.email as string | null;
+  if (typeof u.city_id === "number" || u.city_id === null) out.city_id = u.city_id as number | null;
+  if (typeof u.city === "object") out.city = u.city as User["city"];
+  if (typeof u.avatar_url === "string" || u.avatar_url === null) out.avatar_url = u.avatar_url as string | null;
+  if (typeof u.locale === "string") out.locale = u.locale;
+  return out;
+}
 
 // Update Avatar
 // Multipart upload, so it goes through POST (PHP doesn't parse multipart
@@ -21,28 +42,29 @@ const EMPTY_BODY = {};
 // /me and pushes the new avatar_url into UserProvider
 export async function updateAvatar(
   formData: FormData,
-): Promise<ActionResult<{ message: string | null }>> {
+): Promise<ActionResult<{ message: string | null; profile: ProfileUpdate }>> {
   return runAction(async () => {
     const avatar = formData.get("avatar");
-    const res = await api.post<{ message?: string }>(
+    const res = await api.post<{ message?: string; data?: unknown }>(
       "/v1/me",
       toFormData({ avatar }),
     );
     refresh();
-    return { message: res?.message ?? null };
+    return { message: res?.message ?? null, profile: profileFrom(res?.data) };
   });
 }
 
 // Update Personal Details (PUT /me takes any of name, email, city_id, locale)
 export async function updatePersonalDetails(values: {
   name: string;
+  email?: string;
   city_id: number | null;
   locale: string;
-}): Promise<ActionResult<{ message: string | null }>> {
+}): Promise<ActionResult<{ message: string | null; profile: ProfileUpdate }>> {
   return runAction(async () => {
-    const res = await api.put<{ message?: string }>("/v1/me", values);
+    const res = await api.put<{ message?: string; data?: unknown }>("/v1/me", values);
     refresh();
-    return { message: res?.message ?? null };
+    return { message: res?.message ?? null, profile: profileFrom(res?.data) };
   });
 }
 
@@ -136,18 +158,23 @@ export async function sendDeleteAccountCode(): Promise<
 }
 
 // Delete Account, step 2. The API takes the password or the code. On
-// success every session ends, so the cookies are cleared and the user is
-// sent home (like signOut); this only returns on failure
+// success every session ends, so the cookies are cleared and the localized
+// home URL is returned: the caller loads it as a full page (like signOut)
 export async function deleteAccount(values: {
   password: string;
   code: string;
-}): Promise<ActionResult<{ message: string | null }>> {
+}): Promise<ActionResult<{ message: string | null; home: string }>> {
   const result = await runAction(async () => {
-    const res = await api.delete<{ message?: string }>("/v1/me", values);
+    // Only what was given: the code, or the password, or both
+    const res = await api.delete<{ message?: string }>("/v1/me", {
+      ...(values.code && { code: values.code }),
+      ...(values.password && { password: values.password }),
+    });
     return { message: res?.message ?? null };
   });
   if (!result.ok) return result;
 
   await clearSession();
-  return redirect({ href: HOME_PATH, locale: await resolveLocale() });
+  const home = localizePath(HOME_PATH, await resolveLocale(), await getCountryCode());
+  return { ...result, data: { ...result.data, home } };
 }
