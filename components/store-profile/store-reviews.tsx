@@ -1,19 +1,26 @@
 import { ShieldCheck } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
+import ReviewCard from "@/components/dashboard/reviews/review-card";
+import { Stagger } from "@/components/motion/stagger";
 import Stars from "@/components/reviews/stars";
+import type { Review } from "@/types/review";
 import { cn } from "@/lib/utils";
 import { headingFont } from "@/constants/marketplace";
 import type { StoreReviewsSummary } from "@/types/store-page";
 
 const AXES = ["accuracy", "response", "fair_price"] as const;
 
-// The reviews summary from the store API: average, count and the three
-// axes. The reviews themselves come with the reviews API (DH-95)
+// The reviews summary from the store API (average, count and the three
+// axes), then the newest reviews from GET /stores/{id}/reviews, read-only
 export default async function StoreReviews({
   reviews,
+  list = [],
+  storeName,
 }: {
   reviews: StoreReviewsSummary;
+  list?: Review[];
+  storeName: string;
 }) {
   const [locale, t] = await Promise.all([
     getLocale(),
@@ -69,6 +76,14 @@ export default async function StoreReviews({
             </dl>
           )}
         </div>
+      )}
+
+      {list.length > 0 && (
+        <Stagger className="mt-6 flex flex-col gap-3">
+          {list.map((review) => (
+            <ReviewCard key={review.id} review={review} storeName={storeName} canReply={false} now={new Date()} />
+          ))}
+        </Stagger>
       )}
     </div>
   );

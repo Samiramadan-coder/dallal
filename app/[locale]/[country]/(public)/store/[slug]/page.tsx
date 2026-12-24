@@ -28,6 +28,7 @@ import StoreLicence from "@/components/store-profile/store-licence";
 import StorePolicyList, { hasPolicies } from "@/components/store-profile/store-policies";
 import StoreProducts from "@/components/store-profile/store-products";
 import StoreReviews from "@/components/store-profile/store-reviews";
+import { getStoreReviews } from "@/lib/api/reviews";
 import StoreStats from "@/components/store-profile/store-stats";
 import StoreUnavailable from "@/components/store-profile/store-unavailable";
 
@@ -91,6 +92,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // /store/[slug]: a store's public page, from the store API. The listings
 // follow the URL's filters (see lib/store-listing-params)
+// The newest reviews under the summary
+const LATEST_REVIEWS = 6;
+
 export default async function Page({ params, searchParams }: Props) {
   const { country, slug } = await params;
   const store = await getStorePage(country, slug);
@@ -125,11 +129,12 @@ export default async function Page({ params, searchParams }: Props) {
 
   const main = store.branches.find((b) => b.is_main) ?? store.branches[0];
   const filters = await loadStoreListingParams(searchParams);
-  const [categories, following, share, listings] = await Promise.all([
+  const [categories, following, share, listings, reviews] = await Promise.all([
     getCategories("merchant"),
     isFollowingStore(store.id),
     getStoreShare(store.id),
     getStoreListings(store.id, toStoreListingsQuery(filters)),
+    store.reviews.count > 0 ? getStoreReviews(store.id, {}) : null,
   ]);
   // The API's tabs, named in the page's language
   const names = new Map(categories.map((c) => [c.key, c.name]));
@@ -210,7 +215,7 @@ export default async function Page({ params, searchParams }: Props) {
       )}
 
       <Section id="reviews-title" title={t("reviews.title")} font={font}>
-        <StoreReviews reviews={store.reviews} />
+        <StoreReviews reviews={store.reviews} list={reviews?.data.slice(0, LATEST_REVIEWS)} storeName={store.name} />
       </Section>
 
       {store.licence && (
