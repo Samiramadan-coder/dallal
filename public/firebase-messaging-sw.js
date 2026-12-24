@@ -32,7 +32,8 @@ function linkOf(data) {
     }
   }
   if (link && typeof link === "object") {
-    return link.screen ? { screen: link.screen, id: link.id || "" } : parseDeepLink(link.url);
+    const parsed = link.screen ? { screen: link.screen, id: link.id || "" } : parseDeepLink(link.url);
+    return parsed && { ...parsed, store: link.store_id || "", sellRequest: link.sell_request_id || "" };
   }
   return parseDeepLink(data.url || data.deep_link);
 }
@@ -44,6 +45,8 @@ function openUrl(data) {
   if (link) {
     params.set("screen", link.screen);
     if (link.id) params.set("id", String(link.id));
+    if (link.store) params.set("store", String(link.store));
+    if (link.sellRequest) params.set("sell_request", String(link.sellRequest));
   }
   if (data && data.type) params.set("type", String(data.type));
   const id = data && (data.notification_id || data.id);

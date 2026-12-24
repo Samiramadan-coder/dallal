@@ -19,6 +19,11 @@ export type NotificationCategory = (typeof NOTIFICATION_CATEGORIES)[number];
 export type NotificationLink = {
   screen: string;
   id: number | string | null;
+  // Sent when the person got it as a member of a store (offers, deals, chat,
+  // sell requests): open it on the store's side (DH-162)
+  store_id?: number | null;
+  // On deals that come from a sell request
+  sell_request_id?: number | null;
   url: string;
 };
 
