@@ -10,13 +10,21 @@ import { cancelClass, submitClass } from "@/components/account/profile/styles";
 import { useAccountAction } from "@/components/account/use-account-action";
 import { acceptReceived, counterReceived, declineReceived } from "@/lib/store-offer-actions";
 import { cn } from "@/lib/utils";
+import type { ListingMode } from "@/types/listing";
 import type { ListingOffer } from "@/types/listing-offer";
 import AcceptDialog from "./accept-dialog";
 
 const secondary = cn(cancelClass, "cursor-pointer border text-sm font-semibold");
 
-// What the store can do while the buyer's offer is waiting for it
-export default function StoreOfferActions({ offer }: { offer: ListingOffer }) {
+// What the seller can do while the buyer's offer is waiting for them: the
+// store, or a person on their own listing (mode "personal")
+export default function StoreOfferActions({
+  offer,
+  mode = "store",
+}: {
+  offer: ListingOffer;
+  mode?: ListingMode;
+}) {
   const t = useTranslations("Dashboard.offers");
   const [dialog, setDialog] = useState<"accept" | "counter" | "reject" | null>(null);
   const { pending, run } = useAccountAction();
@@ -48,7 +56,7 @@ export default function StoreOfferActions({ offer }: { offer: ListingOffer }) {
         confirm={t("actions.reject")}
         pending={pending}
         destructive
-        onConfirm={() => run(() => declineReceived(offer.id), close)}
+        onConfirm={() => run(() => declineReceived(offer.id, mode), close)}
       />
 
       {dialog === "accept" && (
@@ -56,7 +64,7 @@ export default function StoreOfferActions({ offer }: { offer: ListingOffer }) {
           amount={offer.amount}
           pending={pending}
           onClose={close}
-          onSubmit={(hours) => run(() => acceptReceived(offer.id, hours), close)}
+          onSubmit={(hours) => run(() => acceptReceived(offer.id, hours, mode), close)}
         />
       )}
 
@@ -67,7 +75,7 @@ export default function StoreOfferActions({ offer }: { offer: ListingOffer }) {
           remaining={remaining}
           pending={pending}
           onClose={close}
-          onSubmit={(amount) => run(() => counterReceived(offer.id, amount), close)}
+          onSubmit={(amount) => run(() => counterReceived(offer.id, amount, mode), close)}
         />
       )}
     </div>

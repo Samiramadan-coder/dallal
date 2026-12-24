@@ -37,7 +37,12 @@ export default function OfferCardActions({
           <span suppressHydrationWarning>{ta("timeLeft", left)}</span>
         )}
       </p>
-      {canSend && (mode === "store" ? <StoreOfferActions offer={offer} /> : <OfferActions offer={offer} />)}
+      {canSend &&
+        (offer.you_are === "seller" ? (
+          <StoreOfferActions offer={offer} mode={mode === "store" ? "store" : "personal"} />
+        ) : (
+          <OfferActions offer={offer} />
+        ))}
     </div>
   );
 }
