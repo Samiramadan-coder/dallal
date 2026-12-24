@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/seo-metadata";
 import Hero from "@/components/calculator/hero";
 import Education from "@/components/calculator/education";
 import Calculator from "@/components/calculator/calculator";
@@ -17,3 +18,6 @@ export default function Page() {
     </div>
   );
 }
+
+// Title and description: the admin's (GET /v1/seo), else ours
+export const generateMetadata = () => pageSeo("calculator", "calculator");

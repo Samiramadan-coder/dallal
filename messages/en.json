@@ -3592,5 +3592,32 @@
     "messages": "Messages",
     "messagesUnread": "Messages, {count} unread",
     "seeAll": "See all"
+  },
+  "Seo": {
+    "site": {
+      "name": "Dallal Hoolee",
+      "title": "Dallal Hoolee: buy and sell gold, diamonds and watches",
+      "description": "Gold, diamonds and watches from verified stores across the Gulf, at live market prices. Compare prices, check today’s gold rate and sell your gold."
+    },
+    "home": {
+      "title": "Buy gold, diamonds and watches in {country} at live prices",
+      "description": "Listings from verified gold, diamond and watch stores in {country}, priced against today’s gold rate. Compare prices and sell your gold to trusted stores."
+    },
+    "market": {
+      "title": "Individual market in {country}: silverware, watches and collectibles",
+      "description": "Buy and sell silverware, everyday watches, prayer beads, antiques and accessories with verified people in {country}."
+    },
+    "prices": {
+      "title": "Gold price today in {country}: 24K, 22K, 21K and 18K",
+      "description": "Live gold, silver and platinum prices per gram in {country}, with per tola and per ounce rates and price history charts."
+    },
+    "calculator": {
+      "title": "Gold calculator for {country}: value, selling price and conversion",
+      "description": "Work out what your gold is worth in {country} at today’s rate, with or without the making charge, and convert between grams, tola, ounces and karats."
+    },
+    "sellGold": {
+      "title": "Sell your gold in {country} to verified stores",
+      "description": "Post a photo of your gold and get offers from verified stores in {country}. Compare the offers and meet the store you choose."
+    }
   }
 }

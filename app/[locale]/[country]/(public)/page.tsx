@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/seo-metadata";
 import { getHomeBlocks } from "@/lib/api/home";
 import HomeBlocks from "@/components/landing/home-blocks";
 
@@ -18,3 +19,6 @@ export default async function Page({ searchParams }: Props) {
     </div>
   );
 }
+
+// Title and description: the admin's (GET /v1/seo), else ours
+export const generateMetadata = () => pageSeo("home", "home");

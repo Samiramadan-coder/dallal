@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/seo-metadata";
 import { Suspense } from "react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
@@ -81,3 +82,6 @@ export default function Page() {
     </div>
   );
 }
+
+// Title and description: the admin's (GET /v1/seo), else ours
+export const generateMetadata = () => pageSeo("prices", "prices");

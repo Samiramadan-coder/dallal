@@ -22,6 +22,7 @@ import { BrowseFiltersProvider } from "@/providers/browse-filters";
 import { browseMetadata } from "@/lib/browse-metadata";
 import { toListingsQuery, type SearchParams } from "@/lib/browse-params";
 import { toSearchApiQuery } from "@/lib/search-query";
+import { withSeo } from "@/lib/seo-metadata";
 
 type Props = {
   params: Promise<{ country: string }>;
@@ -43,7 +44,7 @@ export async function generateMetadata({
       getSelectedCountry(),
     ]);
 
-  return browseMetadata({
+  const meta = browseMetadata({
     country,
     countryName: selected?.name ?? country.toUpperCase(),
     countries,
@@ -52,6 +53,14 @@ export async function generateMetadata({
     locale,
     t,
   });
+  // The plain /browse page takes the admin's SEO wording (GET /v1/seo
+  // "search"); a category page keeps its own, made for that category
+  if (query.category) return meta;
+  return withSeo(
+    "search",
+    { title: String(meta.title), description: String(meta.description) },
+    meta,
+  );
 }
 
 // Loading and error states live in ./loading.tsx and ./error.tsx

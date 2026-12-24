@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/seo-metadata";
 import { cn } from "@/lib/utils";
 import { getMarket } from "@/lib/api/market";
 import Safety from "@/components/market/safety";
@@ -50,3 +51,6 @@ export default async function Page() {
     </div>
   );
 }
+
+// Title and description: the admin's (GET /v1/seo), else ours
+export const generateMetadata = () => pageSeo("market", "market");

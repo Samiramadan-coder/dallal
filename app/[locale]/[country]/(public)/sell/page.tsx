@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/seo-metadata";
 import Hero from "@/components/sell/hero";
 import HowItWorks from "@/components/sell/how-it-works";
 import TopicFaq from "@/components/reusable/topic-faq";
@@ -15,3 +16,6 @@ export default async function Page() {
     </div>
   );
 }
+
+// Title and description: the admin's (GET /v1/seo), else ours
+export const generateMetadata = () => pageSeo("sell_gold", "sellGold");
