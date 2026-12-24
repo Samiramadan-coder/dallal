@@ -411,6 +411,13 @@
       "appStore": "App Store",
       "googlePlay": "Google Play",
       "imageAlt": "Dallal Hoolee mobile app"
+    },
+    "banners": {
+      "label": "Offers and news",
+      "slide": "Banner {n} of {count}",
+      "previous": "Previous banner",
+      "next": "Next banner",
+      "goTo": "Go to banner {n}"
     }
   },
   "Calculator": {

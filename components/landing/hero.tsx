@@ -13,6 +13,8 @@ import {
 
 import Reveal from "@/components/motion/reveal";
 import HeroCitySelect from "./hero-city-select";
+import HeroBanners from "./hero-banners";
+import { getSite } from "@/lib/api/site";
 
 import {
   getSelectedCountry,
@@ -33,9 +35,10 @@ export default async function Hero() {
   const countryCode = await getCountryCode();
   const t = await getTranslations("Home.hero");
 
-  const [country, cities] = await Promise.all([
+  const [country, cities, site] = await Promise.all([
     getSelectedCountry(),
     getSelectedCountryCities(),
+    getSite(),
   ]);
 
   return (
@@ -137,6 +140,11 @@ export default async function Hero() {
             <ArrowRight className="size-4 rtl:rotate-180" />
           </Link>
         </Reveal>
+      </div>
+
+      {/* The admin's banners; nothing until there are some */}
+      <div className="relative">
+        <HeroBanners banners={site?.banners ?? []} />
       </div>
     </section>
   );

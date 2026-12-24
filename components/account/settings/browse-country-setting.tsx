@@ -23,7 +23,7 @@ export default function BrowseCountrySetting({
   countries: Country[];
 }) {
   const t = useTranslations("Settings.browseCountry");
-  const { selected, select, isLive, pending } = useSelectedCountry(countries);
+  const { selected, select, isLive, canBrowse, pending } = useSelectedCountry(countries);
 
   return (
     <SettingsCard title={t("title")} description={t("description")}>
@@ -41,13 +41,12 @@ export default function BrowseCountrySetting({
               type="button"
               role="radio"
               aria-checked={active}
-              disabled={!live || pending}
+              disabled={!canBrowse(country) || pending}
               onClick={() => select(country)}
               className={cn(
                 optionClass,
                 "justify-start",
                 active ? optionActiveClass : optionIdleClass,
-                !live && "opacity-55 hover:border-[#e5dece]",
               )}
             >
               {country.flag && (

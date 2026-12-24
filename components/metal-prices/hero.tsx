@@ -3,7 +3,6 @@
 import { cn } from "@/lib/utils";
 import { useMetal } from "./use-metal";
 import { Link } from "@/i18n/navigation";
-import { useState } from "react";
 import { usePricesUpdatedAt } from "@/hook/use-metal-rates";
 import { useMetalPrices } from "@/providers/metal-prices";
 import { Clock, Radio } from "lucide-react";
@@ -13,8 +12,6 @@ import Image from "@/components/reusable/app-image";
 import { headingFont } from "@/constants/marketplace";
 import { useCountries } from "@/providers/countries";
 import { useSelectedCountry } from "@/hook/use-selected-country";
-import WaitlistDialog from "@/components/shared/header/lazy-waitlist-dialog";
-import type { Country } from "@/types/global";
 import { PulseDot } from "@/components/motion/dots";
 
 function LastUpdated() {
@@ -63,7 +60,6 @@ export default function Hero() {
   // The real country switch: changes prices and currency everywhere
   const countries = useCountries();
   const { selected, select, isLive } = useSelectedCountry(countries);
-  const [waitlist, setWaitlist] = useState<Country | null>(null);
 
   return (
     <div className="relative mt-30 overflow-hidden bg-card pb-14 pt-10">
@@ -103,12 +99,10 @@ export default function Hero() {
               <button
                 key={c.code}
                 type="button"
-                aria-pressed={live ? active : undefined}
-                // Coming soon: "notify me" instead
-                onClick={() => (live ? select(c) : setWaitlist(c))}
+                aria-pressed={active}
+                onClick={() => select(c)}
                 className={cn(
                   "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold",
-                  !live && "opacity-45 hover:opacity-70",
                   active
                     ? "border-primary bg-primary text-background shadow-[0_2px_12px_color-mix(in_srgb,var(--primary)_40%,transparent)]"
                     : "border-primary/20 bg-transparent text-[rgba(245,240,232,0.6)] hover:border-primary/50 hover:text-[rgba(245,240,232,0.9)]",
@@ -166,10 +160,6 @@ export default function Hero() {
 
       <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-primary/40 to-transparent" />
 
-      <WaitlistDialog
-        country={waitlist}
-        onOpenChange={(open) => !open && setWaitlist(null)}
-      />
     </div>
   );
 }

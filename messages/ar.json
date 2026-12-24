@@ -411,6 +411,13 @@
       "appStore": "App Store",
       "googlePlay": "Google Play",
       "imageAlt": "تطبيق دلال حولي للجوال"
+    },
+    "banners": {
+      "label": "العروض والأخبار",
+      "slide": "البانر {n} من {count}",
+      "previous": "البانر السابق",
+      "next": "البانر التالي",
+      "goTo": "اذهب إلى البانر {n}"
     }
   },
   "Calculator": {

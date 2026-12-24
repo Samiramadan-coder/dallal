@@ -15,10 +15,13 @@ export function useSelectedCountry(countries: Country[]) {
   const [pending, startTransition] = useTransition();
 
   const isLive = (c: Country) => c.status === "live";
+  // Live and coming-soon countries can be browsed (Apidog); a coming-soon
+  // one shows its waitlist bar (ComingSoonView)
+  const canBrowse = (c: Country) => isLive(c) || c.status === "coming_soon";
   const selected = resolveCountry(countries, code);
 
   const select = (country: Country) => {
-    if (!isLive(country) || country.code.toLowerCase() === code) return;
+    if (!canBrowse(country) || country.code.toLowerCase() === code) return;
     // An explicit choice is the new preference
     writeCountryCookie(country.code.toLowerCase());
     // Keep the current query string (filters, tabs…)
@@ -30,5 +33,5 @@ export function useSelectedCountry(countries: Country[]) {
     });
   };
 
-  return { selected, select, isLive, pending };
+  return { selected, select, isLive, canBrowse, pending };
 }
