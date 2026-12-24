@@ -43,16 +43,9 @@ function matchAcceptLanguage(value: string | null): Locale | undefined {
   return undefined;
 }
 
-// getLocale() relies on the request config, which reads `next/root-params`.
-// That throws in Route Handlers and Server Actions, so fall back to what
-// the request itself says about the locale
-export async function resolveLocale(): Promise<Locale> {
-  try {
-    return await getLocale();
-  } catch (error) {
-    unstable_rethrow(error);
-  }
-
+// What the request itself says: the middleware's header, the locale
+// cookie, then Accept-Language. undefined outside a request scope
+export async function localeFromRequest(): Promise<Locale | undefined> {
   try {
     const requestHeaders = await headers();
 
@@ -62,14 +55,21 @@ export async function resolveLocale(): Promise<Locale> {
     const fromCookie = (await cookies()).get(localeCookieName)?.value;
     if (hasLocale(routing.locales, fromCookie)) return fromCookie;
 
-    const fromAcceptLanguage = matchAcceptLanguage(
-      requestHeaders.get("accept-language"),
-    );
-    if (fromAcceptLanguage) return fromAcceptLanguage;
+    return matchAcceptLanguage(requestHeaders.get("accept-language"));
   } catch (error) {
     // No request scope (e.g. inside "use cache")
     unstable_rethrow(error);
+    return undefined;
   }
+}
 
-  return routing.defaultLocale;
+// The page's locale. In Route Handlers there is no [locale] segment, so the
+// request config falls back to localeFromRequest() (i18n/request.ts)
+export async function resolveLocale(): Promise<Locale> {
+  try {
+    return await getLocale();
+  } catch (error) {
+    unstable_rethrow(error);
+  }
+  return (await localeFromRequest()) ?? routing.defaultLocale;
 }
