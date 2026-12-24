@@ -1835,6 +1835,14 @@
       "description": "Listings and prices are shown for this country and in its currency.",
       "comingSoon": "Coming soon"
     },
+    "signOutEverywhere": {
+      "title": "Sign out of all devices",
+      "description": "Ends every session of your account, on your phone, other browsers and this one. You'll need to sign in again on each.",
+      "button": "Sign out everywhere",
+      "confirmTitle": "Sign out of all devices?",
+      "confirmBody": "You'll be signed out here and on every other device straight away.",
+      "cancel": "Cancel"
+    },
     "dataExport": {
       "title": "Download my data",
       "description": "We'll email a copy of your account data to {email}.",
@@ -2141,6 +2149,16 @@
     "locationTitle": "Share your location?",
     "locationBody": "Your current location will be sent to {name} in this chat.",
     "locationConfirm": "Share",
+    "meeting": {
+      "button": "Suggest a place to meet",
+      "title": "Suggest a place to meet",
+      "description": "Public places in the city, like the gold souk, a bank branch or a mall. Picking one sends it in the chat.",
+      "city": "City",
+      "loading": "Loading places…",
+      "empty": "No suggested places in this city yet.",
+      "noLocation": "no map pin",
+      "text": "Shall we meet at {name} ({type})?"
+    },
     "locationDenied": "We couldn't get your location. Allow location access and try again.",
     "location": "Location",
     "openMap": "Open in Maps",

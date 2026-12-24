@@ -10,6 +10,8 @@ import { sendLocation, sendPhotos, sendText } from "@/lib/chat-actions";
 import type { ActionResult } from "@/lib/api/errors";
 import { toast } from "@/lib/toast";
 import type { ChatMessage, ChatMode } from "@/types/chat";
+import type { MeetingPlace } from "@/types/meeting-place";
+import MeetingPlaces from "./meeting-places";
 
 const MAX_PHOTOS = 5;
 const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
@@ -80,6 +82,16 @@ export default function Composer({
     if (picker.current) picker.current.value = "";
   }
 
+  // A suggested place: on the map when it has a location, else its name
+  function suggestPlace(place: MeetingPlace) {
+    if (place.lat != null && place.lng != null) {
+      const { lat, lng } = place;
+      run(() => sendLocation(threadId, mode, { lat, lng, label: place.name }));
+    } else {
+      run(() => sendText(threadId, mode, t("meeting.text", { name: place.name, type: place.type_label })));
+    }
+  }
+
   function shareLocation() {
     setAskLocation(false);
     if (!navigator.geolocation) {
@@ -145,6 +157,7 @@ export default function Composer({
         >
           <MapPin className="size-5" aria-hidden />
         </button>
+        <MeetingPlaces disabled={sending} className={iconButton} onPick={suggestPlace} />
         <Textarea
           value={text}
           onChange={(event) => setText(event.target.value)}
