@@ -7,8 +7,14 @@ import { getAccountHold } from "@/lib/api/account-hold";
 import { SIGN_IN_PATH } from "@/lib/auth-routes";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Auth.Hold");
-  return { title: t("metaTitle"), robots: { index: false, follow: false } };
+  const [t, hold] = await Promise.all([
+    getTranslations("Auth.Hold"),
+    getAccountHold(),
+  ]);
+  return {
+    title: t(hold?.status === "banned" ? "metaTitleBanned" : "metaTitle"),
+    robots: { index: false, follow: false },
+  };
 }
 
 // Where a suspended or banned account's sign-in lands (DH-150): why, until

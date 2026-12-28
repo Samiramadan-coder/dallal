@@ -9,6 +9,7 @@ import { getCatalog } from "@/lib/api/catalog";
 import { listingSpecs } from "@/lib/listing-display";
 import { pageSpecs } from "@/lib/listing-specs";
 import {
+  isUnavailable,
   listingAlternates,
   listingSummary,
   loadListing,
@@ -29,6 +30,7 @@ import SafetyTips from "@/components/listing-page/safety-tips";
 import SellerCard from "@/components/listing-page/seller-card";
 import Specs from "@/components/listing-page/specs";
 import UnavailableNotice from "@/components/listing-page/unavailable-notice";
+import StoreUnavailable from "@/components/store-profile/store-unavailable";
 import ListingTile from "@/components/listing/listing-tile";
 import ListingCard from "@/components/reusable/listing-card";
 import { availableUnits } from "@/lib/listing-units";
@@ -41,6 +43,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Here as well as in the page: search engines get the metadata before the
   // page streams, so this is what gives them a real 404 / 308 status
   if (!listing) notFound();
+  // Nothing to buy: out of results, like the store's own page
+  if (isUnavailable(listing)) {
+    return { title: listing.store.name, robots: { index: false, follow: true } };
+  }
   if (listing.country.toLowerCase() !== country.toLowerCase()) {
     return permanentRedirect({
       href: `/listing/${listing.id}`,
@@ -79,6 +85,21 @@ export default async function Page({ params }: Props) {
   const listing = await loadListing(id);
   if (!listing) notFound();
 
+  // A paused or suspended store: the same block as its own page
+  if (isUnavailable(listing)) {
+    return (
+      <div className="min-h-screen bg-card-foreground text-foreground">
+        <div className="mx-auto mt-30 flex max-w-7xl flex-col gap-5 px-4 py-6 sm:px-6 md:py-8">
+          <StoreUnavailable
+            storeId={listing.store.id}
+            name={listing.store.name}
+            similarListings={listing.similar_listings}
+          />
+        </div>
+      </div>
+    );
+  }
+
   const locale = await getLocale();
   // The listing's own country, so there's one URL per language
   if (listing.country.toLowerCase() !== country.toLowerCase()) {
@@ -114,6 +135,13 @@ export default async function Page({ params }: Props) {
 
   const unavailable =
     listing.seller.available === false || store?.store?.available === false;
+  // The listing may be a cached copy from before the store closed: never
+  // suggest that store's own pieces then
+  const others = unavailable ? (store?.store?.similar_listings ?? []) : [];
+  const similar = (listing.similar ?? []).filter(
+    ({ seller }) =>
+      !unavailable || seller.type !== listing.seller.type || seller.id !== listing.seller.id,
+  );
   const branches = store?.store?.branches ?? [];
   const branch =
     branches.find((b) => b.id === listing.branch?.id) ??
@@ -191,9 +219,9 @@ export default async function Page({ params }: Props) {
             </RelatedListings>
           )}
           <RelatedListings id="similar-title" title={t("related.similar")}>
-            {(listing.similar ?? []).slice(0, 8).map((item) => (
-              <ListingCard key={item.id} listing={item} />
-            ))}
+            {others.length
+              ? others.slice(0, 8).map((item) => <ListingTile key={item.id} listing={item} />)
+              : similar.slice(0, 8).map((item) => <ListingCard key={item.id} listing={item} />)}
           </RelatedListings>
         </div>
       </div>

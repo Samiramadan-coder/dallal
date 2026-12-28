@@ -10,14 +10,14 @@ import { getLocation } from "@/lib/api/location";
 import { getStoreById, isFollowingStore } from "@/lib/api/stores";
 import { localizePath } from "@/lib/auth-routes";
 import { COUNTRY_COOKIE, isCountrySegment } from "@/lib/country";
-import type { Listing } from "@/types/listing";
+import type { Listing, UnavailableListing } from "@/types/listing";
 
 const DESCRIPTION_LENGTH = 160;
 const MORE_FROM_STORE = 4;
 
 // The page's listing, from the URL's id. Signed in, it's read with the token,
 // which also records the view
-export async function loadListing(id: string): Promise<Listing | null> {
+export async function loadListing(id: string): Promise<Listing | UnavailableListing | null> {
   const listingId = Number(id);
   if (!Number.isInteger(listingId) || listingId <= 0) return null;
   const [location, token, jar] = await Promise.all([getLocation(), getAuthToken(), cookies()]);
@@ -26,6 +26,11 @@ export async function loadListing(id: string): Promise<Listing | null> {
   const browse = jar.get(COUNTRY_COOKIE)?.value;
   const country = isCountrySegment(browse) ? browse!.toUpperCase() : undefined;
   return getListing(listingId, location?.lat, location?.lng, Boolean(token), country);
+}
+
+// Its store is paused or suspended: only the store and other listings are known
+export function isUnavailable(listing: Listing | UnavailableListing): listing is UnavailableListing {
+  return "code" in listing;
 }
 
 // A listing lives in one country: a version per language, not per country

@@ -63,7 +63,7 @@ export default async function Page() {
         className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-[#1B6B4A] hover:underline"
       >
         <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
-        {t("appeal.back")}
+        {t(hold.status === "banned" ? "appeal.backBanned" : "appeal.back")}
       </Link>
       {content}
     </div>

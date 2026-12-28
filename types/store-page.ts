@@ -1,6 +1,6 @@
 // A store's page and what its owner edits: /v1/stores/* and /v1/my/stores/*
 import type { Money } from "./plans";
-import type { ListingCard } from "./search";
+import type { Listing } from "./listing";
 
 export type StoreCity = { id: number; name: string };
 
@@ -134,8 +134,9 @@ export type StorePage = {
   reviews: StoreReviewsSummary;
   // Always false for a guest
   is_following: boolean;
-  // Other stores' listings, for a store that isn't open (empty otherwise)
-  similar_listings?: ListingCard[];
+  // Other stores' listings, for a store that isn't open (empty otherwise).
+  // Whole listings, not search cards
+  similar_listings?: Listing[];
 };
 
 // GET /v1/stores/{id}/share

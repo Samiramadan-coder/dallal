@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 
 import { getListing } from "@/lib/api/listings";
+import { isUnavailable } from "@/lib/listing-page";
 import { mediaUrl } from "@/lib/listing-media";
 
 export const alt = "Listing on Dallal Hoolee";
@@ -29,7 +30,7 @@ async function photo(url: string | null): Promise<string | null> {
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const listingId = Number((await params).id);
   const listing = Number.isInteger(listingId) && listingId > 0 ? await getListing(listingId) : null;
-  if (!listing) notFound();
+  if (!listing || isUnavailable(listing)) notFound();
 
   const cover = await photo(mediaUrl(listing.media.find((media) => media.kind === "photo")?.url));
   const price = `${listing.price.currency} ${new Intl.NumberFormat("en").format(listing.price.amount)}`;

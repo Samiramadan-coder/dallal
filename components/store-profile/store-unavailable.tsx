@@ -6,8 +6,9 @@ import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { headingFont } from "@/constants/marketplace";
 import { searchListings } from "@/lib/api/listings";
+import ListingTile from "@/components/listing/listing-tile";
 import ListingCard from "@/components/reusable/listing-card";
-import type { ListingCard as ListingCardData } from "@/types/search";
+import type { Listing } from "@/types/listing";
 
 import Section from "./section";
 
@@ -36,16 +37,21 @@ export default async function StoreUnavailable({
   storeId: number;
   name: string;
   // The API's similar listings of other stores
-  similarListings?: ListingCardData[];
+  similarListings?: Listing[];
 }) {
   const [locale, t] = await Promise.all([
     getLocale(),
     getTranslations("StoreProfile.unavailable"),
   ]);
   const font = headingFont(locale);
+  // Two shapes: whole listings from the API, search cards from the fallback
   const similar = similarListings.length
-    ? similarListings.slice(0, 4)
-    : await otherListings(storeId);
+    ? similarListings
+        .slice(0, 4)
+        .map((listing) => <ListingTile key={listing.id} listing={listing} />)
+    : (await otherListings(storeId)).map((listing) => (
+        <ListingCard key={listing.id} listing={listing} />
+      ));
 
   return (
     <>
@@ -77,9 +83,9 @@ export default async function StoreUnavailable({
       {similar.length > 0 && (
         <Section id="similar-title" title={t("similar")} font={font}>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {similar.map((listing) => (
-              <li key={listing.id} className="flex [&>article]:flex-1">
-                <ListingCard listing={listing} />
+            {similar.map((card) => (
+              <li key={card.key} className="flex [&>article]:flex-1">
+                {card}
               </li>
             ))}
           </ul>

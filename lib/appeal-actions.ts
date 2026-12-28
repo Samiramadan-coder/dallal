@@ -12,6 +12,7 @@ import {
   APPEAL_CATEGORY,
   getAccountHold,
   holdOptions,
+  setAppealTicket,
 } from "@/lib/api/account-hold";
 import { toId } from "@/lib/listing-mode";
 import type { SupportTicket } from "@/types/support";
@@ -43,17 +44,22 @@ async function withHoldToken<T>(
 
 // Opens the appeal: a ticket in the appeal category
 export async function openAppeal(message: string): Promise<ActionResult<Sent>> {
-  const t = await getTranslations("Auth.Hold.appeal");
+  const [t, hold] = await Promise.all([
+    getTranslations("Auth.Hold.appeal"),
+    getAccountHold(),
+  ]);
   return withHoldToken(async (token) => {
     const res = await api.post<TicketResponse>(
       "/v1/support/tickets",
       {
         category: APPEAL_CATEGORY,
-        subject: t("subject"),
+        subject: t(hold?.status === "banned" ? "subjectBanned" : "subject"),
         message: String(message),
       },
       holdOptions(token),
     );
+    // The page then opens this ticket instead of the form
+    await setAppealTicket(res.data.id);
     return { message: res.message ?? null, ticket: res.data };
   });
 }

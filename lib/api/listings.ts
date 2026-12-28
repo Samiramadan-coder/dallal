@@ -14,6 +14,7 @@ import type {
   PageMeta,
   StoreListings,
   StoreListingsQuery,
+  UnavailableListing,
 } from "@/types/listing";
 import type { SearchResult } from "@/types/search";
 import { STORE_EDITORS } from "@/types/my-store";
@@ -62,6 +63,12 @@ export const getMyListings = cache(
 // What buyers see on the listing page
 const BUYER_VISIBLE: readonly ListingStatus[] = ["active", "reserved", "sold"];
 
+// The body of a 404 store_unavailable, or undefined for any other 404
+function unavailableFrom(error: NotFoundError): UnavailableListing | undefined {
+  const data = (error.body as { data?: UnavailableListing | null } | undefined)?.data;
+  return data?.code === "store_unavailable" && data.store ? data : undefined;
+}
+
 // The signed-in read: the same listing, and the API adds it to the user's
 // "Recently viewed", so no second request is needed for that. Its owner
 // gets their own view of any status: keep only what buyers would see.
@@ -75,7 +82,7 @@ async function readSignedIn(listingId: number, lat?: number, lng?: number, count
     });
     return BUYER_VISIBLE.includes(res.data.status) ? res.data : undefined;
   } catch (error) {
-    if (error instanceof NotFoundError) return undefined;
+    if (error instanceof NotFoundError) return unavailableFrom(error);
     if (error instanceof UnauthorizedError) return null;
     throw error;
   }
@@ -83,9 +90,10 @@ async function readSignedIn(listingId: number, lat?: number, lng?: number, count
 
 // What buyers see (active, reserved or sold, of an open store), for the
 // listing page: public and cached for guests. With the visitor's location,
-// `branch` is the nearest one and carries its distance. null = not found or
-// not visible. (Primitives rather than an object, so cache() matches repeat
-// calls: generateMetadata and the page share one request)
+// `branch` is the nearest one and carries its distance. A paused or suspended
+// store's comes back as UnavailableListing. null = not found or not visible.
+// (Primitives rather than an object, so cache() matches repeat calls:
+// generateMetadata and the page share one request)
 export const getListing = cache(
   async (
     listingId: number,
@@ -95,7 +103,7 @@ export const getListing = cache(
     // The visitor's browse country ("SA"): a listing elsewhere then carries
     // `abroad`, with about its price in that country's currency
     country?: string,
-  ): Promise<Listing | null> => {
+  ): Promise<Listing | UnavailableListing | null> => {
     if (signedIn) {
       const listing = await readSignedIn(listingId, lat, lng, country);
       if (listing !== null) return listing ?? null;
@@ -107,7 +115,7 @@ export const getListing = cache(
       });
       return res.data;
     } catch (error) {
-      if (error instanceof NotFoundError) return null;
+      if (error instanceof NotFoundError) return unavailableFrom(error) ?? null;
       throw error;
     }
   },

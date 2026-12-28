@@ -39,6 +39,8 @@ export type AccountHold = {
 };
 
 type HoldCookie = AccountHold & { expires_in: number };
+// What the cookie holds: also when the support token runs out (ms)
+type StoredHold = AccountHold & { expires_at?: number };
 
 function text(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value.trim() : null;
@@ -81,12 +83,34 @@ export function accountHoldFrom(error: unknown): HoldCookie | null {
 // Only works in Server Actions and Route Handlers
 export async function setAccountHold(hold: HoldCookie): Promise<void> {
   const { expires_in, ...value } = hold;
-  (await cookies()).set(HOLD_COOKIE, JSON.stringify(value), {
+  const stored: StoredHold = {
+    ...value,
+    expires_at: Date.now() + expires_in * 1000,
+  };
+  (await cookies()).set(HOLD_COOKIE, JSON.stringify(stored), {
     httpOnly: true,
     secure: true,
     sameSite: "lax",
     path: "/",
     maxAge: expires_in,
+  });
+}
+
+// The appeal just sent, as the next sign-in would report it: one per
+// sanction, followed by its ticket. The cookie still ends with the token.
+// Only works in Server Actions and Route Handlers
+export async function setAppealTicket(ticketId: number): Promise<void> {
+  const raw = (await cookies()).get(HOLD_COOKIE)?.value;
+  const hold = await getAccountHold();
+  if (!raw || !hold) return;
+  const { expires_at } = JSON.parse(raw) as StoredHold;
+  await setAccountHold({
+    ...hold,
+    appealAllowed: false,
+    appealTicketId: ticketId,
+    expires_in: expires_at
+      ? Math.max(1, Math.floor((expires_at - Date.now()) / 1000))
+      : HOLD_MAX_AGE,
   });
 }
 
@@ -131,30 +155,21 @@ export type AppealState =
   // The support token is missing or ran out: sign in again for a new one
   | { kind: "expired" }
   | { kind: "error" }
-  // The latest appeal with its messages, or none yet
+  // This sanction's appeal with its messages, or none yet
   | { kind: "ok"; ticket: SupportTicket | null };
 
-// The appeal of this sanction: the one the sign-in named (appeal.ticket_id),
-// else the account's latest (the list is newest activity first)
+// The appeal of this sanction: only the one the sign-in named
+// (appeal.ticket_id). Without it there is none yet, whatever older appeals
+// the account has: those were about earlier sanctions
 export async function getAppeal(): Promise<AppealState> {
   const hold = await getAccountHold();
   if (!hold?.token) return { kind: "expired" };
-  const options = holdOptions(hold.token);
+  if (!hold.appealTicketId) return { kind: "ok", ticket: null };
 
   try {
-    let id = hold.appealTicketId;
-    if (!id) {
-      const list = await api.get<{ data: { data: SupportTicket[] } }>(
-        "/v1/my/support/tickets",
-        { ...options, query: { status: "all" } },
-      );
-      id = list.data.data.find((t) => t.category === APPEAL_CATEGORY)?.id ?? null;
-    }
-    if (!id) return { kind: "ok", ticket: null };
-
     const res = await api.get<{ data: SupportTicket }>(
-      `/v1/my/support/tickets/${toId(id, "ticket")}`,
-      options,
+      `/v1/my/support/tickets/${toId(hold.appealTicketId, "ticket")}`,
+      holdOptions(hold.token),
     );
     return { kind: "ok", ticket: res.data };
   } catch (error) {

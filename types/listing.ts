@@ -74,9 +74,18 @@ export type ListingSeller = {
   // Stores only
   slug: string | null;
   logo_url: string | null;
-  // false: the store is paused or suspended. Not sent yet (the API answers
-  // 404 for those today)
+  // false: the store is paused or suspended. Not sent: the API answers 404
+  // store_unavailable for those (UnavailableListing)
   available?: boolean;
+};
+
+// GET /v1/listings/{id} of a paused or suspended store (DH-150): a 404 with
+// the store and other stores' listings, and nothing about the listing
+export type UnavailableListing = {
+  code: "store_unavailable";
+  store: { id: number; name: string; slug: string };
+  // Whole listings, not search cards
+  similar_listings?: Listing[];
 };
 
 // The seller's trust details on a buyer's listing page

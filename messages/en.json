@@ -218,6 +218,7 @@
     },
     "Hold": {
       "metaTitle": "Account suspended",
+      "metaTitleBanned": "Account banned",
       "suspended": {
         "title": "Your account is suspended",
         "body": "You can't use your account until the suspension ends, and your store is hidden from buyers meanwhile."
@@ -244,6 +245,7 @@
         "title": "Appeal the decision",
         "againTitle": "New appeal",
         "back": "Suspension details",
+        "backBanned": "Ban details",
         "intro": "Explain why you think the decision is wrong. Support reviews your appeal and replies here.",
         "category": "Category:",
         "categoryValue": "Appeal",
@@ -253,6 +255,7 @@
         "sent": "Your appeal was sent.",
         "tooShort": "Write at least {min} characters.",
         "subject": "Appeal of the account suspension",
+        "subjectBanned": "Appeal of the account ban",
         "loadError": "Your appeal couldn't be loaded. Try again.",
         "waitingNote": "Support is reviewing your appeal. Replies show up here.",
         "closedNote": "This appeal is closed."
