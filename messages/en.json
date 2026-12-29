@@ -2307,7 +2307,35 @@
     }
   },
   "Dashboard": {
+    "overview": {
+      "addListing": "Add listing",
+      "stats": {
+        "listings": "Active listings",
+        "offers": "Open offers",
+        "sellRequests": "New sell requests",
+        "messages": "Unread messages"
+      },
+      "offers": {
+        "title": "Open offers",
+        "all": "All offers",
+        "empty": "No open offers right now."
+      },
+      "sellRequests": {
+        "title": "People selling gold",
+        "all": "All requests",
+        "empty": "No open sell requests right now."
+      },
+      "performance": {
+        "title": "Last 30 days",
+        "all": "Full analytics"
+      },
+      "plan": {
+        "manage": "Manage plan"
+      }
+    },
     "hiddenStore": {
+      "planPaused": "{name}'s plan is paused, so buyers can't see its listings or contact it. Renew the plan to show it again.",
+      "renew": "View plan",
       "title": "Your store is hidden from buyers",
       "body": "Buyers can't see {name}'s listings or contact it right now. Contact support to find out why and get it back.",
       "contact": "Contact support"

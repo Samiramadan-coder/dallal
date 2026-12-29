@@ -17,11 +17,13 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { store } = await requireStore();
+  const { store, ownedStore } = await requireStore();
+  // Only the owner sees the plan
+  const planPaused = ownedStore?.id === store.id && ownedStore.plan_status === "paused";
 
   return (
     <AccountShell mode="store">
-      {store.status !== "active" && <StoreHiddenBanner storeName={store.name} />}
+      {store.status !== "active" && <StoreHiddenBanner storeName={store.name} planPaused={planPaused} />}
       {children}
     </AccountShell>
   );

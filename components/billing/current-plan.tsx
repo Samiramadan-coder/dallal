@@ -4,6 +4,7 @@ import type { StoreSubscription } from "@/types/billing";
 import type { Plan } from "@/types/plans";
 import { planName } from "@/components/packages/plan-name";
 import PlanActions from "./plan-actions";
+import { planDate } from "./plan-date";
 
 const TONES: Record<string, string> = {
   trialing: "bg-primary/15 text-[#9A7B22]",
@@ -26,16 +27,8 @@ export default async function CurrentPlan({ sub, plans }: { sub: StoreSubscripti
     planName(tPlans, key, fallback ?? plans.find((p) => p.key === key)?.name ?? key);
   const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
 
-  const when =
-    sub.status === "trialing" && sub.trial_ends_at
-      ? t("trialEnds", { date: date(sub.trial_ends_at) })
-      : sub.status === "grace" && sub.grace_ends_at
-        ? t("graceEnds", { date: date(sub.grace_ends_at) })
-        : sub.current_period_end
-          ? t(sub.cancel_at_period_end ? "endsOn" : "renewsOn", {
-              date: date(sub.current_period_end),
-            })
-          : null;
+  const next = planDate(sub);
+  const when = next && t(next.key, { date: date(next.iso) });
 
   return (
     <section className="rounded-2xl border border-[#e2d9c6] bg-white p-6">
