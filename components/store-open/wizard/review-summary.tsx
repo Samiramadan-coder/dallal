@@ -122,7 +122,9 @@ export default function ReviewSummary({
         "licenceExpiry",
         "licence",
         values.licence_expires_at &&
-          format.dateTime(new Date(`${values.licence_expires_at}T00:00:00`), {
+          format.dateTime(new Date(`${values.licence_expires_at}T00:00:00Z`), {
+            // A calendar day, the same in every time zone
+            timeZone: "UTC",
             dateStyle: "long",
           }),
       )}
