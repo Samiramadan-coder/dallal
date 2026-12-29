@@ -3658,6 +3658,14 @@
       "title": "Individual market in {country}: silverware, watches and collectibles",
       "description": "Buy and sell silverware, everyday watches, prayer beads, antiques and accessories with verified people in {country}."
     },
+    "marketCategory": {
+      "title": "{category} for sale by individuals in {country}",
+      "description": "Browse {category} from verified people in {country}. Compare prices and photos, and contact the seller directly."
+    },
+    "packages": {
+      "title": "Store plans and prices in {country}",
+      "description": "Compare the plans for gold, diamond and watch stores in {country}: monthly and yearly prices, what each plan includes, and listing promotions."
+    },
     "prices": {
       "title": "Gold price today in {country}: 24K, 22K, 21K and 18K",
       "description": "Live gold, silver and platinum prices per gram in {country}, with per tola and per ounce rates and price history charts."

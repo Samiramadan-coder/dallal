@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { getCatalog } from "@/lib/api/catalog";
 import { getLocation } from "@/lib/api/location";
 import { getMarketCategory } from "@/lib/api/market";
-import { getSelectedCountryCities } from "@/lib/api/selected-country";
+import { getSelectedCountry, getSelectedCountryCities } from "@/lib/api/selected-country";
 import Safety from "@/components/market/safety";
 import Results from "@/components/browse/results";
 import Toolbar from "@/components/browse/toolbar";
@@ -16,6 +18,32 @@ import { toSearchApiQuery } from "@/lib/search-query";
 // Search params the market endpoint doesn't take: it is individuals only, and
 // the category is in the path
 const NOT_TAKEN = ["category", "seller_type", "delivery", "store_id"];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}): Promise<Metadata> {
+  const [{ category: key }, t, catalog, country] = await Promise.all([
+    params,
+    getTranslations("Seo.marketCategory"),
+    getCatalog(),
+    getSelectedCountry(),
+  ]);
+  const category = catalog.categories.find(
+    (c) => c.key === key && c.audience === "individual_market",
+  );
+  // The catalog didn't load: the page shows its error
+  if (!catalog.version) return {};
+  // Its not-found title and noindex. The status stays 200: ./loading.tsx has
+  // already started the response
+  if (!category) notFound();
+
+  const values = { category: category.name, country: country?.name ?? "" };
+  const title = t("title", values);
+  const description = t("description", values);
+  return { title, description, openGraph: { title, description } };
+}
 
 // /market/[category]: one individual-market category with its catalog
 // filters, like /browse. Filters set URL params; the API returns the matches

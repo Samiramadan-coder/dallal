@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { Dot } from "lucide-react";
@@ -8,6 +9,7 @@ import { headingFont } from "@/constants/marketplace";
 import { getLocale, getTranslations } from "next-intl/server";
 import CompareTable from "@/components/packages/compare-table";
 import { getPlans } from "@/lib/api/plans";
+import { getSelectedCountry } from "@/lib/api/selected-country";
 import { getMySubscription } from "@/lib/api/billing";
 import { getCurrentUser } from "@/lib/session";
 import { BILLING_HREF, type CurrentPlan } from "@/lib/plan-change";
@@ -24,6 +26,17 @@ async function getCurrentPlan(): Promise<CurrentPlan | null> {
   if (!user?.ownedStore) return null;
   const sub = await getMySubscription(user.ownedStore.id);
   return sub && { plan: sub.plan, cycle: sub.cycle, status: sub.status };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [t, country] = await Promise.all([
+    getTranslations("Seo.packages"),
+    getSelectedCountry(),
+  ]);
+  const values = { country: country?.name ?? "" };
+  const title = t("title", values);
+  const description = t("description", values);
+  return { title, description, openGraph: { title, description } };
 }
 
 export default async function Page() {
