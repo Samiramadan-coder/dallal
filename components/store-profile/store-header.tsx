@@ -93,14 +93,15 @@ export default async function StoreHeader({
                   )}
                 </p>
               )}
-              {/* What the store offers besides its listings */}
-              {store.buys_gold && (
+              {/* What the store offers besides its listings; not while it
+                  takes no orders */}
+              {store.available && store.buys_gold && (
                 <p className={chip}>
                   <Coins className="size-3.5" aria-hidden />
                   {t("buysGold")}
                 </p>
               )}
-              {store.delivers_in_country && (
+              {store.available && store.delivers_in_country && (
                 <p className={chip}>
                   <Truck className="size-3.5" aria-hidden />
                   {t("delivers")}

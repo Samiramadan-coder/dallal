@@ -2307,6 +2307,11 @@
     }
   },
   "Dashboard": {
+    "hiddenStore": {
+      "title": "Your store is hidden from buyers",
+      "body": "Buyers can't see {name}'s listings or contact it right now. Contact support to find out why and get it back.",
+      "contact": "Contact support"
+    },
     "nav": {
       "overview": "Overview",
       "listings": "Listings",
