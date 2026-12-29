@@ -164,7 +164,7 @@ function emptyStream(): ReadableStream<Uint8Array> {
 
 // Clears the token and sends the user to sign-in, coming back to the
 // current page afterwards. Never returns
-async function redirectToSignIn(locale: Locale): Promise<never> {
+export async function redirectToSignIn(locale: Locale): Promise<never> {
   try {
     await clearSession();
   } catch (error) {

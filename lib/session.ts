@@ -1,7 +1,9 @@
 import "server-only";
 
 import { cache } from "react";
-import { api } from "@/lib/api/client";
+import { api, redirectToSignIn } from "@/lib/api/client";
+import { ForbiddenError, UnauthorizedError } from "@/lib/api/errors";
+import { resolveLocale } from "@/lib/api/locale";
 import { unstable_rethrow } from "next/navigation";
 import { getAuthToken } from "@/lib/api/auth-token";
 import { getMyStores } from "@/lib/api/my-store";
@@ -30,20 +32,34 @@ async function storesOf(me: MeResponse): Promise<ActingStore[]> {
   return [...owned, ...team];
 }
 
-// The signed-in user for Server Components, Server Actions and Route
-// Handlers. `cache` dedupes it per request, so the layout and any page or
-// component can call it and /me is only hit once
-export const getCurrentUser = cache(async (): Promise<User | null> => {
-  if (!(await getAuthToken())) return null;
+// The API no longer takes this session: 401 (expired, signed out elsewhere),
+// or 403 when the account was suspended or banned while signed in. Only a
+// real refusal: under load the API has answered 403 with success: true,
+// which must not sign anyone out
+function isSessionRefused(error: unknown): boolean {
+  if (error instanceof UnauthorizedError) return true;
+  if (!(error instanceof ForbiddenError)) return false;
+  return (error.body as { success?: unknown } | undefined)?.success === false;
+}
+
+type Session = {
+  user: User | null;
+  // There is a session cookie, but the API refused it
+  ended: boolean;
+};
+
+// The session, for the root layout: it must not redirect (see SessionEnded).
+// Everything else calls getCurrentUser. `cache` dedupes it per request, so
+// /me is only hit once
+export const getSession = cache(async (): Promise<Session> => {
+  if (!(await getAuthToken())) return { user: null, ended: false };
 
   try {
-    // A 401 redirects to sign-in with ?session=expired, which makes the
-    // proxy delete the stale cookie
-    const { data } = await api.get<{ data: MeResponse }>("/v1/me");
+    const { data } = await api.get<{ data: MeResponse }>("/v1/me", { skipAuthRedirect: true });
     const [stores, activeId] = await Promise.all([storesOf(data), getActiveStoreId()]);
     const store = stores.find((s) => s.id === activeId) ?? stores[0] ?? null;
 
-    return {
+    const user: User = {
       ...data.user,
       store,
       stores,
@@ -55,10 +71,21 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
       kyc_status: data.kyc_status,
       active_mode: data.active_mode,
     };
+    return { user, ended: false };
   } catch (error) {
     unstable_rethrow(error);
+    if (isSessionRefused(error)) return { user: null, ended: true };
     // Any other API failure shouldn't take the whole site down
     console.error("[session] failed to load the current user", error);
-    return null;
+    return { user: null, ended: false };
   }
+});
+
+// The signed-in user for Server Components, Server Actions and Route
+// Handlers. An ended session goes to sign-in with ?session=expired, which
+// makes the proxy delete the stale cookie
+export const getCurrentUser = cache(async (): Promise<User | null> => {
+  const { user, ended } = await getSession();
+  if (ended) return redirectToSignIn(await resolveLocale());
+  return user;
 });

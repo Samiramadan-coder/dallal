@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import "@/assets/css/globals.css";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
-import { getCurrentUser } from "@/lib/session";
+import { getSession } from "@/lib/session";
+import SessionEnded from "@/components/auth/session-ended";
 import { Toaster } from "@/components/ui/toaster";
 import MotionProvider from "@/components/motion/motion-config";
 import { NextIntlClientProvider } from "next-intl";
@@ -88,8 +89,8 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale);
   const dir = locale === "ar" ? "rtl" : "ltr";
 
-  const [user, pushDevice] = await Promise.all([
-    getCurrentUser(),
+  const [{ user, ended }, pushDevice] = await Promise.all([
+    getSession(),
     getRegisteredPushDevice(),
   ]);
 
@@ -112,7 +113,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                     {/* "You're viewing the account as …" (admin view-as) */}
                     <TestEnvBar />
                     <ViewAsBanner />
-                    {children}
+                    {ended ? <SessionEnded /> : children}
                   </SavedListingsProvider>
                 </IdentityGateProvider>
                 <Toaster />
