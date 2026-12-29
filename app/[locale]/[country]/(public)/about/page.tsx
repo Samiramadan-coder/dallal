@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Hero from "@/components/about/hero";
 import Story from "@/components/about/story";
 import { getStaticPage } from "@/lib/api/content";
-import { markdownExcerpt } from "@/lib/markdown";
+import { markdownExcerpt, parseMarkdown } from "@/lib/markdown";
 import { withSeo } from "@/lib/seo-metadata";
 
 // The admin's About page for the URL country. Not published → 404,
@@ -24,11 +24,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Page() {
   const page = await loadAbout();
+  const { intro, sections } = parseMarkdown(page.body);
+  // The opening paragraph sits under the title, when more text follows it
+  const [first, ...rest] = intro;
+  const lead = first?.type === "p" && (rest.length || sections.length) ? first.text : null;
 
   return (
     <div className="bg-card-foreground">
-      <Hero title={page.title} />
-      <Story body={page.body} />
+      <Hero title={page.title} lead={lead} />
+      <Story intro={lead ? rest : intro} sections={sections} />
     </div>
   );
 }
