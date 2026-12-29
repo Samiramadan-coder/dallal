@@ -43,7 +43,8 @@ export default async function Page({ searchParams }: Props) {
       </Reveal>
 
       {!reviews ? (
-        <AccountLoadError message={t("loadError")} />
+        // The API has no reviews page for a store buyers can't see
+        <AccountLoadError message={t(store.status === "active" ? "loadError" : "storeHidden")} />
       ) : reviews.summary.count === 0 ? (
         <Reveal
           onMount

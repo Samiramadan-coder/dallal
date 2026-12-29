@@ -2,8 +2,11 @@ import { Check, ShieldCheck, Smartphone, Store } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import GatedLink from "@/components/auth/gated-link";
+import { STORE_HOME } from "@/constants/account-menu";
 import { headingFont } from "@/constants/marketplace";
 import { Link } from "@/i18n/navigation";
+import { isIdVerified } from "@/lib/kyc";
+import { getSession } from "@/lib/session";
 import { OPEN_STORE_HREF } from "@/lib/store-application";
 import { cn } from "@/lib/utils";
 
@@ -15,9 +18,22 @@ const LEVELS = [
 
 const POINTS = ["first", "second", "third"] as const;
 
+const BUTTON =
+  "mt-auto flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[#0F4A31] text-sm font-bold text-white hover:opacity-90";
+
 // The three levels of verification and what each one lets you do
 export default async function Levels() {
-  const [locale, t] = await Promise.all([getLocale(), getTranslations("GetVerified")]);
+  const [locale, t, { user }] = await Promise.all([
+    getLocale(),
+    getTranslations("GetVerified"),
+    getSession(),
+  ]);
+  // What the signed-in visitor already has, so they aren't asked for it again
+  const done = {
+    phone: false,
+    individual: isIdVerified(user),
+    store: Boolean(user?.stores?.length),
+  };
   const font = headingFont(locale);
 
   return (
@@ -42,12 +58,21 @@ export default async function Levels() {
                 </li>
               ))}
             </ul>
-            {href ? (
+            {done[key] && key === "individual" ? (
+              <p className="mt-auto flex h-11 items-center gap-2 text-sm font-semibold text-[#1B6B4A]">
+                <Check aria-hidden className="size-4" />
+                {t("individual.done")}
+              </p>
+            ) : done[key] ? (
+              <Link href={STORE_HOME} className={BUTTON}>
+                {t("store.done")}
+              </Link>
+            ) : href ? (
               // An account is enough: these pages are how you get verified
               <GatedLink
                 href={href}
                 requires="signIn"
-                className="mt-auto flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[#0F4A31] text-sm font-bold text-white hover:opacity-90"
+                className={BUTTON}
               >
                 {t(`${key}.action`)}
               </GatedLink>

@@ -30,6 +30,7 @@ export const footerColumns = [
     key: "company",
     links: [
       { key: "about", href: "/about" },
+      { key: "verification", href: "/get-verified" },
       { key: "support", href: "/support" },
       { key: "terms", href: "/legal/terms" },
       { key: "privacy", href: "/legal/privacy" },

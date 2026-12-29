@@ -28,7 +28,8 @@
       "first": "Post on the individual market",
       "second": "Request offers for your gold",
       "third": "Show a verified badge on your listings",
-      "action": "Verify my identity"
+      "action": "Verify my identity",
+      "done": "Your identity is verified"
     },
     "store": {
       "title": "Verified store",
@@ -36,7 +37,8 @@
       "first": "List gold, diamonds, luxury watches and stones",
       "second": "Appear on the map and in store search",
       "third": "Send offers on gold requests",
-      "action": "Open your store"
+      "action": "Open your store",
+      "done": "Go to my store"
     },
     "note": "Stores pay for a subscription to list, not for verification.",
     "plans": "See plans"
@@ -109,6 +111,7 @@
     "company": {
       "title": "Company",
       "about": "About",
+      "verification": "How verification works",
       "support": "Support",
       "terms": "Terms",
       "privacy": "Privacy",
@@ -2270,6 +2273,7 @@
       "fair_price": "Price fairness"
     },
     "dashboard": {
+      "storeHidden": "Your store is hidden from buyers right now, so its reviews can't be shown.",
       "loadError": "We couldn't load your reviews. Try again.",
       "empty": "No reviews yet. They appear here once buyers rate their confirmed deals.",
       "summary": "Reviews summary",
