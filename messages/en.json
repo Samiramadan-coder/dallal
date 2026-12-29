@@ -1,4 +1,46 @@
 {
+  "About": {
+    "eyebrow": "About",
+    "countries": "Countries",
+    "soon": "Coming soon",
+    "verification": "How verification works",
+    "questions": "Questions?",
+    "contact": "Contact support"
+  },
+  "GetVerified": {
+    "metaTitle": "How verification works",
+    "eyebrow": "Verification",
+    "title": "Verification is free",
+    "intro": "We check who you are with your camera and, for stores, a trade licence. The badge confirms identity and licence. It does not confirm that an item is authentic.",
+    "levelsTitle": "Verification levels",
+    "level": "Level {number}",
+    "phone": {
+      "title": "Phone verified",
+      "who": "Everyone",
+      "first": "Message stores",
+      "second": "Make offers",
+      "third": "Save listings and follow stores",
+      "action": "Included when you sign up"
+    },
+    "individual": {
+      "title": "Verified individual",
+      "who": "People who sell",
+      "first": "Post on the individual market",
+      "second": "Request offers for your gold",
+      "third": "Show a verified badge on your listings",
+      "action": "Verify my identity"
+    },
+    "store": {
+      "title": "Verified store",
+      "who": "Businesses with a trade licence",
+      "first": "List gold, diamonds, luxury watches and stones",
+      "second": "Appear on the map and in store search",
+      "third": "Send offers on gold requests",
+      "action": "Open your store"
+    },
+    "note": "Stores pay for a subscription to list, not for verification.",
+    "plans": "See plans"
+  },
   "OfferAmount": {
     "units": "{count} pieces · total {total} ({unit} each)"
   },

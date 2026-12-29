@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import Countries from "@/components/about/countries";
 import Hero from "@/components/about/hero";
 import Story from "@/components/about/story";
 import { getStaticPage } from "@/lib/api/content";
@@ -30,9 +31,10 @@ export default async function Page() {
   const lead = first?.type === "p" && (rest.length || sections.length) ? first.text : null;
 
   return (
-    <div className="bg-card-foreground">
+    <div className="bg-[#f9f6ef]">
       <Hero title={page.title} lead={lead} />
       <Story intro={lead ? rest : intro} sections={sections} />
+      <Countries white={sections.length % 2 === 1} />
     </div>
   );
 }

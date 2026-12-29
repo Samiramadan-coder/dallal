@@ -26,6 +26,7 @@ const PAGES = [
   "/sell",
   "/packages",
   "/about",
+  "/get-verified",
   "/support",
   "/legal/terms",
   "/legal/privacy",

@@ -4,7 +4,7 @@ import { redirect } from "@/i18n/server-navigation";
 
 // The old paid-plans page contradicted the business doc (verification is free)
 // and linked to missing pages (DH-169). Send old links and search results to
-// the real verification flow
+// the page on how verification works
 export default async function Page() {
-  return redirect({ href: "/verify", locale: await getLocale() });
+  return redirect({ href: "/get-verified", locale: await getLocale() });
 }
