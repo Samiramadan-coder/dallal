@@ -18,6 +18,7 @@ import PushListener from "@/components/notifications/push-listener";
 import UnreadPoller from "@/components/notifications/unread-poller";
 import { getRegisteredPushDevice } from "@/lib/push-device";
 import { isProduction } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
 import TestEnvBar from "@/components/test-env-bar";
 import {
   Inter,
@@ -63,9 +64,7 @@ export async function generateMetadata({
 
   return {
     // Makes canonical / hreflang URLs absolute (required by search engines)
-    metadataBase: process.env.NEXT_PUBLIC_SITE_URL
-      ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
-      : undefined,
+    metadataBase: await getSiteUrl(),
     title: { default: t("title"), template: `%s | ${t("name")}` },
     description: t("description"),
     applicationName: t("name"),

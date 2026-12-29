@@ -6,6 +6,9 @@ export const routing = defineRouting({
   // English ones do ("/en/sa/browse")
   defaultLocale: "ar",
   localePrefix: "as-needed",
+  // The pages' own hreflang tags name each language and country; next-intl's
+  // Link header knows no countries and contradicted them
+  alternateLinks: false,
   // The visitor's chosen language, remembered for a year
   localeCookie: {
     name: "lang",
